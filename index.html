@@ -8247,8 +8247,8 @@ function renderMol(r){
       const slot=host.querySelector(`.fr-comp-canvas[data-comp="${comp.r}"]`);
       makeViewer(slot, halo3D(comp.atoms), {w:150,h:140,scale:26});
     });
-    const harHFO=r.blend.some(k=>k.r==='R1234yf'), harCO2=r.blend.some(k=>k.r==='R744');
-    angleEl.innerHTML='Bindingsvinkel pr. carbon: <b>109,5°</b> (tetraedrisk)'+(harHFO?' · men <b>120°</b> ved dobbeltbindingen i R1234yf':'')+(harCO2?' · og <b>180°</b> i CO₂, der er lineært':'')+' · træk for at rotere';
+    const hfo=r.blend.filter(k=>k.r==='R1234yf'||k.r==='R1234ze(E)').map(k=>k.r), harCO2=r.blend.some(k=>k.r==='R744');
+    angleEl.innerHTML='Bindingsvinkel pr. carbon: <b>109,5°</b> (tetraedrisk)'+(hfo.length?' · men <b>120°</b> ved dobbeltbindingen i '+hfo.join(' og '):'')+(harCO2?' · og <b>180°</b> i CO₂, der er lineært':'')+' · træk for at rotere';
     return;
   }
 
@@ -11436,7 +11436,7 @@ const VAPT = {
    null i VAPT_VARM betyder OVER den kritiske temperatur: der findes ingen væske at fordampe.
    (R718's null i VAPT betyder noget andet: under 0 °C er vandet frosset.)
    Beregnet med CoolProp på samme måde som VAPT. Tæt på Tc finder CoolProp ikke altid selv dug- og boblepunktet
-   for blandingerne (R452A og R507A ved +70 °C, R407A, R407F, R449A og R455A ved +80 °C) — dér er beregningen
+   for blandingerne (R452A og R507A ved +70 °C, R407A, R407F, R449A og R455A ved +80 °C, R448A ved +70 og +80 °C) — dér er beregningen
    startet med gæt fra blandingens fasekonvolut. Samme ligninger, og samme tal, hvor begge veje virker. */
 const VAP_T_VARM = [60,70,80,100,200,300];
 const VAP_TC = {R717:132.4, R718:373.9, R744:31.0, R290:96.7, R600:152.0, R600a:134.7, R134a:101.1, R32:78.1,
@@ -16295,6 +16295,85 @@ Object.assign(KOEL_OLIE, {"R1234ze(E)":"POE"});
   }
 })();
 
+/* ---- R448A (Solstice N40) — søster til R449A, med R1234ze(E) som femte komponent ----
+   ASHRAE 34: R32/R125/R1234yf/R134a/R1234ze(E) 26/26/20/21/7 masse-%, A1. PED-gruppe 2.
+   GWP er AR4 som resten af listen, regnet ud fra komponenterne i F-gasforordningen 517/2014, bilag I og II:
+   0,26·675 + 0,26·3.500 + 0,20·4 + 0,21·1.430 + 0,07·7 = 1.387 (R449A regnet på samme måde: 1.397).
+   Data beregnet med CoolProp 8.0 på samme måde som R449A, der med samme metode genskabes tal for tal
+   (HEOS::R448A.mix — samme molbrøker som ASHRAE-massebrøkerne regnet om med komponenternes molmasser):
+     R448A  M 86,28 · ved 1 atm boblepunkt −46,2 °C og dugpunkt −39,7 °C · glid ved −10 °C 6,2 K (R449A 5,8 K)
+            blandingens kritiske punkt 82,8 °C / 46,05 bar
+   Honeywells amerikanske datablad siger 180,8 °F og 666,4 psia (82,7 °C / 45,9 bar), det europæiske 83,7 °C og
+   46,6 bar — det sidste tal står under Returflasker. VAP_TC og PH bruger CoolProps 82,8 °C som de andre blandinger.
+   Ved +70 °C (boblepunktet), ved +80 °C og i log p,h-klokkens øverste rækker finder CoolProp ikke selv dug- og
+   boblepunktet — dér er beregningen startet med gæt fra blandingens fasekonvolut, som for R449A ved +80 °C.
+   +100/+200/+300 °C er over T_c: null.
+   Glidet er lidt større end R449A's, fordi R1234ze(E) koger højest af de fem (−19 °C).
+   Blokken står her, fordi GLID_KURVE, KOMP_KP, BLEND_KOMP, ERSTAT og R1234ze(E)'s struktur skal findes. */
+
+/* R1234ze(E) som komponent i en blanding. Atomerne er de samme som R1234yf's (C₃H₂F₄), så halo3D og
+   flatHalo ville tegne R1234yf. Komponenten får derfor sit eget atom-objekt, og det er dét, der genkendes. */
+const R1234zeE_KOMP = {r:"R1234ze(E)", name:"trans-1,3,3,3-tetrafluorpropen", formula:"C3H2F4", atoms:{C:3,H:2,F:4}};
+(function(){
+  const h3=halo3D, fh=flatHalo, ze={r:'R1234ze(E)'};
+  halo3D   = a => a===R1234zeE_KOMP.atoms ? geom3D(ze) : h3(a);
+  flatHalo = a => a===R1234zeE_KOMP.atoms ? flat2D(ze) : fh(a);
+})();
+
+const NYE_REFR6 = [
+  {r:"R448A", name:"HFO/HFC-blanding", formula:"blanding", type:"hfo",
+   atoms:{C:2,H:2,F:4}, gwp:1387, odp:0, bp:-46, safety:"A1", ped:2,
+   blend:[
+     {r:"R32", name:"difluormethan", formula:"CH2F2", pct:"26 %", atoms:{C:1,H:2,F:2}},
+     {r:"R125", name:"pentafluorethan", formula:"C2HF5", pct:"26 %", atoms:{C:2,H:1,F:5}},
+     Object.assign({pct:"20 %"}, R1234yf_KOMP),
+     {r:"R134a", name:"tetrafluorethan", formula:"C2H2F4", pct:"21 %", atoms:{C:2,H:2,F:4}},
+     Object.assign({pct:"7 %"}, R1234zeE_KOMP)
+   ],
+   tags:[["HFO/HFC-blanding",""],["Ikke brandbart","safe"],["Temperatur-glid","danger"]],
+   desc:"Næsten en tvilling til R449A — den sælges bl.a. som Solstice N40. Den er lavet til at afløse R404A og R507A i butikskøl og supermarkeder, både i eksisterende anlæg og i nye. Den har de samme fire komponenter som R449A — R32, R125, R1234yf og R134a — men lidt mindre R1234yf og R134a og i stedet 7 % af HFO'en <b>R1234ze(E)</b>. Tryk, køleydelse og afgangstemperatur ligger derfor meget tæt på R449A's, og GWP er næsten det samme: 1.387 mod R449A's 1.397 og R404A's 3.922. Det er stadig for højt til nye anlæg i flere anvendelser. Begge er A1 — ikke brandbare. Blandingen er <b>zeotrop</b> med et glid på ca. 6 K, lidt mere end R449A's, fordi R1234ze(E) koger højest af de fem. Den skal altid fyldes på som væske, og en lækage kan ændre sammensætningen. Kommer man fra R404A, kan POE-olien som regel blive i anlægget."}
+];
+/* lige før R449A */
+(function(){
+  const i = REFR.findIndex(r=>r.r==='R449A');
+  REFR.splice(i<0?REFR.length:i, 0, ...NYE_REFR6);
+})();
+
+Object.assign(VAPT, {"R448A":[[226.6,0.1392,1.59],[218.8,0.09303,2.431],[210.5,0.06415,3.58],[201.5,0.0454,5.106],[191.8,0.0328,7.085],[181.1,0.02409,9.598],[169.1,0.01789,12.736]]});
+/* Tc er her blandingens kritiske temperatur */
+Object.assign(VAP_TC, {"R448A":82.8});
+Object.assign(VAPT_VARM, {"R448A":[[120.8,0.007392,27.006],[95.9,0.005287,33.916],[52.6,0.003317,42.537],null,null,null]});
+Object.assign(VAPT_KOLD, {"R448A":[[267.0,4.772,0.03683],[241.0,0.3517,0.5941]]});
+Object.assign(VAP, {
+  R448A:{M: 86.28, h:202, pol:2, f:['d','l'],
+         note:"Zeotrop blanding — glid ca. 6 K. Skal fyldes på som væske. Tallene ligger tæt på R449A's: fordampningsvarmen er et par kJ/kg højere, men dampen fylder også lidt mere, så pr. m³ indsuget damp er de to næsten lige gode."}
+});
+Object.assign(PH, {"R448A":{"Tc":82.8,"dome":[[1.0727,139.0,380.4],[1.1603,141.2,381.4],[1.3071,144.5,382.9],[1.502,148.5,384.6],[1.7477,153.1,386.6],[2.0508,158.1,388.7],[2.4196,163.5,391.0],[2.8645,169.3,393.3],[3.3974,175.4,395.7],[4.0317,181.9,398.1],[4.7827,188.7,400.6],[5.6673,195.8,403.0],[6.7041,203.3,405.4],[7.9138,211.1,407.8],[9.3187,219.2,410.0],[10.9433,227.7,412.1],[12.814,236.6,414.0],[14.9595,245.9,415.6],[17.4107,255.6,416.9],[20.2011,265.9,417.7],[23.3668,276.7,418.0],[26.947,288.3,417.4],[30.9841,300.9,415.6],[35.522,314.9,411.9],[40.5954,331.6,404.2],[45.9424,363.1,376.5]],"cyc":{"-30|20":[385.4,432.9,229.3,0.13921,1.59,11.272,[396.5,408.2,420.3],44.2,90.2],"-30|30":[385.4,439.8,244.8,0.13921,1.59,14.697,[398.1,411.4,425.4],56.1,106.7],"-30|40":[385.4,446.2,260.9,0.13921,1.59,18.831,[399.5,414.5,430.2],67.8,122.3],"-30|50":[385.4,452.3,278.0,0.13921,1.59,23.759,[400.9,417.4,434.7],79.4,137.0],"-20|20":[391.0,428.0,229.3,0.09303,2.431,11.272,[399.9,409.0,418.4],39.6,75.2],"-20|30":[391.0,434.7,244.8,0.09303,2.431,14.697,[401.4,412.2,423.4],51.6,91.9],"-20|40":[391.0,441.0,260.9,0.09303,2.431,18.831,[402.9,415.3,428.0],63.4,107.6],"-20|50":[391.0,446.9,278.0,0.09303,2.431,23.759,[404.3,418.1,432.4],75.1,122.4],"-10|20":[396.4,423.9,229.3,0.06415,3.58,11.272,[403.1,409.9,416.8],35.8,61.9],"-10|30":[396.4,430.4,244.8,0.06415,3.58,14.697,[404.7,413.1,421.7],47.8,78.8],"-10|40":[396.4,436.6,260.9,0.06415,3.58,18.831,[406.1,416.1,426.3],59.7,94.7],"-10|50":[396.4,442.3,278.0,0.06415,3.58,23.759,[407.5,418.9,430.6],71.5,109.7],"0|20":[401.5,420.3,229.3,0.0454,5.106,11.272,[406.1,410.8,415.5],32.6,50.1],"0|30":[401.5,426.7,244.8,0.0454,5.106,14.697,[407.7,414.0,420.3],44.6,67.2],"0|40":[401.5,432.7,260.9,0.0454,5.106,18.831,[409.2,416.9,424.8],56.6,83.2],"0|50":[401.5,438.3,278.0,0.0454,5.106,23.759,[410.5,419.7,429.0],68.5,98.4],"10|20":[406.2,417.1,229.3,0.0328,7.085,11.272,[408.9,411.6,414.4],29.7,39.6],"10|30":[406.2,423.4,244.8,0.0328,7.085,14.697,[410.5,414.8,419.1],41.8,56.8],"10|40":[406.2,429.3,260.9,0.0328,7.085,18.831,[411.9,417.7,423.5],53.9,73.0],"10|50":[406.2,434.7,278.0,0.0328,7.085,23.759,[413.3,420.4,427.6],65.9,88.4],"20|30":[410.4,420.3,244.8,0.02409,9.598,14.697,[412.8,415.3,417.8],39.2,47.6],"20|40":[410.4,426.0,260.9,0.02409,9.598,18.831,[414.3,418.2,422.1],51.4,64.0],"20|50":[410.4,431.4,278.0,0.02409,9.598,23.759,[415.6,420.9,426.2],63.4,79.5],"30|40":[413.9,422.8,260.9,0.01789,12.736,18.831,[416.1,418.3,420.6],48.9,55.8],"30|50":[413.9,428.0,278.0,0.01789,12.736,23.759,[417.4,421.0,424.5],61.1,71.4]}}});
+Object.assign(KOEL_OLIE, {R448A:"POE"});
+Object.assign(KOEL_GLID, {R448A:6.2});
+Object.assign(GLID_KURVE, {"R448A":{"-30":[-36.43,-35.54,-34.43,-33.1,-31.59,-30.0],"-20":[-26.33,-25.43,-24.32,-23.02,-21.55,-20.0],"-10":[-16.22,-15.3,-14.2,-12.93,-11.5,-10.0],"0":[-6.09,-5.16,-4.08,-2.83,-1.45,0.0],"10":[4.07,5.0,6.07,7.28,8.61,10.0],"20":[14.27,15.19,16.23,17.4,18.67,20.0],"30":[24.51,25.42,26.43,27.55,28.75,30.0]}});
+Object.assign(BLEND_KOMP, {
+  R448A:[["R32","26 %"],["R125","26 %"],["R1234yf","20 %"],["R134a","21 %"],["R1234ze(E)","7 %"]]
+});
+KOMP_KP["R1234ze(E)"] = -19.0;      // normalt kogepunkt, CoolProp −18,97 °C
+
+/* erstatnings-kortet er skjult (VIS_ERSTAT). Tallene ved −10/+30 °C: q_v 2.554 → 2.363 kJ/m³ (−7 %),
+   COP 4,90 → 4,46, ideel afgangstemperatur 35,3 → 47,8 °C — og mod R449A: 2.364 kJ/m³, COP 4,52, 46,7 °C. */
+Object.assign(ERSTAT, {
+  R448A:{note:"R448A er ligesom R449A en god afløser for R404A, men med et GWP på 1.387 er den stadig for høj til nye anlæg i flere anvendelser. Den er en overgangsløsning.",
+    alt:[["R744","nyt","GWP = 1 og meget høj volumetrisk ydelse. Standard i nye supermarkedsanlæg i Danmark."],
+         ["R290","nat","GWP 3 og god COP — bruges i stigende grad i mindre, kompakte anlæg."]]}
+});
+(function(){
+  [['R404A',"Næsten samme blanding som R449A, men med 7 % R1234ze(E). Kapacitet, COP og afgangstemperatur ligger meget tæt på R449A's — også her stiger afgangstemperaturen mærkbart. GWP 1.387. Zeotrop med ca. 6 K glid."],
+   ['R507A',"Næsten samme blanding som R449A og samme anvendelse, med GWP 1.387. Også zeotrop, så den skal fyldes på som væske."]]
+  .forEach(([k,tekst])=>{
+    const a=ERSTAT[k]; if(!a) return;
+    const i=a.alt.findIndex(x=>x[0]==='R449A');
+    a.alt.splice(i<0?a.alt.length:i+1, 0, ["R448A","retro",tekst]);
+  });
+})();
+
 /* ============================================================
    H LOG P — kølemiddel-sammenligneren indlejret i sin egen ramme,
    så dens CSS og JS ikke blandes sammen med resten af siden.
@@ -20954,7 +21033,7 @@ function rnrTjekOpg(){
 function initRnr(){
   const rk = document.getElementById('rnrHurtig');
   if(rk && !rk.children.length){
-    rk.innerHTML = ['R12','R22','R32','R134','R134a','R290','R410A','R513A','R600a','R717','R744',
+    rk.innerHTML = ['R12','R22','R32','R134','R134a','R290','R410A','R448A','R513A','R600a','R717','R744',
                     'R1234yf','R1234ze(E)','R13B1','RC318','R218']
       .map(x => `<button class="mb-task" data-r="${x}" onclick="rnrSaet('${x}')">${x}</button>`).join('');
   }
@@ -27062,6 +27141,7 @@ const KOELE = [
   {id:'R410A', formel:'R32/R125',   gruppe:'HFC-blanding',odp:0,     gwp:2088,  sik:'A1',  bem:'Højtryksblanding, udfases i nyt udstyr'},
   {id:'R404A', formel:'R125/143a/134a', gruppe:'HFC-blanding', odp:0, gwp:3922, sik:'A1',  bem:'En af de værste HFC-blandinger — 3 kg giver 11,8 t CO₂e'},
   {id:'R449A', formel:'R32/125/1234yf/134a', gruppe:'HFC/HFO-blanding', odp:0, gwp:1397, sik:'A1', bem:'Afløser for R404A i eksisterende anlæg — men ramt af servicestoppet fra 2032'},
+  {id:'R448A', formel:'R32/125/1234yf/134a/<wbr>1234ze(E)', gruppe:'HFC/HFO-blanding', odp:0, gwp:1387, sik:'A1', bem:'Søster til R449A med 7 % R1234ze(E) — samme anvendelse og også ramt af servicestoppet fra 2032'},   // <wbr>: formlen må knække i tabellen
   {id:'R22',   formel:'CHClF₂',     gruppe:'HCFC',        odp:0.055, gwp:1810,  sik:'A1',  bem:'Forbudt. Ét klor pr. molekyle'},
   {id:'R12',   formel:'CCl₂F₂',     gruppe:'CFC',         odp:1.0,   gwp:10900, sik:'A1',  bem:'Forbudt. To klor pr. molekyle — ODP 1,0 ligesom referencestoffet R11'}
 ];
@@ -31338,7 +31418,7 @@ QZ.push(
  e:"Bogstavet er giftighed (A lav, B høj), tallet brandbarhed (1 ingen, 2L svag, 3 høj). A1 er sikrest. Ammoniak er den eneste B her — giftig, men kun svagt brandbar. R1234ze(E) er et grænsetilfælde: i tør luft ved stuetemperatur kan den ikke antændes, men i fugtig luft og ved 60 °C, som klassificeringen prøver ved, kan den — derfor er den ikke A1, men A2L."},
 {t:'koel',d:3,k:'koel-egenskaber',type:'sorter',q:"Sortér blandingerne: azeotrop (intet glid) eller zeotrop (temperaturglid)?",
  kasser:['Azeotrop — opfører sig som ét stof','Zeotrop — koger over et interval'],
- brikker:[['R507A',0],['R513A',0],['R407A',1],['R407F',1],['R449A',1],['R452A',1],['R454B',1],['R455A',1]],
+ brikker:[['R507A',0],['R513A',0],['R407A',1],['R407F',1],['R448A',1],['R449A',1],['R452A',1],['R454B',1],['R455A',1]],
  e:"500-serien er de azeotrope blandinger — uden glid, som ét stof. 400-serien er zeotrop: kogepunktet glider gennem fordamperen, sammensætningen kan ændre sig ved en lækage, og flasken skal tømmes som væske. Det gælder også R454B, selvom glidet kun er ca. 1,4 K — nummeret afslører den."},
 {t:'koel',d:2,k:'koel-sikkerhed',type:'udfyld',q:"Udfyld: sikkerhedsgruppens to tegn.",
  tekst:"I sikkerhedsgruppen står bogstavet for ___ (A lav, B høj), og tallet står for ___ (1, 2L, 2, 3 — fra ingen til høj).",
