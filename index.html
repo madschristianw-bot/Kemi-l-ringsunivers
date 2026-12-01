@@ -11443,7 +11443,7 @@ const VAPT = {
   R11   :[[199.9,1.589,0.09],[196.6,0.9638,0.16],[193.2,0.6114,0.26],[189.8,0.4033,0.40],[186.3,0.2752,0.61],[182.7,0.1934,0.89],[179.0,0.1395,1.26]]
 };
 
-/* Samme tal ved +60, +70, +80, +100, +200 og +300 °C — kun til sammenligningsdiagrammet under Fordampningsvarme
+/* Samme tal ved +60, +70, +80, +100, +150, +200 og +300 °C — kun til sammenligningsdiagrammet under Fordampningsvarme
    (kølemiddel-kortet under Vælg kølemiddel bruger stadig kun VAP_T og VAPT).
    VAP_TC er den kritiske temperatur i °C — for blandingerne blandingens kritiske punkt.
    null i VAPT_VARM betyder OVER den kritiske temperatur: der findes ingen væske at fordampe.
@@ -11451,33 +11451,33 @@ const VAPT = {
    Beregnet med CoolProp på samme måde som VAPT. Tæt på Tc finder CoolProp ikke altid selv dug- og boblepunktet
    for blandingerne (R452A og R507A ved +70 °C, R407A, R407F, R449A og R455A ved +80 °C, R448A ved +70 og +80 °C) — dér er beregningen
    startet med gæt fra blandingens fasekonvolut. Samme ligninger, og samme tal, hvor begge veje virker. */
-const VAP_T_VARM = [60,70,80,100,200,300];
+const VAP_T_VARM = [60,70,80,100,150,200,300];
 const VAP_TC = {R717:132.4, R718:373.9, R744:31.0, R290:96.7, R600:152.0, R600a:134.7, R134a:101.1, R32:78.1,
   R404A:72.1, R410A:71.3, R22:96.1, R12:112.0, R11:198.0, R1234yf:94.7, R513A:95.4, R449A:82.5, R407A:82.2,
   R407F:82.6, R452A:75.1, R507A:70.6, R454B:78.3, R455A:85.6};
 const VAPT_VARM = {
-  R717   :[[997.8,0.04882,26.14],[939.3,0.03787,33.12],[874.2,0.02951,41.41],[715.7,0.01782,62.55],null,null],
-  R718   :[[2357.7,7.667,0.20],[2333.0,5.04,0.31],[2308.0,3.405,0.47],[2256.4,1.672,1.01],[1939.7,0.1272,15.55],[1404.6,0.02166,85.88]],
-  R744   :[null,null,null,null,null,null],
-  R290   :[[259.2,0.0202,21.17],[228.6,0.01565,25.87],[189.8,0.01185,31.32],null,null,null],
-  R600   :[[321.3,0.06366,6.38],[307.7,0.05012,8.09],[292.9,0.03978,10.12],[258.3,0.02541,15.26],null,null],
-  R600a  :[[284.9,0.04459,8.69],[269.6,0.03525,10.88],[252.6,0.02799,13.44],[211.0,0.01764,19.87],null,null],
-  R134a  :[[139.1,0.01144,16.82],[124.4,0.008653,21.17],[106.4,0.006448,26.33],[34.4,0.002681,39.72],null,null],
-  R32    :[[175.5,0.007396,39.33],[127.8,0.005084,48.77],null,null,null,null],
-  R404A  :[[81.3,0.005137,28.71],[41.5,0.003118,35.63],null,null,null,null],
-  R410A  :[[105.2,0.004976,38.35],[44.0,0.002881,47.62],null,null,null,null],
-  R22    :[[139.9,0.008961,24.27],[123.0,0.00685,29.97],[101.6,0.005118,36.64],null,null,null],
-  R12    :[[114.5,0.01124,15.22],[105.3,0.008828,18.80],[94.5,0.006905,22.97],[64.0,0.003959,33.40],null,null],
-  R11    :[[166.9,0.05924,3.13],[162.5,0.04601,4.08],[157.7,0.0362,5.23],[147.1,0.02312,8.24],null,null],
-  R1234yf:[[110.6,0.01004,16.418],[96.6,0.007573,20.445],[78.6,0.005558,25.195],null,null,null],
-  R513A  :[[119.5,0.01008,17.329],[104.7,0.007594,21.646],[85.9,0.00558,26.748],null,null,null],
-  R449A  :[[119.1,0.007334,26.818],[94.3,0.005248,33.638],[50.6,0.003278,42.125],null,null,null],
-  R407A  :[[116.7,0.007059,26.873],[92.0,0.005019,33.784],[47.3,0.003084,42.376],null,null,null],
-  R407F  :[[128.2,0.007408,28.070],[101.7,0.005279,35.282],[55.3,0.003292,44.225],null,null,null],
-  R452A  :[[85.9,0.005475,27.989],[56.7,0.003644,35.088],null,null,null,null],
-  R507A  :[[76.0,0.004798,29.467],[25.1,0.002597,36.553],null,null,null,null],
-  R454B  :[[145.7,0.007002,35.498],[105.9,0.004837,44.125],null,null,null,null],
-  R455A  :[[120.5,0.008353,24.722],[98.4,0.0061,31.083],[64.8,0.004121,39.039],null,null,null]
+  R717   :[[997.8,0.04882,26.14],[939.3,0.03787,33.12],[874.2,0.02951,41.41],[715.7,0.01782,62.55],null,null,null],
+  R718   :[[2357.7,7.667,0.20],[2333.0,5.04,0.31],[2308.0,3.405,0.47],[2256.4,1.672,1.01],[2113.7,0.3925,4.76],[1939.7,0.1272,15.55],[1404.6,0.02166,85.88]],
+  R744   :[null,null,null,null,null,null,null],
+  R290   :[[259.2,0.0202,21.17],[228.6,0.01565,25.87],[189.8,0.01185,31.32],null,null,null,null],
+  R600   :[[321.3,0.06366,6.38],[307.7,0.05012,8.09],[292.9,0.03978,10.12],[258.3,0.02541,15.26],[72.7,0.006212,36.75],null,null],
+  R600a  :[[284.9,0.04459,8.69],[269.6,0.03525,10.88],[252.6,0.02799,13.44],[211.0,0.01764,19.87],null,null,null],
+  R134a  :[[139.1,0.01144,16.82],[124.4,0.008653,21.17],[106.4,0.006448,26.33],[34.4,0.002681,39.72],null,null,null],
+  R32    :[[175.5,0.007396,39.33],[127.8,0.005084,48.77],null,null,null,null,null],
+  R404A  :[[81.3,0.005137,28.71],[41.5,0.003118,35.63],null,null,null,null,null],
+  R410A  :[[105.2,0.004976,38.35],[44.0,0.002881,47.62],null,null,null,null,null],
+  R22    :[[139.9,0.008961,24.27],[123.0,0.00685,29.97],[101.6,0.005118,36.64],null,null,null,null],
+  R12    :[[114.5,0.01124,15.22],[105.3,0.008828,18.80],[94.5,0.006905,22.97],[64.0,0.003959,33.40],null,null,null],
+  R11    :[[166.9,0.05924,3.13],[162.5,0.04601,4.08],[157.7,0.0362,5.23],[147.1,0.02312,8.24],[110.9,0.008346,21.15],null,null],
+  R1234yf:[[110.6,0.01004,16.418],[96.6,0.007573,20.445],[78.6,0.005558,25.195],null,null,null,null],
+  R513A  :[[119.5,0.01008,17.329],[104.7,0.007594,21.646],[85.9,0.00558,26.748],null,null,null,null],
+  R449A  :[[119.1,0.007334,26.818],[94.3,0.005248,33.638],[50.6,0.003278,42.125],null,null,null,null],
+  R407A  :[[116.7,0.007059,26.873],[92.0,0.005019,33.784],[47.3,0.003084,42.376],null,null,null,null],
+  R407F  :[[128.2,0.007408,28.070],[101.7,0.005279,35.282],[55.3,0.003292,44.225],null,null,null,null],
+  R452A  :[[85.9,0.005475,27.989],[56.7,0.003644,35.088],null,null,null,null,null],
+  R507A  :[[76.0,0.004798,29.467],[25.1,0.002597,36.553],null,null,null,null,null],
+  R454B  :[[145.7,0.007002,35.498],[105.9,0.004837,44.125],null,null,null,null,null],
+  R455A  :[[120.5,0.008353,24.722],[98.4,0.0061,31.083],[64.8,0.004121,39.039],null,null,null,null]
 };
 
 /* Samme tal ved −90 og −50 °C — også kun til sammenligningsdiagrammet.
@@ -11674,6 +11674,19 @@ function vcVarmNote(){
     if(vapUnit==='mol') s+=` Pr. mol giver det ${mbNum(w.h*VAP.R718.M/1000,1)} kJ/mol — den værdi for vand, du finder i tabellerne.`;
     if(vapUnit==='m3' && a && a.kritisk===undefined) s+=` Pr. m³ ender vand til gengæld nederst: dampen ved 1 bar er så tynd,
         at 1 m³ kun vejer ${mbNum(1/w.vg,1)} kg. Tæt på det kritiske punkt er dampen derimod tung — 1 m³ R134a-damp vejer ${mbNum(1/a.vg,0)} kg.`;
+  } else if(t===150){
+    /* +150 °C: kun stofferne med stærke kræfter mellem molekylerne er stadig under T_c */
+    const NAVN={R718:'vand', R600:'butan (R600)', R601:'pentan (R601)', R601a:'isopentan (R601a)', Cyclopentan:'cyclopentan'};
+    const nv=kan.map(r=>NAVN[r]||r), liste=nv.length<2 ? nv.join('') : nv.slice(0,-1).join(', ')+' og '+nv[nv.length-1];
+    const b=vcAt('R600', t), bOk=!!(b && b.kritisk===undefined), b100=vcAt('R600', 100);
+    s+=`Ved +150 °C er vi oppe ved de højeste temperaturer, industrielle <b>højtemperatur-varmepumper</b> arbejder med —
+        fx når de laver damp til tørring eller til fødevareindustrien. Her kan kun ${kan.length} af de ${Object.keys(VAP).length}
+        kølemidler stadig fordampe: ${liste}. Alle har store molekyler eller hydrogen-bindinger, så kræfterne mellem
+        molekylerne er stærke, og den kritiske temperatur ligger højt.`;
+    if(bOk && b100 && b100.kritisk===undefined) s+=` Se på <b>butan</b>: kun ${mbNum(VAP_TC.R600-t,1)} K under sin kritiske temperatur
+        er fordampningsvarmen nede på ${mbNum(b.h,0)} kJ/kg — ved +100 °C var den ${mbNum(b100.h,0)} kJ/kg. Pentan, der har ét carbon mere,
+        har stadig ${mbNum(vcAt('R601', t).h,0)} kJ/kg.`;
+    s+=` <b>Vand</b> koger her ved ${mbNum(w.p,2)} bar.`;
   } else if(t===200){
     const c=vcAt('Cyclopentan', t), cOk=!!(c && c.h!==undefined);     // cyclopentan: T_c 238,6 °C
     s+=`Ved +200 °C er <b>vand</b> ${cOk ? 'og <b>cyclopentan</b> de eneste kølemidler' : 'det eneste kølemiddel'}, der stadig kan fordampe — R11 passerede sin kritiske
@@ -16219,7 +16232,7 @@ Object.assign(VAPT, {
   R23  :[[186.8,0.02328,10.074],[172.9,0.01651,13.953],[156.9,0.01181,18.853],[137.6,0.008427,24.947],[113.2,0.005887,32.438],[76.8,0.003805,41.61],null]
 });
 Object.assign(VAP_TC, {R1270:91.1, R170:32.2, R1150:9.2, R23:26.1});
-Object.assign(VAPT_VARM, {R1270:[[249.7,0.01695,25.283],[214.2,0.01298,30.802],[166.4,0.009561,37.205],null,null,null], R170:[null,null,null,null,null,null], R1150:[null,null,null,null,null,null], R23:[null,null,null,null,null,null]});
+Object.assign(VAPT_VARM, {R1270:[[249.7,0.01695,25.283],[214.2,0.01298,30.802],[166.4,0.009561,37.205],null,null,null,null], R170:[null,null,null,null,null,null,null], R1150:[null,null,null,null,null,null,null], R23:[null,null,null,null,null,null,null]});
 Object.assign(VAPT_KOLD, {
   R1270:[[482.5,4.103,0.08767],[441.5,0.4694,0.9081]],
   R170 :[[491.3,0.5228,0.938],[429.8,0.09935,5.518]],
@@ -16316,7 +16329,7 @@ const NYE_REFR5 = [
 
 Object.assign(VAPT, {"R1234ze(E)":[[201.8,0.2818,0.611],[196.2,0.1828,0.969],[190.3,0.123,1.474],[184.2,0.08537,2.166],[177.6,0.06079,3.084],[170.6,0.04423,4.273],[163.1,0.03276,5.783]]});
 Object.assign(VAP_TC, {"R1234ze(E)":109.4});
-Object.assign(VAPT_VARM, {"R1234ze(E)":[[135.5,0.01427,12.766],[123.8,0.01092,16.11],[110.2,0.008318,20.077],[70.4,0.004444,30.26],null,null]});
+Object.assign(VAPT_VARM, {"R1234ze(E)":[[135.5,0.01427,12.766],[123.8,0.01092,16.11],[110.2,0.008318,20.077],[70.4,0.004444,30.26],null,null,null]});
 Object.assign(VAPT_KOLD, {"R1234ze(E)":[[234.0,13.09,0.01019],[212.6,0.7676,0.2092]]});
 /* pol og f som R1234yf: målt dipolmoment ca. 1,1 D mod R1234yf's ca. 2,2 D (Sampson m.fl. 2019) — polært,
    men svagere, fordi C–F og CF₃ peger hver sin vej i trans-formen. (Molekyle-byggerens simple vektor-regel
@@ -16386,7 +16399,7 @@ const NYE_REFR6 = [
 Object.assign(VAPT, {"R448A":[[226.6,0.1392,1.59],[218.8,0.09303,2.431],[210.5,0.06415,3.58],[201.5,0.0454,5.106],[191.8,0.0328,7.085],[181.1,0.02409,9.598],[169.1,0.01789,12.736]]});
 /* Tc er her blandingens kritiske temperatur */
 Object.assign(VAP_TC, {"R448A":82.8});
-Object.assign(VAPT_VARM, {"R448A":[[120.8,0.007392,27.006],[95.9,0.005287,33.916],[52.6,0.003317,42.537],null,null,null]});
+Object.assign(VAPT_VARM, {"R448A":[[120.8,0.007392,27.006],[95.9,0.005287,33.916],[52.6,0.003317,42.537],null,null,null,null]});
 Object.assign(VAPT_KOLD, {"R448A":[[267.0,4.772,0.03683],[241.0,0.3517,0.5941]]});
 Object.assign(VAP, {
   R448A:{M: 86.28, h:202, pol:2, f:['d','l'],
@@ -16491,7 +16504,7 @@ const NYE_REFR7 = [
 
 Object.assign(VAPT, {"R601":[[405.8,5.464,0.051],[398.9,3.206,0.09],[392.0,1.974,0.152],[384.9,1.267,0.245],[377.7,0.8436,0.378],[370.2,0.5799,0.566],[362.5,0.4099,0.82]],"R601a":[[384.0,3.564,0.078],[377.3,2.152,0.134],[370.6,1.359,0.22],[363.7,0.8925,0.345],[356.6,0.6066,0.523],[349.2,0.4247,0.767],[341.6,0.3052,1.092]],"Cyclopentan":[[443.1,10.64,0.027],[436.6,6.041,0.05],[430.0,3.611,0.086],[423.5,2.257,0.142],[416.8,1.467,0.226],[410.1,0.9873,0.346],[403.2,0.6847,0.514]]});
 Object.assign(VAP_TC, {"R601":196.5,"R601a":187.2,"Cyclopentan":238.6});
-Object.assign(VAPT_VARM, {"R601":[[337.3,0.1655,2.146],[328.0,0.1268,2.836],[318.2,0.0985,3.682],[296.5,0.06151,5.93],null,null],"R601a":[[316.4,0.1282,2.731],[307.0,0.09923,3.564],[297.0,0.07777,4.575],[274.8,0.04924,7.221],null,null],"Cyclopentan":[[381.2,0.2649,1.424],[373.3,0.2009,1.912],[365.0,0.1549,2.52],[347.4,0.09597,4.167],[212.9,0.01344,26.502],null]});
+Object.assign(VAPT_VARM, {"R601":[[337.3,0.1655,2.146],[328.0,0.1268,2.836],[318.2,0.0985,3.682],[296.5,0.06151,5.93],[223.6,0.02118,15.92],null,null],"R601a":[[316.4,0.1282,2.731],[307.0,0.09923,3.564],[297.0,0.07777,4.575],[274.8,0.04924,7.221],[196.6,0.01697,18.68],null,null],"Cyclopentan":[[381.2,0.2649,1.424],[373.3,0.2009,1.912],[365.0,0.1549,2.52],[347.4,0.09597,4.167],[293.4,0.0343,11.718],[212.9,0.01344,26.502],null]});
 Object.assign(VAPT_KOLD, {"R601":[[447.5,623.0,0.0003388],[419.5,18.92,0.01357]],"R601a":[[424.2,313.5,0.0006731],[397.1,11.53,0.02224]],"Cyclopentan":[[483.5,1586.0,0.0001369],[456.2,39.66,0.006666]]});
 /* upolære som butan: kun London-kræfter */
 Object.assign(VAP, {
