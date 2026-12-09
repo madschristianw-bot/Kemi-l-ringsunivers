@@ -1684,6 +1684,9 @@
   .gv-enh{font-size:12px;color:var(--muted)}
   .gv-rk input[type=range]{accent-color:var(--gold);width:100%}
   .gv-rk input[type=range]:disabled{opacity:.35}
+  #gvRaekker .ig-felt input{width:104px}        /* plads til 0.000005 */
+  .gv-tip{font-size:12px;line-height:1.55;color:var(--muted);margin:2px 0 4px}
+  .gv-tip b{color:var(--ink)}
   .gv-formel{background:#0b1726;border:1px solid var(--line);border-radius:11px;
     padding:11px 14px;margin:12px 0;text-align:center}
   .gv-formel b{display:block;font-family:var(--serif);font-size:19px;color:var(--gold)}
@@ -25942,12 +25945,20 @@ function gvSaet(hvad, v){
   v=+v; if(!isFinite(v)) return;
   /* Internt regnes trykket i atm. Feltet viser Pa, og 1 atm er 101325 Pa —
      der skal altså kun divideres. Det stod tidligere med en faktor 1000 for
-     meget, så et tal skrevet i Pa blev opfattet som kPa. */
-  if(hvad==='p') gvP = gvSI ? Math.max(0.001, v/101325) : Math.max(0.001, v);
-  if(hvad==='V') gvV = gvSI ? Math.max(0.01, v*1000) : Math.max(0.01, v);
-  if(hvad==='n') gvN = Math.max(0.01, v);
+     meget, så et tal skrevet i Pa blev opfattet som kPa.
+     Grænserne er sat lavt, så man kan regne på restgassen i en imploderende
+     dåse: ned til 0,000001 mol, 0,1 Pa og 1 mL (0,000001 m³). */
+  if(hvad==='p') gvP = Math.max(0.1/101325, gvSI ? v/101325 : v);
+  if(hvad==='V') gvV = Math.max(0.001, gvSI ? v*1000 : v);
+  if(hvad==='n') gvN = Math.max(0.000001, v);
   if(hvad==='T') gvT = gvCels ? Math.max(1, v+273.15) : Math.max(1, v);
-  gvBeregn(); renderGas();
+  gvBeregn(); gvOpdater();
+}
+/* skyderen: tryk, rumfang og stofmængde går på en logaritmisk skala, ellers
+   kunne man aldrig ramme 0,000005 mol på en skyder, der også skal nå 10 mol */
+function gvSkyder(hvad, x){
+  const log=gvOmraade(hvad)[2];
+  gvSaet(hvad, log ? +Math.pow(10, +x).toPrecision(3) : +x);
 }
 
 /* visningsværdier i den valgte enhed */
@@ -25969,11 +25980,23 @@ function gvDec(hvad){
   if(hvad==='n') return 2;
   return gvCels ? 1 : 0;
 }
+/* mindst tre betydende cifre: 0,000005 mol, 0,00033 m³ og 36,9 Pa — store tal som før (101.325 Pa) */
+const gvSmaat = (hvad, a) => a>0 && Math.floor(Math.log10(a))+1+gvDec(hvad) < 3;
+function gvTekst(hvad, v){
+  const a=Math.abs(v);
+  if(a===0) return '0';
+  return gvSmaat(hvad, a) ? v.toLocaleString('da-DK', {maximumSignificantDigits:3}) : mbNum(v, gvDec(hvad));
+}
+/* tallet i et talfelt (punktum som decimaltegn) */
+function gvFeltTal(hvad, v){
+  return String(gvSmaat(hvad, Math.abs(v)) ? +v.toPrecision(3) : +v.toFixed(gvDec(hvad)));
+}
+/* skyderne: [min, max, logaritmisk?] i den viste enhed */
 function gvOmraade(hvad){
-  if(hvad==='p') return gvSI ? [1000, 2026500, 1000] : [0.01, 20, 0.01];
-  if(hvad==='V') return gvSI ? [0.0001, 0.1, 0.0001] : [0.1, 100, 0.1];
-  if(hvad==='n') return [0.01, 10, 0.01];
-  return gvCels ? [-200, 500, 1] : [50, 800, 1];
+  if(hvad==='p') return gvSI ? [1, 2026500, true] : [0.00001, 20, true];
+  if(hvad==='V') return gvSI ? [0.000001, 0.1, true] : [0.001, 100, true];
+  if(hvad==='n') return [0.000001, 10, true];
+  return gvCels ? [-200, 500, false] : [50, 800, false];
 }
 
 /* ---------- cylinderen med stempel ----------
@@ -26029,7 +26052,7 @@ function gvCylinder(dt){
   s+=`<rect x="${lx-4}" y="${(top-13).toFixed(1)}" width="${rx-lx+8}" height="13" rx="3"
         fill="${stKul}" stroke="#0d1b2a" stroke-width="1.2"/>`;
   s+=`<text x="${W/2}" y="${(top-19).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#8fa6c6">
-        stempel · ${mbNum(gvSI?gvP*101325/1000:gvP, gvSI?0:2)} ${gvSI?'kPa':'atm'}</text>`;
+        stempel · ${!gvSI ? mbNum(gvP,2)+' atm' : gvP*101325<1000 ? gvTekst('p', gvP*101325)+' Pa' : mbNum(gvP*101325/1000,0)+' kPa'}</text>`;
   // målepile
   s+=`<line x1="${lx-16}" y1="${top}" x2="${lx-16}" y2="${bund}" stroke="#4a6a95" stroke-width="1"/>`;
   s+=`<line x1="${lx-20}" y1="${top}" x2="${lx-12}" y2="${top}" stroke="#4a6a95" stroke-width="1"/>`;
@@ -26041,46 +26064,58 @@ function gvCylinder(dt){
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
 }
 
-/* ---------- tegning af hele fanen ---------- */
-function renderGas(){
-  const vaerdi = {p:gvP, V:gvV, n:gvN, T:gvT};
-  const navn   = {p:'Tryk', V:'Volumen', n:'Stofmængde', T:'Temperatur'};
-
-  const rk=document.getElementById('gvRaekker');
-  if(rk) rk.innerHTML = ['p','V','n','T'].map(h=>{
-    const laast = gvLaas===h;
-    const [mn,mx,st]=gvOmraade(h);
-    const v=gvVis(h);
-    return `<div class="gv-rk${laast?' laast':''}">
+/* ---------- tegning af hele fanen ----------
+   Rækkerne bygges kun, når man skifter, hvad der beregnes, eller enhed. Når man
+   skriver eller skruer, retter gvOpdater bare tallene — så mister skyderen ikke
+   grebet midt i et træk, og feltet beholder fokus. */
+const GV_NAVN = {p:'Tryk', V:'Volumen', n:'Stofmængde', T:'Temperatur'};
+function gvRaekke(h){
+  const laast = gvLaas===h, [mn,mx,log]=gvOmraade(h);
+  const smn = log ? Math.log10(mn) : mn, smx = log ? Math.log10(mx) : mx;
+  return `<div class="gv-rk${laast?' laast':''}">
       <div class="gv-hoved">
         <span class="gv-sym">${h}</span>
-        <span class="gv-navn">${navn[h]}</span>
+        <span class="gv-navn">${GV_NAVN[h]}</span>
         ${laast?'<span class="gv-maerke">BEREGNES</span>':''}
       </div>
       <div class="gv-vaerdi">
         ${laast
-          ? `<span class="gv-tal laast">${mbNum(v, gvDec(h))}</span>`
-          : `<span class="ig-felt"><input type="number" step="${st}" value="${(+v.toFixed(gvDec(h)))}"
+          ? `<span class="gv-tal laast" id="gvL-${h}"></span><span class="gv-enh">${gvEnhed(h)}</span>`
+          : `<span class="ig-felt"><input type="number" step="any" id="gvF-${h}" aria-label="${GV_NAVN[h]} i ${gvEnhed(h)}"
                onchange="gvSaet('${h}',this.value)"
                onkeydown="if(event.key==='Enter')this.blur()"><span class="ig-enh">${gvEnhed(h)}</span></span>`}
-        ${laast?`<span class="gv-enh">${gvEnhed(h)}</span>`:''}
       </div>
-      <input type="range" min="${mn}" max="${mx}" step="${st}"
-             value="${Math.max(mn,Math.min(mx,v))}" ${laast?'disabled':''}
-             oninput="gvSaet('${h}',this.value)">
+      <input type="range" id="gvS-${h}" min="${smn}" max="${smx}" step="${log?0.001:1}" aria-label="${GV_NAVN[h]}${log?' (logaritmisk skala)':''}"
+             ${laast?'disabled':''} oninput="gvSkyder('${h}',this.value)">
     </div>`;
-  }).join('');
-
+}
+function gvOpdater(){
+  ['p','V','n','T'].forEach(h=>{
+    const v=gvVis(h), [mn,mx,log]=gvOmraade(h);
+    const L=document.getElementById('gvL-'+h); if(L) L.textContent=gvTekst(h, v);
+    const F=document.getElementById('gvF-'+h); if(F && document.activeElement!==F) F.value=gvFeltTal(h, v);
+    const S=document.getElementById('gvS-'+h);
+    if(S && document.activeElement!==S){ const c=Math.max(mn, Math.min(mx, v)); S.value = log ? Math.log10(c) : c; }
+  });
   // R som kontrol — den skal altid give det samme
   const rBeregnet = gvP*gvV/(gvN*gvT);
   const rVist = gvSI ? rBeregnet*101325/1000 : rBeregnet;
   const rFacit = gvSI ? R_SI : R_ATM;
-  const afvig = Math.abs(rVist-rFacit)/rFacit*100;
+  const rb=document.getElementById('gvRboks');
+  if(rb){ rb.classList.toggle('skaev', Math.abs(rVist-rFacit)/rFacit*100>=1);
+          document.getElementById('gvRtal').textContent = mbNum(rVist, gvSI?3:5); }
+}
+function renderGas(){
+  const rk=document.getElementById('gvRaekker');
+  if(rk) rk.innerHTML = ['p','V','n','T'].map(gvRaekke).join('') +
+    `<p class="gv-tip">Skyderne for p, V og n går på en <b>logaritmisk skala</b>: hvert lille stykke er en faktor,
+      ikke et fast tal. Så kan du ramme både 0,000005&nbsp;mol og 5&nbsp;mol — og du kan altid skrive tallet direkte i feltet.</p>`;
+
   const rk2=document.getElementById('gvR');
   if(rk2) rk2.innerHTML = `
-    <div class="gv-r${afvig<1?'':' skaev'}">
+    <div class="gv-r" id="gvRboks">
       <span class="gv-rlbl">${brok('p · V','n · T')} <span class="br-lig">= R</span></span>
-      <span class="gv-rtal">${mbNum(rVist, gvSI?3:5)}</span>
+      <span class="gv-rtal" id="gvRtal"></span>
       <span class="gv-renh">${brok('Pa · m³','mol · K')}
         <span class="gv-lig">=</span> ${brok('J','mol · K')}</span>
     </div>
@@ -26111,6 +26146,7 @@ function renderGas(){
   }
   const mk=document.getElementById('gvMol');
   if(mk) mk.innerHTML = gvCylinder();
+  gvOpdater();
   if(!gvRaf){ gvSidst=0; gvRaf=requestAnimationFrame(gvLoop); }
 }
 function gvLoop(ts){
