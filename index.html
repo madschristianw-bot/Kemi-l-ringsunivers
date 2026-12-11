@@ -5137,7 +5137,7 @@
         <thead><tr><th></th><th>Vand (H₂O)</th><th>CO₂ (R744)</th></tr></thead>
         <tbody>
           <tr><td>Tripelpunkt</td><td>0,01&nbsp;°C og 0,00612&nbsp;bar (611,657&nbsp;Pa)</td><td>−56,6&nbsp;°C og 5,18&nbsp;bar</td></tr>
-          <tr><td>Kritisk punkt</td><td>373,9&nbsp;°C og 220,6&nbsp;bar</td><td>31,0&nbsp;°C og 73,8&nbsp;bar</td></tr>
+          <tr><td>Kritisk punkt</td><td>373,9&nbsp;°C og 220,6&nbsp;bar</td><td>31,1&nbsp;°C og 73,8&nbsp;bar</td></tr>
           <tr><td>Ved 1&nbsp;atm (1,013&nbsp;bar)</td><td>Is smelter ved 0&nbsp;°C, og vand koger ved 100&nbsp;°C. 1&nbsp;atm ligger
             over tripelpunktet, så der er flydende vand imellem.</td><td>Tøris sublimerer ved −78,5&nbsp;°C.
             1&nbsp;atm ligger under tripelpunktet, så der findes ingen flydende CO₂ ved 1&nbsp;atm.</td></tr>
@@ -5164,7 +5164,7 @@
       <div class="ell-afsnit">
       <div class="ell-blok-tekst"><div class="ell-h3">R744: det kritiske punkt ligger ved 31&nbsp;°C</div>
         <p>Et kølemiddel kan kun kondensere, hvis det kan køles ned under sin kritiske temperatur. For R744
-        er den kun <b>31,0&nbsp;°C</b> (73,8&nbsp;bar). På en varm dag kan luften ikke køle CO₂ så langt ned, og så
+        er den kun <b>31,1&nbsp;°C</b> (73,8&nbsp;bar). På en varm dag kan luften ikke køle CO₂ så langt ned, og så
         kører anlægget <b>transkritisk</b>: højtrykssiden ligger over det kritiske tryk, og varmeveksleren
         er en <b>gaskøler</b> i stedet for en kondensator. Gassen bliver kølet ned, men den kondenserer ikke.</p></div>
       <div class="ell-blok-fejl"><div class="ell-h3">Tøris i anlægget: tripelpunktet ved 5,2&nbsp;bar</div>
@@ -19202,10 +19202,10 @@ const FASE_DATA = {
  CO2: {
   sub: [[-120,.01302],[-118.5,.01591],[-117,.01936],[-115.5,.02347],[-114,.02834],[-112.5,.03408],[-111,.04084],[-109.5,.04877],[-108,.05803],[-106.5,.06883],[-105,.08137],[-103.5,.0959],[-102,.1127],[-100.5,.132],[-99,.1542],[-97.5,.1796],[-96,.2087],[-94.5,.2419],[-93,.2796],[-91.5,.3224],[-90,.3708],[-88.5,.4256],[-87,.4874],[-85.5,.5569],[-84,.635],[-82.5,.7226],[-81,.8207],[-79.5,.9303],[-78,1.053],[-76.5,1.189],[-75,1.34],[-73.5,1.508],[-72,1.695],[-70.5,1.902],[-69,2.13],[-67.5,2.383],[-66,2.661],[-64.5,2.968],[-63,3.306],[-61.5,3.678],[-60,4.086],[-58.5,4.534],[-57,5.026],[-56.558,5.1795]],  // tøris -> gas; -120 °C .. tripelpunkt
   smelt: [[-56.558,5.1795],[-56.537,6.173],[-56.511,7.356],[-56.481,8.767],[-56.445,10.45],[-56.403,12.45],[-56.352,14.84],[-56.291,17.69],[-56.219,21.08],[-56.133,25.12],[-56.03,29.94],[-55.908,35.68],[-55.763,42.52],[-55.59,50.67],[-55.384,60.39],[-55.139,71.97],[-55,78.59],[-54.849,85.77],[-54.503,102.2],[-54.093,121.8],[-53.606,145.2],[-53.029,173],[-52.346,206.2],[-52,223],[-51.536,245.7],[-51,272.1],[-50.58,292.9],[-50,321.6],[-49.45,349],[-49,371.6],[-48.12,416],[-47,472.9],[-46.554,495.7],[-46,524.2],[-45,576],[-44,628.2],[-43,680.9],[-42,734.1],[-41,787.7],[-40.048,839.1],[-39,896.2],[-38,951.2],[-37.119,1000]],  // fast -> væske; tripelpunkt .. 1000 bar (FORTSÆTTER opad uden for diagrammet)
-  damp: [[-56.558,5.1795],[-56,5.306],[-54,5.78],[-52,6.286],[-50,6.823],[-48,7.395],[-46,8.002],[-44,8.644],[-42,9.325],[-40,10.04],[-38,10.81],[-36,11.61],[-34,12.45],[-32,13.34],[-30,14.28],[-28,15.26],[-26,16.29],[-24,17.37],[-22,18.51],[-20,19.7],[-18,20.94],[-16,22.24],[-14,23.59],[-12,25.01],[-10,26.49],[-8,28.03],[-6,29.63],[-4,31.3],[-2,33.04],[0,34.85],[2,36.73],[4,38.69],[6,40.72],[8,42.83],[10,45.02],[12,47.3],[14,49.66],[16,52.11],[18,54.65],[20,57.29],[22,60.03],[24,62.88],[26,65.84],[28,68.92],[30,72.14],[30.5,72.97],[30.8,73.47],[30.978,73.773]],  // væske -> gas; tripelpunkt .. kritisk punkt (kurven SLUTTER)
+  damp: [[-56.558,5.1795],[-56,5.306],[-54,5.78],[-52,6.286],[-50,6.823],[-48,7.395],[-46,8.002],[-44,8.644],[-42,9.325],[-40,10.04],[-38,10.81],[-36,11.61],[-34,12.45],[-32,13.34],[-30,14.28],[-28,15.26],[-26,16.29],[-24,17.37],[-22,18.51],[-20,19.7],[-18,20.94],[-16,22.24],[-14,23.59],[-12,25.01],[-10,26.49],[-8,28.03],[-6,29.63],[-4,31.3],[-2,33.04],[0,34.85],[2,36.73],[4,38.69],[6,40.72],[8,42.83],[10,45.02],[12,47.3],[14,49.66],[16,52.11],[18,54.65],[20,57.29],[22,60.03],[24,62.88],[26,65.84],[28,68.92],[30,72.14],[30.5,72.97],[30.8,73.47],[31.1,73.773]],  // væske -> gas; tripelpunkt .. kritisk punkt (kurven SLUTTER)
   pkt: {
    tripel: {T: -56.558, p: 5.1795},        // 216,592 K, 0,51795 MPa
-   kritisk: {T: 30.978, p: 73.773},        // 304,1282 K, 7,3773 MPa
+   kritisk: {T: 31.1, p: 73.773},          // 31,1 °C som i undervisningen (NIST/CoolProp: 304,1282 K = 30,98 °C), 7,3773 MPa
    sub1atm: {T: -78.46, p: 1.01325},   // tøris sublimerer ved 1 atm
    damp20: {T: 20, p: 57.29}           // flaske-/anlægstryk ved 20 °C
   }
@@ -19254,8 +19254,8 @@ const FASE_STOF = {
     dT:0.5,
     T:[-120, 80], p:[1e-2, 1e3],
     Tstreg:[-120, -80, -40, 0, 40, 80],
-    tripelTxt:'−56,6 °C og 5,18 bar', kritTxt:'31,0 °C og 73,8 bar',
-    TcTxt:'31,0 °C', pcTxt:'73,8 bar', ptTxt:'5,18 bar',
+    tripelTxt:'−56,6 °C og 5,18 bar', kritTxt:'31,1 °C og 73,8 bar',
+    TcTxt:'31,1 °C', pcTxt:'73,8 bar', ptTxt:'5,18 bar',
     omr:{
       fast:     {T:-95, p:60,  tekst:[['fast stof','tøris']]},
       vaeske:   {T:-15, p:350, tekst:[['væske','flydende CO₂']], smal:{T:-15, p:350, tekst:[['væske']]}},
@@ -19310,7 +19310,7 @@ const FASE_VEJE = [
    ],
    CO2:[
     {T:0,  p:20,  t:'Du starter med CO₂-gas ved 0 °C og 20 bar. Målet er at gøre gassen flydende, uden at den kondenserer.'},
-    {T:50, p:20,  t:'Varm op til 50 °C. Stadig gas — men nu er du over den kritiske temperatur, 31,0 °C.'},
+    {T:50, p:20,  t:'Varm op til 50 °C. Stadig gas — men nu er du over den kritiske temperatur, 31,1 °C.'},
     {T:50, p:100, t:'Øg trykket til 100 bar. Over 73,8 bar er det superkritisk fluid — sådan har CO₂ det i gaskøleren på et transkritisk anlæg. Du krydser kun den stiplede linje, og den er ikke en fasegrænse.'},
     {T:0,  p:100, t:'Køl ned til 0 °C ved 100 bar. Nu er det flydende CO₂ — og du har ikke krydset en eneste kurve.'},
     {T:0,  p:100, t:'Gassen er blevet til væske, uden at der på noget tidspunkt var to faser. Den direkte vej — øg trykket ved 0 °C — havde krydset fordampningskurven ved 34,9 bar, og så var gassen kondenseret.'}
