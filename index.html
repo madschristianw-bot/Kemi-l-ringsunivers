@@ -1968,6 +1968,31 @@
   .ol-liste{margin:10px 0 14px;padding-left:20px;font-size:13.5px;line-height:1.65;color:var(--muted)}
   .ol-liste li{margin-bottom:5px}
   .ol-liste b{color:var(--ink)}
+  /* viskositet */
+  .ol-vtal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:2px 0 12px}
+  .ol-vtal>div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:0}
+  .ol-vtal .k{display:block;font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .ol-vtal .k i,.ol-vtip i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  .ol-vtal .v{display:block;margin-top:3px;font-size:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .ol-vtal .v small{font-size:11.5px;font-weight:500;color:var(--muted)}
+  .ol-vgraf{position:relative;margin:0 0 12px;touch-action:pan-y}
+  .ol-vgraf svg{display:block;width:100%;height:auto}
+  .ol-vgraf text{font-size:11px;fill:var(--muted);font-family:inherit}
+  .ol-vgraf .ol-vg{stroke:var(--line);stroke-width:1}
+  .ol-vgraf .ol-vmark{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+  .ol-vgraf .ol-vkryds{stroke:var(--ink);stroke-width:1;opacity:.45}
+  .ol-vgraf .ol-vlbl{fill:var(--ink)}
+  .ol-vtip{position:absolute;top:6px;pointer-events:none;background:var(--panel-2);border:1px solid var(--line);
+    border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.55;color:var(--ink);white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .ol-vtip b{color:var(--ink)}
+  .ol-vtab{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+  .ol-vtab summary{cursor:pointer;color:var(--ink)}
+  .ol-vtab table{border-collapse:collapse;margin-top:8px;width:100%;max-width:460px}
+  .ol-vtab th,.ol-vtab td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .ol-vtab th{color:var(--muted);font-weight:600}
+  .ol-vtab td{color:var(--ink)}
+  .ol-vtab th:first-child,.ol-vtab td:first-child{text-align:left}
 
   /* ===== H log p (indlejret værktøj) ===== */
   .ph-frame{width:100%;border:1px solid var(--line);border-radius:14px;background:#0b1220;
@@ -3885,6 +3910,14 @@
           kompressoren, ikke kølemidlet alene, der bestemmer olievalget.
         </p>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Viskositet — hvor tyk er olien?</h2>
+      <p class="sub" style="margin:0 0 14px">Olien skal være <b>tyk nok</b> til at holde en bærende oliefilm
+        mellem aksel og leje, men <b>tynd nok</b> til at følge med kølemidlet rundt i anlægget. To ting gør
+        den tyndere: <b>varme</b> og <b>opløst kølemiddel</b>.</p>
+      <div id="olieVisk"></div>
     </div>
 
     <div class="card" style="margin-top:18px">
@@ -16906,7 +16939,7 @@ const POLTAL_KM = {
 function affinitet(a,b){ return a.pol*b.pol + a.upol*b.upol; }
 
 /* ISO VG-klasser: kinematisk viskositet ved 40 og 100 °C */
-const VG_DATA = {32:[32,5.5], 68:[68,8.8], 85:[85,10.4], 100:[100,11.5], 170:[170,17.5]};
+const VG_DATA = {32:[32,5.5], 46:[46,6.8], 68:[68,8.8], 85:[85,10.4], 100:[100,11.5], 170:[170,17.5]};
 const VG_STD  = {R134a:32, R290:68, R744:85, R717:68};
 const OPL_TYP = {
   R134a:{MO:3, AB:4, POE:12, PAG:10, PAO:3},
@@ -16914,17 +16947,20 @@ const OPL_TYP = {
   R744 :{MO:4, AB:4, POE:18, PAG:12, PAO:4},
   R717 :{MO:0.5, AB:0.5, POE:1, PAG:8, PAO:0.5}
 };
-const KM_VISK = {R134a:0.16, R290:0.15, R744:0.07, R717:0.20};
+/* flydende kølemiddel ved 20 °C, kinematisk viskositet i mm²/s (CoolProp) */
+const KM_VISK = {R134a:0.17, R290:0.21, R744:0.09, R717:0.22};
 const GAB_TEMP = {'R290|PAG':-12, 'R744|PAG':-18, 'R717|PAG':-25};
 
 /* Walther-ligningen: log log(ν+0,7) = A − B·log T */
-function viskVedT(vg, T){
-  const [v40,v100]=VG_DATA[vg];
-  const f=v=>Math.log10(Math.log10(v+0.7));
-  const t1=Math.log10(313.15), t2=Math.log10(373.15);
-  const B=(f(v40)-f(v100))/(t2-t1), A=f(v40)+B*t1;
-  return Math.pow(10, Math.pow(10, A-B*Math.log10(T+273.15)))-0.7;
-}
+function waltherAB(vg){ const [v40,v100]=VG_DATA[vg]; const f=v=>Math.log10(Math.log10(v+0.7));
+  const t1=Math.log10(313.15), t2=Math.log10(373.15); const B=(f(v40)-f(v100))/(t2-t1);
+  return [f(v40)+B*t1, B]; }
+function viskVedT(vg, T){ const [A,B]=waltherAB(vg);
+  return Math.pow(10, Math.pow(10, A-B*Math.log10(T+273.15)))-0.7; }
+/* baglæns: ved hvilken temperatur har den rene olie viskositeten v? */
+function viskTemp(vg, v){ if(v<=0.31) return Infinity; const [A,B]=waltherAB(vg);
+  return Math.pow(10, (A-Math.log10(Math.log10(v+0.7)))/B)-273.15; }
+
 /* Kølemidler er så tyndtflydende, at den klassiske VBN-formel bryder sammen.
    Den logaritmiske blanding gælder samme sted og opfører sig pænt hele vejen ned. */
 function blandVisk(vOlie, vKM, wKM){
@@ -17079,13 +17115,16 @@ function olie3DHost(host, el, bonds, ring, aro, w, h){
 
 /* ===== gendannet: beholder, viskositet og hydrolyse ===== */
 let olieKM='R134a', olieValg='POE', olie3D=false;
-let olieVG=32, olieOpl=12, olieTemp=50, olieGlasT=20, olieVand=50;
+let olieVG=32, olieOpl=12, olieTemp=50, olieGlasT=20, olieVand=50, olieViskKombi='';
 let olieAnim={raf:0, mol:[], W:0, H:0};
 
 function olieSaetKM(k){ olieKM=k; olieValg=OLIE_KM[k].std; renderOlie(); }
 function olieSaetOlie(o){ olieValg=o; renderOlie(); }
 function olieSaet3D(v){ olie3D=v; renderOlie(); }
 function olieSaetVand(v){ olieVand=+v; olieVandVis(); }
+function olieSaetViskT(v){ olieTemp=+v; olieViskVis(); }
+function olieSaetOpl(v){ olieOpl=+v; olieViskVis(); }
+function olieSaetVG(v){ olieVG=+v; olieViskVis(); }
 function olieSaetGlasT(v){
   const foer=olieGlasT; olieGlasT=+v;
   const e=document.getElementById('olieGlasTval');
@@ -17382,6 +17421,211 @@ function olieGlasStyr(){
 /* ===== gendannet: viskositet, hydrolyse og samlet visning ===== */
 
 
+/* ---------- viskositet: ren olie og olie med opløst kølemiddel ----------
+   Kontrollerne bygges én gang i tegnVisk(). Skyderne kalder kun olieViskVis(),
+   som skifter tal, graf og tekst ud — aldrig skyderne selv midt i et træk. */
+const VISK_T0=-30, VISK_T1=120;          // temperaturaksen, °C
+const VISK_LO=-1, VISK_HI=4;             // viskositetsaksen som log10(mm²/s): 0,1 … 10.000
+const VISK_FARVE={olie:'#f1c75e', bland:'#22d3ee'};
+const VISK_KM_TXT = {
+  R134a:`R134a opløses <b>moderat</b> i POE. Fortyndingen er til at leve med, så standardanlægget
+    klarer sig med en tynd olie — typisk <b>VG 32</b>.`,
+  R290 :`Propan og olien er begge kulbrinter — <b>lige opløser lige</b>, og propanen opløses i store
+    mængder. Olien tyndes kraftigt ud, så man vælger en <b>tykkere olie fra start</b>. Prøv at vælge
+    VG 32 og se, hvad der er tilbage ved 50 °C.`,
+  R744 :`CO₂ opløses i store mængder i POE ved de høje tryk. Derfor bruger CO₂-kompressorer en
+    <b>tykkere POE</b> — fx BSE 85K — frem for den tynde VG 32, man bruger til HFC.`,
+  R717 :`Ammoniak opløses næsten ikke i mineralsk olie og PAO, så olien bliver <b>ikke</b> tyndet ud.
+    Problemet er det modsatte: i den kolde fordamper bliver olien tyk og sej. Derfor <b>tappes olien
+    af</b> på lavtrykssiden i stedet for at sendes tilbage med gassen.`
+};
+let olieViskSkala=null;
+
+function viskFmt(v){ return v>=100 ? mbNum(Math.round(v),0) : v>=1 ? mbNum(v,1) : mbNum(v,2); }
+function viskTfmt(t){ t=Math.round(t); return (t<0?'−':'')+Math.abs(t); }
+function viskPct(){ return mbNum(olieOpl, olieOpl%1?1:0); }
+function viskPar(T){ const vo=viskVedT(olieVG,T); return [vo, blandVisk(vo, KM_VISK[olieKM], olieOpl/100)]; }
+
+function tegnVisk(){
+  const host=document.getElementById('olieVisk');
+  if(!host) return;
+  const km=OLIE_KM[olieKM], v=OLIE_MATRIX[olieKM][olieValg];
+  const note = v.bl==='reagerer'
+    ? `<div class="ol-bl lav"><b>${km.navn} og ${OLIER[olieValg].kort} må ikke kombineres</b> — se beholderen
+        ovenfor. Kurven viser kun, hvor meget olien tyndes ud, ikke den kemiske nedbrydning.</div>`
+    : v.bl==='ingen'
+    ? `<div class="ol-bl mid"><b>De to blander sig ikke</b> — der opløses kun lidt ${km.navn} i olien, så
+        fortyndingen er lille. Træk selv skyderen op og se, hvad der ville ske, hvis de blandede sig.</div>`
+    : '';
+  host.innerHTML=`
+    <div class="ol-styr">
+      <label style="min-width:110px;flex:0 0 auto">Oliens klasse
+        <select onchange="olieSaetVG(this.value)">${Object.keys(VG_DATA).map(g=>
+          `<option value="${g}"${+g===olieVG?' selected':''}>VG ${g}</option>`).join('')}</select></label>
+      <label style="flex:1;min-width:220px">Temperatur i olien <b id="olieViskTval"></b>
+        <input type="range" min="${VISK_T0}" max="${VISK_T1}" step="1" value="${olieTemp}"
+          oninput="olieSaetViskT(this.value)" aria-label="Temperatur i olien"></label>
+      <label style="flex:1;min-width:220px">Opløst ${km.navn} i olien <b id="olieViskOval"></b>
+        <input type="range" min="0" max="40" step="0.5" value="${olieOpl}"
+          oninput="olieSaetOpl(this.value)" aria-label="Opløst kølemiddel i olien"></label>
+    </div>
+    ${note}
+    <div class="ol-vtal">
+      <div><span class="k"><i style="background:${VISK_FARVE.olie}"></i>Ren olie</span>
+        <span class="v" data-v="olie"></span></div>
+      <div><span class="k"><i style="background:${VISK_FARVE.bland}"></i><span data-v="blandNavn"></span></span>
+        <span class="v" data-v="bland"></span></div>
+      <div><span class="k">Kølemidlet har tyndet olien ud</span><span class="v" data-v="fald"></span></div>
+    </div>
+    <div class="ol-vgraf"><div class="ol-vsvg"></div><div class="ol-vtip" hidden></div></div>
+    <div class="ol-bl mid" data-v="ekv"></div>
+    <div class="ol-kerne"><b>${km.navn.toUpperCase()}:</b> ${VISK_KM_TXT[olieKM]}</div>
+    <ul class="ol-liste">
+      <li><b>ISO VG</b> er oliens viskositet ved 40 °C, målt i mm²/s (også kaldet cSt). VG 32 betyder
+        altså 32 mm²/s ved 40 °C — det er den hule ring på kurven. Standardklasserne er 22, 32, 46, 68,
+        100, 150 og 220; fabrikanterne bruger også mellemtal som 55, 85 og 170 i produktnavnene.</li>
+      <li><b>Varme</b> gør olien tyndere — og hurtigt. Aksen er logaritmisk: hver streg op er
+        <b>ti gange</b> tykkere. En VG 32 er omkring 320 mm²/s ved 0 °C, men kun 5,5 mm²/s ved 100 °C.</li>
+      <li><b>Opløst kølemiddel</b> er den anden: flydende kølemiddel er flere hundrede gange tyndere end
+        olien (${km.navn} ca. ${mbNum(KM_VISK[olieKM],2)} mm²/s ved 20 °C). Selv få procent trækker
+        viskositeten markant ned.</li>
+      <li>Derfor har kompressoren <b>krumtaphusvarme</b>. Under stilstand vandrer kølemidlet ned i den
+        kolde olie. Ved start koger det af, olien skummer, og lejerne får skum og fortyndet olie i stedet
+        for en bærende oliefilm.</li>
+      <li>Kompressorfabrikanten oplyser, <b>hvor tynd blandingen må blive</b> i lejerne. Den grænse står
+        i fabrikantens dokumentation — den kan du ikke regne dig til her.</li>
+    </ul>
+    <details class="ol-vtab"><summary>Vis tallene som tabel</summary><div data-v="tabel"></div></details>
+    <p class="hint" style="margin-top:14px"><b>Sådan er kurverne regnet:</b> Den rene olie er en typisk
+      kurve gennem viskositeten ved 40 og 100 °C (Walther-ligningen, ASTM D341) — en bestemt olies kurve
+      står i dens datablad. Blandingen bruger en simpel logaritmisk blandingsregel med kølemidlets
+      masseandel, og kølemidlets viskositet er flydende kølemiddel ved 20 °C efter CoolProp. Det giver
+      størrelsesordenen. Hvor meget kølemiddel der faktisk opløses, afhænger af tryk og temperatur:
+      skyderen starter på et typisk eksempel, og de præcise tal står i fabrikantens diagrammer for olie
+      og kølemiddel.</p>`;
+  const graf=host.querySelector('.ol-vgraf');
+  graf.addEventListener('pointermove', e=>olieViskHover(e));
+  graf.addEventListener('pointerdown', e=>olieViskHover(e));
+  graf.addEventListener('pointerleave', ()=>olieViskHover(null));
+  olieViskVis();
+}
+
+/* kun det, der afhænger af skyderne: tal, graf, tekst og tabel */
+function olieViskVis(){
+  const host=document.getElementById('olieVisk');
+  if(!host || !host.querySelector('.ol-vgraf')) return;
+  const km=OLIE_KM[olieKM], T=olieTemp, [vo,vm]=viskPar(T), pct=viskPct();
+  const saet=(k,h)=>{ const e=host.querySelector(`[data-v="${k}"]`); if(e) e.innerHTML=h; };
+  document.getElementById('olieViskTval').textContent=viskTfmt(T)+' °C';
+  document.getElementById('olieViskOval').textContent=pct+' %';
+  saet('olie', `${viskFmt(vo)} <small>mm²/s</small>`);
+  saet('blandNavn', `Med ${pct} % ${km.navn}`);
+  saet('bland', `${viskFmt(vm)} <small>mm²/s</small>`);
+  const fald=Math.round((1-vm/vo)*100);
+  saet('fald', fald>0 ? `−${fald} %` : '0 %');
+
+  if(olieOpl<=0){
+    saet('ekv', `Uden opløst kølemiddel er det kun <b>temperaturen</b>, der bestemmer, hvor tyk olien
+      er. Træk i skyderen for opløst ${km.navn}.`);
+  } else {
+    const Te=viskTemp(olieVG, vm), dT=Te-T;
+    saet('ekv', Te>200
+      ? `Med ${pct} % ${km.navn} opløst er olien ved ${viskTfmt(T)} °C lige så tynd som <b>ren olie
+         over 200 °C</b>. Der er næsten ingen olie tilbage i blandingen.`
+      : dT<1
+      ? `Så lidt ${km.navn} ændrer næsten intet: olien er stort set lige så tyk som ren olie ved
+         ${viskTfmt(T)} °C.`
+      : `Med ${pct} % ${km.navn} opløst er olien ved ${viskTfmt(T)} °C lige så tynd som <b>ren olie ved
+         ${viskTfmt(Te)} °C</b>. Kølemidlet virker, som om olien var <b>${Math.round(dT)}
+         ${Math.round(dT)===1?'grad':'grader'} varmere</b>.`);
+  }
+
+  saet('tabel', `<table><thead><tr><th>Temperatur</th><th>Ren olie, VG ${olieVG}</th>
+      <th>Med ${pct} % ${km.navn}</th></tr></thead><tbody>${[-20,0,20,40,60,80,100].map(t=>{
+        const [a,b]=viskPar(t);
+        return `<tr><td>${viskTfmt(t)} °C</td><td>${viskFmt(a)} mm²/s</td><td>${viskFmt(b)} mm²/s</td></tr>`;
+      }).join('')}</tbody></table>`);
+
+  olieViskGraf();
+}
+
+/* grafen tegnes i sin egen bredde, så teksten har samme størrelse på telefon og pc */
+function olieViskGraf(){
+  const box=document.querySelector('#olieVisk .ol-vsvg');
+  if(!box) return;
+  const W=Math.max(300, Math.round(box.clientWidth)||640), H=Math.round(Math.min(380, Math.max(270, W*0.42)));
+  const L=50, R=14, Tp=20, B=40, pw=W-L-R, ph=H-Tp-B;
+  const x=t=>L+(t-VISK_T0)/(VISK_T1-VISK_T0)*pw;
+  const y=v=>Tp+(VISK_HI-Math.log10(Math.max(v,1e-4)))/(VISK_HI-VISK_LO)*ph;
+  olieViskSkala={W,L,pw,Tp,ph,x,y};
+  let akse='';
+  for(let d=VISK_LO; d<=VISK_HI; d++){
+    const yy=y(Math.pow(10,d)).toFixed(1);
+    akse+=`<line class="ol-vg" x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}"/>
+      <text x="${L-7}" y="${+yy+4}" text-anchor="end">${mbNum(Math.pow(10,d), d<0?1:0)}</text>`;
+  }
+  const trin = pw<300 ? 50 : 30;
+  for(let t=VISK_T0; t<=VISK_T1; t+=trin){
+    const xx=x(t).toFixed(1);
+    akse+=`<line class="ol-vg" x1="${xx}" x2="${xx}" y1="${Tp}" y2="${Tp+ph}"/>
+      <text x="${xx}" y="${Tp+ph+16}" text-anchor="middle">${viskTfmt(t)}</text>`;
+  }
+  let po='', pm='';
+  for(let t=VISK_T0; t<=VISK_T1+1e-9; t+=1.5){
+    const [a,b]=viskPar(t), xx=x(t).toFixed(1);
+    po+=(po?'L':'M')+xx+' '+y(a).toFixed(1);
+    pm+=(pm?'L':'M')+xx+' '+y(b).toFixed(1);
+  }
+  const [vo,vm]=viskPar(olieTemp), xt=x(olieTemp).toFixed(1), v40=VG_DATA[olieVG][0];
+  const x40=x(40), y40=y(v40);
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img"
+      aria-label="Viskositet som funktion af temperaturen for ren olie og olie med opløst kølemiddel">
+    <defs><clipPath id="olVklip"><rect x="${L}" y="${Tp}" width="${pw}" height="${ph}"/></clipPath></defs>
+    ${akse}
+    <text x="${L-7}" y="${Tp-8}" text-anchor="end">mm²/s</text>
+    <text x="${L+pw/2}" y="${H-6}" text-anchor="middle">Temperatur i olien, °C</text>
+    <line class="ol-vmark" x1="${xt}" x2="${xt}" y1="${Tp}" y2="${Tp+ph}"/>
+    <g clip-path="url(#olVklip)">
+      <path d="${po}" fill="none" stroke="${VISK_FARVE.olie}" stroke-width="2" stroke-linejoin="round"/>
+      ${olieOpl>0?`<path d="${pm}" fill="none" stroke="${VISK_FARVE.bland}" stroke-width="2" stroke-linejoin="round"/>`:''}
+      <circle cx="${x40.toFixed(1)}" cy="${y40.toFixed(1)}" r="4.5" fill="#13243a" stroke="${VISK_FARVE.olie}" stroke-width="2"/>
+      <circle cx="${xt}" cy="${y(vo).toFixed(1)}" r="5" fill="${VISK_FARVE.olie}" stroke="#13243a" stroke-width="2"/>
+      ${olieOpl>0?`<circle cx="${xt}" cy="${y(vm).toFixed(1)}" r="5" fill="${VISK_FARVE.bland}" stroke="#13243a" stroke-width="2"/>`:''}
+    </g>
+    <text class="ol-vlbl" x="${(x40+9).toFixed(1)}" y="${(y40-9).toFixed(1)}">VG ${olieVG} ved 40 °C</text>
+    <line class="ol-vkryds" x1="0" x2="0" y1="${Tp}" y2="${Tp+ph}" style="display:none"/>
+  </svg>`;
+  const tip=document.querySelector('#olieVisk .ol-vtip');
+  if(tip) tip.hidden=true;
+}
+
+/* sigtekorn og tal, når musen (eller fingeren) er over grafen */
+function olieViskHover(e){
+  const graf=document.querySelector('#olieVisk .ol-vgraf');
+  const svg=graf && graf.querySelector('svg'), s=olieViskSkala;
+  if(!svg || !s) return;
+  const tip=graf.querySelector('.ol-vtip'), kryds=svg.querySelector('.ol-vkryds');
+  const skjul=()=>{ tip.hidden=true; kryds.style.display='none'; };
+  if(!e) return skjul();
+  const r=svg.getBoundingClientRect(), k=s.W/r.width;
+  const sx=(e.clientX-r.left)*k;
+  const T=VISK_T0+(sx-s.L)/s.pw*(VISK_T1-VISK_T0);
+  if(T<VISK_T0 || T>VISK_T1) return skjul();
+  const Tr=Math.round(T), [a,b]=viskPar(Tr), xx=s.x(Tr);
+  kryds.setAttribute('x1',xx); kryds.setAttribute('x2',xx); kryds.style.display='';
+  tip.innerHTML=`<b>${viskTfmt(Tr)} °C</b><br>
+    <i style="background:${VISK_FARVE.olie}"></i>Ren olie: ${viskFmt(a)} mm²/s${olieOpl>0?`<br>
+    <i style="background:${VISK_FARVE.bland}"></i>Med ${viskPct()} % ${OLIE_KM[olieKM].navn}: ${viskFmt(b)} mm²/s`:''}`;
+  tip.hidden=false;
+  const px=xx/k, bredde=tip.offsetWidth, gw=graf.clientWidth;
+  tip.style.left=Math.max(0, Math.min(gw-bredde, px>gw/2 ? px-bredde-12 : px+12))+'px';
+}
+
+window.addEventListener('resize', ()=>{
+  const sek=document.getElementById('view-olie');
+  if(sek && sek.style.display!=='none') olieViskGraf();
+});
+
 function tegnHydro(){
   const host=document.getElementById('olieHydro');
   if(!host) return;
@@ -17513,9 +17757,13 @@ function renderOlie(){
     <div class="ol-kerne"><b>KERNEN I DET:</b> ${km.kerne}</div>
     <p class="ol-om"><b>${ol.navn}:</b> ${ol.txt}</p>`;
 
-  olieVG = VG_STD[olieKM];
-  olieOpl = OPL_TYP[olieKM][olieValg];
-  olieGlasStyr(); olieBeholder(); tegnHydro();
+  /* viskositeten starter på anlæggets standardklasse og en typisk mængde opløst
+     kølemiddel — men kun når anlæg eller olie skifter, ikke fx ved 3D-knappen */
+  const kombi=olieKM+'|'+olieValg;
+  if(kombi!==olieViskKombi){
+    olieViskKombi=kombi; olieVG=VG_STD[olieKM]; olieOpl=OPL_TYP[olieKM][olieValg];
+  }
+  olieGlasStyr(); olieBeholder(); tegnVisk(); tegnHydro();
 }
 let olieInit=false;
 function initOlie(){ if(!olieInit) olieInit=true; renderOlie(); }
@@ -34637,7 +34885,8 @@ const UNDERFANER = {
   olie: [
     ['mol',   'Molekylerne',  [2]],
     ['glas',  'I beholderen', [3]],
-    ['hydro', 'Vand i olien', [4]]
+    ['visk',  'Viskositet',   [4]],
+    ['hydro', 'Vand i olien', [5]]
   ],
   sik: [
     ['sym',    'De ni faresymboler',  [1]],
