@@ -9980,8 +9980,11 @@ function kbSvgHoved(m, klasse){
    sin egen farve og sit eget tegn — O er altid røde prikker, H altid sorte kryds —
    så man kan se, hvilket atom hver elektron i et delt par kommer fra */
 const KB_PAPIR = '#fbf8f1';
-const KB_PAPIR_FARVE = {H:'#111111', C:'#5b6472', N:'#1d4ed8', O:'#d42a1e', F:'#15803d', Cl:'#2e7d32'};
-const KB_TEGN = {H:'kryds', C:'ring', N:'prik', O:'prik', F:'prik', Cl:'prik'};
+const KB_PAPIR_FARVE = {H:'#111111', C:'#5b6472', N:'#1d4ed8', O:'#d42a1e', F:'#15803d', Cl:'#2e7d32', S:'#a16207'};
+const KB_TEGN = {H:'kryds', C:'ring', N:'prik', O:'prik', F:'prik', Cl:'prik', S:'prik'};
+/* metallerne i saltene er sorte kryds ligesom H. Mg og Ca er ellers grønne i appen
+   og ville falde sammen med de grønne prikker fra F og Cl */
+['Li', 'Na', 'K', 'Mg', 'Ca', 'Al'].forEach(e => { KB_PAPIR_FARVE[e] = '#111111'; KB_TEGN[e] = 'kryds'; });
 const KB_TEGN_NAVN = {prik:'prikker', kryds:'kryds', ring:'ringe'};
 /* tegnet for atom i. Er alle atomerne ens (H₂, Cl₂, O₂, N₂), får det andet atom
    det modsatte tegn — ellers kunne man ikke se, hvem der har givet hvad */
@@ -9996,6 +9999,15 @@ function kbElektron(tegn, x, y, farve){
                               '" stroke="' + farve + '" stroke-width="1.8" stroke-linecap="round"/>';
   if(tegn === 'ring') return '<circle cx="' + x + '" cy="' + y + '" r="2.7" fill="' + KB_PAPIR + '" stroke="' + farve + '" stroke-width="1.5"/>';
   return '<circle cx="' + x + '" cy="' + y + '" r="3.1" fill="' + farve + '"/>';
+}
+/* forklaringen nederst på papiret. poster: [tegn, farve, tekst], og tekstens sidste ord er grundstoffet */
+function kbTegnForklaring(poster, W, y){
+  return poster.map(([tegn, farve, txt], k) => {
+    const cx = W * (k + 0.5) / poster.length, w = 14 + txt.length * 6.3, x0 = cx - w / 2;
+    return kbElektron(tegn, x0 + 4, y, farve) +
+         '<text x="' + (x0 + 13).toFixed(1) + '" y="' + y + '" dominant-baseline="central" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#3f4650">' +
+         txt.replace(/(\S+)$/, '<tspan font-weight="700" fill="' + farve + '">$1</tspan>') + '</text>';
+  }).join('');
 }
 function kbLewisSVG(m, o){
   o = o || {};
@@ -10037,13 +10049,7 @@ function kbLewisSVG(m, o){
   const poster = ens
     ? [[0, 'fra det ene ' + m.els[0]], [1, 'fra det andet ' + m.els[0]]]
     : [...new Set(m.els)].map(el => [m.els.indexOf(el), 'fra ' + el]);
-  const y = H - 15;
-  poster.forEach(([i, txt], k) => {
-    const cx = vb[0] * (k + 0.5) / poster.length, w = 14 + txt.length * 6.3, x0 = cx - w / 2;
-    s += kbElektron(kbTegnFor(m, i), x0 + 4, y, farve(i)) +
-         '<text x="' + (x0 + 13).toFixed(1) + '" y="' + y + '" dominant-baseline="central" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#3f4650">' +
-         txt.replace(/(\S+)$/, '<tspan font-weight="700" fill="' + farve(i) + '">$1</tspan>') + '</text>';
-  });
+  s += kbTegnForklaring(poster.map(([i, txt]) => [kbTegnFor(m, i), farve(i), txt]), vb[0], H - 15);
   return s + '</svg>';
 }
 /* stregformlen: en streg pr. delt par, ingen frie par */
@@ -10390,7 +10396,7 @@ const IB_AEDEL = {Li:'helium', Na:'neon', Mg:'neon', Al:'neon', K:'argon', Ca:'a
 const IB_MODEL = {
   formel:  {navn:'Formel-enhed',       kort:'det mindste hele forhold mellem ionerne — ikke et molekyle'},
   ion:     {navn:'Ionformel',          kort:'ionerne skrevet hver for sig med ladning, så man kan se, at de går op i nul'},
-  prik:    {navn:'Elektronprikmodel',  kort:'prikker for elektronerne i yderste skal, klammer om ionerne og ladningen udenfor'},
+  prik:    {navn:'Elektronprikmodel',  kort:'kryds for de elektroner, metallet har afgivet, og prikker for ikke-metallets egne — med klammer om ionerne og ladningen udenfor'},
   skal:    {navn:'Skalmodel',          kort:'alle skallerne med elektroner — kernen med sit protontal i midten'},
   gitter:  {navn:'Gittermodel',        kort:'kugler i 3D med de rigtige størrelser, hver ion omgivet af modsat ladning'},
   ladning: {navn:'Ladningsmodel',      kort:'ionerne som ladede kugler, der trækker i hinanden fra alle sider'}
@@ -10401,7 +10407,7 @@ const IB_NOTE = {
             skjuler:'At der slet ikke findes molekyler: i gitteret er der milliarder af ioner, og ingen Na⁺ hører til én bestemt Cl⁻. Ladningerne er heller ikke skrevet.'},
   ion:     {viser:'Hvilke ioner saltet består af, deres ladninger — og at ladningerne går op i nul. Det er her, krydsreglen kommer fra.',
             skjuler:'Hvor elektronerne kom fra, og hvordan ionerne sidder i forhold til hinanden.'},
-  prik:    {viser:'At elektronerne er flyttet: metallet har ingen prikker tilbage, ikke-metallet har otte, og klammerne viser, hvem ladningen sidder på.',
+  prik:    {viser:'At elektronerne er flyttet: metallet har afgivet sine yderste, og ikke-metallet har nu otte. Krydsene er dem, der kom fra metallet, og klammerne viser, hvem ladningen sidder på.',
             skjuler:'Gitteret — den tegner kun én formel-enhed, som om ionerne var alene. Størrelsen er heller ikke med.'},
   skal:    {viser:'Hele elektronfordelingen: Na⁺ er 2-8 ligesom neon, Cl⁻ er 2-8-8 ligesom argon. Og at kernen er urørt — det er kun elektroner, der flytter sig.',
             skjuler:'Gitteret, og den rigtige størrelse: skallerne er tegnet med samme afstand for alle atomer.'},
@@ -10761,27 +10767,46 @@ function ibSymbolSvg(sym, x, y, size){
   return '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="' + (size || 20) + '" fill="' + atomLys(sym) + '">' + sym + '</text>';
 }
 function ibLadTxt(q){ const a = Math.abs(q); return (a === 1 ? '' : a) + (q > 0 ? '+' : '−'); }
-/* elektronprikmodellen: klammer om ionerne, ladningen udenfor */
+/* elektronprikmodellen på lyst papir ligesom ved de kovalente bindinger: kryds for de
+   elektroner, metallet har afgivet, prikker for ikke-metallets egne. Klammer om ionerne,
+   ladningen udenfor. Ionerne står skiftevis, så + altid står ved siden af −. */
+function ibPrikPladser(s){
+  const faa = s.nm < s.nx ? s.m : s.x, mange = s.nm < s.nx ? s.x : s.m;
+  const n = s.nm + s.nx;
+  if(n === 2) return [{sym:s.m, k:0, r:0}, {sym:s.x, k:1, r:0}];
+  /* tre på en række med den ene i midten. Er der fem, fortsætter mønstret på næste række */
+  const ud = [];
+  for(let i = 0; i < n; i++){
+    const k = i % 3, r = Math.floor(i / 3);
+    ud.push({sym:(k + r) % 2 ? faa : mange, k:k, r:r});
+  }
+  return ud;
+}
 function ibPrikSVG(s){
-  const items = [];
-  for(let i = 0; i < s.nm; i++) items.push(s.m);
-  for(let i = 0; i < s.nx; i++) items.push(s.x);
-  const w = 96 * items.length + 30, h = 150;
-  let out = ibSvgHoved(w, h);
-  items.forEach((sym, i) => {
-    const x = 63 + i * 96, y = 78, q = ibQ(sym), a = Math.abs(q);
-    out += '<path d="M' + (x - 30) + ' ' + (y - 34) + ' h-7 v68 h7" fill="none" stroke="#8fa6c6" stroke-width="2"/>' +
-           '<path d="M' + (x + 30) + ' ' + (y - 34) + ' h7 v68 h-7" fill="none" stroke="#8fa6c6" stroke-width="2"/>';
-    out += ibSymbolSvg(sym, x, y, 22);
-    if(q < 0){
-      /* otte prikker: par på fire sider */
-      [[0, -22], [22, 0], [0, 22], [-22, 0]].forEach(([dx, dy]) => {
-        const tx = dy ? 4.6 : 0, ty = dx ? 4.6 : 0;
-        out += '<circle cx="' + (x + dx + tx) + '" cy="' + (y + dy + ty) + '" r="3.1" fill="#9fd0ff"/><circle cx="' + (x + dx - tx) + '" cy="' + (y + dy - ty) + '" r="3.1" fill="#9fd0ff"/>';
-      });
-    }
-    out += '<text x="' + (x + 44) + '" y="' + (y - 30) + '" text-anchor="start" font-family="Georgia,serif" font-weight="700" font-size="15" fill="' + (q > 0 ? ION_POS : ION_NEG) + '">' + ibLadTxt(q) + '</text>';
+  const pl = ibPrikPladser(s), rk = pl[pl.length - 1].r + 1, kol = Math.max(...pl.map(p => p.k)) + 1;
+  const dx = 108, dy = 92, w = Math.max(300, kol * dx + 16), h = 54 + rk * dy + 4;
+  const x0 = w / 2 - (kol - 1) * dx / 2 - 5, y0 = 64, blaek = '#2b3038';
+  let out = '<svg class="kb-svg kb-papir" viewBox="0 0 ' + w + ' ' + h + '" role="img">' +
+            '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="12" fill="' + KB_PAPIR + '" stroke="#d8d0bf"/>';
+  pl.forEach(p => {
+    const x = x0 + p.k * dx, y = y0 + p.r * dy, q = ibQ(p.sym);
+    out += '<path d="M' + (x - 29) + ' ' + (y - 34) + 'h-7v68h7M' + (x + 29) + ' ' + (y - 34) + 'h7v68h-7" fill="none" stroke="' + blaek + '" stroke-width="1.8"/>' +
+           '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="21" fill="' + KB_PAPIR_FARVE[p.sym] + '">' + p.sym + '</text>' +
+           '<text x="' + (x + 40) + '" y="' + (y - 29) + '" text-anchor="start" font-family="Georgia,serif" font-weight="700" font-size="16" fill="' + blaek + '">' + ibLadTxt(q) + '</text>';
+    if(q > 0) return;                       /* metallet har afgivet hele sin yderste skal */
+    /* otte elektroner i fire par. De modtagne sidder i de par, der vender mod metallet,
+       højst én i hvert par: hver af dem fylder én af de tomme pladser ud */
+    const sider = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+    const mod = d => pl.some(m => m.sym === s.m && m.k === p.k + d[0] && m.r === p.r + d[1]);
+    const orden = sider.filter(mod).concat(sider.filter(d => !mod(d)));
+    orden.forEach(([ex, ey], i) => {
+      const cx = x + ex * 21, cy = y + ey * 21, tx = ey ? 4.6 : 0, ty = ex ? 4.6 : 0;
+      const ny = i < -q ? s.m : p.sym;
+      out += kbElektron(KB_TEGN[p.sym], cx - tx, cy - ty, KB_PAPIR_FARVE[p.sym]) +
+             kbElektron(KB_TEGN[ny], cx + tx, cy + ty, KB_PAPIR_FARVE[ny]);
+    });
   });
+  out += kbTegnForklaring([s.m, s.x].map(e => [KB_TEGN[e], KB_PAPIR_FARVE[e], 'fra ' + e]), w, h - 16);
   return out + '</svg>';
 }
 /* skalmodellen af ionerne: kernen med protontal, skallerne med elektroner */
