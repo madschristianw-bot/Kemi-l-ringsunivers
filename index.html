@@ -27623,17 +27623,30 @@ function glid(nu, maal, maks){ const d = maal - nu; return Math.abs(d) <= maks ?
 function ease(u){ return 1 - Math.pow(1-u, 3); }
 
 /* atomer tegnes som rigtige modeller: kugle + symbol, aldrig formel skrevet på en kugle */
-const ATOM = {
-  O:{r:15, f:'var(--ilt)',   l:'O'},  C:{r:16, f:'var(--kul)',   l:'C'},
-  H:{r:11, f:'var(--brint)', l:'H'},  F:{r:14, f:'#90E050',     l:'F'},
-  Cl:{r:18,f:'#1FF01F',      l:'Cl'}, N:{r:15, f:'var(--kvael)', l:'N'}
-  /* F og Cl har CPK-farverne, samme som i 3D-zoomen og resten af materialet */
-};
+const ATOM = {O:{r:15, l:'O'}, C:{r:16, l:'C'}, H:{r:11, l:'H'}, F:{r:14, l:'F'}, Cl:{r:18, l:'Cl'}, N:{r:15, l:'N'}};
+/* farverne hentes i a3(), så snittet, 3D og resten af appen altid er enige */
+/* Gradienterne til snittet: samme farver og samme lys som kuglerne i 3D.
+   De lægges ind hver gang en scene bygges, for lærredet tømmes imellem. */
+function snitDefs(root){
+  const d = el('defs', {}, root);
+  Object.keys(ATOM).forEach(k => {
+    const f = a3(k).f, g = el('radialGradient', {id:'gw-at-'+k, cx:'50%', cy:'50%', r:'52%', fx:'34%', fy:'30%'}, d);
+    [[0, toner(f, 120)], [0.16, toner(f, 52)], [0.48, f], [0.82, toner(f, -62)], [1, toner(f, -96)]]
+      .forEach(s => el('stop', {offset:s[0], 'stop-color':s[1]}, g));
+  });
+  const lod = (id, farver) => { const g = el('linearGradient', {id:id, x1:0, y1:0, x2:0, y2:1}, d);
+    farver.forEach(s => el('stop', {offset:s[0], 'stop-color':s[1]}, g)); };
+  lod('gw-himmel', [[0,'#050b17'],[0.25,'#0a1c36'],[0.60,'#13406b'],[0.90,'#2b76a6'],[1,'#6fb0cc']]);
+  lod('gw-rum', [[0,'#02040a'],[1,'#081426']]);
+  lod('gw-luft', [[0,'#081426'],[0.45,'#123b61'],[0.85,'#2a6c97'],[1,'#7b8f86']]);
+  lod('gw-jord', [[0,'#3f7f4e'],[0.35,'#255238'],[1,'#12281d']]);
+  lod('gw-zoom', [[0,'#050a14'],[0.6,'#0a1a2e'],[1,'#123049']]);
+}
 function atom(g, x, y, sym, s){
   s = s || 1; const a = ATOM[sym];
-  el('circle', {cx:x, cy:y, r:a.r*s, fill:a.f, stroke:'rgba(0,0,0,.5)', 'stroke-width':1.4, class:'atom'}, g);
+  el('circle', {cx:x, cy:y, r:a.r*s, fill:'url(#gw-at-'+sym+')', stroke:'rgba(0,0,0,.45)', 'stroke-width':1, class:'atom'}, g);
   tekst(x, y + a.r*s*0.35, a.l, {'text-anchor':'middle', 'font-size':a.r*s*1.02,
-        'font-weight':700, fill:'var(--moerk)'}, g);
+        'font-weight':700, fill:blaek(a3(sym).f)}, g);
   return g;
 }
 function binding(g, x1, y1, x2, y2, dobbelt, bredde){
@@ -27697,12 +27710,12 @@ VIS.ind = {
     const defs = el('defs', {}, root);
     pil(defs, 'p-uvb', 'var(--uvb)');
     /* lag — grænserne kommer fra LAG, de samme som i 3D */
-    const lagFarve = ['#152A38', '#101E2B', '#0C1520'];
-    el('rect', {x:0, y:kmY(0), width:820, height:500-kmY(0), fill:'#1B2A22'}, root);
-    LAG.forEach(([a, b2], i) => el('rect', {x:0, y:Math.max(0, kmY(b2)), width:820,
-                 height:kmY(a) - Math.max(0, kmY(b2)), fill:lagFarve[i]}, root));
-    el('rect', {x:0, y:kmY(30), width:820, height:kmY(20)-kmY(30), fill:'var(--ozon)', opacity:.09}, root);
-    el('line', {x1:0, y1:kmY(0), x2:820, y2:kmY(0), stroke:'#2E4A3C', 'stroke-width':2}, root);
+    el('rect', {x:0, y:0, width:820, height:kmY(0), fill:'url(#gw-himmel)'}, root);
+    el('rect', {x:0, y:kmY(0), width:820, height:500-kmY(0), fill:'url(#gw-jord)'}, root);
+    LAG.forEach(([a, b2]) => { if(kmY(b2) > 0) el('line', {x1:0, y1:kmY(b2), x2:820, y2:kmY(b2),
+                 stroke:'#BFE0F2', 'stroke-width':1, opacity:.28, 'stroke-dasharray':'4 6'}, root); });
+    el('rect', {x:0, y:kmY(30), width:820, height:kmY(20)-kmY(30), fill:'var(--ozon)', opacity:.24}, root);
+    el('line', {x1:0, y1:kmY(0), x2:820, y2:kmY(0), stroke:'#8FCF9E', 'stroke-width':2, opacity:.7}, root);
     /* højdeakse — mærker ved lagenes grænser og ved ozonlagets kanter, så
        'UVB stopper mellem 20 og 30 km' kan aflæses direkte */
     el('line', {x1:52, y1:kmY(0), x2:52, y2:kmY(56), stroke:'var(--kant2)', 'stroke-width':1.2}, root);
@@ -27712,10 +27725,10 @@ VIS.ind = {
     });
     tekst(58, kmY(56)+4, 'km', {'font-size':11, fill:'var(--svag)'}, root);   /* til højre for aksen — solen har hjørnet */
     /* lagnavne — ude til højre, væk fra strålerne, der nu kommer fra venstre */
-    tekst(800, 88,  'Mesosfæren 50–85 km', {'font-size':13, 'text-anchor':'end'}, root);
-    tekst(800, 232, 'Stratosfæren 15–50 km', {'font-size':13, 'text-anchor':'end'}, root);
-    tekst(800, 300, 'Ozonlaget ca. 20–30 km', {'font-size':13, 'text-anchor':'end', fill:'var(--ozon)'}, root);
-    tekst(800, 418, 'Troposfæren 0–15 km', {'font-size':13, 'text-anchor':'end'}, root);
+    tekst(800, 88,  'Mesosfæren 50–85 km', {'font-size':13, 'text-anchor':'end', fill:'#C6D6E2'}, root);
+    tekst(800, 232, 'Stratosfæren 15–50 km', {'font-size':13, 'text-anchor':'end', fill:'#D3E2EC'}, root);
+    tekst(800, 335, 'Ozonlaget ca. 20–30 km', {'font-size':13, 'text-anchor':'end', fill:'#9BEBFF'}, root);
+    tekst(800, 418, 'Troposfæren 0–15 km', {'font-size':13, 'text-anchor':'end', fill:'#F0F7FB'}, root);
     tekst(800, 478, 'Jorden', {'font-size':13, 'text-anchor':'end', fill:'#8FC7A6'}, root);
     /* sol — stor, med centrum uden for billedet oppe til venstre, så kun
        den yderste bue ses. Samme side og samme idé som i 3D-scenen. */
@@ -27738,9 +27751,9 @@ VIS.ind = {
       const g = el('g', {transform:'translate('+bx+','+by+')', opacity:0}, ozonG);
       el('line', {x1:-9, y1:1, x2:0, y2:-4.5, stroke:'var(--bind)', 'stroke-width':1.6}, g);   /* bøjet 117°, som O₃ */
       el('line', {x1:0, y1:-4.5, x2:9, y2:1, stroke:'var(--bind)', 'stroke-width':1.6}, g);
-      el('circle', {cx:-9, cy:1, r:4.0, fill:'var(--ilt)'}, g);
-      el('circle', {cx:0,  cy:-4.5, r:4.0, fill:'var(--ilt)'}, g);
-      el('circle', {cx:9,  cy:1, r:4.0, fill:'var(--ilt)'}, g);
+      el('circle', {cx:-9, cy:1, r:4.8, fill:'url(#gw-at-O)'}, g);
+      el('circle', {cx:9,  cy:1, r:4.8, fill:'url(#gw-at-O)'}, g);
+      el('circle', {cx:0,  cy:-4.5, r:4.8, fill:'url(#gw-at-O)'}, g);
       prikker.push({g:g, bx:bx, by:by, fase:(n*2.399)%6.283, hast:0.7+(n%7)*0.11, op:0});
       n++;
     }
@@ -27864,11 +27877,11 @@ VIS.ud = {
     el('stop', {offset:'0%',  'stop-color':'#5AA9E6'}, grad);
     el('stop', {offset:'55%', 'stop-color':'#E8C15A'}, grad);
     el('stop', {offset:'100%','stop-color':'#FF7A6B'}, grad);
-    el('rect', {x:0, y:0,   width:820, height:80,  fill:'#090D12'}, root);
-    el('rect', {x:0, y:80,  width:820, height:350, fill:'#12202C'}, root);
-    el('rect', {x:0, y:430, width:820, height:70,  fill:'#1B2A22'}, root);
-    el('line', {x1:0, y1:430, x2:820, y2:430, stroke:'#2E4A3C', 'stroke-width':2}, root);
-    el('line', {x1:0, y1:80,  x2:820, y2:80,  stroke:'#22303C', 'stroke-width':1}, root);
+    el('rect', {x:0, y:0,   width:820, height:80,  fill:'url(#gw-rum)'}, root);
+    el('rect', {x:0, y:80,  width:820, height:350, fill:'url(#gw-luft)'}, root);
+    el('rect', {x:0, y:430, width:820, height:70,  fill:'url(#gw-jord)'}, root);
+    el('line', {x1:0, y1:430, x2:820, y2:430, stroke:'#8FCF9E', 'stroke-width':2, opacity:.7}, root);
+    el('line', {x1:0, y1:80,  x2:820, y2:80,  stroke:'#BFE0F2', 'stroke-width':1, opacity:.28, 'stroke-dasharray':'4 6'}, root);
     tekst(30, 52, 'Rummet', {'font-size':13}, root);
     tekst(30, 452, 'Jordens overflade', {'font-size':13, fill:'#8FC7A6'}, root);
     /* Atmosfærevinduet er et bølgelængdeinterval, ikke et sted på himlen
@@ -27892,9 +27905,9 @@ VIS.ud = {
       const bx = kolX[k] + (r%2)*18, by = 152 + r*66;
       const g = el('g', {transform:'translate('+bx+','+by+')', opacity:0}, molG);
       el('line', {x1:-12, y1:0, x2:12, y2:0, stroke:'var(--bind)', 'stroke-width':2.2}, g);
-      el('circle', {cx:-12, cy:0, r:4.6, fill:'var(--ilt)'}, g);
-      el('circle', {cx:0, cy:0, r:5.2, fill:'var(--kul)'}, g);
-      el('circle', {cx:12, cy:0, r:4.6, fill:'var(--ilt)'}, g);
+      el('circle', {cx:-12, cy:0, r:5.4, fill:'url(#gw-at-O)'}, g);
+      el('circle', {cx:12, cy:0, r:5.4, fill:'url(#gw-at-O)'}, g);
+      el('circle', {cx:0, cy:0, r:5.8, fill:'url(#gw-at-C)'}, g);
       mols.push({g:g, bx:bx, by:by, kol:k, fase:(n*2.399)%6.283, hast:0.8+(n%5)*0.13, op:0, synlig:false});
       n++;
     }
@@ -28006,6 +28019,7 @@ VIS.uv = {
       '<span class="lig">=</span><span class="tal" id="s-nm-e"></span></div>'+
       '<div class="note">Bølgen i tegningen er kun illustrativ — den er ikke i skala med atomerne.</div></div>',
   byg(root){
+    el('rect', {x:0, y:0, width:680, height:460, fill:'url(#gw-zoom)'}, root);
     /* farvebånd for UV-området */
     const baand = [[100,280,'var(--uv)','UVC'],[280,315,'var(--uvb)','UVB'],[315,400,'var(--uva)','UVA']];
     baand.forEach(b => {
@@ -28149,6 +28163,10 @@ VIS.klor = {
   RAMMER:{1:[0,75,360,206.5], 2:[0,75,360,206.5], 3:[85,24,566,325],
           4:[85,24,566,325], 5:[100,55,520,298]},
   byg(root){
+    /* baggrund og bindinger lægges først: SVG tegner i rækkefølge, og før
+       lå C–Cl-pinden hen over bogstaverne i begge kugler */
+    el('rect', {x:0, y:0, width:700, height:400, fill:'url(#gw-zoom)'}, root);
+    const bag = el('g', {}, root);
     const A = [], B = [], O = [];
     const skab = (tegn, p, q) => {
       const g = el('g', {opacity:0}, root); tegn(g);
@@ -28156,7 +28174,7 @@ VIS.klor = {
       A.push(a); return a;
     };
     const bind = (a, b, p, q, dobbelt) => {
-      const g = el('g', {opacity:0}, root);
+      const g = el('g', {opacity:0}, bag);
       const bo = {g:g, a:a, b:b, p:p, q:q||{}, dobbelt:dobbelt, op:0};
       B.push(bo); return bo;
     };
@@ -28251,10 +28269,11 @@ VIS.klor = {
     tekst(400, 130, 'Ozonmolekyler ødelagt', {'font-size':13, fill:'var(--daemp)'}, ring);
     tekst(400, 148, 'af ét kloratom', {'font-size':13, fill:'var(--daemp)'}, ring);
     const taeller = tekst(400, 206, '0', {'font-size':42, 'font-weight':700, fill:'var(--rod)'}, ring);
-    tekst(400, 250, 'Netto pr. omgang:  O₃ + O → 2 O₂', {'font-size':14, fill:'var(--blaek)'}, ring);
-    tekst(400, 270, 'O\'et kom fra et spaltet O₃ — samlet 2 O₃ → 3 O₂.',
-          {'font-size':12, fill:'var(--daemp)'}, ring);
-    tekst(400, 288, 'Klor er uændret — en katalysator.',
+    /* rammen slutter ved x = 620, så linjerne må ikke være længere end 215 */
+    tekst(400, 246, 'Netto pr. omgang: O₃ + O → 2 O₂', {'font-size':12.5, fill:'var(--blaek)'}, ring);
+    tekst(400, 266, 'O\'et kom fra et spaltet O₃', {'font-size':12, fill:'var(--daemp)'}, ring);
+    tekst(400, 282, '— samlet 2 O₃ → 3 O₂.', {'font-size':12, fill:'var(--daemp)'}, ring);
+    tekst(400, 304, 'Klor er uændret — en katalysator.',
           {'font-size':12, fill:'var(--daemp)'}, ring);
 
     const st = {A:A, B:B, O:O, foton:foton, taeller:taeller, trinTid:0, trin:1,
@@ -28363,10 +28382,13 @@ const R3 = {
 };
 
 /* Kameraet for zoom-scenerne: molekylet står til venstre for
-   zoom-vinduet. fk skalerer brændvidden, d er afstanden ud til øjet.
+   zoom-vinduet — og midt i billedet, når skærmen er for smal til et
+   vindue. fk skalerer brændvidden, d er afstanden ud til øjet.
    'Vejen ind' har sit eget kamera (kamInd), 'Vejen ud' bruger intet. */
 function kam(W, H, fk, d){
-  return {cx:W*0.34, cy:H*0.50, f:Math.min(W,H)*(fk == null ? 1 : fk),
+  /* uden zoom-vindue (smal skærm) skal molekylet stå midt i billedet —
+     før stod det til venstre alligevel og blev skåret af */
+  return {cx:W*(W < 520 ? 0.5 : 0.34), cy:H*0.50, f:Math.min(W,H)*(fk == null ? 1 : fk),
           d:(d == null ? 4.0 : d), W:W, H:H};
 }
 function proj(p, c){
@@ -28390,8 +28412,9 @@ function boelge(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa){
   const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy);
   if(L < 2){ return; }
   const ux = dx/L, uy = dy/L, nx = -uy, ny = ux;
-  const n = Math.max(8, Math.min(64, Math.round(L/1.8)));
+  const n = Math.max(8, Math.min(260, Math.round(L/1.7)));   /* for få punkter gav zigzag på en lang bølge */
   const svingninger = Math.max(0.8, L/bl);
+  const al = alfa == null ? 1 : alfa;
   g.beginPath();
   for(let i=0;i<=n;i++){
     const s = i/n;
@@ -28399,10 +28422,105 @@ function boelge(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa){
     const px = x1 + ux*L*s + nx*o, py = y1 + uy*L*s + ny*o;
     i ? g.lineTo(px, py) : g.moveTo(px, py);
   }
-  g.globalAlpha = alfa == null ? 1 : alfa;
-  g.strokeStyle = farve; g.lineWidth = bred; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.stroke();
+  g.strokeStyle = farve; g.lineCap = 'round'; g.lineJoin = 'round';
+  /* tre lag: et bredt skær, selve bølgen og en lys kerne — så ligner det
+     lys og ikke en snor */
+  g.globalAlpha = al*0.20; g.lineWidth = bred*3.4; g.stroke();
+  g.globalAlpha = al;      g.lineWidth = bred;     g.stroke();
+  g.globalAlpha = al*0.55; g.lineWidth = Math.max(0.6, bred*0.34); g.strokeStyle = '#ffffff'; g.stroke();
   g.globalAlpha = 1;
+  /* forreste ende lyser — man skal kunne se, hvilken vej den er på vej */
+  glimt(g, x2, y2, 4 + bred*2.2, farve, al*0.85);
+}
+/* ---------- lys og kugler, der er regnet én gang ----------
+   Glød, kugler og små molekyler er de samme i hvert eneste billede. De
+   regnes derfor én gang, punkt for punkt, og lægges ind som færdige
+   billeder. Det ser bedre ud end en gradient — og koster mindre, for det
+   var netop gradienterne pr. billede, der tyngede fanen før. */
+function laerredNy(w, h){
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w)); cv.height = Math.max(1, Math.round(h));
+  return cv;
+}
+const GLOED = {};
+function gloedBillede(farve){
+  if(GLOED[farve]) return GLOED[farve];
+  const cv = laerredNy(96, 96), g = cv.getContext('2d');
+  const gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+  [[0,1],[0.12,.78],[0.30,.36],[0.55,.11],[0.80,.02],[1,0]].forEach(s => gr.addColorStop(s[0], rgba(farve, s[1])));
+  g.fillStyle = gr; g.fillRect(0, 0, 96, 96);
+  return GLOED[farve] = cv;
+}
+/* et blødt lysglimt med radius r */
+function glimt(g, x, y, r, farve, alfa){
+  if(alfa <= 0.01 || r <= 0.5) return;
+  const f = g.globalAlpha;
+  g.globalAlpha = f*Math.min(1, alfa);
+  g.drawImage(gloedBillede(farve), x-r, y-r, 2*r, 2*r);
+  g.globalAlpha = f;
+}
+/* gnister ud fra et sted, hvor en binding ryger. u går fra 0 til 1 */
+function gnister(g, x, y, u, r, farve, n){
+  if(u <= 0 || u >= 1) return;
+  const ud = 1 - Math.pow(1-u, 2.4);
+  g.strokeStyle = farve; g.lineCap = 'round'; g.lineWidth = 1.6*(1-u) + 0.4;
+  g.globalAlpha = (1-u)*0.9;
+  g.beginPath();
+  for(let i = 0; i < n; i++){
+    const v = i*2.399 + 0.4, k = r*(0.55 + ((i*37)%100)/180);
+    const a = k*ud, b = k*Math.max(0, ud - 0.22*(1-u));
+    g.moveTo(x + Math.cos(v)*b, y + Math.sin(v)*b); g.lineTo(x + Math.cos(v)*a, y + Math.sin(v)*a);
+  }
+  g.stroke(); g.globalAlpha = 1;
+}
+
+/* Kuglen: lys fra solen oppe til venstre, et køligt genskin fra den blå
+   atmosfære nedefra og et blankt punkt. Regnet i lineært lys, så de
+   mættede CPK-farver (O rød, Cl grøn) ikke bliver til flade skiver.
+   Tre størrelser, så den også er skarp, når den tegnes lille. */
+const KUGLE = {};
+const KUGLE_KANT = 0.97;                      /* kuglens andel af billedets halve side */
+function kugleBillede(farve){
+  if(KUGLE[farve]) return KUGLE[farve];
+  const N = 256, cv = laerredNy(N, N), g = cv.getContext('2d');
+  const img = g.createImageData(N, N), d = img.data;
+  const n0 = parseInt(farve.slice(1), 16);
+  const lin = v => Math.pow(v/255, 2.2);
+  const B = [lin((n0>>16)&255), lin((n0>>8)&255), lin(n0&255)];
+  const R = N/2*KUGLE_KANT;
+  const L1 = [-0.46, 0.62, 0.635], L2 = [0.45, -0.66, 0.30];
+  const H = (function(){ const v = [L1[0], L1[1], L1[2]+1], l = Math.hypot(v[0],v[1],v[2]); return v.map(q => q/l); })();
+  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
+    const nx = (x + 0.5 - N/2)/R, ny = -(y + 0.5 - N/2)/R, q = nx*nx + ny*ny;
+    const kant = Math.max(0, Math.min(1, (1 - Math.sqrt(q))*R + 0.5));
+    if(kant <= 0) continue;
+    const nz = Math.sqrt(Math.max(0, 1 - q));
+    const nl = nx*L1[0] + ny*L1[1] + nz*L1[2];
+    const dif = Math.pow(Math.max(0, (nl + 0.30)/1.30), 1.5);
+    const fyld = Math.max(0, nx*L2[0] + ny*L2[1] + nz*L2[2]);
+    const nh = Math.max(0, nx*H[0] + ny*H[1] + nz*H[2]);
+    const blank = Math.pow(nh, 90)*0.95 + Math.pow(nh, 14)*0.13;
+    const rand = Math.pow(1 - nz, 3.2);
+    const sol = [1.0, 0.97, 0.90], himmel = [0.16, 0.30, 0.52];
+    const o = (y*N + x)*4;
+    for(let k = 0; k < 3; k++){
+      let v = B[k]*(0.045 + 1.02*dif*sol[k]) + (B[k]*0.5 + 0.10)*fyld*himmel[k]*0.75;
+      v = v*(1 - 0.55*rand) + rand*himmel[k]*(0.10 + 0.32*Math.max(0, fyld + 0.25));
+      v += blank*sol[k];
+      d[o+k] = 255*Math.pow(Math.min(1, v), 1/2.2);
+    }
+    d[o+3] = 255*kant;
+  }
+  g.putImageData(img, 0, 0);
+  const mindre = (fra, n) => { const c2 = laerredNy(n, n), g2 = c2.getContext('2d');
+    g2.imageSmoothingQuality = 'high'; g2.drawImage(fra, 0, 0, n, n); return c2; };
+  const m = mindre(cv, 128), l = mindre(m, 64);
+  return KUGLE[farve] = [l, m, cv];
+}
+function tegnKugle(g, x, y, R, farve){
+  const b = kugleBillede(farve), px = 2*R*Math.min(2, window.devicePixelRatio || 1);
+  const h = R/KUGLE_KANT;
+  g.drawImage(px <= 64 ? b[0] : px <= 128 ? b[1] : b[2], x-h, y-h, 2*h, 2*h);
 }
 function rgba(hex, a){
   const n = parseInt(hex.slice(1), 16);
@@ -28410,17 +28528,33 @@ function rgba(hex, a){
 }
 /* Skriver en tekst inden for en bredde og bryder den, hvor der er
    mellemrum. Linjerne stables OPAD fra y, så bundlinjen bliver stående. */
+const BRUDT = new Map();
 function skrivBryd(g, txt, x, y, bredde, st){
   st = st || {};
-  g.font = (st.vaegt||'600')+' '+(st.str||12)+'px "Aptos","Segoe UI",system-ui,sans-serif';
-  const ord = String(txt).split(' '), linjer = [];
-  let l = '';
-  ord.forEach(o => {
-    const proev = l ? l+' '+o : o;
-    if(g.measureText(proev).width > bredde && l){ linjer.push(l); l = o; }
-    else l = proev;
-  });
-  if(l) linjer.push(l);
+  const noegle = txt + '|' + Math.round(bredde) + '|' + (st.str||12);
+  let linjer = BRUDT.get(noegle);
+  if(!linjer){
+    g.font = (st.vaegt||'600')+' '+(st.str||12)+'px "Aptos","Segoe UI",system-ui,sans-serif';
+    const ord = String(txt).split(' ');
+    const del = b => {
+      const ud = []; let l = '';
+      ord.forEach(o => {
+        const proev = l ? l+' '+o : o;
+        if(g.measureText(proev).width > b && l){ ud.push(l); l = o; }
+        else l = proev;
+      });
+      if(l) ud.push(l);
+      return ud;
+    };
+    linjer = del(bredde);
+    /* lige lange linjer: gør feltet smallere, så længe det ikke koster en
+       linje mere — ellers står sidste ord tit alene */
+    if(linjer.length > 1) for(let b = bredde*0.95; b > bredde*0.45; b *= 0.95){
+      const p = del(b); if(p.length > linjer.length) break; linjer = p;
+    }
+    if(BRUDT.size > 200) BRUDT.clear();
+    BRUDT.set(noegle, linjer);
+  }
   const h = (st.str||12) + 4;
   linjer.forEach((s, i) => skriv(g, s, x, y - (linjer.length-1-i)*h, st));
   return linjer.length;
@@ -28429,14 +28563,21 @@ function skrivBryd(g, txt, x, y, bredde, st){
 function skriv(g, txt, x, y, st){
   st = st || {};
   g.font = (st.vaegt||'600')+' '+(st.str||12)+'px "Aptos","Segoe UI",system-ui,sans-serif';
+  /* inde: lærredets bredde. Teksten skubbes ind, hvis den ellers ville
+     blive skåret af ved kanten — det sker hurtigt på en telefon. */
+  if(st.inde){
+    const w = g.measureText(txt).width, venstre = st.midt ? x - w/2 : st.hoejre ? x - w : x;
+    const plads = Math.max(9, Math.min(st.inde - 9 - w, venstre));
+    x += plads - venstre;
+  }
   g.fillStyle = st.farve || 'rgba(163,181,194,.95)';
   g.textAlign = st.midt ? 'center' : st.hoejre ? 'right' : 'left';
   g.textBaseline = 'middle';
   if(st.bag){
     const w = g.measureText(txt).width, h = (st.str||12)+8;
-    g.fillStyle = 'rgba(10,16,22,.62)';
+    g.fillStyle = 'rgba(8,14,22,.66)';
     g.beginPath();
-    g.roundRect((st.midt? x-w/2 : x) - 7, y - h/2, w + 14, h, 6);
+    g.roundRect((st.midt ? x-w/2 : st.hoejre ? x-w : x) - 7, y - h/2, w + 14, h, 6);
     g.fill();
     g.fillStyle = st.farve || 'rgba(163,181,194,.95)';
   }
@@ -28592,15 +28733,21 @@ function jordKort(sp){
     for(let x = 0; x < W; x++){
       const lon = lon0 + (x + 0.5)/W*(lon1 - lon0);
       const i = y*W + x, i4 = i*4, i3 = i*3;
-      const land = M[i4] > 127, kyst = M[i4+1]/255, bjerg = M[i4+2]/255;
-      let c;
-      if(!land){
+      /* ml: hvor meget af punktet, der er land. Kysten blandes over én
+         pixel — med et skarpt ja/nej blev den til trappetrin, når kortet
+         blev forstørret op på kloden. */
+      const ml = M[i4]/255, kyst = M[i4+1]/255, bjerg = M[i4+2]/255;
+      const land = ml > 0.5;
+      let c, chav = null;
+      if(ml < 0.996){
         const n = jordVn(lon*0.085, lat*0.085);
         c = mix(mix(DYB, LAVT, Math.pow(Math.min(1, kyst*1.3), 0.7)), [22, 64, 108], 0.25*n);
         /* havis omkring polerne */
         if(al > 79) c = mix(c, IS, Math.min(1, (al - 79)/3));
-        hav[i] = 1;
-      } else {
+        chav = c;
+      }
+      hav[i] = 255*(1 - ml);
+      if(ml > 0.004){
         const oerk = O[i4]/255, skov = O[i4+1]/255, isO = O[i4+2]/255;
         const n1 = jordStoej(lon*0.05, lat*0.05), n2 = jordStoej(lon*0.21, lat*0.21);
         if(lat < -60 || al > 74 || isO > 0.5) c = mix(IS, [214, 226, 236], n2*0.5);
@@ -28619,7 +28766,7 @@ function jordKort(sp){
           /* i et kort med høj opløsning (jorden i 'Vejen ud') skal landet
              have skove og marker i den skala, man faktisk ser — ellers er
              det nære land én flad grøn flade */
-          if(ppd > 10){
+          if(ppd > 7){
             const n4 = jordStoej(lon*1.9, lat*1.9), n5 = jordVn(lon*6.5, lat*6.5);
             if(n4 > 0.54) c = mix(c, [38, 90, 46], Math.min(1, (n4 - 0.54)*2.2));
             else if(n4 < 0.42) c = mix(c, [148, 152, 84], Math.min(1, (0.42 - n4)*2.0));
@@ -28627,17 +28774,21 @@ function jordKort(sp){
           }
           c = [c[0]*lys, c[1]*lys, c[2]*lys];
           if(bjerg > 0.06){
-            /* klipperygge: lys og skygge skifter med en fin støj, sne kun
-               på de højeste rygge, og kun lidt af den */
-            const n3 = jordStoej(lon*0.55, lat*0.55);
-            const ryg = 0.5 + 0.5*Math.sin(n3*18 + lon*2.3 + lat*1.3);
-            const klippe = KLIPPE.map(v => v*(0.62 + 0.5*ryg));
-            c = mix(c, klippe, Math.min(1, (bjerg - 0.06)*1.5));
-            if(bjerg > 0.6 && n3 > 0.55 && ryg > 0.6) c = mix(c, SNE, Math.min(0.7, (bjerg - 0.6)*2.5*(n3 - 0.55)*4));
+            /* Bjergene som terræn: en ryg-støj giver højden, og forskellen
+               til nabopunktet mod nordvest giver lys på den ene side og
+               skygge på den anden. Før var kæden ét jævnt bånd og lignede
+               en pølse lagt oven på landet. */
+            const top = (a, b2) => 1 - Math.abs(2*jordStoej(a*0.85, b2*1.15) - 1);
+            const h0 = top(lon, lat), rel = Math.max(-1, Math.min(1, (h0 - top(lon - 0.20, lat + 0.20))*3.4));
+            const st = Math.min(1, bjerg*(0.35 + 0.85*h0))*0.62;
+            const f = 0.94 + 0.40*rel;
+            c = mix([c[0]*(1 + 0.30*rel*bjerg), c[1]*(1 + 0.30*rel*bjerg), c[2]*(1 + 0.30*rel*bjerg)], [KLIPPE[0]*f, KLIPPE[1]*f, KLIPPE[2]*f], st);
+            const sne = Math.max(0, h0*bjerg - 0.80)*2.6;
+            if(sne > 0) c = mix(c, [SNE[0]*f, SNE[1]*f, SNE[2]*f], Math.min(0.50, sne));
           }
           if(isO > 0.1 && isO <= 0.5) c = mix(c, IS, isO*1.6);
         }
-        hav[i] = 0;
+        if(chav) c = mix(chav, c, ml);
       }
       /* gradnettet: en tynd linje for hver 15° — det er dét, der gør det til et kort */
       const gx = Math.abs(((lon % 15) + 15) % 15 - 7.5), gy = Math.abs(((al % 15) + 15) % 15 - 7.5);
@@ -28647,13 +28798,34 @@ function jordKort(sp){
   }
   return {w:W, h:H, data:data, hav:hav, lon0:lon0, lon1:lon1, lat0:lat0, lat1:lat1};
 }
-/* hele verden, til kloden — bygges én gang */
+/* Kortet til kloden — bygges én gang. Kun den del, kamInd kan se
+   (længde −144 til 35, bredde 25 til 90 i det bredeste lærred): det er
+   færre punkter end hele verden, men dobbelt så skarpt. */
 const JORD_TEX = {kort:null};
 function jordTekstur(){
-  if(!JORD_TEX.kort) JORD_TEX.kort = jordKort({lon0:-180, lon1:180, lat0:-90, lat1:90, W:1536, H:768});
+  if(!JORD_TEX.kort){
+    const K = JORD_TEX.kort = jordKort({lon0:-180, lon1:45, lat0:22, lat1:90, W:1688, H:510});
+    /* Skyerne i deres eget grove kort. Støjen forskydes af en anden støj,
+       så de trækkes ud i hvirvler og bånd som på et satellitbillede. */
+    const w = K.sw = 420, h = K.sh = 127, s = K.sky = new Float32Array(w*h);
+    for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+      const lon = -180 + 225*(x + 0.5)/w, lat = 90 - 68*(y + 0.5)/h;
+      const a = lon*Math.max(0.25, Math.cos(lat*Math.PI/180)), v1 = jordStoej(a*0.055 + 7, lat*0.055 + 3), v2 = jordStoej(a*0.055 - 4, lat*0.055 + 11);
+      const n = 0.62*jordStoej(a*0.075 + v1*3.2, lat*0.12 + v2*3.2) + 0.38*jordStoej(a*0.40 + v2*5, lat*0.46 + v1*5);
+      const k = Math.max(0, Math.min(1, (n - 0.50)/0.20));
+      s[y*w + x] = k*k*(3 - 2*k);
+    }
+  }
   return JORD_TEX.kort;
 }
-/* bilineær aflæsning i et kort: [r, g, b, hav]. Uden for kortet: null. */
+/* skydækket i et punkt, 0..1, bilineært */
+function jordSky(K, lon, lat){
+  const u = (lon + 180)/225*K.sw - 0.5, v = (90 - lat)/68*K.sh - 0.5;
+  const x = Math.max(0, Math.min(K.sw - 2, Math.floor(u))), y = Math.max(0, Math.min(K.sh - 2, Math.floor(v)));
+  const fu = Math.max(0, Math.min(1, u - x)), fv = Math.max(0, Math.min(1, v - y)), i = y*K.sw + x, s = K.sky;
+  return (s[i]*(1-fu) + s[i+1]*fu)*(1-fv) + (s[i+K.sw]*(1-fu) + s[i+K.sw+1]*fu)*fv;
+}
+/* bilineær aflæsning i et kort: [r, g, b, hav], hav 0..1. Uden for kortet: null. */
 function jordAflaes(K, lon, lat, ud){
   const rund = K.lon1 - K.lon0 >= 360;
   if(!rund && (lon < K.lon0 || lon > K.lon1)) return null;
@@ -28669,7 +28841,8 @@ function jordAflaes(K, lon, lat, ud){
   ud[0] = T[i00]*w00 + T[i10]*w10 + T[i01]*w01 + T[i11]*w11;
   ud[1] = T[i00+1]*w00 + T[i10+1]*w10 + T[i01+1]*w01 + T[i11+1]*w11;
   ud[2] = T[i00+2]*w00 + T[i10+2]*w10 + T[i01+2]*w01 + T[i11+2]*w11;
-  ud[3] = K.hav[vy0*TW + ux0];
+  const Hv = K.hav;
+  ud[3] = (Hv[vy0*TW + ux0]*w00 + Hv[vy0*TW + ux1]*w10 + Hv[vy1*TW + ux0]*w01 + Hv[vy1*TW + ux1]*w11)/255;
   return ud;
 }
 
@@ -28708,13 +28881,16 @@ function jordKugle(c){
       const lat = Math.asin(Math.max(-1, Math.min(1, y2)));
       let lon = Math.atan2(nx, z2) + JORD_DREJ;
       lon = ((lon + PI) % TAU + TAU) % TAU - PI;
-      jordAflaes(tex, lon*180/PI, lat*180/PI, AF);
+      const lo = lon*180/PI, la = lat*180/PI;
+      if(!jordAflaes(tex, lo, la, AF)){ AF[0] = 16; AF[1] = 52; AF[2] = 96; AF[3] = 1; }
       let r = AF[0], gg = AF[1], b = AF[2];
       const hav = AF[3];
-      /* skyer: bløde pletter, tyndest over land, så kysterne kan ses */
-      const sk = jordStoej((lon + PI)*3.2, (lat + PI/2)*3.2);
-      const sky = Math.max(0, sk - 0.58)*2.6*(hav ? 0.85 : 0.55);
-      r += (236 - r)*sky; gg += (240 - gg)*sky; b += (244 - b)*sky;
+      /* skyer, tyndest over land, så kysterne kan ses — og deres skygge på
+         jorden, en anelse forskudt væk fra solen */
+      const sky = jordSky(tex, lo, la)*(0.50 + 0.38*hav);
+      const skg = 1 - 0.30*jordSky(tex, lo - 0.9, la + 0.7)*(1 - sky);
+      r *= skg; gg *= skg; b *= skg;
+      r += (240 - r)*sky; gg += (244 - gg)*sky; b += (248 - b)*sky;
       /* lys fra solen med en blød skyggegrænse, og lidt lys på natsiden */
       const nl = nx*Lx + ny*Ly + nz*Lz;
       const lys = 0.16 + 0.9*Math.pow(Math.max(0, Math.min(1, (nl + 0.08)/0.95)), 0.9);
@@ -28723,9 +28899,13 @@ function jordKugle(c){
       const Vx = vx/vL, Vy = vy/vL, Vz = vz/vL;
       const nv = Math.max(0, nx*Vx + ny*Vy + nz*Vz);
       let hx = Lx + Vx, hy = Ly + Vy, hz = Lz + Vz; const hL = Math.hypot(hx, hy, hz); hx /= hL; hy /= hL; hz /= hL;
-      const spec = hav ? Math.pow(Math.max(0, nx*hx + ny*hy + nz*hz), 48)*0.55*(1 - sky) : 0;
-      const rand = Math.pow(1 - nv, 2.4)*0.5*(0.35 + 0.65*lys);
-      r = r*lys + 255*spec + 70*rand; gg = gg*lys + 246*spec + 130*rand; b = b*lys + 220*spec + 215*rand;
+      const nh = Math.max(0, nx*hx + ny*hy + nz*hz);
+      const spec = hav*(Math.pow(nh, 60)*0.50 + Math.pow(nh, 12)*0.10)*(1 - sky);
+      /* luften over jorden: man ser gennem mere og mere af den ud mod
+         randen, og dér bliver alting blåt og lyst */
+      const rand = Math.min(1, (0.10 + 1.05*Math.pow(1 - nv, 1.7))*(0.25 + 0.75*lys));
+      r = r*lys + 255*spec; gg = gg*lys + 246*spec; b = b*lys + 220*spec;
+      r += (120 - r)*rand*0.80; gg += (186 - gg)*rand*0.80; b += (238 - b)*rand*0.80;
       const o = (py*Wd + px)*4;
       d[o] = r; d[o+1] = gg; d[o+2] = b; d[o+3] = 255*kant;
     }
@@ -28736,63 +28916,96 @@ function jordKugle(c){
 }
 
 function tegnKlode(g, c, ozon){
-  const R = R3.R, Rs = klodeR(c, R);
+  const R = R3.R, Rs = klodeR(c, R), ra = klodeR(c, R3.hoejde(100));
 
-  /* atmosfærens lag udefra og ind — grænserne er de rigtige: troposfæren
-     til 15 km, stratosfæren til 50, mesosfæren til 85 */
-  const lag = [
-    {km:100, farve:'#0d3b63', a:0.14},
-    {km: 85, farve:'#12507f', a:0.20},
-    {km: 50, farve:'#16608f', a:0.24},
-    {km: 15, farve:'#1c74a6', a:0.30}
-  ];
-  lag.forEach(l => {
-    const r = klodeR(c, R3.hoejde(l.km));
-    const gr = g.createRadialGradient(c.cx, c.cy, Rs*0.985, c.cx, c.cy, r);
-    gr.addColorStop(0, rgba(l.farve, l.a));
-    gr.addColorStop(1, rgba(l.farve, 0));
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(c.cx, c.cy, r, 0, 6.2832); g.fill();
-  });
+  /* Atmosfæren: tættest nederst og tyndere og tyndere opad — aldrig med en
+     kant. Grænserne er de rigtige, 15, 50 og 100 km; det er tætheden,
+     farven følger. */
+  const ved = km => (klodeR(c, R3.hoejde(km)) - Rs*0.99)/(ra - Rs*0.99);
+  const luft = g.createRadialGradient(c.cx, c.cy, Rs*0.99, c.cx, c.cy, ra);
+  [[0,'#bfe6fb',.95],[ved(2),'#7cc4f2',.80],[ved(8),'#3f97dc',.60],[ved(15),'#2472b8',.44],
+   [ved(32),'#175a98',.27],[ved(50),'#10457a',.16],[ved(75),'#0c335c',.07],[1,'#0a2a4e',0]]
+    .forEach(s => luft.addColorStop(klem(s[0], 0, 1), rgba(s[1], s[2])));
+  g.fillStyle = luft;
+  g.beginPath(); g.arc(c.cx, c.cy, ra, 0, 6.2832); g.fill();
 
-  /* ozonlaget som sit eget bånd, 20–30 km */
-  if(ozon > 0){
-    const r0 = klodeR(c, R3.hoejde(20)), r1 = klodeR(c, R3.hoejde(30));
-    const gr = g.createRadialGradient(c.cx, c.cy, r0*0.996, c.cx, c.cy, r1);
-    gr.addColorStop(0,   rgba('#35C6E8', 0));
-    gr.addColorStop(0.5, rgba('#35C6E8', 0.30*ozon));
-    gr.addColorStop(1,   rgba('#35C6E8', 0));
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(c.cx, c.cy, r1, 0, 6.2832); g.fill();
-  }
+  tegnOzonlag(g, c, ozon);
 
-  /* selve kloden: verdenskortet lagt på kuglen, med lys fra solen */
+  /* selve kloden: kortet lagt på kuglen, med lys fra solen */
   g.drawImage(jordKugle(c), 0, 0, c.W, c.H);
 
   /* en tynd lysrand, så kanten ikke flyder ud i baggrunden */
-  g.strokeStyle = 'rgba(127,211,196,.30)'; g.lineWidth = 1.2;
+  g.strokeStyle = 'rgba(206,238,255,.55)'; g.lineWidth = 1.4;
   g.beginPath(); g.arc(c.cx, c.cy, Rs, 0, 6.2832); g.stroke();
 
   return Rs;
 }
 
-/* prikker der sidder fast på kloden og drejer med */
-function tegnOverflade(g, c, punkter, spin, farve, str){
-  const R = R3.R;
+/* ---------- ozonlaget ----------
+   Hvor tæt er laget ved vinklen v og højden km (0..1 gennem laget)? Ved
+   normalt lag er det tæt hele vejen. Når skyderen sættes ned, bliver det
+   først ujævnt og så hullet — og tyndest dér, hvor UVB-båndet rammer, for
+   det er dét sted, hele billedet handler om. Både det lysende bånd og de
+   små molekyler i det spørger her, så de altid siger det samme. */
+function ozonTaet(v, km, ozon, vb){
+  const n = jordStoej(v*17 + 5, km*1.4 + v*3);
+  if(ozon >= 1) return Math.min(1.3, ozon)*(0.86 + 0.28*n);
+  const mgl = 1 - ozon, d = v - vb;
+  return klem(ozon*(0.86 + 0.28*n) + (n - 0.52)*1.5*mgl*ozon - 0.30*mgl*Math.exp(-d*d/0.012), 0, 1.3);
+}
+/* vinklen fra klodens centrum til det sted, UVB-båndet møder laget */
+function ozonVinkel(c){ const s = solInd(c); return Math.atan2(s.L[1] - c.cy, s.L[0] - c.cx); }
+
+function tegnOzonlag(g, c, ozon){
+  const Rs = klodeR(c, R3.R), r0 = klodeR(c, R3.hoejde(17)), r1 = klodeR(c, R3.hoejde(33));
+  const vb = ozonVinkel(c), cv = laerredNy(c.W, c.H), g2 = cv.getContext('2d');
+  const img = g2.createImageData(cv.width, cv.height), d = img.data;
+  const x0 = Math.max(0, Math.floor(c.cx - r1)), y0 = Math.max(0, Math.floor(c.cy - r1));
+  for(let y = y0; y < cv.height; y++) for(let x = x0; x < cv.width; x++){
+    const dx = x + 0.5 - c.cx, dy = y + 0.5 - c.cy, r = Math.hypot(dx, dy);
+    if(r < r0 || r > r1) continue;
+    const k = (r - r0)/(r1 - r0), prof = Math.pow(Math.sin(Math.PI*k), 1.35);
+    const t = ozonTaet(Math.atan2(dy, dx), k*4, ozon, vb);
+    const o = (y*cv.width + x)*4, a = prof*t;
+    d[o] = 60 + 70*a; d[o+1] = 206 + 34*a; d[o+2] = 236 + 16*a; d[o+3] = 255*Math.min(0.80, 0.60*a);
+  }
+  g2.putImageData(img, 0, 0);
+  g.drawImage(cv, 0, 0, c.W, c.H);
+}
+
+/* Ozonmolekylerne i laget: rigtige små O₃ og ikke prikker. De ligger kun
+   ude ved randen, hvor man ser gennem hele lagets tykkelse — inde foran
+   kloden ville de ligne pletter på jorden. Hvert har en rang, og det
+   vises, så længe laget dér er tættere end rangen: tynder laget ud,
+   forsvinder molekylerne de samme steder som lyset. */
+const O3_LILLE = {cv:null};
+function ozonLille(){
+  if(O3_LILLE.cv) return O3_LILLE.cv;
+  const N = 96, cv = laerredNy(N, N), g = cv.getContext('2d');
+  /* samme form som den store model, 117° om det midterste atom, men med
+     kuglerne en halv gang større — ellers forsvinder de i 15 pixels */
+  const P = geoO3flad().map(a => [N/2 + a.p[0]*46, N/2 - a.p[1]*46]);
+  [1, 2].forEach(i => molPind(g, P[0][0], P[0][1], P[i][0], P[i][1], 9, a3('O').f, false, true, true));
+  [1, 2, 0].forEach(i => tegnKugle(g, P[i][0], P[i][1], 14.5, a3('O').f));
+  return O3_LILLE.cv = cv;
+}
+function tegnLilleOzon(g, x, y, bred, vinkel, alfa){
+  if(alfa <= 0.02) return;
+  g.save(); g.globalAlpha *= Math.min(1, alfa);
+  g.translate(x, y); g.rotate(vinkel);
+  g.drawImage(ozonLille(), -bred/2, -bred/2, bred, bred);
+  g.restore();
+}
+function tegnOzonMolekyler(g, c, punkter, t, ozon){
+  const vb = ozonVinkel(c), bred = klem(c.H*0.032, 11, 18);
   punkter.forEach(p => {
-    const q = R3.spin(p, spin, 0.22);
-    if(q[2] < 0) return;                          // bagsiden
-    const s = proj(q, c); if(!s) return;
-    /* Ude ved randen ser man gennem hele lagets tykkelse, og dér lyser det
-       kraftigst — sådan er det også i virkeligheden. Derfor er prikkerne
-       stærkest ved kanten og svagest lige mod os: så læses det som en skal
-       og ikke som pletter på jorden. */
-    const dyb = Math.max(0, Math.min(1, q[2]/R3.hoejde(30)));
-    g.globalAlpha = 0.22 + 0.78*(1-dyb)*(1-dyb);
-    g.fillStyle = farve;
-    g.beginPath(); g.arc(s.x, s.y, str*(0.5+0.5*dyb), 0, 6.2832); g.fill();
+    const v = Math.PI*(0.98 + ((p.v + t*0.0035) % 1)*0.56);
+    const km = 21.5 + 7*p.h + Math.sin(t*0.7*p.fart + p.fase)*0.5;
+    const r = klodeR(c, R3.hoejde(km)), x = c.cx + Math.cos(v)*r, y = c.cy + Math.sin(v)*r;
+    if(x < -bred || y < -bred || x > c.W + bred || y > c.H + bred) return;
+    const a = klem((ozonTaet(v, (km - 17)/4, ozon, vb) - p.rang)*5, 0, 1);
+    tegnLilleOzon(g, x, y, bred*(0.85 + 0.3*p.h), p.fase + t*0.35*p.fart, a*0.92);
   });
-  g.globalAlpha = 1;
 }
 
 
@@ -28844,21 +29057,46 @@ function solInd(c){
 }
 function tegnSolInd(g, c){
   const s = solInd(c);
-  /* gløden uden om — den er det meste af det, man ser af solen */
-  const gl = g.createRadialGradient(s.S0[0], s.S0[1], s.R*0.98, s.S0[0], s.S0[1], s.R*1.45);
-  gl.addColorStop(0,    'rgba(255,220,110,.50)');
-  gl.addColorStop(0.30, 'rgba(255,200,84,.16)');
-  gl.addColorStop(1,    'rgba(255,200,84,0)');
-  g.fillStyle = gl;
-  g.beginPath(); g.arc(s.S0[0], s.S0[1], s.R*1.45, 0, 6.2832); g.fill();
-  /* skiven: lysest ved randen, for det er den, der er i billedet */
-  const sk = g.createRadialGradient(s.S0[0], s.S0[1], s.R*0.80, s.S0[0], s.S0[1], s.R);
-  sk.addColorStop(0,    '#EFA436');
-  sk.addColorStop(0.72, '#FFD65C');
-  sk.addColorStop(1,    '#FFF3C4');
-  g.fillStyle = sk;
-  g.beginPath(); g.arc(s.S0[0], s.S0[1], s.R, 0, 6.2832); g.fill();
+  solSkive(g, s.S0[0], s.S0[1], s.R, c.W, c.H);
   return s;
+}
+/* Solens skive — fælles for 'Vejen ind' og 'Vejen ud'. Overfladen koger i
+   celler, og korte lysstråler står ud fra randen. Kun den del, der er inde
+   i billedet, regnes, og i halv opløsning: den er blød i forvejen. Kaldes
+   kun, når stillbilledet tegnes om. */
+function solSkive(g, sx, sy, R, W, H){
+  const cv = laerredNy(W/2, H/2), g2 = cv.getContext('2d');
+  const img = g2.createImageData(cv.width, cv.height), d = img.data;
+  const mix = (a, b, k) => a + (b - a)*k;
+  for(let y = 0; y < cv.height; y++) for(let x = 0; x < cv.width; x++){
+    const dx = (x + 0.5)*W/cv.width - sx, dy = (y + 0.5)*H/cv.height - sy, r = Math.hypot(dx, dy)/R;
+    if(r > 1.55) continue;
+    const o = (y*cv.width + x)*4;
+    if(r <= 1){
+      /* skiven: orange inde, gul og næsten hvid ude ved randen, for det er
+         den, der er i billedet — med kogende celler */
+      const k = klem((r - 0.70)/0.30, 0, 1);
+      const n = jordStoej(dx*0.045 + 40, dy*0.045 + 40), m = jordStoej(dx*0.013 + 9, dy*0.013 + 9);
+      const celle = (n - 0.5)*70*(1 - 0.75*k) + (m - 0.5)*46*(1 - 0.6*k);
+      const kk = k*k;
+      d[o]   = mix(236, 255, Math.min(1, k*1.6)) + celle*0.35;
+      d[o+1] = mix(140, 246, Math.pow(k, 0.85)) + celle;
+      d[o+2] = mix(34, 206, kk*kk) + celle*0.5;
+      d[o+3] = 255*klem((1 - r)*R*cv.width/W + 0.5, 0, 1);
+    }
+    /* koronaen: falder hurtigt, med svage stråler i */
+    const u = Math.max(0, r - 1)/0.55, v = Math.atan2(dy, dx);
+    const st = 0.72 + 0.56*jordStoej(v*26 + 60, 2.5);
+    const a = (0.62*Math.exp(-u*9) + 0.26*Math.exp(-u*3.1)*st)*(1 - klem(u, 0, 1));
+    if(r > 1){ d[o] = 255; d[o+1] = 214; d[o+2] = 120; d[o+3] = 255*a; }
+  }
+  g2.putImageData(img, 0, 0);
+  const q = g.imageSmoothingQuality; g.imageSmoothingQuality = 'high';
+  /* gløden først i fuld bredde, så skiven med skarp kant ovenpå */
+  g.drawImage(cv, 0, 0, W, H);
+  g.imageSmoothingQuality = q;
+  g.strokeStyle = 'rgba(255,248,218,.90)'; g.lineWidth = 2.2;
+  g.beginPath(); g.arc(sx, sy, R - 0.6, 0, 6.2832); g.stroke();
 }
 
 /* Udspring, retning og tværretning i skærmens plan. Alt om båndene
@@ -28884,46 +29122,55 @@ function uvNaar(gm, R, o){
 /* De tre bånd. antal er tog pr. bånd: solen sender mest UVA, mindst UVC.
    slut er etiketten dér, hvor båndet ender. */
 const UV_BAAND = [
-  {kode:'UVC', navn:'UVC', farve:'#B98CFF', txt:'#D9C6FF', off: 1, bl:7,  antal:4,  slut:'O₃ og O₂ · ca. 50 km'},
-  {kode:'UVB', navn:'UVB', farve:'#8B93FF', txt:'#C3C7FF', off: 0, bl:10, antal:10, slut:'O₃ · 25 km'},
-  {kode:'UVA', navn:'UVA', farve:'#6FA8FF', txt:'#B6D6FF', off:-1, bl:15, antal:12, slut:'jorden'}
+  {kode:'UVC', navn:'UVC', farve:'#B98CFF', txt:'#D9C6FF', off: 1, bl:7,  antal:4,  slut:'O₃ og O₂ · ca. 50 km', kort:'ca. 50 km'},
+  {kode:'UVB', navn:'UVB', farve:'#8B93FF', txt:'#C3C7FF', off: 0, bl:10, antal:10, slut:'O₃ · 25 km', kort:'ozonlaget'},
+  {kode:'UVA', navn:'UVA', farve:'#6FA8FF', txt:'#B6D6FF', off:-1, bl:15, antal:12, slut:'jorden', kort:'jorden'}
 ];
 
-/* Et stykke bånd: en kile fra t0 til t1, bredden w0 → w1, alfa a0 → a1.
-   Navnet skrives kun, hvis det gives med. */
-function uvTegnBaand(g, gm, o, t0, t1, farve, txt, navn, w0, w1, a0, a1){
+/* Et stykke bånd: en kile fra t0 til t1, bredden w0 → w1, alfa a0 → a1. */
+function uvTegnBaand(g, gm, o, t0, t1, farve, w0, w1, a0, a1){
+  /* Lys uden hårde kanter: samme kile lagt oven på sig selv i otte bredder,
+     så den er tæt i midten og toner ud til siderne. */
   const p = (t, w, s) => [gm.sx + gm.ux*t + gm.nx*(o + w*s), gm.sy + gm.uy*t + gm.ny*(o + w*s)];
-  const a = p(t0, w0/2, 1), b = p(t1, w1/2, 1), cc = p(t1, w1/2, -1), d = p(t0, w0/2, -1);
-  const gr = g.createLinearGradient(a[0], a[1], b[0], b[1]);
-  gr.addColorStop(0,    rgba(farve, a0));
-  gr.addColorStop(0.55, rgba(farve, a0*0.72 + a1*0.28));
-  gr.addColorStop(1,    rgba(farve, a1));
-  g.fillStyle = gr;
-  g.beginPath();
-  g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(cc[0], cc[1]); g.lineTo(d[0], d[1]);
-  g.closePath(); g.fill();
-
-  /* navnet skrevet langs båndet, som i tegningen */
-  if(navn){
-    const m = p(t0 + (t1-t0)*0.34, 0, 1);
-    g.save();
-    g.translate(m[0], m[1]);
-    g.rotate(Math.atan2(gm.uy, gm.ux));
-    g.fillStyle = txt;
-    g.font = '700 ' + Math.round(w0*0.74) + 'px ' + 'Georgia, serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(navn, 0, 0);
-    g.restore();
+  for(let i = 0; i < 8; i++){
+    const l = [1.42 - i*0.17, 0.085 + i*0.013];
+    const b0 = w0*l[0]/2, b1 = w1*l[0]/2;
+    const a = p(t0, b0, 1), b = p(t1, b1, 1), cc = p(t1, b1, -1), d = p(t0, b0, -1);
+    const gr = g.createLinearGradient(a[0], a[1], b[0], b[1]);
+    gr.addColorStop(0,    rgba(farve, a0*l[1]));
+    gr.addColorStop(0.55, rgba(farve, (a0*0.72 + a1*0.28)*l[1]));
+    gr.addColorStop(1,    rgba(farve, a1*l[1]));
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(cc[0], cc[1]); g.lineTo(d[0], d[1]);
+    g.closePath(); g.fill();
   }
+}
+/* navnet langs båndet, som i tegningen — men skrevet EFTER bølgetogene, så
+   de ikke streger det over */
+function uvNavn(g, gm, o, t0, t1, b, bred){
+  const t = t0 + (t1 - t0)*0.30;
+  g.save();
+  g.translate(gm.sx + gm.ux*t + gm.nx*o, gm.sy + gm.uy*t + gm.ny*o);
+  g.rotate(Math.atan2(gm.uy, gm.ux));
+  g.font = '800 ' + Math.round(bred*0.58) + 'px "Aptos","Segoe UI",system-ui,sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const w = g.measureText(b.navn).width + bred*0.5;
+  g.fillStyle = 'rgba(9,12,30,.72)';
+  g.beginPath(); g.roundRect(-w/2, -bred*0.42, w, bred*0.84, bred*0.42); g.fill();
+  g.strokeStyle = rgba(b.farve, 0.8); g.lineWidth = 1.2; g.stroke();
+  g.fillStyle = b.txt; g.fillText(b.navn, 0, 1);
+  g.restore();
 }
 
 /* Etiketten dér, hvor et bånd ender: hvad stoppede det, og hvor højt.
    Et lille mærke på enden, teksten lidt længere fremme ad båndets vej. */
-function uvSlutEtiket(g, gm, o, t1, txt, farve){
+function uvSlutEtiket(g, gm, o, t1, txt, farve, W, dy){
   const x = gm.sx + gm.ux*t1 + gm.nx*o, y = gm.sy + gm.uy*t1 + gm.ny*o;
-  g.fillStyle = farve;
-  g.beginPath(); g.arc(x, y, 3, 0, 6.2832); g.fill();
-  skriv(g, txt, x + gm.ux*16 + 4, y + gm.uy*16 + 10, {str:11, farve:farve, bag:true});
+  glimt(g, x, y, 11, farve, 0.8);
+  g.fillStyle = '#ffffff';
+  g.beginPath(); g.arc(x, y, 2.4, 0, 6.2832); g.fill();
+  skriv(g, txt, x + gm.ux*16 + 4, y + gm.uy*16 + 10 + (dy || 0), {str:11, farve:farve, bag:true, inde:W});
 }
 
 V3.ind = {
@@ -28936,14 +29183,18 @@ V3.ind = {
       for(let i = 0; i < b.antal; i++)
         tog.push({bi:bi, fase:(i + 0.5)/b.antal, slipper:false});
     });
-    const st = {tog:tog, ozon:R3.fordel(260, R3.hoejde(25)), synlige:0, spin:0, blink:0,
+    /* 90 ozonmolekyler ude langs randen; v er pladsen langs buen, h højden
+       i laget og rang afgør, hvor tyndt laget må blive, før det forsvinder */
+    const o3 = [];
+    for(let i = 0; i < 90; i++)
+      o3.push({v:(i*0.61803)%1, h:(i*0.7549)%1, rang:0.10 + 0.72*((i*0.5698)%1), fase:i*2.399, fart:0.7 + ((i*37)%10)/14});
+    const st = {tog:tog, ozon:o3, blink:0,
                 bag:document.createElement('canvas'), bagW:0, bagH:0, bagOzon:-1};
     this.st = st;
     return {frame:(t,dt,fr)=>this.frame(g,cv,t,dt,fr), skift:()=>this.skift()};
   },
   skift(){
     const st = this.st;
-    st.synlige = Math.round(260*S.ozon);
     const T = FYS.uvbTrans(S.ozon);
     /* Hvor mange af UVB-togene slipper forbi ozonen og helt ned? Andelen
        følger måleren: 5 % ved normalt lag bliver til ét tog ud af ti —
@@ -28982,54 +29233,68 @@ V3.ind = {
     g.beginPath(); g.arc(c.cx, c.cy, Rj, 0, 6.2832); g.stroke();
     /* solen flytter sig heller ikke — og båndene skal ligge oven på den */
     tegnSolInd(g, c);
+    this.baand(g, c, uvGeo(c));
     st.bagW = cv.w; st.bagH = cv.h; st.bagOzon = S.ozon;
     return st.bag;
   },
+  /* målene, båndene og bølgetogene skal være enige om */
+  maal(c){
+    const bred = Math.max(22, Math.min(c.W, c.H)*0.066);
+    return {bred:bred, spring:bred*1.62,
+            R:[klodeR(c, R3.hoejde(50)), klodeR(c, R3.hoejde(25)), klodeR(c, R3.R)]};
+  },
+  /* Båndene ligger stille og ændrer sig kun med ozonen, så de hører til i
+     stillbilledet. UVC og UVB dør ud mod deres stop; UVA når ned med fuld
+     styrke — den bliver jo ikke svækket. UVB fortsætter som en tynd rest
+     under ozonlaget, så stærk som måleren siger: næsten intet ved normalt
+     lag, tydelig ved et hul. */
+  baand(g, c, gm){
+    const m = this.maal(c), R = m.R, bred = m.bred, T = FYS.uvbTrans(S.ozon);
+    UV_BAAND.forEach((b, bi) => {
+      const o = b.off*m.spring, stop = uvNaar(gm, R[bi], o), fra = uvFraSol(gm, o);
+      if(bi === 2) uvTegnBaand(g, gm, o, fra, stop, b.farve, bred, bred*0.85, .95, .85);
+      else         uvTegnBaand(g, gm, o, fra, stop, b.farve, bred, bred*0.42, .95, .30);
+      if(bi === 1){
+        const jord = uvNaar(gm, R[2], o), k = klem(T*5, 0, 1);
+        if(k > 0.01) uvTegnBaand(g, gm, o, stop, jord, b.farve, bred*0.42, bred*(0.25 + 0.6*T), .60*k, .45*k);
+      }
+    });
+  },
   frame(g, cv, t, dt, fr){
     const c = kamInd(cv.w, cv.h), st = this.st;
-    st.spin = t*0.06;
     g.clearRect(0,0,cv.w,cv.h);
     g.drawImage(this.stillebillede(cv, c), 0, 0, cv.w, cv.h);
 
     const gm = uvGeo(c);
-    tegnOverflade(g, c, st.ozon.slice(0, st.synlige), st.spin, '#35C6E8', 2.1);
+    tegnOzonMolekyler(g, c, st.ozon, t, S.ozon);
     ozonEtiket(g, c, gm);
 
     st.blink = 0;
     let lup = null;
     if(gm){
-      const bred = Math.max(22, Math.min(c.W, c.H)*0.066);
-      const spring = bred*1.62;
-      const R = [klodeR(c, R3.hoejde(50)), klodeR(c, R3.hoejde(25)), klodeR(c, R3.R)];
-      const T = FYS.uvbTrans(S.ozon);
-      /* Båndene først, bølgetogene ovenpå. UVC og UVB dør ud mod deres
-         stop; UVA når ned med fuld styrke — den bliver jo ikke svækket.
-         UVB fortsætter som en tynd rest under ozonlaget, så stærk som
-         måleren siger: næsten intet ved normalt lag, tydelig ved et hul. */
-      UV_BAAND.forEach((b, bi) => {
-        const o = b.off*spring, stop = uvNaar(gm, R[bi], o), fra = uvFraSol(gm, o);
-        if(bi === 2) uvTegnBaand(g, gm, o, fra, stop, b.farve, b.txt, b.navn, bred, bred*0.85, .72, .62);
-        else         uvTegnBaand(g, gm, o, fra, stop, b.farve, b.txt, b.navn, bred, bred*0.42, .72, .22);
-        if(bi === 1){
-          const jord = uvNaar(gm, R[2], o), k = klem(T*5, 0, 0.8);
-          if(k > 0.01) uvTegnBaand(g, gm, o, stop, jord, b.farve, b.txt, null, bred*0.42, bred*0.25, .55*k, .30*k);
-        }
-      });
+      const m = this.maal(c), bred = m.bred, spring = m.spring, R = m.R;
+      const T = FYS.uvbTrans(S.ozon), smal = c.W < 760;
       /* glød på jorden dér, hvor UVB-resten lander — og måleren skrevet ved */
       {
         const jord = uvNaar(gm, R[2], 0);
         const x = gm.sx + gm.ux*jord, y = gm.sy + gm.uy*jord;
-        const gl = g.createRadialGradient(x, y, 2, x, y, bred*1.6);
-        gl.addColorStop(0, rgba('#8B93FF', T*0.85)); gl.addColorStop(1, rgba('#8B93FF', 0));
-        g.fillStyle = gl; g.beginPath(); g.arc(x, y, bred*1.6, 0, 6.2832); g.fill();
-        const smal = c.W < 520;
+        glimt(g, x, y, bred*(1.4 + 2.2*T), '#8B93FF', Math.min(1, T*2.4)*(0.88 + 0.12*Math.sin(t*3)));
         skriv(g, (smal ? 'UVB · ' : 'UVB ved jorden · ') + tal(T*100, 0) + ' %',
-              x + (smal ? -8 : gm.ux*16 + 4), y + gm.uy*16 + 30,
-              {str:11, farve:'#C3C7FF', bag:true, hoejre:smal});
+              x + (smal ? -8 : gm.ux*16 + 4), y + gm.uy*16 + (smal ? 12 : 30),
+              {str:11, farve:'#C3C7FF', bag:true, inde:c.W});
       }
       this.tog(g, c, gm, t, st, R, spring);
+      UV_BAAND.forEach((b, bi) => {
+        const o = b.off*spring;
+        uvNavn(g, gm, o, uvFraSol(gm, o), uvNaar(gm, R[bi], o), b, bred);
+      });
       /* hvad stoppede båndet, og hvor højt oppe */
-      UV_BAAND.forEach((b, bi) => uvSlutEtiket(g, gm, b.off*spring, uvNaar(gm, R[bi], b.off*spring), b.slut, b.txt));
+      UV_BAAND.forEach((b, bi) => {
+        if(smal && bi === 2) return;      /* på en telefon ligger UVB's tal på det sted */
+        /* står UVC's punkt tæt på zoom-vinduet, skubbes navnet ind under det */
+        const taet = bi === 0 && smal && zoomRektangel(cv);
+        uvSlutEtiket(g, gm, b.off*spring, uvNaar(gm, R[bi], b.off*spring), smal ? b.kort : b.slut, b.txt, taet ? taet.x : c.W, smal && !taet ? -26 : 0);
+      });
       const e = uvNaar(gm, R[1], 0);
       lup = {x: gm.sx + gm.ux*e, y: gm.sy + gm.uy*e};
     }
@@ -29039,7 +29304,7 @@ V3.ind = {
        forstørrer — og blinker, når et tog faktisk bliver slugt dér. */
     if(lup) zoomLupXY(g, zoomRektangel(cv), lup.x, lup.y, st.blink);
     zoomChapman(g, c, cv, t);
-    baandtekst(g, c, c.W < 520 ? [
+    baandtekst(g, c, c.W < 760 ? [
       ['UVC · stoppes højt oppe (O₃, O₂)', '#B98CFF'],
       ['UVB · det meste stoppes af ozon', '#8B93FF'],
       ['UVA · slipper igennem', '#6FA8FF']
@@ -29072,12 +29337,8 @@ V3.ind = {
         const jord = x.bi === 1 && x.slipper;
         const farve = jord ? '#F2F6FF' : b.farve;
         if(x.bi === 1 && !jord) st.blink = Math.max(st.blink, 1 - k);
-        g.globalAlpha = (1-k)*0.75;
-        const gr = g.createRadialGradient(z[0], z[1], 1, z[0], z[1], 6 + k*20);
-        gr.addColorStop(0, rgba(farve, .9)); gr.addColorStop(1, rgba(farve, 0));
-        g.fillStyle = gr;
-        g.beginPath(); g.arc(z[0], z[1], 6 + k*20, 0, 6.2832); g.fill();
-        g.globalAlpha = 1;
+        glimt(g, z[0], z[1], 10 + (1-k)*26, farve, k);
+        if(!jord) gnister(g, z[0], z[1], klem(k*0.96, 0.02, 0.96), 17, b.txt, 7);
       }
     });
   }
@@ -29086,23 +29347,27 @@ V3.ind = {
 /* Etiketten på ozonlaget. Den skal sidde på selve bræmmen, dér hvor den
    er synlig — og med kloden ude i hjørnet er det oppe til højre. */
 function ozonEtiket(g, c, gm){
-  if(S.ozon <= 0.02) return;
-  const r = klodeR(c, R3.hoejde(25));
-  /* find en vinkel, hvor bræmmen ligger inde i billedet */
+  /* på en smal skærm er der kun en stump af laget — dér siger etiketten
+     for enden af UVB-båndet det i stedet */
+  if(S.ozon <= 0.02 || c.W < 760) return;
+  const r = klodeR(c, R3.hoejde(34)), zr = zoomRektangel({w:c.W, h:c.H});
+  /* oven for det sted, UVB-båndet rammer, og fri af zoom-vinduet */
   let bedst = null;
-  for(let i = 0; i <= 40; i++){
-    const v = Math.PI*(1.02 + i*0.011);            /* fra venstre og opad */
+  for(let i = 0; i <= 30 && !bedst; i++){
+    const v = ozonVinkel(c) + 0.30 - i*0.012;
     const x = c.cx + Math.cos(v)*r, y = c.cy + Math.sin(v)*r;
-    if(x > c.W*0.30 && x < c.W*0.94 && y > 26 && y < c.H*0.72){ bedst = {x:x, y:y, v:v}; break; }
+    if(y > 30 && (!zr || x < zr.x - 40 || y > zr.y + zr.h + 34)) bedst = {x:x, y:y, v:v};
   }
   if(!bedst) return;
   g.save();
   g.translate(bedst.x, bedst.y);
   g.rotate(bedst.v + Math.PI/2);
-  g.fillStyle = 'rgba(190,228,244,.95)';
-  g.font = '600 13px ' + 'Georgia, serif';
+  g.font = '700 13px "Aptos","Segoe UI",system-ui,sans-serif';
   g.textAlign = 'center'; g.textBaseline = 'bottom';
-  g.fillText('ozonlaget', 0, -6);
+  g.lineWidth = 4; g.strokeStyle = 'rgba(6,14,26,.75)'; g.lineJoin = 'round';
+  g.strokeText('ozonlaget', 0, -2);
+  g.fillStyle = '#BFF1FF';
+  g.fillText('ozonlaget', 0, -2);
   g.restore();
 }
 
@@ -29112,11 +29377,11 @@ function ozonEtiket(g, c, gm){
 function maalestokInd(g, c){
   /* Hele sætningen kan ikke være der på et smalt lærred, og en afskåret
      note er værre end en kort. */
-  skriv(g, c.W < 620
+  skriv(g, c.W < 760
           ? 'atmosfæren er tegnet ' + R3.OVERDRIV + ' gange for tyk'
           : 'atmosfæren er tegnet ' + R3.OVERDRIV + ' gange for tyk. '
             + 'Solen står også meget tættere på, end den er',
-        c.W*0.5, c.H - 14, {midt:true, str:11, farve:'rgba(143,165,180,.8)'});
+        c.W*0.5, c.H - 14, {midt:true, str:11, farve:'rgba(196,212,224,.92)', bag:true});
 }
 
 /* ============================================================
@@ -29150,24 +29415,61 @@ function udY(j, x){
 
 /* De tre gasser. Pladserne er valgt, så de står spredt ud i luften med
    luft imellem — ikke oven i hinanden og ikke i zoom-vinduets hjørne. */
+/* fri: pladser til de undslupne stråler, mellem molekylerne, så en stråle,
+   der slipper ud, ikke ser ud til at gå tværs igennem et af dem. Ingen helt
+   ude til venstre — dér står termometeret. sol: sollysets tre bølger, også
+   uden om molekylerne. Tre opstillinger, for zoom-vinduet og termometeret
+   fylder mere af billedet, jo smallere det er. */
 const UD_MOL = [
-  {navn:'CO₂', art:'CO2', x:0.115, y:0.300},
-  {navn:'H₂O', art:'H2O', x:0.345, y:0.215},
-  {navn:'CH₄', art:'CH4', x:0.565, y:0.345}
+  {navn:'CO₂', art:'CO2', x:0.185, y:0.320},
+  {navn:'H₂O', art:'H2O', x:0.365, y:0.215},
+  {navn:'CH₄', art:'CH4', x:0.570, y:0.345}
 ];
-/* Pladser til de undslupne stråler: mellem molekylerne, så en stråle,
-   der slipper ud, ikke ser ud til at gå tværs igennem et af dem. */
-const UD_FRI_X = [0.035, 0.215, 0.255, 0.445, 0.475, 0.655, 0.72, 0.80, 0.88, 0.95];
+const UD_PLADS = {
+  bred:  {mol:UD_MOL, sol:[0.268, 0.465, 0.657],
+          fri:[0.250, 0.285, 0.440, 0.490, 0.640, 0.675, 0.72, 0.80, 0.88, 0.95]},
+  mellem:{mol:UD_MOL.map((m, i) => Object.assign({}, m, {x:[0.175, 0.345, 0.515][i], y:[0.33, 0.24, 0.36][i]})), sol:[0.258, 0.428, 0.660],
+          fri:[0.246, 0.272, 0.414, 0.440, 0.625, 0.675, 0.72, 0.80, 0.88, 0.95]},
+  /* på et smalt lærred er der plads til ét molekyle, ikke tre */
+  smal:  {mol:[{navn:'CO₂', art:'CO2', x:0.65, y:0.30}], sol:[0.375, 0.875],
+          fri:[0.45, 0.93, 0.415, 0.96, 0.45, 0.93, 0.415, 0.96, 0.45, 0.93]}
+};
+function udPlads(cv){ return cv.w < 520 ? UD_PLADS.smal : cv.w < 760 ? UD_PLADS.mellem : UD_PLADS.bred; }
 
 /* himlen: mørk foroven, lys og diset ned mod jorden */
 function udHimmel(g, cv, j){
-  const gr = g.createLinearGradient(0, 0, 0, j.y0);
-  gr.addColorStop(0,    '#071b30');
-  gr.addColorStop(0.42, '#123a5c');
-  gr.addColorStop(0.78, '#2f6f92');
-  gr.addColorStop(1,    '#8fb9c6');
-  g.fillStyle = gr;
-  g.fillRect(0, 0, cv.w, j.y0 + 2);
+  /* Farverne følger jordens bue og ikke billedets kant. Før stoppede himlen
+     vandret ved buens top, og der stod en sort stribe ude i siderne. */
+  const op = (j.y0 + j.R*0.012);
+  const gr = g.createRadialGradient(j.cx, j.cy, j.R - 2, j.cx, j.cy, j.R + op);
+  [[0,'#a9d3e2'],[0.05,'#7db6d2'],[0.16,'#4a8ebb'],[0.36,'#215f95'],[0.62,'#0f3965'],[0.85,'#081f3d'],[1,'#040f22']]
+    .forEach(s => gr.addColorStop(s[0], s[1]));
+  g.fillStyle = gr; g.fillRect(0, 0, cv.w, cv.h);
+  /* stjerner allerøverst: dér holder luften op */
+  for(let i = 0; i < 60; i++){
+    const y = ((i*104729)%1000)/1000*cv.h*0.20, x = ((i*7919)%1000)/1000*cv.w;
+    g.globalAlpha = (0.15 + ((i*17)%10)/10*0.5)*(1 - y/(cv.h*0.21));
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.arc(x, y, ((i*31)%10)/10*0.8 + 0.3, 0, 6.2832); g.fill();
+  }
+  g.globalAlpha = 1;
+  /* skyer lavt over horisonten, tyndere jo højere man kommer — regnet i
+     tredjedel opløsning, de er bløde i forvejen */
+  const c2 = laerredNy(cv.w/3, cv.h/3), g2 = c2.getContext('2d');
+  const img = g2.createImageData(c2.width, c2.height), d = img.data;
+  for(let y = 0; y < c2.height; y++) for(let x = 0; x < c2.width; x++){
+    const sx = (x + 0.5)*3, h = (udY(j, sx) - (y + 0.5)*3)/cv.h;      /* højde over horisonten */
+    if(h < -0.01 || h > 0.36) continue;
+    const st = 1/(h*3.2 + 0.24), u = (sx - cv.w*0.5)*0.0052*st, v = h*13*st*0.55;
+    const w = jordStoej(u*0.8 + 20, v*0.9 + 8);
+    const n = 0.65*jordStoej(u + w*2.2 + 30, v*1.6 + 5) + 0.35*jordStoej(u*3.4 + 3, v*4.6 + w*2);
+    const a = klem((n - 0.50)/0.20, 0, 1)*klem(h/0.03, 0, 1)*klem((0.36 - h)/0.20, 0, 1);
+    if(a <= 0.01) continue;
+    const o = (y*c2.width + x)*4, lys = 0.80 + 0.35*(n - 0.5);
+    d[o] = 236*lys; d[o+1] = 244*lys; d[o+2] = 250*lys; d[o+3] = 255*a*a*0.42;
+  }
+  g2.putImageData(img, 0, 0);
+  g.imageSmoothingQuality = 'high'; g.drawImage(c2, 0, 0, cv.w, cv.h);
 }
 
 /* Jorden i 'Vejen ud': det samme verdenskort som på kloden, set skråt
@@ -29204,11 +29506,11 @@ function udJordBillede(cv, j){
       let r, gg, b2, hav;
       if(jordAflaes(K, lon, lat, AF)){ r = AF[0]; gg = AF[1]; b2 = AF[2]; hav = AF[3]; }
       else { r = DYB[0]; gg = DYB[1]; b2 = DYB[2]; hav = 1; }
-      if(hav){
+      if(hav > 0.02){
         /* bølger, og solens glimt i vandet midt i billedet ude mod horisonten */
-        const bo = jordVn(lon*3.0, lat*3.0) - 0.5;
+        const bo = (jordVn(lon*3.0, lat*3.0) - 0.5)*hav;
         r *= 1 + bo*0.08; gg *= 1 + bo*0.08; b2 *= 1 + bo*0.06;
-        const gl = Math.pow(Math.max(0, 1 - Math.abs(sx - cv.w*0.51)/(cv.w*0.30)), 2.5)*(1 - tt)*(1 - tt)*0.5;
+        const gl = Math.pow(Math.max(0, 1 - Math.abs(sx - cv.w*0.51)/(cv.w*0.30)), 2.5)*(1 - tt)*(1 - tt)*0.5*hav;
         r += (255 - r)*gl; gg += (250 - gg)*gl; b2 += (230 - b2)*gl;
       }
       /* dis: jo længere væk, jo mere af himlens farve */
@@ -29224,87 +29526,100 @@ function udJordBillede(cv, j){
 }
 
 /* selve jorden — kortet set skråt oppefra, under en blød horisont */
-function udTegnJord(g, cv, j){
+function udTegnJord(g, cv, j, f){
   g.drawImage(udJordBillede(cv, j), 0, 0, cv.w, cv.h);
+  /* Jorden viser temperaturen. Uden drivhusgasser er middeltemperaturen
+     −18,6 °C, og så ligger der is og rim over det hele; ved for meget
+     bliver den tør og varm. Tallet står på termometeret. */
+  const Ts = FYS.Tflade(f) - 273.15;
+  const frost = klem((9 - Ts)/27, 0, 1), hede = klem((Ts - 16)/10, 0, 1);
+  const flade = () => {
+    g.beginPath(); g.moveTo(0, cv.h);
+    for(let x = 0; x <= cv.w; x += 6) g.lineTo(x, udY(j, x));
+    g.lineTo(cv.w, udY(j, cv.w)); g.lineTo(cv.w, cv.h); g.closePath(); g.fill();
+  };
+  if(frost > 0.01){
+    const gr = g.createLinearGradient(0, j.y0, 0, cv.h);
+    gr.addColorStop(0, 'rgba(236,246,252,' + (0.86*frost) + ')'); gr.addColorStop(1, 'rgba(208,228,242,' + (0.66*frost) + ')');
+    g.fillStyle = gr; flade();
+  }
+  if(hede > 0.01){ g.fillStyle = 'rgba(214,110,44,' + (0.26*hede) + ')'; flade(); }
+  /* Varmelaget: den varme, drivhusgasserne holder på, ligger nederst i
+     luften. Stærkere, jo mere laget fanger — og slet ikke dér uden gasser. */
+  const k = klem((Ts + 18.6)/40, 0, 1);
+  if(k > 0.01){
+    const tyk = cv.h*0.30, gr = g.createRadialGradient(j.cx, j.cy, j.R, j.cx, j.cy, j.R + tyk);
+    gr.addColorStop(0,    'rgba(255,150,74,' + (0.56*k) + ')');
+    gr.addColorStop(0.28, 'rgba(255,146,84,' + (0.30*k) + ')');
+    gr.addColorStop(0.62, 'rgba(255,150,100,' + (0.09*k) + ')');
+    gr.addColorStop(1,    'rgba(255,150,100,0)');
+    g.save();
+    g.beginPath(); g.moveTo(0, 0);
+    g.lineTo(cv.w, 0); g.lineTo(cv.w, udY(j, cv.w));
+    for(let x = cv.w; x >= 0; x -= 6) g.lineTo(x, udY(j, x));
+    g.lineTo(0, udY(j, 0)); g.closePath(); g.clip();
+    g.fillStyle = gr; g.fillRect(0, 0, cv.w, cv.h);
+    g.restore();
+  }
   /* horisontlinjen — den er dét, strålerne starter fra */
-  g.strokeStyle = 'rgba(226,244,250,.45)'; g.lineWidth = 1.2;
+  g.strokeStyle = 'rgba(240,250,255,.65)'; g.lineWidth = 1.4;
   g.beginPath();
   for(let x = 0; x <= cv.w; x += 6) x ? g.lineTo(x, udY(j, x)) : g.moveTo(x, udY(j, x));
   g.stroke();
 }
 
-/* Sollyset ned gennem billedet: en lille sol i toppen, en bleg kegle og
-   tre korte bølgetog. KORT bølgelængde — det er dét, der adskiller det
-   fra varmestrålingen, der går den anden vej med lange bølger. */
-function udSollys(g, cv, j, t){
+/* Sollyset ned gennem billedet: solen i toppen, en bleg kegle og tre korte
+   bølgetog. KORT bølgelængde — det er dét, der adskiller det fra
+   varmestrålingen, der går den anden vej med lange bølger. */
+/* skiven, koronaen og lyskeglen ligger i stillbilledet; her er kun bølgerne */
+function udSol(g, cv, j){
   /* solen er stor og står over billedet — kun den nederste bue ses */
   const sr = Math.min(cv.w, cv.h)*0.42, sx = cv.w*0.51, sy = -sr*0.86;
   const gr = g.createLinearGradient(sx, 0, sx, j.y0);
-  gr.addColorStop(0, 'rgba(226,240,196,.16)');
-  gr.addColorStop(1, 'rgba(226,240,196,0)');
+  gr.addColorStop(0, 'rgba(255,244,206,.15)');
+  gr.addColorStop(1, 'rgba(255,244,206,0)');
   g.fillStyle = gr;
-  g.beginPath();
-  g.moveTo(cv.w*0.30, 0); g.lineTo(cv.w*0.72, 0);
-  g.lineTo(cv.w*0.96, j.y0); g.lineTo(cv.w*0.10, j.y0);
-  g.closePath(); g.fill();
-  const kor = g.createRadialGradient(sx, sy, sr*0.97, sx, sy, sr*1.45);
-  kor.addColorStop(0, 'rgba(255,228,146,.50)'); kor.addColorStop(0.3, 'rgba(255,220,130,.16)');
-  kor.addColorStop(1, 'rgba(255,228,146,0)');
-  g.fillStyle = kor; g.beginPath(); g.arc(sx, sy, sr*1.45, 0, 6.2832); g.fill();
-  const sk = g.createRadialGradient(sx, sy, sr*0.80, sx, sy, sr);
-  sk.addColorStop(0, '#EFA436'); sk.addColorStop(0.72, '#FFD65C'); sk.addColorStop(1, '#FFF3C4');
-  g.fillStyle = sk; g.beginPath(); g.arc(sx, sy, sr, 0, 6.2832); g.fill();
-
-  const N = 3;
-  for(let i = 0; i < N; i++){
-    const x = cv.w*(0.38 + i*0.13);
+  /* tre kegler oven i hinanden, så lyset ikke har en hård kant */
+  [1, 0.72, 0.46].forEach(k => {
+    g.beginPath();
+    g.moveTo(sx - cv.w*0.20*k, 0); g.lineTo(sx + cv.w*0.20*k, 0);
+    g.lineTo(sx + cv.w*0.44*k, j.y0); g.lineTo(sx - cv.w*0.44*k, j.y0);
+    g.closePath(); g.fill();
+  });
+  solSkive(g, sx, sy, sr, cv.w, cv.h);
+}
+function udSollys(g, cv, j, t){
+  /* tre korte bølgetog, ved siden af molekylerne — sollys går forbi dem */
+  const X = udPlads(cv).sol;
+  X.forEach((fx, i) => {
+    const x = cv.w*fx, yj = udY(j, x);
     const u = ((t*0.16 + i*0.31) % 1);
-    const y1 = Math.min(udY(j, x), u*(j.y0 + 90) - 30);
-    const y0 = y1 - cv.h*0.42;
-    if(y1 < -20) continue;
-    boelge(g, x, Math.max(-30, y0), x, y1, 9, 2.6, '#E7F3C8', 2.0, 0.55);
-  }
+    const y1 = Math.min(yj, u*(j.y0 + 90) - 30);
+    const y0 = y1 - cv.h*0.30;
+    if(y1 < -20) return;
+    boelge(g, x, Math.max(-30, y0), x, y1, 9, 2.8, '#FFF3B8', 2.0, 0.80);
+  });
 }
 
-/* et molekyle i luften, med halo, navn og en lille model. puls er haloens
-   blink, når en stråle bliver fanget; alfa toner molekylet med skyderen */
-function udTegnMol(g, cv, m, puls, alfa){
+/* et molekyle i luften, med skær, navn og model. puls er varmen, når en
+   stråle er fanget (1 → 0); alfa toner molekylet med skyderen */
+function udTegnMol(g, cv, m, puls, alfa, t){
   const x = m.x*cv.w, y = m.y*cv.h;
-  const s = Math.max(13, Math.min(cv.w, cv.h)*0.048);
+  const s = Math.max(15, Math.min(cv.w, cv.h)*0.050);
   g.globalAlpha = alfa == null ? 1 : alfa;
-  const gl = g.createRadialGradient(x, y, s*0.3, x, y, s*3.0);
-  gl.addColorStop(0, 'rgba(255,255,255,' + (0.22 + puls*0.55) + ')');
-  gl.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gl;
-  g.beginPath(); g.arc(x, y, s*3.0, 0, 6.2832); g.fill();
+  /* roligt et svagt køligt skær; når det fanger en stråle, gløder det af varme */
+  glimt(g, x, y, s*2.6, '#BFE4FF', 0.30);
+  if(puls > 0.01) glimt(g, x, y, s*(2.6 + 1.5*puls), '#FFA45C', 0.95*puls);
 
-  const kugle = (dx, dy, r, el) => {
-    const f = (typeof ATOM_COL === 'object' && ATOM_COL[el]) || '#B0B0B0';
-    const gr = g.createRadialGradient(x+dx-r*0.35, y+dy-r*0.35, r*0.10, x+dx, y+dy, r);
-    gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.35, f); gr.addColorStop(1, toner(f, -72));
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(x+dx, y+dy, r, 0, 6.2832); g.fill();
-  };
-  g.strokeStyle = 'rgba(40,60,80,.55)';
-  g.lineWidth = Math.max(1.2, s*0.15);
-  g.lineCap = 'round';
-  if(m.art === 'CO2'){
-    g.beginPath(); g.moveTo(x-s*1.05, y); g.lineTo(x+s*1.05, y); g.stroke();
-    kugle(-s*1.05, 0, s*0.50, 'O'); kugle(s*1.05, 0, s*0.50, 'O'); kugle(0, 0, s*0.44, 'C');
-  } else if(m.art === 'H2O'){
-    g.beginPath();
-    g.moveTo(x-s*0.79, y+s*0.61); g.lineTo(x, y); g.lineTo(x+s*0.79, y+s*0.61); g.stroke();
-    kugle(0, 0, s*0.50, 'O');
-    kugle(-s*0.79, s*0.61, s*0.32, 'H'); kugle(s*0.79, s*0.61, s*0.32, 'H');
-  } else {
-    const arme = [[-0.80,-0.50],[0.80,-0.50],[-0.80,0.60],[0.80,0.60]];
-    g.beginPath();
-    arme.forEach(v => { g.moveTo(x, y); g.lineTo(x+v[0]*s, y+v[1]*s); });
-    g.stroke();
-    kugle(0, 0, s*0.46, 'C');
-    arme.forEach(v => kugle(v[0]*s, v[1]*s, s*0.28, 'H'));
-  }
-  skriv(g, m.navn, x, y - s*2.0, {midt:true, str:12.5, farve:'#F4F8FB', bag:true});
+  /* Den samme model som i zoom-vinduet og i molekylevælgeren, set med sit
+     eget lille kamera. Svingningen er den rigtige for gassen, og den
+     starter, når strålen er fanget — og dør ud, når den er sendt videre. */
+  const c = {cx:x, cy:y, f:s*2.05*5, d:5, W:cv.w, H:cv.h};
+  const sv = molSving(m.art, Math.asin(Math.sqrt(klem(puls, 0, 1))*Math.sin(t*15))/6.5);
+  const drej = Math.sin(t*0.45 + m.x*20)*0.55, haeld = 0.16 + Math.sin(t*0.37 + m.x*9)*0.14;
+  molTegn(g, c, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind, {rolig:true, alfa:alfa});
+  g.globalAlpha = alfa == null ? 1 : Math.max(0.55, alfa);
+  skriv(g, m.navn, x, y - s*1.95, {midt:true, str:12.5, farve:'#F4F8FB', bag:true});
   g.globalAlpha = 1;
   return {x:x, y:y, s:s};
 }
@@ -29313,28 +29628,39 @@ function udTegnMol(g, cv, m, puls, alfa){
    bølgen, til det stykke af en stråle, der fortsætter i en anden farve */
 function udPil(g, x0, y0, x1, y1, farve, bred, alfa, bl, udenSpids){
   const dx = x1-x0, dy = y1-y0, L = Math.hypot(dx, dy);
-  const sp = udenSpids ? 0 : Math.max(5, bred*2.3);
+  const sp = udenSpids ? 0 : Math.max(6, bred*2.7);
   if(L < Math.max(4, sp)) return;        /* kortere end spidsen: tegn intet */
   const ux = dx/L, uy = dy/L, nx = -uy, ny = ux;
-  g.globalAlpha = alfa;
-  g.strokeStyle = farve; g.lineWidth = bred; g.lineCap = 'round';
+  /* halen toner ud bagud, så øjet følger spidsen */
+  const gr = g.createLinearGradient(x0, y0, x1, y1);
+  gr.addColorStop(0, rgba(farve, 0.22)); gr.addColorStop(Math.min(0.9, 60/L + 0.25), rgba(farve, 0.92)); gr.addColorStop(1, farve);
+  g.strokeStyle = gr; g.lineCap = 'round'; g.lineJoin = 'round';
   g.beginPath();
   const n = Math.max(6, Math.round(L/4));
   for(let i = 0; i <= n; i++){
     const u = i/n, d = u*(L - sp);
-    const sv = Math.sin(u*L/(bl||26)*6.2832)*(bred*1.15)*Math.min(1, u*4);
+    const sv = Math.sin(u*L/(bl||26)*6.2832)*(bred*1.25)*Math.min(1, u*4)*Math.min(1, (1 - u)*L/16 + 0.15);
     const px = x0 + ux*d + nx*sv, py = y0 + uy*d + ny*sv;
     i ? g.lineTo(px, py) : g.moveTo(px, py);
   }
-  g.stroke();
+  g.globalAlpha = alfa*0.22; g.lineWidth = bred*2.7; g.stroke();
+  /* en mørk kant, så orange også kan ses mod den lyse himmel ved horisonten */
+  const mk = g.createLinearGradient(x0, y0, x1, y1);
+  mk.addColorStop(0, 'rgba(60,20,4,0)'); mk.addColorStop(Math.min(0.9, 60/L + 0.25), 'rgba(60,20,4,.30)');
+  g.globalAlpha = alfa; g.lineWidth = bred + 1.6; g.strokeStyle = mk; g.stroke();
+  g.globalAlpha = alfa; g.strokeStyle = gr; g.lineWidth = bred*0.88; g.stroke();
+  g.globalAlpha = alfa*0.45; g.strokeStyle = 'rgba(255,250,236,.9)'; g.lineWidth = bred*0.24; g.stroke();
+  g.globalAlpha = alfa;
   if(!udenSpids){
+    glimt(g, x1 - ux*sp*0.4, y1 - uy*sp*0.4, sp*1.7, farve, 0.75);
+    const bx = x1 - ux*sp*1.25, by = y1 - uy*sp*1.25, w = sp*0.66;
     g.fillStyle = farve;
-    const bx = x1 - ux*sp, by = y1 - uy*sp, w = sp*0.52;
     g.beginPath();
     g.moveTo(x1, y1);
     g.lineTo(bx - nx*w, by - ny*w);
-    g.lineTo(bx + nx*w, by + ny*w);
+    g.quadraticCurveTo(x1 - ux*sp*0.85, y1 - uy*sp*0.85, bx + nx*w, by + ny*w);
     g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(40,14,4,.35)'; g.lineWidth = 0.8; g.stroke();
   }
   g.globalAlpha = 1;
 }
@@ -29348,8 +29674,8 @@ V3.ud = {
        bliver fanget, jævnt spredt, så skyderen ikke tømmer den ene side. */
     const ir = [], N = 12;
     for(let i = 0; i < N; i++)
-      ir.push({fase:(i*0.618)%1, rang:((i*0.618)%1), fanget:false, mol:0, off:0, frix:0.5, retur:(i % 2) === 0});
-    const st = {ir:ir, bag:document.createElement('canvas'), bagW:0, bagH:0};
+      ir.push({fase:(i*0.618)%1, rang:((i*0.618)%1), fanget:false, mol:0, off:0, frinr:0, retur:(i % 2) === 0});
+    const st = {ir:ir, bag:document.createElement('canvas'), bagW:0, bagH:0, bagF:-1, luft:null};
     this.st = st;
     return {frame:(t,dt,fr)=>this.frame(g,cv,t,dt,fr), skift:()=>this.skift()};
   },
@@ -29360,7 +29686,7 @@ V3.ud = {
     st.ir.forEach(o => { o.fanget = o.rang < S.f; });
     const fangede = st.ir.filter(o => o.fanget), fri = st.ir.filter(o => !o.fanget);
     fangede.forEach((o, k) => { o.mol = Math.min(2, Math.floor(3*k/fangede.length)); o.off = (((k*0.618) % 1) - 0.5)*0.10; });
-    fri.forEach((o, k) => { o.frix = UD_FRI_X[Math.round(k*(UD_FRI_X.length-1)/Math.max(1, fri.length-1))]; });
+    fri.forEach((o, k) => { o.frinr = Math.round(k*9/Math.max(1, fri.length-1)); });
     const Ts = FYS.Tflade(S.f), Te = FYS.Teff();
     saet('s-f-v', tal(S.f*100,0));
     saet('u-f', tal(S.f*100,0)+' %');
@@ -29369,17 +29695,27 @@ V3.ud = {
     saet('u-dt', '+'+tal(Ts-Te,1)+' °C');
     forklaring.innerHTML = udTekst(S.f);
   },
-  /* himmel og jord flytter sig ikke — de tegnes én gang og gemmes */
+  /* Himmel, sol og jord flytter sig ikke — de tegnes én gang og gemmes.
+     Himlen for sig: den er tung og ens for alle temperaturer. Jorden og
+     varmelaget følger skyderen og lægges ovenpå, når den rykkes. */
   stillebillede(cv, j){
     const st = this.st;
-    if(st.bagW === cv.w && st.bagH === cv.h) return st.bag;
+    if(st.bagW === cv.w && st.bagH === cv.h && st.bagF === S.f) return st.bag;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    st.bag.width = Math.round(cv.w*dpr); st.bag.height = Math.round(cv.h*dpr);
+    const Wd = Math.round(cv.w*dpr), Hd = Math.round(cv.h*dpr);
+    if(!st.luft || st.bagW !== cv.w || st.bagH !== cv.h){
+      st.luft = laerredNy(Wd, Hd);
+      const gl = st.luft.getContext('2d');
+      gl.setTransform(dpr, 0, 0, dpr, 0, 0);
+      udHimmel(gl, cv, j);
+      udSol(gl, cv, j);
+    }
+    st.bag.width = Wd; st.bag.height = Hd;
     const g = st.bag.getContext('2d');
+    g.drawImage(st.luft, 0, 0);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    udHimmel(g, cv, j);
-    udTegnJord(g, cv, j);
-    st.bagW = cv.w; st.bagH = cv.h;
+    udTegnJord(g, cv, j, S.f);
+    st.bagW = cv.w; st.bagH = cv.h; st.bagF = S.f;
     return st.bag;
   },
   frame(g, cv, t, dt, fr){
@@ -29388,15 +29724,16 @@ V3.ud = {
     g.drawImage(this.stillebillede(cv, j), 0, 0, cv.w, cv.h);
     udSollys(g, cv, j, t);
 
-    /* På et smalt lærred er der plads til ét molekyle, ikke tre. */
     const smal = cv.w < 520;
-    const liste = smal ? [{navn:'CO₂', art:'CO2', x:0.50, y:0.30}] : UD_MOL;
+    const liste = udPlads(cv).mol;
     /* Molekylerne toner med skyderen — ingen drivhusgas, ingen molekyler
        at tale om — og haloen pulserer kun, når noget bliver fanget. */
     const synlig = 0.25 + 0.75*Math.min(1, S.f/F_IDAG);
     const puls = this.pulser(liste, t, st);
-    const mp = liste.map((m,i) => udTegnMol(g, cv, m, puls[i], synlig));
-    this.straaler(g, cv, j, mp, t, st);
+    /* strålerne først, så de går op i molekylet og ikke hen over det */
+    const plads = liste.map(m => ({x:m.x*cv.w, y:m.y*cv.h, s:Math.max(15, Math.min(cv.w, cv.h)*0.050)}));
+    this.straaler(g, cv, j, plads, t, st);
+    const mp = liste.map((m,i) => udTegnMol(g, cv, m, puls[i], synlig, t));
 
     /* zoom-vinduet viser det molekyle, knapperne har valgt — og luppen
        tegnes kun, når det molekyle faktisk står i billedet */
@@ -29407,9 +29744,12 @@ V3.ud = {
       const bl = drivhusBlink(t);
       g.strokeStyle = 'rgba(120,150,170,.55)'; g.lineWidth = 1;
       g.setLineDash([4,4]);
-      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(r.x + 12, r.y + r.h); g.stroke();
+      {                                     /* fra ringens kant, ikke tværs over molekylet */
+        const ax = r.x + 12 - p.x, ay = r.y + r.h - p.y, aL = Math.hypot(ax, ay) || 1, a0 = p.s*2.35;
+        g.beginPath(); g.moveTo(p.x + ax/aL*a0, p.y + ay/aL*a0); g.lineTo(r.x + 12, r.y + r.h); g.stroke();
+      }
       g.setLineDash([]);
-      const rr = p.s*1.5 + bl*9;
+      const rr = p.s*2.35 + bl*9;
       g.strokeStyle = bl ? 'rgba(255,236,170,.95)' : 'rgba(120,150,170,.8)';
       g.lineWidth = bl ? 2 : 1.3;
       g.beginPath(); g.arc(p.x, p.y, rr, 0, 6.2832); g.stroke();
@@ -29417,10 +29757,10 @@ V3.ud = {
     zoomDrivhus(g, null, cv, t);   /* c bruges ikke - vinduet har sit eget kamera */
 
     termometer(g, null, cv, FYS.Tflade(S.f)-273.15, FYS.Teff()-273.15);
-    udBaandtekst(g, cv, smal);
+    udBaandtekst(g, cv, cv.w < 760);
     skriv(g, smal ? 'tegningen er ikke i skala'
                   : 'tegningen er ikke i skala — den viser hvad der sker, ikke hvor højt oppe',
-          cv.w*0.5, cv.h - 12, {midt:true, str:11, farve:'rgba(120,150,170,.85)'});
+          cv.w*0.5, cv.h - 13, {midt:true, str:11, farve:'rgba(210,224,234,.95)', bag:true});
   },
 
   /* hvornår rammer en fanget stråle sit molekyle? det er haloens blink */
@@ -29431,13 +29771,15 @@ V3.ud = {
       if(!o.fanget) return;
       const mi = Math.min(o.mol, liste.length - 1);
       const u = ((t*fart + o.fase) % 1.30);
-      if(u >= opTid && u < opTid + 0.18) puls[mi] = Math.max(puls[mi], 1 - (u - opTid)/0.18);
+      if(u >= opTid - 0.02 && u < opTid + 0.24)
+        puls[mi] = Math.max(puls[mi], u < opTid ? (u - opTid + 0.02)/0.02 : 1 - (u - opTid)/0.24);
     });
     return puls;
   },
 
   straaler(g, cv, j, mp, t, st){
     const fart = 0.26, smal = cv.w < 520, opTid = 0.55;
+    const kant = termoBredde(cv) + 22;       /* strålerne holder sig fri af termometeret */
     /* over molekylerne er luften 'ude' — dér skifter en undsluppen stråle
        farve fra varme til 'sluppet ud' */
     const topY = Math.min.apply(null, mp.map(q => q.y)) - cv.h*0.06;
@@ -29449,7 +29791,7 @@ V3.ud = {
       if(!o.fanget){
         /* slipper ud: lige op. Orange — varme fra jorden — til den er
            forbi molekylerne, grøn derfra: nu er den ude. */
-        const x0 = o.frix*cv.w, y0 = udY(j, x0);
+        const x0 = udPlads(cv).fri[o.frinr || 0]*cv.w, y0 = udY(j, x0);
         const y1 = y0 - u*(y0 + 40);
         if(y1 >= topY) udPil(g, x0, y0, x0, y1, '#FFA45C', 4.4, 0.88, 34);
         else {
@@ -29461,8 +29803,8 @@ V3.ud = {
 
       /* fanget: starter under sit molekyle og går lige op i det */
       const m = mp[Math.min(o.mol, mp.length - 1)];
-      const x0 = m.x + o.off*cv.w, y0 = udY(j, x0);
-      const yf = m.y + m.s*1.4;
+      const x0 = Math.max(kant, m.x + o.off*cv.w*0.72), y0 = udY(j, x0);
+      const yf = m.y + m.s*1.2;
       if(u < opTid){
         const k = u/opTid;
         udPil(g, x0, y0, x0, y0 + (yf - y0)*k, '#FFA45C', 5.0, 0.95, 34);
@@ -29478,9 +29820,7 @@ V3.ud = {
         udPil(g, x0, ys, x0, ys + (yj - ys)*k, '#FF8A5C', 5.0, alfa*0.95, 34);
         if(k > 0.85){                            /* den lander — et glimt på jorden */
           const a = (k - 0.85)/0.15;
-          const gr = g.createRadialGradient(x0, yj, 1, x0, yj, 16);
-          gr.addColorStop(0, rgba('#FF8A5C', 0.8*a)); gr.addColorStop(1, rgba('#FF8A5C', 0));
-          g.fillStyle = gr; g.beginPath(); g.arc(x0, yj, 16, 0, 6.2832); g.fill();
+          glimt(g, x0, yj, 14 + 20*a, '#FF8A5C', a);
         }
       } else {
         const ys = m.y - m.s*2.6;                 /* over navnet */
@@ -29496,71 +29836,155 @@ function udBaandtekst(g, cv, smal){
     ['fanget · sendt retur', '#FF8A5C'],
     ['sluppet ud', '#7FD7C4']
   ] : [
-    ['sollys ind · kort bølgelængde', '#E7F3C8'],
+    ['sollys ind · kort bølgelængde', '#FFF3B8'],
     ['varmestråling op fra jorden · lang bølgelængde', '#FFA45C'],
     ['fanget og sendt retur mod jorden', '#FF8A5C'],
     ['sluppet ud i rummet', '#7FD7C4']
   ];
   /* oppe i det moerke hjoerne, ikke nede paa jorden */
-  let y = 22;
-  linjer.forEach(([txt, farve]) => {
-    g.fillStyle = farve;
-    g.beginPath(); g.arc(20, y, 4.5, 0, 6.2832); g.fill();
-    skriv(g, txt, 32, y, {str:12, farve:'rgba(226,240,248,.95)', bag:true});
-    y += 18;
-  });
+  signatur(g, linjer, 12, 11, 18);
 }
 
 /* ---------- fælles pynt ---------- */
 function baggrund(g, cv){
   const gr = g.createLinearGradient(0,0,0,cv.h);
-  gr.addColorStop(0, '#05080d'); gr.addColorStop(1, '#0b1119');
+  gr.addColorStop(0, '#03060c'); gr.addColorStop(0.6, '#07101d'); gr.addColorStop(1, '#0b1626');
   g.fillStyle = gr; g.fillRect(0,0,cv.w,cv.h);
-  /* et par stjerner, faste så de ikke blinker */
-  g.fillStyle = 'rgba(255,255,255,.5)';
-  for(let i=0;i<70;i++){
+  /* stjerner, faste så de ikke blinker — de fleste små, enkelte klare */
+  for(let i=0;i<150;i++){
     const x = ((i*7919)%1000)/1000*cv.w, y = ((i*104729)%1000)/1000*cv.h;
-    const r = ((i*31)%10)/10*0.9 + 0.3;
-    g.globalAlpha = 0.15 + ((i*17)%10)/10*0.4;
+    const lys = Math.pow(((i*17)%23)/23, 2.2), r = 0.35 + lys*0.9;
+    g.fillStyle = i % 7 === 0 ? '#ffe9c9' : i % 5 === 0 ? '#cfe0ff' : '#ffffff';
+    g.globalAlpha = 0.15 + lys*0.65;
     g.beginPath(); g.arc(x,y,r,0,6.2832); g.fill();
+    if(lys > 0.8) glimt(g, x, y, 5, '#cfe0ff', 0.6);
   }
   g.globalAlpha = 1;
+}
+/* Udsigten fra 25 km: næsten sort himmel, et tyndt blåt bånd af luft og
+   jorden langt nede. Det er dér, de to zoom-scener foregår, og det er
+   roligt nok til, at molekylerne stadig er det, man ser. Gemmes. */
+const STRATO = {w:0, h:0, dpr:0, cv:null};
+function stratosfaere(cv){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if(STRATO.cv && STRATO.w === cv.w && STRATO.h === cv.h && STRATO.dpr === dpr) return STRATO.cv;
+  const ud = laerredNy(cv.w*dpr, cv.h*dpr), g = ud.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  baggrund(g, cv);
+  const W = cv.w, H = cv.h, R = W*2.3, y0 = H*0.80, cx = W*0.5, cy = y0 + R;
+  const yv = x => cy - Math.sqrt(Math.max(0, R*R - (x - cx)*(x - cx)));
+  /* luften set fra siden */
+  const l = g.createRadialGradient(cx, cy, R, cx, cy, R + H*0.42);
+  [[0,'#d8f1fb',.90],[0.025,'#8fd0f0',.78],[0.08,'#3f92d2',.58],[0.20,'#1c5a9c',.40],[0.45,'#0e3365',.22],[1,'#081c3c',0]]
+    .forEach(s => l.addColorStop(s[0], rgba(s[1], s[2])));
+  g.fillStyle = l; g.fillRect(0, 0, W, H);
+  /* jorden under: hav og skyer i perspektiv, mørk nok til at bære tekst */
+  const n = laerredNy(W/2, H/2), gn = n.getContext('2d'), img = gn.createImageData(n.width, n.height), d = img.data;
+  for(let x = 0; x < n.width; x++){
+    const sx = (x + 0.5)*2, top = yv(sx);
+    for(let y = Math.max(0, Math.floor(top/2) - 1); y < n.height; y++){
+      const dy = (y + 0.5)*2 - top; if(dy < -1) continue;
+      /* logaritmisk dybde, og de fine skyer toner ud mod horisonten — ellers
+         bliver de mindre end en pixel og flimrer */
+      const t = klem(dy/(H*0.24), 0, 1), v = 2.6*Math.log(t + 0.12), u = (sx - cx)/W*2.6/(t + 0.22), naer = klem(t*5, 0, 1);
+      const w = jordStoej(u*0.7 + 14, v*0.8 + 19), s = 0.66*jordStoej(u*1.3 + w*2.2 + 20, v*1.5 + 20) + 0.34*(0.5 + (jordStoej(u*4.2 + 27, v*4.0 + w*2 + 30) - 0.5)*naer);
+      const sky = klem((s - 0.46)/0.26, 0, 1)*(0.25 + 0.75*naer), dis = Math.exp(-t*8), m = 1 - 0.55*t;
+      const o = (y*n.width + x)*4;
+      const blan = (a, b) => (a + (b - a)*dis)*m;
+      d[o] = blan(14 + 122*sky, 150); d[o+1] = blan(40 + 118*sky, 200); d[o+2] = blan(74 + 104*sky, 226);
+      d[o+3] = 255*klem(dy/2 + 0.5, 0, 1);
+    }
+  }
+  gn.putImageData(img, 0, 0);
+  g.imageSmoothingQuality = 'high'; g.drawImage(n, 0, 0, W, H);
+  STRATO.w = W; STRATO.h = H; STRATO.dpr = dpr; STRATO.cv = ud;
+  return ud;
+}
+/* Små ozonmolekyler i baggrunden — det er dem, laget består af. levende er
+   andelen, der er tilbage: i klorets kredsløb forsvinder de ét for ét. */
+const O3_BAG = (function(){
+  const l = [];
+  for(let i = 0; i < 50; i++)
+    l.push({x:(i*0.61803 + 0.07)%1, y:0.13 + 0.62*((i*0.7549 + 0.31)%1), z:((i*0.5698)%1), fase:i*2.399});
+  return l;
+})();
+function ozonBagved(g, cv, t, nedbrudt, antal, cx){
+  const smal = cv.w < 520, bred0 = smal ? 15 : klem(cv.h*0.060, 17, 32);
+  O3_BAG.slice(0, antal || O3_BAG.length).forEach((p, i) => {
+    /* hver står for 2.000 molekyler; nummer i forsvinder, når tælleren når den */
+    const rest = klem(((i + 1)*2000 - nedbrudt)/1400, 0, 1);
+    const x = ((p.x + t*0.0035*(0.4 + p.z)) % 1)*cv.w, y = (p.y + Math.sin(t*0.4 + p.fase)*0.010)*cv.h;
+    const bred = bred0*(0.55 + 0.65*p.z);
+    if(rest <= 0) return;
+    /* cx: her står et molekyle i forgrunden — hold pladsen omkring det fri */
+    const fri = cx == null ? 1 : klem((Math.hypot((x - cx)/(smal ? cv.w*0.44 : cv.w*0.23), (y - cv.h*0.5)/(cv.h*0.34)) - 0.9)*5, 0, 1);
+    if(fri <= 0) return;
+    if(rest < 1) glimt(g, x, y, bred*(0.6 + 0.9*(1 - rest)), '#C7E85C', Math.sin(rest*Math.PI));
+    tegnLilleOzon(g, x, y, bred*(0.7 + 0.3*rest), p.fase + t*0.12*(p.z - 0.4), (0.30 + 0.36*p.z)*(smal ? 0.72 : 1)*rest*fri);
+  });
+}
+/* signaturen: én samlet ramme, så teksten kan læses på enhver baggrund */
+function signatur(g, linjer, x, y, trin){
+  g.font = '600 12px "Aptos","Segoe UI",system-ui,sans-serif';
+  const w = Math.max.apply(null, linjer.map(l => g.measureText(l[0]).width)) + 34;
+  g.fillStyle = 'rgba(6,12,22,.62)';
+  g.beginPath(); g.roundRect(x - 4, y - 3, w + 6, linjer.length*trin + 7, 9); g.fill();
+  g.strokeStyle = 'rgba(140,170,195,.20)'; g.lineWidth = 1; g.stroke();
+  linjer.forEach((l, i) => {
+    const yy = y + trin*(i + 0.5);
+    glimt(g, x + 8, yy, 9, l[1], 0.55);
+    g.fillStyle = l[1]; g.beginPath(); g.arc(x + 8, yy, 4, 0, 6.2832); g.fill();
+    skriv(g, l[0], x + 20, yy, {str:12, farve:'rgba(232,242,249,.97)'});
+  });
 }
 /* bund: sætter listen nederst til venstre. Solen fylder nu det øverste
    venstre hjørne, og dér kan teksten ikke læses. */
 function baandtekst(g, c, linjer, bund){
   /* nederst: over skalanoten, ikke oven i den */
-  let y = bund ? c.H - 40 - (linjer.length-1)*19 : 20;
-  linjer.forEach(([txt, farve]) => {
-    g.fillStyle = farve;
-    g.beginPath(); g.arc(20, y, 4.5, 0, 6.2832); g.fill();
-    /* paa en smal skaerm ligger signaturen oven paa baandet — saa faar den baggrund */
-    skriv(g, txt, 32, y, {str:12, farve:'rgba(200,214,224,.92)', bag:c.W < 520});
-    y += 19;
-  });
+  signatur(g, linjer, 12, bund ? c.H - 34 - linjer.length*19 : 11, 19);
 }
+/* bredden af termometerets ramme — strålerne holder sig til højre for den */
+function termoBredde(cv){ return cv.w < 760 ? 96 : 146; }
 function termometer(g, c, cv, Ts, Te){
   /* Hoejden var fast 150 px. Paa et lavt laerred endte aflaesningen oppe
      midt i baandlisten — den skal foelge med ned. */
-  const x = 34, y0 = cv.h - 76, h = Math.min(150, cv.h*0.34);
+  const x = 32, y0 = cv.h - 70, h = Math.min(150, cv.h*(cv.w >= 520 && cv.w < 900 ? 0.24 : 0.32)), b = termoBredde(cv);
   const sk = T => y0 - (Math.max(-25, Math.min(30, T))+25)/55*h;
-  g.fillStyle = 'rgba(12,20,28,.85)';
-  g.beginPath(); g.roundRect(x-9, y0-h-10, 18, h+20, 9); g.fill();
-  g.strokeStyle = 'rgba(60,76,89,.9)'; g.lineWidth = 1; g.stroke();
+  const gr1 = v => tal(v,1).replace('-', '−');              /* rigtigt minustegn */
+  g.fillStyle = 'rgba(6,12,22,.66)';
+  g.beginPath(); g.roundRect(10, y0-h-52, b, h+92, 11); g.fill();
+  g.strokeStyle = 'rgba(140,170,195,.20)'; g.lineWidth = 1; g.stroke();
+  /* glasset: rør og kugle i ét omrids */
+  const roer = (r, kr) => {
+    g.beginPath();
+    g.arc(x, y0-h-4, r, Math.PI, 0);
+    g.lineTo(x + r, y0 + 6);
+    g.arc(x, y0 + 16, kr, -Math.acos(r/kr), Math.PI + Math.acos(r/kr));
+    g.closePath();
+  };
+  roer(7, 13);
+  const gl = g.createLinearGradient(x-9, 0, x+9, 0);
+  gl.addColorStop(0, 'rgba(190,215,232,.42)'); gl.addColorStop(0.35, 'rgba(40,58,74,.75)'); gl.addColorStop(1, 'rgba(150,180,200,.30)');
+  g.fillStyle = gl; g.fill();
+  g.strokeStyle = 'rgba(210,230,242,.55)'; g.lineWidth = 1; g.stroke();
+  /* væsken: farven følger temperaturen hele vejen op */
   const gr = g.createLinearGradient(0, y0, 0, y0-h);
-  gr.addColorStop(0,'#5AA9E6'); gr.addColorStop(0.55,'#E8C15A'); gr.addColorStop(1,'#FF7A6B');
+  gr.addColorStop(0,'#5AA9E6'); gr.addColorStop(0.55,'#E8C15A'); gr.addColorStop(1,'#FF6A55');
   g.fillStyle = gr;
-  g.beginPath(); g.roundRect(x-5, sk(Ts), 10, y0-sk(Ts), 5); g.fill();
+  g.beginPath(); g.roundRect(x-3.6, sk(Ts), 7.2, y0 + 12 - sk(Ts), 3.6); g.fill();
+  tegnKugle(g, x, y0 + 16, 10, Ts < -5 ? '#4F9FE2' : Ts < 10 ? '#E0A73F' : '#F0603F');
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(x - 5, y0 - h, 1.6, h);
   [-20,0,20].forEach(v => {
-    g.strokeStyle = 'rgba(60,76,89,.9)';
-    g.beginPath(); g.moveTo(x+9, sk(v)); g.lineTo(x+14, sk(v)); g.stroke();
-    skriv(g, v+'°', x+17, sk(v), {str:10, farve:'rgba(143,165,180,.9)'});
+    g.strokeStyle = 'rgba(190,212,226,.75)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x+8, sk(v)); g.lineTo(x+14, sk(v)); g.stroke();
+    skriv(g, String(v).replace('-', '−')+'°', x+18, sk(v), {str:10.5, farve:'rgba(206,222,233,.95)'});
   });
-  g.strokeStyle = 'rgba(255,255,255,.5)'; g.setLineDash([3,3]);
-  g.beginPath(); g.moveTo(x-11, sk(Te)); g.lineTo(x+24, sk(Te)); g.stroke(); g.setLineDash([]);
-  skriv(g, tal(Ts,1)+' °C', x-9, y0-h-34, {str:15, farve:'#F4F8FB'});
-  skriv(g, 'uden atmosfære '+tal(Te,1)+' °C', x-9, y0-h-18,
-        {str:10, farve:'rgba(143,165,180,.95)'});
+  /* mærket for jorden uden drivhusgasser */
+  g.strokeStyle = 'rgba(150,205,255,.95)'; g.lineWidth = 1.4; g.setLineDash([3,3]);
+  g.beginPath(); g.moveTo(x-13, sk(Te)); g.lineTo(x+14, sk(Te)); g.stroke(); g.setLineDash([]);
+  skriv(g, gr1(Ts)+' °C', 20, y0-h-37, {str:16, vaegt:'700', farve:'#F4F8FB'});
+  skriv(g, (b < 120 ? 'uden: ' : 'uden atmosfære ')+gr1(Te)+' °C', 20, y0-h-20,
+        {str:10, farve:'rgba(170,208,240,.98)'});
 }
 
 /* ============================================================
@@ -29595,9 +30019,16 @@ function blaek(hex){
 
 /* tegner en samling atomer og bindinger med dybden i orden
 
-   Stilen er den samme som i kølemiddel-fanens 3D-modeller: hver pind
-   farves halvt af hvert af de to atomer, kuglerne får en lysrefleks og
-   en mørk kant, og bindingsordenen tegnes som parallelle streger.
+   Opbygningen er den samme som i kølemiddel-fanens 3D-modeller: hver pind
+   farves halvt af hvert af de to atomer, og bindingsordenen tegnes som
+   parallelle pinde. Farver og radier er appens egne. Kuglerne og pindene
+   er til gengæld belyst som rigtige legemer.
+
+   Pinden begynder på kuglens OVERFLADE og ikke i dens centrum. Før gik
+   den helt ind, og så lå den oven på bogstavet i det bageste atom, så
+   man ikke kunne læse, hvad det var. De to halvdele sorteres hver for
+   sig: den bageste halvdel ligger bag det forreste atom, den forreste
+   foran det bageste.
 
    Det eneste, der er lagt til her, er brud: en binding, der brydes, er
    ikke et elastik, der strækkes. Stumperne trækker sig tilbage i hvert
@@ -29605,56 +30036,81 @@ function blaek(hex){
    [atom1, atom2, brud, orden], hvor brud går fra 0 til 1. */
 const MOL_SKALA = 0.44;                       /* kugleradius = r · s · dette */
 
+/* én pind (eller et stykke af en) mellem to punkter på skærmen, belyst som
+   en cylinder: lys langs den side, der vender op mod solen, mørk i kanten */
+function molPind(g, x1, y1, x2, y2, bred, farve, stiplet, ende1, ende2){
+  const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy);
+  if(L < 0.4) return;
+  let nx = -dy/L, ny = dx/L;
+  if(nx*0.55 + ny*0.83 > 0){ nx = -nx; ny = -ny; }       /* n peger mod lyset */
+  const mx = (x1+x2)/2, my = (y1+y2)/2, w = bred/2;
+  const gr = g.createLinearGradient(mx + nx*w, my + ny*w, mx - nx*w, my - ny*w);
+  gr.addColorStop(0, toner(farve, -44)); gr.addColorStop(0.26, toner(farve, 78));
+  gr.addColorStop(0.50, toner(farve, -8)); gr.addColorStop(1, toner(farve, -118));
+  g.strokeStyle = gr; g.lineWidth = bred; g.lineCap = 'butt';
+  if(stiplet) g.setLineDash([bred*1.25, bred*1.05]);
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  if(stiplet){ g.setLineDash([]); return; }
+  g.fillStyle = gr;
+  if(ende1){ g.beginPath(); g.arc(x1, y1, w, 0, 6.2832); g.fill(); }
+  if(ende2){ g.beginPath(); g.arc(x2, y2, w, 0, 6.2832); g.fill(); }
+}
+
 function molTegn(g, c, atomer, bindinger, opt){
   opt = opt || {};
-  const liste = [];
+  const liste = [], alfa0 = opt.alfa == null ? 1 : opt.alfa;
+  const mellem = (a, b, u) => [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u];
 
   bindinger.forEach(bd => {
     const a1 = atomer[bd[0]], a2 = atomer[bd[1]];
     if(!a1 || !a2 || a1.vaek || a2.vaek) return;
     const brud = bd[2] === true ? 1 : (+bd[2] || 0);
     if(brud >= 0.62) return;                   /* bindingen er væk */
-    liste.push({z:(a1.p[2]+a2.p[2])/2, art:'b', a:a1, b:a2, brud:brud, orden:bd[3]});
+    const L3 = Math.hypot(a1.p[0]-a2.p[0], a1.p[1]-a2.p[1], a1.p[2]-a2.p[2]) || 1;
+    /* fra overflade til overflade, delt midt imellem */
+    const u1 = a3(a1.el).r*MOL_SKALA*0.86/L3, u2 = 1 - a3(a2.el).r*MOL_SKALA*0.86/L3;
+    if(u1 >= u2) return;
+    const um = (u1 + u2)/2;
+    /* Stumperne trækker sig tilbage fra midten, mens bindingen brydes.
+       ret er 0 for en hel binding og går mod 1, når den er væk. */
+    const ret = Math.min(0.95, brud*1.6);
+    const f = {brud:brud, orden:bd[3] || 1, a:a1, b:a2};
+    [[u1, um + (u1 - um)*ret, a1], [u2, um + (u2 - um)*ret, a2]].forEach(h => {
+      const p = mellem(a1.p, a2.p, h[0]), q = mellem(a1.p, a2.p, h[1]);
+      liste.push(Object.assign({z:(p[2]+q[2])/2 - 0.02, art:'b', p:p, q:q, el:h[2].el}, f));
+    });
   });
   atomer.forEach(a => { if(!a.vaek) liste.push({z:a.p[2], art:'a', a:a}); });
   liste.sort((x, y) => x.z - y.z);
 
+  /* et svagt skær bag hvert atom, så molekylet løfter sig fra baggrunden */
+  if(!opt.rolig && !opt.stum) atomer.forEach(a => {
+    if(a.vaek) return;
+    const p = proj(a.p, c); if(!p) return;
+    glimt(g, p.x, p.y, a3(a.el).r*p.s*MOL_SKALA*2.5, a3(a.el).f, 0.20*(a.fade == null ? 1 : a.fade)*alfa0);
+  });
+
   liste.forEach(o => {
     if(o.art === 'b'){
-      const p1 = proj(o.a.p, c), p2 = proj(o.b.p, c);
-      if(!p1 || !p2) return;
-      const skala = (p1.s + p2.s)/2 * MOL_SKALA;
-      const fA = a3(o.a.el).f, fB = a3(o.b.el).f;
-      const cA = toner(fA, -18), cB = toner(fB, -18);
-
-      /* Stumperne trækker sig tilbage fra midten, mens bindingen brydes.
-         ret er 0 for en hel binding og går mod 1, når den er væk. */
-      const ret = Math.min(0.95, o.brud*1.6);
-      const mx = (p1.x+p2.x)/2, my = (p1.y+p2.y)/2;
-      const ax = p1.x + (mx-p1.x)*ret, ay = p1.y + (my-p1.y)*ret;
-      const bx = p2.x + (mx-p2.x)*ret, by = p2.y + (my-p2.y)*ret;
-
-      /* forskydningen står vinkelret på skærmen, så flere streger altid
+      const p1 = proj(o.p, c), p2 = proj(o.q, c), pa = proj(o.a.p, c), pb = proj(o.b.p, c);
+      if(!p1 || !p2 || !pa || !pb) return;
+      const skala = (pa.s + pb.s)/2 * MOL_SKALA;
+      /* forskydningen står vinkelret på skærmen, så flere pinde altid
          ligger side om side, uanset hvordan molekylet er drejet */
-      const dx = p2.y-p1.y, dy = p1.x-p2.x, L = Math.hypot(dx, dy) || 1;
-      const orden = o.orden || 1;
-      const off = orden >= 3 ? [-0.109, 0, 0.109]
-                : orden >= 2 ? [-0.096, 0.096]
-                : orden >  1 ? [-0.092, 0.092]        /* halvanden: én hel, én stiplet */
+      const dx = pb.y-pa.y, dy = pa.x-pb.x, L = Math.hypot(dx, dy) || 1;
+      const orden = o.orden;
+      const off = orden >= 3 ? [-0.150, 0, 0.150]
+                : orden >= 2 ? [-0.112, 0.112]
+                : orden >  1 ? [-0.112, 0.112]        /* halvanden: én hel, én stiplet */
                 : [0];
-      const bw  = orden >= 3 ? 0.048 : orden > 1 ? 0.061 : 0.117;
-
-      g.globalAlpha = (o.a.fade == null ? 1 : o.a.fade) * (1 - o.brud*1.5);
-      g.lineCap = 'round';
-      g.lineWidth = Math.max(1.1, bw*skala);
+      const bw  = Math.max(1.3, (orden >= 3 ? 0.100 : orden > 1 ? 0.125 : 0.175)*skala);
+      const fa = o.a.fade == null ? 1 : o.a.fade, fb = o.b.fade == null ? 1 : o.b.fade;
+      g.globalAlpha = Math.max(0, Math.min(fa, fb)*(1 - o.brud*1.5)*alfa0);
+      const farve = a3(o.el).f;
       off.forEach((kk, i) => {
         const ox = kk*skala*dx/L, oy = kk*skala*dy/L;
-        if(orden > 1 && orden < 2 && i === 1) g.setLineDash([g.lineWidth*1.7, g.lineWidth*1.7]);
-        g.strokeStyle = cA;
-        g.beginPath(); g.moveTo(ax+ox, ay+oy); g.lineTo(mx+ox, my+oy); g.stroke();
-        g.strokeStyle = cB;
-        g.beginPath(); g.moveTo(mx+ox, my+oy); g.lineTo(bx+ox, by+oy); g.stroke();
-        g.setLineDash([]);
+        molPind(g, p1.x+ox, p1.y+oy, p2.x+ox, p2.y+oy, bw, farve,
+                orden > 1 && orden < 2 && i === 1, true, o.brud > 0.02);
       });
       g.globalAlpha = 1;
 
@@ -29663,30 +30119,43 @@ function molTegn(g, c, atomer, bindinger, opt){
       if(!p) return;
       const R = d.r * p.s * MOL_SKALA;
       if(R < 0.5) return;
-      g.globalAlpha = a.fade == null ? 1 : a.fade;
-      const gr = g.createRadialGradient(p.x-R*0.38, p.y-R*0.38, R*0.06, p.x, p.y, R*1.05);
-      gr.addColorStop(0,    '#ffffff');
-      gr.addColorStop(0.10, toner(d.f, 48));
-      gr.addColorStop(0.40, d.f);
-      gr.addColorStop(1,    toner(d.f, -68));
-      g.fillStyle = gr;
-      g.beginPath(); g.arc(p.x, p.y, R, 0, 6.2832); g.fill();
-      g.lineWidth = 1; g.strokeStyle = toner(d.f, -85); g.stroke();
-      if(R > 7){
-        g.fillStyle = blaek(d.f);
+      const f = (a.fade == null ? 1 : a.fade)*alfa0;
+      g.globalAlpha = f;
+      /* et markeret atom og en fri radikal lyser — det er dem, der reagerer */
+      if(a.mrk) glimt(g, p.x, p.y, R*(2.5 + 0.25*Math.sin(uret.t*3.2)), a.mrk, 0.65);
+      else if(a.radikal) glimt(g, p.x, p.y, R*(2.3 + 0.25*Math.sin(uret.t*3.2)), '#FFECAA', 0.42);
+      tegnKugle(g, p.x, p.y, R, d.f);
+      /* det, der er længere væk, er en anelse mørkere */
+      const fjern = klem(-a.p[2]*0.30, 0, 0.34);
+      if(fjern > 0.02){
+        g.fillStyle = 'rgba(4,10,20,' + fjern + ')';
+        g.beginPath(); g.arc(p.x, p.y, R, 0, 6.2832); g.fill();
+      }
+      if(R > 7 && !opt.stum){
+        const lys = blaek(d.f);
         g.font = '700 ' + Math.round(R*0.92) + 'px Georgia, serif';
         g.textAlign = 'center'; g.textBaseline = 'middle';
+        if(R > 11){ g.fillStyle = lys === '#ffffff' ? 'rgba(40,0,0,.45)' : 'rgba(255,255,255,.30)';
+                    g.fillText(d.l, p.x + R*0.035, p.y + 0.5 + R*0.045); }
+        g.fillStyle = lys;
         g.fillText(d.l, p.x, p.y + 0.5);
       }
       if(a.mrk){
-        g.strokeStyle = a.mrk; g.lineWidth = 2;
-        g.beginPath(); g.arc(p.x, p.y, R+5, 0, 6.2832); g.stroke();
+        g.globalAlpha = f*0.85;
+        g.strokeStyle = a.mrk; g.lineWidth = 1.6;
+        g.beginPath(); g.arc(p.x, p.y, R+4.5, 0, 6.2832); g.stroke();
+        g.globalAlpha = f;
       }
       /* en fri radikal får sin enlige elektron vist — det er dét, der gør
-         den så reaktiv, og det er hele forskellen på Cl og Cl• */
+         den så reaktiv, og det er hele forskellen på Cl og Cl•. rv er
+         retningen, hvis den skal sidde et bestemt sted (dér, hvor en
+         binding lige er røget). */
       if(a.radikal){
-        g.fillStyle = 'rgba(255,236,170,.95)';
-        g.beginPath(); g.arc(p.x + R*0.80, p.y - R*0.80, Math.max(2, R*0.15), 0, 6.2832); g.fill();
+        const rv = a.rv || [0.80, -0.80], vip = 1 + 0.05*Math.sin(uret.t*4.1);
+        const ex = p.x + R*rv[0]*vip, ey = p.y + R*rv[1]*vip, er = Math.max(2.2, R*0.16);
+        glimt(g, ex, ey, er*3.4, '#FFECAA', 0.9);
+        g.fillStyle = '#FFF6D2';
+        g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill();
       }
       g.globalAlpha = 1;
     }
@@ -29751,17 +30220,22 @@ function zoomRektangel(cv){
   const w = Math.min(336, cv.w*0.37), h = Math.round(w*0.82);
   const x = cv.w - w - 14, y = 14;
   return {x:x, y:y, w:w, h:h,
-          kam:{cx:x+w*0.5, cy:y+h*0.47, f:Math.min(w,h)*2.00, d:4.2, W:w, H:h}};
+          /* i et lille vindue fylder teksterne mere: molekylet må gøres mindre */
+          kam:{cx:x+w*0.5, cy:y+h*0.50, f:Math.min(w,h)*(w < 290 ? 1.72 : 1.92), d:4.2, W:w, H:h}};
 }
 function zoomRamme(g, cv){
   const r0 = zoomRektangel(cv);
   if(!r0) return null;
   const x = r0.x, y = r0.y, w = r0.w, h = r0.h;
   g.save();
-  g.beginPath(); g.roundRect(x, y, w, h, 13);
-  g.fillStyle = 'rgba(7,12,18,.93)'; g.fill();
-  g.strokeStyle = 'rgba(70,88,104,.95)'; g.lineWidth = 1.2; g.stroke();
+  g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 6;
+  g.beginPath(); g.roundRect(x, y, w, h, 14);
+  g.fillStyle = '#08101b'; g.fill();
+  g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
   g.clip();
+  const gr = g.createRadialGradient(x+w*0.5, y+h*0.44, 8, x+w*0.5, y+h*0.44, w*0.72);
+  gr.addColorStop(0, '#1b3a58'); gr.addColorStop(0.55, '#0f2338'); gr.addColorStop(1, '#070e18');
+  g.fillStyle = gr; g.fillRect(x, y, w, h);
   return r0;
 }
 
@@ -29772,7 +30246,12 @@ function drivhusBlink(t){
   if(m.ir !== 'Ja') return 0;
   const u = t % 7.0; return (u > 1.8 && u < 2.5) ? 1-Math.abs(u-2.15)/0.35 : 0;
 }
-function zoomSlut(g){ g.restore(); }
+function zoomSlut(g, r){
+  /* rammen til sidst, så intet i vinduet tegner oven i den */
+  if(r){ g.strokeStyle = 'rgba(150,186,212,.75)'; g.lineWidth = 2.6;
+         g.beginPath(); g.roundRect(r.x, r.y, r.w, r.h, 14); g.stroke(); }
+  g.restore();
+}
 
 /* linje fra det sted i billedet, vinduet forstørrer, op til vinduet */
 function zoomLupXY(g, r, x, y, blink){
@@ -29789,11 +30268,22 @@ function zoomLupXY(g, r, x, y, blink){
 
 /* overskrift og lille ligning i vinduet */
 function zoomTekst(g, r, titel, ligning, under){
-  skriv(g, titel, r.x + 12, r.y + 15, {str:11, farve:'rgba(143,165,180,.95)'});
+  /* mørke bjælker foroven og forneden, så teksten aldrig ligger oven i et
+     molekyle eller en stråle */
+  const t = g.createLinearGradient(0, r.y, 0, r.y + 34);
+  t.addColorStop(0, 'rgba(5,10,18,.88)'); t.addColorStop(0.7, 'rgba(5,10,18,.66)'); t.addColorStop(1, 'rgba(5,10,18,0)');
+  g.fillStyle = t; g.fillRect(r.x, r.y, r.w, 34);
+  if(under){
+    const b = g.createLinearGradient(0, r.y + r.h - 54, 0, r.y + r.h);
+    b.addColorStop(0, 'rgba(5,10,18,0)'); b.addColorStop(0.35, 'rgba(5,10,18,.72)'); b.addColorStop(1, 'rgba(5,10,18,.92)');
+    g.fillStyle = b; g.fillRect(r.x, r.y + r.h - 54, r.w, 54);
+  }
+  const lille = r.w < 290;                    /* i et lille vindue: kortere titel, mindre skrift */
+  skriv(g, r.w < 230 ? titel.replace(/ · hvor.*| i tropo.*/, '') : lille ? titel.replace(' i troposfæren', '') : titel, r.x + 12, r.y + 15, {str:11, farve:'rgba(176,198,214,.98)'});
   if(ligning) skriv(g, ligning, r.x + r.w - 12, r.y + 15,
                     {str:12, hoejre:true, farve:'#F4F8FB'});
   if(under) skrivBryd(g, under, r.x + r.w/2, r.y + r.h - 13, r.w - 26,
-                      {str:11.5, midt:true, farve:'rgba(200,214,224,.95)'});
+                      {str:lille ? 10 : 11.5, midt:true, farve:'rgba(224,235,243,.98)'});
 }
 
 /* pil i skærmplanet — bruges til dipolen */
@@ -29811,15 +30301,6 @@ function pil2d(g, x1, y1, x2, y2, farve, bred){
 /* ============================================================
    VEJEN IND · Chapman-kredsløbet i ozonlaget
 ============================================================ */
-/* Det ozonmolekyle, der dannes til sidst, bygges med rigtig geometri:
-   bindingsvinkel 117° og bindingslængde 1,278 Å. A er det midterste atom. */
-const O3B_A = [-0.42, -0.16, 0];
-const O3B_B = [O3B_A[0] + 1.278*AA, -0.16, 0];
-const O3B_TOP = [O3B_A[0] + Math.cos(116.8*Math.PI/180)*1.278*AA,
-                 O3B_A[1] + Math.sin(116.8*Math.PI/180)*1.278*AA, 0];
-const O3B_START = [2.05, 1.05, 0];
-const O3B_GL = [[1.10, -1.00], [1.10 + 1.208*AA, -1.00]];   /* det gamle O₂ */
-
 /* Underteksterne er én sætning hver — de skal kunne læses på de
    sekunder, fasen varer. Det lange står i forklaringen under billedet. */
 const CHAPMAN = [
@@ -29839,84 +30320,66 @@ function zoomChapman(g, c, cv, t){
   if(!r){ return blink; }
 
   const k = r.kam;
-  const O3 = geoO3flad().map(a => a.p);
-  let atomer = [], bind = [];
   /* Vinduet ser molekylet lige på. Alle molekylerne her er plane eller
      lineære, så der går ingen rumlig information tabt — til gengæld kan
-     dobbelt- og halvandenbindinger læses. */
-  const drej = 0, haeld = 0;
+     dobbelt- og halvandenbindinger læses. En lille vuggen, så det lever. */
+  const vug = Math.sin(t*0.8)*0.045;
+  const W = p => { const x = p[0], y = p[2] + 0.04;
+                   return [x*Math.cos(vug) - y*Math.sin(vug), x*Math.sin(vug) + y*Math.cos(vug), 0]; };
+  const tRamt = 1.76, e0 = klem((u - 1.90)/1.4, 0, 1), e = e0*e0*(3 - 2*e0);
+  /* Samme forløb som i 'Zoom: ozon fanger UV' — bare set lige på og med
+     kortere veje, så intet flyver ud over rammen. Det nye molekyle ender
+     præcis, hvor det gamle stod, så løkken går op uden et spring. */
+  const sc = uvOzonAtomer(u, e, tRamt, W, {flugt:[0.34, 0.62, 0], ind:[1.55, -0.62, 0], vaek:[-0.75, -0.30]});
+  const midt = proj(W(geoO3()[0].p), k);
 
-  if(u < 1.7){                                   /* ozon i ro */
-    atomer = O3.map(p => ({el:'O', p:p}));
-    bind = [[0,1,false,1.5],[0,2,false,1.5]];        /* resonans: to ens bindinger */
+  if(u < tRamt){
     /* Fotonen skal RAMME molekylet. Før stoppede den et halvt molekyle
        ved siden af og sigtede oven i købet forbi, så det så ud som om
        ozonen spaltede af sig selv. Nu sigter den på det midterste
        iltatom — dér, hvor glimtet kommer — og hovedet ender på kuglens
        kant. Kuglens radius er 0,40 · 0,44 = 0,176. */
-    const maal = O3[0];
-    const start = [maal[0] - 1.78, maal[1] + 0.98, 0];
+    molTegn(g, k, sc.atomer, sc.bind);
+    const maal = W(geoO3()[0].p), start = [maal[0] - 1.78, maal[1] + 0.98, 0];
     const vx = maal[0]-start[0], vy = maal[1]-start[1];
     const vL = Math.hypot(vx, vy), ex = vx/vL, ey = vy/vL;
-    const naa = vL - 0.20;
-    const w = u/1.7;
+    const w = u/tRamt, naa = vL - 0.20;
     const hx = start[0] + ex*naa*w, hy = start[1] + ey*naa*w;
     const p1 = proj([hx, hy, 0], k);
     const p0 = proj([hx - ex*0.62, hy - ey*0.62, 0], k);
-    if(p0 && p1) boelge(g, p0.x, p0.y, p1.x, p1.y, 10, 2.8, '#8B93FF', 2.4, 0.95);
-  } else if(u < 4.2){                            /* spaltet */
-    const e = Math.max(0, Math.min(1, (u-2.4)/1.5));
-    atomer = [{el:'O', p:O3[0]}, {el:'O', p:O3[1]},
-              {el:'O', radikal:true, p:[O3[2][0]+e*1.5, O3[2][1]+e*0.55, O3[2][2]+e*0.3]}];
-    bind = [[0,1,0,2]];                              /* tilbage er et O₂ */
-    if(u < 2.6){                                 /* glimtet */
-      const p = proj(R3.spin(O3[0], drej, haeld), k);
-      if(p){ const a = 1-(u-2.4)/0.2;
-        const gr = g.createRadialGradient(p.x,p.y,1,p.x,p.y,46);
-        gr.addColorStop(0,'rgba(139,147,255,'+(0.85*a)+')'); gr.addColorStop(1,'rgba(139,147,255,0)');
-        g.fillStyle=gr; g.beginPath(); g.arc(p.x,p.y,46,0,6.2832); g.fill(); }
-    }
-    if(u > 2.8) varmestreger(g, k, R3.spin([O3[0][0], O3[0][1]-0.1, O3[0][2]], drej, haeld), t);
-  } else if(u < 6.2){                            /* nyt O₂ kommer til */
-    const e = klem((u-4.2)/1.5, 0, 1);
-    /* Det O₂, ozonen efterlod, driver væk og toner ud. Ellers står der to
-       ens molekyler, og så kan man ikke se, hvad der binder sig til hvad. */
-    const gl = Math.max(0, 1 - e*1.6);
-    const dannet = e > 0.80;
-    atomer = [{el:'O', fade:gl, p:[O3B_GL[0][0]+e*0.55, O3B_GL[0][1], 0]},
-              {el:'O', fade:gl, p:[O3B_GL[1][0]+e*0.55, O3B_GL[1][1], 0]},
-              {el:'O', radikal: !dannet, p: lerp(O3B_START, O3B_TOP, e)},
-              {el:'O', p:O3B_A}, {el:'O', p:O3B_B}];
-    bind = gl > 0.06 ? [[0,1,0,2]] : [];
-    /* Halvanden binding er ozonens notation — den må først dukke op i det
-       øjeblik, de tre atomer faktisk ER blevet til ozon. Og så på begge
-       bindinger på én gang, for de er ens. */
-    if(dannet) bind.push([2,3,0,1.5], [3,4,0,1.5]);
-    else bind.push([3,4,0,2]);
-  } else {                                       /* ozon igen */
-    atomer = [{el:'O', p:O3B_TOP}, {el:'O', p:O3B_A}, {el:'O', p:O3B_B}];
-    bind = [[0,1,0,1.5],[1,2,0,1.5]];
+    if(p0 && p1) boelge(g, p0.x, p0.y, p1.x, p1.y, 10, 3.2, '#8B93FF', 2.4, 0.95);
+  } else {
+    if(midt && u < 2.6) glimt(g, midt.x, midt.y, 34 + 60*(u - tRamt), '#A9AFFF', 1 - (u - tRamt)/0.84);
+    molTegn(g, k, sc.atomer, sc.bind);
+    if(midt && u < 2.6) gnister(g, midt.x, midt.y, (u - tRamt)/0.84, 62, '#D6D9FF', 13);
+    if(u > 2.6 && u < 4.2) varmestreger(g, k, [0, -0.10, 0], t, r.w < 230);
+    if(sc.fase === 'ny' && midt && u < 6.4) glimt(g, midt.x, midt.y, 90, '#5CC97F', 0.7*klem((6.4 - u)/1.0, 0, 1));
   }
-
-  molTegn(g, k, atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld), mrk:a.mrk})), bind);
   zoomTekst(g, r, 'ZOOM · i ozonlaget, 25 km', CHAPMAN[fase].lign, CHAPMAN[fase].txt);
-  zoomSlut(g);
+  zoomSlut(g, r);
   return blink;
 }
 
-function varmestreger(g, k, p3, t){
+function varmestreger(g, k, p3, t, stum){          /* stum: ordet står i forvejen i vinduets tekst */
   const p = proj(p3, k); if(!p) return;
-  g.strokeStyle = 'rgba(255,164,92,.75)'; g.lineWidth = 1.6; g.lineCap='round';
-  for(let i=0;i<3;i++){
-    const x = p.x - 16 + i*16, y0 = p.y + 26;
+  glimt(g, p.x, p.y + 38, 46, '#FF8A3C', 0.45 + 0.08*Math.sin(t*5));
+  g.lineCap = 'round';
+  for(let i=0;i<5;i++){
+    /* stiger opad og toner ud, som varm luft over et anlæg */
+    const u = ((t*0.55 + i*0.2) % 1), x = p.x - 24 + i*12, y0 = p.y + 54 - u*12;
+    g.globalAlpha = Math.sin(Math.PI*u)*0.95;
+    const gr = g.createLinearGradient(0, y0, 0, y0 - 26);
+    gr.addColorStop(0, '#FF8A3C'); gr.addColorStop(1, 'rgba(255,204,140,0)');
+    g.strokeStyle = gr; g.lineWidth = 2;
     g.beginPath();
     for(let j=0;j<=12;j++){
-      const yy = y0 + j*2.2, xx = x + Math.sin(j*0.9 + t*5 + i)*3.4;
+      const yy = y0 - j*2.2, xx = x + Math.sin(j*0.8 + t*4 + i)*3.2;
       j ? g.lineTo(xx,yy) : g.moveTo(xx,yy);
     }
     g.stroke();
   }
-  skriv(g, 'varme', p.x, p.y + 66, {midt:true, str:10.5, farve:'rgba(255,164,92,.9)'});
+  g.globalAlpha = 1;
+  if(!stum) skriv(g, 'varme', p.x, p.y + 68, {midt:true, str:11, farve:'#FFC08A', bag:true});
 }
 
 /* ============================================================
@@ -30020,6 +30483,11 @@ function zoomDrivhus(g, c, cv, t){
   const k = r.kam;
   const sv = molSving(S.udMol, aktiv && u > 1.8 && u < 4.4 ? t : 0);
   const drej = 0, haeld = 0;
+  /* så længe molekylet holder på energien, gløder det af varme */
+  if(aktiv && u > 1.8 && u < 4.7){
+    const mp = proj([0, 0, 0], k), v = klem((u - 1.8)/0.25, 0, 1)*klem((4.7 - u)/0.35, 0, 1);
+    if(mp) glimt(g, mp.x, mp.y, r.w*0.46*(1 + 0.05*Math.sin(t*13)), '#FF8A3C', 0.62*v);
+  }
   molTegn(g, k, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind);
 
   /* dipolpilen — kun når svingningen faktisk laver en */
@@ -30028,7 +30496,8 @@ function zoomDrivhus(g, c, cv, t){
     const p2 = proj(R3.spin(sv.dipol.mod, drej, haeld), k);
     if(p1 && p2){
       pil2d(g, p1.x, p1.y, p2.x, p2.y, 'rgba(92,201,127,.95)', 2.4);
-      skriv(g, 'dipol', p2.x + 8, p2.y, {str:10.5, farve:'rgba(92,201,127,.95)'});
+      /* kun når pilen er lang nok til at nå ud af atomet */
+      if(Math.hypot(p2.x - p1.x, p2.y - p1.y) > r.w*0.20) skriv(g, 'dipol', p2.x + 8, p2.y, {str:10.5, farve:'rgba(92,201,127,.95)'});
     }
   }
 
@@ -30069,9 +30538,9 @@ function zoomDrivhus(g, c, cv, t){
     const ned = Math.ceil(runde/2), op = Math.floor(runde/2);
     /* taelleren staar foroven — undertekstens to linjer bruger bunden */
     skriv(g, 'sendt retur ' + ned + ' · sluppet ud ' + op, r.x + r.w - 12, r.y + 33,
-          {str:10.5, hoejre:true, farve:'rgba(143,165,180,.9)'});
+          {str:10.5, hoejre:true, farve:'rgba(196,212,224,.95)'});
   }
-  zoomSlut(g);
+  zoomSlut(g, r);
   return blink;
 }
 
@@ -30083,36 +30552,43 @@ function zoomDrivhus(g, c, cv, t){
 function zoomHoejde(g, cv, baand, txt){
   const r = zoomRamme(g, cv);
   if(!r) return 0;
-  const x0 = r.x + 22, x1 = r.x + r.w - 22;
-  const yb = r.y + r.h - 34, yt = r.y + 34;
+  const x0 = r.x + 16, x1 = r.x + r.w - 52;
+  const yb = r.y + r.h - 54, yt = r.y + 38;
   const Y = km => yb - Math.min(1, km/90)*(yb-yt);
-  /* lagene — grænserne kommer fra LAG, så de er de samme som i snittet */
-  const lagFarve = [['#1c74a6',.30],['#16608f',.26],['#12507f',.20]];
-  LAG.forEach(([a,b2,navn], i) => {
-    g.fillStyle = rgba(lagFarve[i][0], lagFarve[i][1]);
-    g.fillRect(x0, Y(b2), x1-x0, Y(a)-Y(b2));
-    skriv(g, navn, x0+6, (Y(a)+Y(b2))/2, {str:9.5, farve:'rgba(163,181,194,.75)'});
-  });
+  /* ét stykke himmel fra jorden til 90 km: tæt og blå forneden, sort foroven */
+  const h = g.createLinearGradient(0, yb, 0, yt);
+  h.addColorStop(0, '#6fb3dc'); h.addColorStop(0.14, '#2f79b4'); h.addColorStop(0.34, '#174b82');
+  h.addColorStop(0.60, '#0b2546'); h.addColorStop(1, '#040a16');
+  g.fillStyle = h; g.fillRect(x0, yt, x1-x0, yb-yt);
   /* ozonlaget — det skal kunne skelnes fra stratosfæren omkring det */
-  g.fillStyle = rgba('#35C6E8', .55);
-  g.fillRect(x0, Y(30), x1-x0, Y(20)-Y(30));
-  skriv(g, 'ozonlaget', x0+6, (Y(20)+Y(30))/2, {str:9.5, farve:'rgba(230,248,255,.95)'});
+  const oz = g.createLinearGradient(0, Y(17), 0, Y(33));
+  oz.addColorStop(0, 'rgba(53,198,232,0)'); oz.addColorStop(0.25, 'rgba(74,214,240,.70)');
+  oz.addColorStop(0.75, 'rgba(74,214,240,.70)'); oz.addColorStop(1, 'rgba(53,198,232,0)');
+  g.fillStyle = oz; g.fillRect(x0, Y(33), x1-x0, Y(17)-Y(33));
   /* jorden */
-  g.fillStyle = '#1B2A22'; g.fillRect(x0, yb, x1-x0, 8);
+  g.fillStyle = '#2f6b47'; g.fillRect(x0, yb - 1, x1-x0, 6);
+  /* lagene — grænserne kommer fra LAG, så de er de samme som i snittet.
+     Stratosfærens navn står over ozonlaget, ikke oven i dets kant. */
+  LAG.forEach(([a,b2,navn], i) => {
+    g.strokeStyle = 'rgba(190,220,240,.28)'; g.lineWidth = 1; g.setLineDash([3,4]);
+    g.beginPath(); g.moveTo(x0, Y(b2)); g.lineTo(x1, Y(b2)); g.stroke(); g.setLineDash([]);
+    skriv(g, navn, x0+7, i === 1 ? Y(42) : (Y(a)+Y(b2))/2 + (i === 0 ? 1 : 0), {str:10, farve:'rgba(226,238,247,.92)'});
+  });
+  skriv(g, 'ozonlaget', x0+7, Y(25), {str:10, vaegt:'700', farve:'#06222c'});
   /* skala */
   [0,15,30,50,85].forEach(km => {
-    g.strokeStyle = 'rgba(90,110,128,.9)'; g.lineWidth = 1;
+    g.strokeStyle = 'rgba(160,184,202,.9)'; g.lineWidth = 1;
     g.beginPath(); g.moveTo(x1, Y(km)); g.lineTo(x1+5, Y(km)); g.stroke();
-    skriv(g, km+'', x1+8, Y(km), {str:9.5, farve:'rgba(143,165,180,.85)'});
+    skriv(g, km+' km', x1+9, Y(km), {str:10, farve:'rgba(196,212,224,.95)'});
   });
-  skriv(g, 'km', x1+8, yt-12, {str:9.5, farve:'rgba(143,165,180,.85)'});
   /* selve båndet, hvor det sker */
-  g.fillStyle = 'rgba(255,214,92,.22)';
-  g.fillRect(x0, Y(baand[1]), x1-x0, Y(baand[0])-Y(baand[1]));
-  g.strokeStyle = '#FFD65C'; g.lineWidth = 1.6;
-  g.strokeRect(x0, Y(baand[1]), x1-x0, Y(baand[0])-Y(baand[1]));
+  const by = Y(baand[1]), bh = Y(baand[0]) - by, pu = 0.5 + 0.5*Math.sin(uret.t*2.4);
+  g.fillStyle = 'rgba(255,214,92,' + (0.10 + 0.10*pu) + ')';
+  g.fillRect(x0, by, x1-x0, bh);
+  g.strokeStyle = 'rgba(255,214,92,.30)'; g.lineWidth = 5; g.strokeRect(x0, by, x1-x0, bh);
+  g.strokeStyle = '#FFD65C'; g.lineWidth = 1.8; g.strokeRect(x0, by, x1-x0, bh);
   zoomTekst(g, r, 'ZOOM UD · hvor sker det?', baand[0]+'–'+baand[1]+' km', txt);
-  zoomSlut(g);
+  zoomSlut(g, r);
   return 0;
 }
 
@@ -30132,11 +30608,14 @@ const UV_O2_C = [0, 1.05, 0], UV_O3_C = [0, -0.55, 0];
    geometri spindes om dets centrum (W gør det); alt, der flytter sig —
    det frie iltatom, det nye O₂, det gamle — flytter sig i skærmens rum,
    så det ikke kredser rundt om molekylet, mens det drejer. */
-function uvOzonAtomer(sek, e, tRamt, W){
+function uvOzonAtomer(sek, e, tRamt, W, veje){
+  veje = veje || {};                                 /* kortere veje i det lille vindue */
   const O = geoO3();                                 /* [midt, ende A, ende B] */
   const T = O.map(a => W(a.p));                      /* de tre pladser, spundet */
   const atomer = [], bind = [];
-  const FLUGT = [1.9, 0.5, 0.7];
+  /* maal: et fast sted i billedet. Lægges flugten blot oven i atomets plads
+     i den drejende ozon, ender det snart bag vinduet, snart oven i O₂. */
+  const M = veje.maal, FLUGT = M ? [0,1,2].map(i => M[i] - T[2][i]) : veje.flugt || [1.9, 0.5, 0.7];
   if(sek < tRamt + 2.44){                            /* hel — eller ved at spaltes */
     const fri = [T[2][0] + e*FLUGT[0], T[2][1] + e*FLUGT[1], T[2][2] + e*FLUGT[2]];
     atomer.push({el:'O', p:T[0]}, {el:'O', p:T[1]}, {el:'O', p:fri, radikal:e > 0.3});
@@ -30149,14 +30628,14 @@ function uvOzonAtomer(sek, e, tRamt, W){
   const friStart = [T[2][0] + FLUGT[0], T[2][1] + FLUGT[1], T[2][2] + FLUGT[2]];
   atomer.push({el:'O', p:lerp(friStart, T[2], ee2), radikal:!dannet});
   /* et nyt O₂ kommer ind fra højre og lægger sig som midt + ende A */
-  const IND = [2.6, 0.9, 0];
+  const IND = veje.ind || [2.6, 0.9, 0];
   atomer.push({el:'O', p:lerp([T[0][0]+IND[0], T[0][1]+IND[1], T[0][2]], T[0], ee2)});
   atomer.push({el:'O', p:lerp([T[1][0]+IND[0], T[1][1]+IND[1], T[1][2]], T[1], ee2)});
   bind.push([1,2,0, dannet ? 1.5 : 2]);
   if(dannet) bind.push([1,0,0,1.5]);
   /* det gamle O₂ driver væk mod venstre og toner ud */
   if(gl > 0.03){
-    const VAEK = [-ee2*1.1, -ee2*0.35, 0];
+    const V = veje.vaek || [-1.1, -0.35], VAEK = [ee2*V[0], ee2*V[1], 0];
     atomer.push({el:'O', fade:gl, p:[T[0][0]+VAEK[0], T[0][1]+VAEK[1], T[0][2]]},
                 {el:'O', fade:gl, p:[T[1][0]+VAEK[0], T[1][1]+VAEK[1], T[1][2]]});
     bind.push([3,4,0,2]);
@@ -30167,7 +30646,7 @@ function uvOzonAtomer(sek, e, tRamt, W){
 V3.uv = {
   styring: VIS.uv.styring,
   byg(g, cv){
-    const st = {spin:0, sidsteMaal:null, splitU:0};
+    const st = {spin:0};
     this.st = st;
     return {frame:(t,dt,fr)=>this.frame(g,cv,t,dt,fr), skift:()=>this.skift()};
   },
@@ -30179,23 +30658,23 @@ V3.uv = {
     return null;
   },
   skift(){
-    const E = FYS.fotonE(S.nm), m = this.maal();
+    const E = FYS.fotonE(S.nm);
     saet('s-nm-v', tal(S.nm,0));
     saet('s-nm-e', tal(E,0)+' kJ/mol');
     saet('u-nm', tal(S.nm,0)+' nm');
     saet('u-e',  tal(E,0)+' kJ/mol');
     saet('u-ev', tal(FYS.fotonEeV(S.nm),2)+' eV');
     saet('u-baand', uvOmraade(S.nm));
-    if(this.st && this.st.sidsteMaal !== m){ this.st.sidsteMaal = m; this.st.splitU = 0; }
     forklaring.innerHTML = uvTekst(S.nm);
   },
   frame(g, cv, t, dt, fr){
     const smal = cv.w < 520;
-    const c = kam(cv.w, cv.h, smal ? 0.85 : 1.05, 3.7), st = this.st;
+    const c = kam(cv.w, cv.h, smal ? 0.85 : cv.w < 760 ? 0.92 : 1.05, 3.7), st = this.st;
     st.spin = t*0.32;
     const m = this.maal(), E = FYS.fotonE(S.nm);
     g.clearRect(0,0,cv.w,cv.h);
-    baggrund(g, cv);
+    g.drawImage(stratosfaere(cv), 0, 0, cv.w, cv.h);
+    ozonBagved(g, cv, t, 0, 30, c.cx);
     const haeld = 0.30 + Math.sin(t*0.4)*0.12;
 
     /* Cyklussen: 4,2 s for O₂ og UVA, 9,4 s for O₃, hvor der også skal
@@ -30203,9 +30682,9 @@ V3.uv = {
     const per = m === 'O3' ? 9.4 : 4.2, sek = t % per;
     const tRamt = 1.76;
     const ramt = sek > tRamt;
-    if(m && ramt && sek < tRamt + 2.44) st.splitU = Math.min(1, st.splitU + dt*0.55);
-    if(!ramt) st.splitU = 0;
-    const s = st.splitU, e = s*s*(3-2*s);
+    /* følger uret direkte, så billedet er det samme ved pause og på en
+       langsom maskine */
+    const s = m ? klem((sek - tRamt)*0.62, 0, 1) : 0, e = s*s*(3-2*s);
 
     /* blød start og slut, så et spaltet molekyle ikke springer sammen i ét billede */
     const indFade = Math.min(1, sek/0.35);
@@ -30218,16 +30697,19 @@ V3.uv = {
 
     /* --- O₂ øverst: stumperne flyver ud til hver sin side i skærmens rum --- */
     const aktivO2 = m === 'O2';
+    const ud2 = Math.min(1.5, c.cx/(c.f/c.d) - 0.95);       /* så langt der er plads til i billedet */
     const T2 = geoO2().map(a => W2(a.p));
     const o2fade = aktivO2 ? fade : (m === null ? 0.95 : 0.40);
     const atomO2 = [
-      {el:'O', fade:o2fade, radikal: aktivO2 && e > 0.3, p:[T2[0][0] - (aktivO2 ? e*1.5 : 0), T2[0][1], T2[0][2]]},
-      {el:'O', fade:o2fade, radikal: aktivO2 && e > 0.3, p:[T2[1][0] + (aktivO2 ? e*1.5 : 0), T2[1][1], T2[1][2]]}];
+      {el:'O', fade:o2fade, radikal: aktivO2 && e > 0.3, p:[T2[0][0] - (aktivO2 ? e*ud2 : 0), T2[0][1], T2[0][2]]},
+      {el:'O', fade:o2fade, radikal: aktivO2 && e > 0.3, p:[T2[1][0] + (aktivO2 ? e*ud2 : 0), T2[1][1], T2[1][2]]}];
     const b2 = [[0,1, aktivO2 ? e : 0, 2]];
 
     /* --- O₃ nederst --- */
     let o3sc;
-    if(m === 'O3') o3sc = uvOzonAtomer(sek, e, tRamt, W3);
+    /* det frie iltatom skal blive i billedet: under zoom-vinduet på en bred
+       skærm, inden for kanten på en telefon */
+    if(m === 'O3') o3sc = uvOzonAtomer(sek, e, tRamt, W3, {maal: [Math.min(1.60, c.cx/(c.f/c.d)*0.74), UV_O3_C[1] + (smal ? 0.62 : 0.28), 0], ind: [2.6, -0.22, 0]});
     else o3sc = {atomer:geoO3().map(a => ({el:'O', p:W3(a.p)})), bind:[[0,1,0,1.5],[0,2,0,1.5]], fase:'hel'};
     const o3fade = m === 'O3' ? 1 : (m === null ? 0.95 : 0.40);
     const atomO3 = o3sc.atomer.map(a => Object.assign(a, {fade:(a.fade == null ? 1 : a.fade)*o3fade}));
@@ -30240,25 +30722,29 @@ V3.uv = {
     const ind = m === 'O3' ? [maalP[0] - 2.35, maalP[1] + 1.15, 0]
                            : [maalP[0] - 2.8, maalP[1] + 0.45, 0];
     const vx = maalP[0]-ind[0], vy = maalP[1]-ind[1];
-    const vL = Math.hypot(vx, vy), ex = vx/vL, ey = vy/vL, hale = 0.45;
+    const vL = Math.hypot(vx, vy), ex = vx/vL, ey = vy/vL;
     const tegnFoton = (hx, hy, alfa) => {
-      const p = proj([hx, hy, 0], c), h = proj([hx - ex*hale, hy - ey*hale, 0], c);
-      if(!p || !h) return;
-      g.globalAlpha = alfa;
-      g.strokeStyle = farve; g.lineWidth = 3.4; g.lineCap='round';
-      g.beginPath(); g.moveTo(h.x,h.y); g.lineTo(p.x,p.y); g.stroke();
-      /* bølgen står vinkelret på retningen, så bølgelængden kan ses */
-      g.lineWidth = 1.6; g.globalAlpha = alfa*0.75;
+      const p = proj([hx, hy, 0], c);
+      if(!p || alfa <= 0.01) return;
+      /* bølgen står vinkelret på retningen, så bølgelængden kan ses: tæt
+         ved UVC, langstrakt ved UVA */
+      const lang = 0.95;
       g.beginPath();
-      for(let i=0;i<=40;i++){
-        const k2 = i/40;
-        const bx = hx - ex*hale*(1-k2), by = hy - ey*hale*(1-k2);
-        const sv = Math.sin(k2*Math.PI*2*(420/S.nm)*3)*0.07;
+      for(let i=0;i<=64;i++){
+        const k2 = i/64;
+        const bx = hx - ex*lang*(1-k2), by = hy - ey*lang*(1-k2);
+        const sv = Math.sin(k2*Math.PI*2*(420/S.nm)*4)*0.085*Math.sin(Math.PI*Math.min(1, k2*1.02));
         const q = proj([bx - ey*sv, by + ex*sv, 0], c);
         if(!q) continue;
         i ? g.lineTo(q.x,q.y) : g.moveTo(q.x,q.y);
       }
-      g.stroke(); g.globalAlpha = 1;
+      g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = farve;
+      g.globalAlpha = alfa*0.20; g.lineWidth = 9;   g.stroke();
+      g.globalAlpha = alfa;      g.lineWidth = 2.8; g.stroke();
+      g.globalAlpha = alfa*0.65; g.lineWidth = 1;   g.strokeStyle = '#ffffff'; g.stroke();
+      g.globalAlpha = 1;
+      glimt(g, p.x, p.y, 17, farve, alfa);
+      glimt(g, p.x, p.y, 7, '#ffffff', alfa*0.9);
     };
     /* UVA: fotonen fortsætter forbi molekylet og ud af billedet — bag
        molekylet, så den tydeligt går IGENNEM og ikke stopper i det */
@@ -30280,16 +30766,19 @@ V3.uv = {
       /* et lille glimt der hvor bindingen brød */
       const p = proj(maalP, c);
       if(p){
-        g.globalAlpha = Math.max(0, 1 - (sek - tRamt)/0.6);
-        const gr = g.createRadialGradient(p.x,p.y,2,p.x,p.y,60);
-        gr.addColorStop(0, rgba(farve,.8)); gr.addColorStop(1, rgba(farve,0));
-        g.fillStyle = gr; g.beginPath(); g.arc(p.x,p.y,60,0,6.2832); g.fill();
-        g.globalAlpha = 1;
+        const w = (sek - tRamt)/0.6;
+        glimt(g, p.x, p.y, 50 + 50*w, farve, 1 - w);
+        glimt(g, p.x, p.y, 26, '#ffffff', 0.8*(1 - w));
+        gnister(g, p.x, p.y, w, 92, '#E2DCFF', 16);
       }
     }
+    if(o3sc.fase === 'ny' && sek < 7.0){            /* den nye ozon — et roligt grønt skær */
+      const p = proj(UV_O3_C, c);
+      if(p) glimt(g, p.x, p.y, 120, '#5CC97F', 0.42*klem((7.0 - sek)/1.2, 0, 1));
+    }
     if(m === 'O3' && sek > tRamt + 1.0 && sek < tRamt + 2.44)
-      varmestreger(g, c, smal ? [UV_O3_C[0] + 1.05, UV_O3_C[1] + 0.55, 0]
-                             : [UV_O3_C[0] + 1.15, UV_O3_C[1] - 0.15, 0], t);
+      /* til venstre: det frie iltatom flyver ud til højre */
+      varmestreger(g, c, smal ? [UV_O3_C[0] - 1.50, UV_O3_C[1] + 1.20, 0] : [UV_O3_C[0] - 1.62, UV_O3_C[1] + 0.55, 0], t);
 
     /* navne og tærskler ved siden af hvert molekyle: kan fotonen? O₂ til
        højre, O₃ nede til venstre — dér er der ikke noget andet. */
@@ -30297,16 +30786,16 @@ V3.uv = {
       const p = proj(pos, c); if(!p) return;
       const ok = E >= E0;
       skriv(g, navn + ' · ' + hvad + ' ' + E0 + ' kJ/mol ' + (ok ? '✓' : '✗'), p.x, p.y,
-            {hoejre:hoejre, str:11.5, farve: ok ? '#5CC97F' : '#FF8A80', bag:true});
+            {hoejre:hoejre, str:11.5, farve: ok ? '#6FE096' : '#FF9A90', bag:true, inde:cv.w});
     };
-    if(smal){
-      /* ikke plads ved siden af molekylerne — én linje under overskriften */
+    if(cv.w < 1040){
+      /* ikke plads mellem molekylerne og zoom-vinduet — én linje under overskriften */
       const okO2 = E >= FYS.E_O2, okO3 = E >= FYS.E_O3;
       skriv(g, 'O₂ kræver ' + FYS.E_O2 + ' ' + (okO2 ? '✓' : '✗') + '  ·  O₃ fanger fra ' + FYS.E_O3 + ' ' + (okO3 ? '✓' : '✗') + '  kJ/mol',
-            cv.w*0.5, 48, {midt:true, str:11.5, farve:'rgba(226,240,248,.95)', bag:true});
+            c.cx, 50, {midt:true, str:11.5, farve:'rgba(226,240,248,.95)', bag:true, inde:cv.w});
     } else {
-      etiket([UV_O2_C[0] + 1.30, UV_O2_C[1], 0], false, 'O₂', FYS.E_O2, 'kræver');
-      etiket([UV_O3_C[0] - 0.95, UV_O3_C[1] - 0.72, 0], true, 'O₃', FYS.E_O3, 'fanger fra');
+      etiket([UV_O2_C[0] + 1.30, UV_O2_C[1] - 0.44, 0], false, 'O₂', FYS.E_O2, 'kræver');   /* under det atom, der flyver ud */
+      etiket([UV_O3_C[0] - 1.00, UV_O3_C[1] - 0.46, 0], true, 'O₃', FYS.E_O3, 'fanger fra');
     }
 
     /* modsat vej: her fylder molekylerne scenen, og hjørnet viser højden */
@@ -30324,7 +30813,7 @@ V3.uv = {
                     : o3sc.fase === 'samler' ? 'det frie O finder et nyt O₂'
                     : 'ny ozon dannet — laget bruges ikke op')
       : 'UVA går lige forbi — ozon fanger den ikke';
-    skriv(g, titel, cv.w*0.34, 26, {midt:true, str:14, farve: m ? '#5CC97F' : '#A3B5C2', bag:true});
+    skriv(g, titel, c.cx, 26, {midt:true, str:14, farve: m ? '#6FE096' : '#C3D3DE', bag:true, inde:cv.w});
   }
 };
 
@@ -30332,14 +30821,16 @@ V3.uv = {
    grænser står på den. Energien står ved mærket, så tallet i formlen og
    tallet på skalaen er det samme. */
 function energiskala(g, cv, nm){
-  const x0 = 46, x1 = cv.w*0.68, y = cv.h-46;
+  const smal = cv.w < 1000;
+  const x0 = cv.w < 520 ? 30 : 46, x1 = cv.w < 520 ? cv.w - 30 : cv.w*0.68, y = cv.h-46;
+  g.fillStyle = 'rgba(6,12,22,.58)';                /* skalaen ligger foran jorden */
+  g.beginPath(); g.roundRect(x0 - 20, y - 38, x1 - x0 + 40, 76, 12); g.fill();
   const X = n => x0 + (Math.max(100,Math.min(400,n))-100)/300*(x1-x0);
   const nmO2 = FYS.graenseNm(FYS.E_O2), nmO3 = FYS.graenseNm(FYS.E_O3);
   const gr = g.createLinearGradient(x0,0,x1,0);
   gr.addColorStop(0,'#B98CFF'); gr.addColorStop(0.6,'#8B93FF'); gr.addColorStop(1,'#6FA8FF');
   g.strokeStyle = gr; g.lineWidth = 5; g.lineCap='round';
   g.beginPath(); g.moveTo(x0,y); g.lineTo(x1,y); g.stroke();
-  const smal = cv.w < 620;
   /* paa en smal skaerm staar de to etiketter hver sin vej fra sit maerke,
      ellers loeber de sammen */
   [[nmO2, smal ? 'O₂ < '+Math.round(nmO2)+' nm' : 'O₂ brydes under '+Math.round(nmO2)+' nm', '#5CC97F', -24, 'v'],
@@ -30350,10 +30841,11 @@ function energiskala(g, cv, nm){
     else     skriv(g, txt, X(n), y+dy, {midt:true, str:10.5, farve:f});
   });
   const px = X(nm);
+  glimt(g, px, y, 20, nm < 280 ? '#B98CFF' : nm < 315 ? '#8B93FF' : '#6FA8FF', 0.95);
   g.fillStyle = '#F4F8FB';
   g.beginPath(); g.arc(px, y, 7, 0, 6.2832); g.fill();
   skriv(g, Math.round(nm)+' nm · '+tal(FYS.fotonE(nm),0)+' kJ/mol', px, y+20,
-        {midt:true, str:11.5, farve:'#F4F8FB'});
+        {midt:true, str:11.5, farve:'#F4F8FB', inde:cv.w});
 }
 
 /* ============================================================
@@ -30376,15 +30868,24 @@ V3.klor = {
     forklaring.innerHTML = this.TEKST[S.trin-1];
   },
   frame(g, cv, t, dt, fr){
-    const c = kam(cv.w, cv.h, 0.90, 4.0), st = this.st;
+    /* er der ikke plads, zoomes der lidt ud, så hverken det frie klor
+       eller ClO på ringen ryger ud over kanten */
+    const pxE = kam(cv.w, cv.h).cx/(S.trin === 5 ? 2.80 : 2.45);      /* højst så mange pixels pr. enhed */
+    const c = kam(cv.w, cv.h, Math.min(S.trin !== 5 ? 0.90 : cv.w < 520 ? 0.72 : 0.81, pxE*4/Math.min(cv.w, cv.h)), 4.0), st = this.st;
+    if(S.trin === 5) c.cy += cv.h*0.035;         /* iltatomet på ClO skal gå fri af overskriften */
     st.spin = t*0.26;
     if(st.trin !== S.trin){ st.trin = S.trin; st.trinTid = t; }
     const lokal = t - st.trinTid;
+    const trin = S.trin, smal = cv.w < 520;
     g.clearRect(0,0,cv.w,cv.h);
-    baggrund(g, cv);
-
-    const trin = S.trin;
-    const e = Math.min(1, lokal/1.6), ee = e*e*(3-2*e);
+    g.drawImage(stratosfaere(cv), 0, 0, cv.w, cv.h);
+    /* laget omkring: i kredsløbet bliver det spist, i takt med tælleren */
+    /* midten af den C–Cl-binding, der knækker, set med trin 2's drejning */
+    const cfcMidt = R3.spin(geoCFC()[3].p.map(v => v*0.52), 0.62, 0.30);
+    ozonBagved(g, cv, t, trin === 5 ? klorKredsloeb(lokal).taeller : 0, trin === 5 ? 50 : 36, trin === 5 ? null : c.cx);
+    /* trin 3 og 4: a er vejen hen til mødet, b er det, der sker bagefter */
+    const bloed = v => v*v*(3 - 2*v);
+    const mv = {a:bloed(klem(lokal/1.5, 0, 1)), b:bloed(klem((lokal - 1.5)/1.1, 0, 1))};
     let atomer = [], bind = [], tekst = '', etiketter = null, kreds = null;
 
     if(trin === 1 || trin === 2){
@@ -30396,13 +30897,23 @@ V3.klor = {
       /* Det klor, der river sig løs, er det der peger op mod VENSTRE —
          så flyver det ud i det tomme og ikke ind bag zoom-vinduet. */
       if(trin === 2) cfc[3].p = cfc[3].p.map((v,i)=> v + [-0.95,0.60,0][i]*ee2);
-      if(trin === 2) cfc[3].radikal = ee2 > 0.3;
+      if(trin === 2 && ee2 > 0.3){
+        /* bruddet deler elektronparret: kloret får én, resten (CFCl₂•) den
+           anden. Den sidder dér, hvor kloret sad. */
+        cfc[3].radikal = true; cfc[3].mrk = '#C7E85C';
+        cfc[0].radikal = true; cfc[0].rv = [-0.72, -0.86];
+      }
       atomer = cfc; bind = [[0,1],[0,2],[0,3,brud],[0,4]];
       tekst = trin===1 ? 'CFCl₃ · triklorfluormethan (R11)'
             : (ee2 > 0.3 ? 'C–Cl er brudt — kloratomet er frit' : 'UV rammer C–Cl-bindingen');
-      if(trin === 2 && lokal < 1.2) uvStråle(g, c, [-2.25,2.05,0.2], [-0.63,0.63,-0.63], Math.min(1,lokal/0.5));
-      if(trin === 2) etiketter = [[0,3,'C–Cl · 330 kJ/mol','#C7E85C',[-58,-16]],
-                                  [0,4,'C–F · 485 kJ/mol','rgba(200,214,224,.92)',[34,16]]];
+      if(trin === 2 && lokal < 0.62) uvStråle(g, c, [cfcMidt[0] + 0.42, cfcMidt[1] + 1.42, 0.2], cfcMidt, Math.min(1, lokal/0.5));
+      /* skrevet ved siden af bindingerne og på den plads, C–Cl HAVDE —
+         etiketten skal ikke følge med kloret ud */
+      if(trin === 2 && lokal > 0.9){
+        const G = geoCFC(), k = c.f/4/126;
+        etiketter = [[G[0].p, G[3].p, 'C–Cl · 330 kJ/mol', '#D3F06A', [-22 - 52*k, 34*k]],
+                     [G[0].p, G[4].p, 'C–F · 485 kJ/mol', 'rgba(214,228,238,.96)', [-46 - 24*k, 12*k]]];
+      }
     }
     else if(trin === 3){
       /* Cl• + O₃ → ClO + O₂. Kloret river ét af de YDERSTE iltatomer af.
@@ -30411,26 +30922,37 @@ V3.klor = {
       const o3 = geoO3();                       // [midterste, yderste A, yderste B]
       const Oa = o3[1].p, Ob = o3[2].p, Oc = o3[0].p;
       const flyt = 0.5;                          // hele molekylet lidt til højre
+      /* To bevægelser efter hinanden: først kommer kloret helt hen til
+         endeatomet, så følges de ad væk. Før blev bindingen tegnet, mens
+         atomerne endnu var langt fra hinanden, og så lignede den et
+         elastik, der trak sig sammen. */
+      const dClO = 1.57*AA, start = [-2.35, 0.70, 0], fast = [Oa[0]+flyt, Oa[1], Oa[2]];
+      const vL = Math.hypot(start[0]-fast[0], start[1]-fast[1], start[2]-fast[2]);
+      const moede = [0,1,2].map(i => fast[i] + (start[i]-fast[i])/vL*dClO);
+      const bundet = mv.b > 0;
       const cl = {el:'Cl', mrk:'#C7E85C', radikal: true,
-        p: lerp([-2.10, 0.62, 0], [-1.56, 0.10, -0.04], ee)};
-      const oA = {el:'O', p: lerp([Oa[0]+flyt, Oa[1], Oa[2]], [-0.62, 0.06, -0.06], ee)};
-      const oC = {el:'O', p:[Oc[0]+flyt, Oc[1], Oc[2]]};
-      const oB = {el:'O', p:[Ob[0]+flyt, Ob[1], Ob[2]]};
+        p: bundet ? lerp(moede, [-1.62, 0.12, -0.05], mv.b) : lerp(start, moede, mv.a)};
+      const oA = {el:'O', p: lerp(fast, [-1.62 + dClO, 0.08, -0.06], mv.b)};
+      const vip = mv.b*0.10;                       /* O₂ får et lille skub væk */
+      const oC = {el:'O', p:[Oc[0]+flyt+vip, Oc[1], Oc[2]]};
+      const oB = {el:'O', p:[Ob[0]+flyt+vip, Ob[1], Ob[2]]};
       atomer = [cl, oA, oC, oB];
-      bind = ee > 0.62 ? [[0,1],[2,3,false,2]] : [[2,1,false,1.5],[2,3,false,1.5]];
-      tekst = ee > 0.62 ? 'ClO• + O₂ — ozonen er væk' : 'Cl• nærmer sig O₃';
+      bind = bundet ? [[0,1],[2,3,false,2]] : [[2,1,false,1.5],[2,3,false,1.5]];
+      tekst = bundet ? 'ClO• + O₂ — ozonen er væk' : 'Cl• nærmer sig O₃';
     }
     else if(trin === 4){
       /* ClO + O → Cl• + O₂. Det frie iltatom trækker oxygenet af kloret,
          og kloratomet forlader reaktionen præcis som det gik ind. */
       const dClO = 1.57*AA, dOO = 1.208*AA;
+      const bundet = mv.b > 0;
       const cl = {el:'Cl', mrk:'#C7E85C', radikal: true,
-        p: lerp([-0.95, 0, 0], [-1.85, 0.42, -0.05], ee > 0.55 ? (ee-0.55)/0.45 : 0)};
-      const oB = {el:'O', p:[-0.95 + dClO, 0, 0]};
-      const oF = {el:'O', radikal: ee < 0.62, p: lerp([2.10, -0.55, 0], [-0.95 + dClO + dOO, 0.02, 0], ee)};
+        p: lerp([-0.95, 0, 0], [-1.80, 0.46, -0.05], mv.b)};
+      const oB = {el:'O', p:[-0.95 + dClO + mv.b*0.12, 0, 0]};
+      const oF = {el:'O', radikal: !bundet, p: bundet ? [-0.95 + dClO + dOO + mv.b*0.12, 0.02, 0]
+                                              : lerp([2.10, -0.55, 0], [-0.95 + dClO + dOO, 0.02, 0], mv.a)};
       atomer = [cl, oB, oF];
-      bind = ee > 0.62 ? [[1,2,false,2]] : [[0,1]];
-      tekst = ee > 0.62 ? 'Cl• er fri igen — og O₂ er dannet' : 'ClO• møder et frit iltatom';
+      bind = bundet ? [[1,2,false,2]] : [[0,1]];
+      tekst = bundet ? 'Cl• er fri igen — og O₂ er dannet' : 'ClO• møder et frit iltatom';
     }
     else {
       kreds = klorKredsloeb(lokal);
@@ -30454,7 +30976,8 @@ V3.klor = {
       }
       if(k >= 0.25 && k < 0.60 && pf > 0.05){         /* O₂ paa vej vaek foroven */
         const w = (k - 0.25)/0.35, b0 = atomer.length, f = (1 - w)*pf;
-        geoO2().forEach(a => atomer.push({el:'O', fade:f, p:[a.p[0] + TOP[0] - 0.55 - w*1.3, a.p[1] + TOP[1] + 0.50 + w*0.7, a.p[2] + TOP[2]]}));
+        /* ud til siden og ikke op — deroppe står overskriften */
+        geoO2().forEach(a => atomer.push({el:'O', fade:f, p:[a.p[0] + TOP[0] - 0.40 - w*(smal ? 0.8 : 1.3), a.p[1] + TOP[1] + 0.50 + w*0.12, a.p[2] + TOP[2]]}));
         bind.push([b0,b0+1,false,2]);
       }
       /* stationen forneden: et frit iltatom venter, og et O₂ driver væk */
@@ -30463,7 +30986,7 @@ V3.klor = {
         atomer.push({el:'O', radikal:true, fade:oInd*pf, p:[BUND[0], BUND[1] - 0.50, BUND[2]]});
       if(k >= 0.75 && pf > 0.05){                      /* O₂ paa vej vaek forneden */
         const w = (k - 0.75)/0.25, b0 = atomer.length, f = (1 - w)*pf;
-        geoO2().forEach(a => atomer.push({el:'O', fade:f, p:[a.p[0] + BUND[0] + 0.55 + w*1.3, a.p[1] + BUND[1] - 0.50 - w*0.7, a.p[2] + BUND[2]]}));
+        geoO2().forEach(a => atomer.push({el:'O', fade:f, p:[a.p[0] + BUND[0] + 0.55 + w*(smal ? 0.8 : 1.3), a.p[1] + BUND[1] - 0.50 - w*0.12, a.p[2] + BUND[2]]}));
         bind.push([b0,b0+1,false,2]);
       }
       tekst = kreds.faerdig ? 'op mod 100.000 — så bindes kloret og falder ud'
@@ -30472,34 +30995,46 @@ V3.klor = {
 
     const drej = trin === 1 ? st.spin
                : trin === 2 ? 0.62      /* kloret river sig løs — hold kameraet stille */
-               : 0;                      /* trin 3–5: rent sideblik */
+               : trin === 5 ? 0          /* rent sideblik, så ringen kan læses */
+               : Math.sin(t*0.6)*0.10;   /* trin 3–4: næsten rent sideblik, en lille vuggen */
     const haeld = (trin >= 2 && trin <= 4) ? 0.30 : trin === 5 ? 0.20 : 0.24 + Math.sin(t*0.3)*0.08;
     atomer = atomer.map(a => Object.assign({}, a, {p: R3.spin(a.p, drej, haeld)}));
     if(trin === 5) klorRing(g, c, drej, haeld, kreds);
+    /* dér, hvor en binding ryger eller lukkes: et kort glimt og gnister */
+    const midt = (a, b) => [0,1,2].map(i => (atomer[a].p[i] + atomer[b].p[i])/2);
+    const slag = trin === 2 ? {u:(lokal - 0.5)/0.7, p:cfcMidt, f:'#B98CFF'}
+               : trin === 3 ? {u:(lokal - 1.5)/0.7, p:midt(0, 1), f:'#C7E85C'}
+               : trin === 4 ? {u:(lokal - 1.5)/0.7, p:midt(1, 2), f:'#FF9A80'} : null;
+    const sp = slag && slag.u > 0 && slag.u < 1 ? proj(slag.p, c) : null;
+    if(sp) glimt(g, sp.x, sp.y, 60 + 60*slag.u, slag.f, 0.95*(1 - slag.u));
     molTegn(g, c, atomer, bind);
+    if(sp) gnister(g, sp.x, sp.y, slag.u, 88, '#FFFFFF', 15);
 
     /* bindingsenergierne skrevet ved de to slags bindinger */
     if(etiketter) etiketter.forEach(([a, b2, txt, farve, off]) => {
-      const p1 = proj(atomer[a].p, c), p2 = proj(atomer[b2].p, c);
+      const p1 = proj(R3.spin(a, drej, haeld), c), p2 = proj(R3.spin(b2, drej, haeld), c);
       if(!p1 || !p2) return;
-      skriv(g, txt, (p1.x+p2.x)/2 + off[0], (p1.y+p2.y)/2 + off[1], {str:11.5, farve:farve, bag:true, midt:true});
+      skriv(g, txt, (p1.x+p2.x)/2 + off[0], (p1.y+p2.y)/2 + off[1], {str:11.5, farve:farve, bag:true, midt:true, inde:cv.w});
     });
 
     if(trin <= 2)
       zoomHoejde(g, cv, [20, 35], 'CFC driver op i stratosfæren — først dér når den korte UV, som CFC kan optage');
     else
       zoomHoejde(g, cv, [20, 30], 'kloret arbejder i selve ozonlaget');
-    skriv(g, tekst, cv.w*0.34, 26, {midt:true, str:14, farve:'#F4F8FB', bag:true});
+    skriv(g, tekst, c.cx, 26, {midt:true, str:14, farve:'#F4F8FB', bag:true, inde:cv.w});
     if(trin === 5){
-      const smal = cv.w < 520;
-      skriv(g, (kreds.faerdig ? '≈ ' : '') + tal(kreds.taeller,0) + ' ozonmolekyler nedbrudt · samme kloratom',
-        smal ? cv.w*0.5 : cv.w*0.34, cv.h-22, {midt:true, str:13, farve:'#C7E85C', bag:true});
+      skriv(g, (kreds.faerdig ? '≈ ' : '') + tal(kreds.taeller,0) + (kreds.taeller === 1 ? ' ozonmolekyle' : ' ozonmolekyler') + ' nedbrudt' + (smal ? '' : ' · samme kloratom'),
+        c.cx, cv.h-22, {midt:true, str:13, farve:'#D3F06A', bag:true, inde:cv.w});
       /* netto-linjen er der ikke plads til paa en telefon — den staar i forklaringen */
-      if(!smal)
-        skrivBryd(g, 'netto pr. omgang: O₃ + O → 2 O₂ · O\'et kom fra et spaltet O₃ → samlet 2 O₃ → 3 O₂',
-          cv.w*0.34, cv.h-64, cv.w < 620 ? cv.w*0.9 : cv.w*0.62, {midt:true, str:11, farve:'rgba(200,214,224,.9)'});
+      if(cv.w >= 760) skrivBryd(g, 'netto pr. omgang: O₃ + O → 2 O₂ · O\'et kom fra et spaltet O₃ → samlet 2 O₃ → 3 O₂',
+          c.cx, cv.h-64, cv.w*0.62, {midt:true, str:11, farve:'rgba(226,238,246,.96)', bag:true});
+      if(!smal){
+        const zr = zoomRektangel(cv);
+        if(zr) skrivBryd(g, 'hvert lille ozonmolekyle i baggrunden står for 2.000',
+          zr.x + zr.w/2, zr.y + zr.h + 34, zr.w - 20, {midt:true, str:11, farve:'rgba(214,230,240,.96)', bag:true});
+      }
     }
-    trinPrikker(g, cv, trin);
+    trinPrikker(g, cv, trin, c.cx);
   }
 };
 
@@ -30513,8 +31048,10 @@ function uvStråle(g, c, fra, til, u){
   const p0 = proj(fra, c), p1 = proj([fra[0]+(til[0]-fra[0])*u, fra[1]+(til[1]-fra[1])*u,
                                       fra[2]+(til[2]-fra[2])*u], c);
   if(!p0||!p1) return;
-  boelge(g, p0.x, p0.y, p1.x, p1.y, 9, 3.0, '#B98CFF', 2.6, 0.92);
-  skriv(g, 'UV', p0.x+6, p0.y-12, {str:12, farve:'#B98CFF'});
+  /* en pakke på vej, ikke en streg der vokser */
+  const L = Math.hypot(p1.x-p0.x, p1.y-p0.y) || 1, l = Math.min(L, 92);
+  boelge(g, p1.x - (p1.x-p0.x)/L*l, p1.y - (p1.y-p0.y)/L*l, p1.x, p1.y, 11, 4.6, '#B98CFF', 2.8, 0.95);
+  skriv(g, 'UV', p0.x+16, Math.max(58, p0.y+4), {str:12, farve:'#D6BEFF', bag:true, inde:c.W});
 }
 
 /* ---------- kredsløbet i trin 5 ----------
@@ -30546,9 +31083,20 @@ function klorKredsSted(k){
   return {p:p, ud:[Math.cos(v)/L, Math.sin(v)*0.6/L, 0]};
 }
 function klorRing(g, c, drej, haeld, kreds){
+  /* halen efter kloret: jo hurtigere det går, jo længere lyser banen */
+  const lang = klem(0.10 + (1 - kreds.propFade)*0.75, 0, 0.92);
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  for(let lag = 1; lag <= 9; lag++){
+    g.beginPath();
+    for(let i = 0, M = 34; i <= M; i++){
+      const a = proj(R3.spin(klorKredsSted(kreds.k - lang*lag/9*i/M).p, drej, haeld), c);
+      if(a) i ? g.lineTo(a.x, a.y) : g.moveTo(a.x, a.y);
+    }
+    g.strokeStyle = 'rgba(170,240,90,.085)'; g.lineWidth = 15 - lag*1.2; g.stroke();
+  }
   const pts = [], n = 72;
   for(let i=0;i<=n;i++){ const q = proj(R3.spin(klorKredsSted(i/n).p, drej, haeld), c); if(q) pts.push(q); }
-  g.strokeStyle = 'rgba(199,232,92,.30)'; g.lineWidth = 1.6; g.setLineDash([6,7]);
+  g.strokeStyle = 'rgba(199,232,92,.50)'; g.lineWidth = 1.6; g.setLineDash([6,7]);
   g.beginPath(); pts.forEach((q,i)=> i?g.lineTo(q.x,q.y):g.moveTo(q.x,q.y)); g.stroke();
   g.setLineDash([]);
   /* retningen: to små spidser på ringen */
@@ -30564,18 +31112,17 @@ function klorRing(g, c, drej, haeld, kreds){
     g.closePath(); g.fill();
   });
   /* stationerne har navne, så ringen kan læses som to reaktioner —
-     til højre for den øverste, til venstre for den nederste, så de
-     hverken rammer lærredets kant eller de molekyler, der driver væk */
-  const top = proj(R3.spin([0.60, 0.80 + 0.50, 0], drej, haeld), c);
-  const bund = proj(R3.spin([-0.60, -0.80 - 0.50, 0], drej, haeld), c);
-  const smal = c.W < 520;
-  if(top)  skriv(g, smal ? '+ O₃ → ClO•' : '+ O₃  →  ClO• + O₂', top.x, top.y, {str:12, farve:'rgba(230,240,248,.95)', bag:true});
-  if(bund) skriv(g, smal ? '+ O → Cl•' : '+ O  →  Cl• + O₂', bund.x, bund.y, {hoejre:true, str:12, farve:'rgba(230,240,248,.95)', bag:true});
+     inde i den, for alle molekylerne kommer og går på ydersiden */
+  const midt = proj([0, 0, 0], c), dy = Math.max(12, c.f/c.d*0.20);
+  const top = midt && {x:midt.x, y:midt.y - dy}, bund = midt && {x:midt.x, y:midt.y + dy};
+  const smal = c.W < 760;
+  if(top)  skriv(g, smal ? '+ O₃ → ClO•' : '+ O₃  →  ClO• + O₂', top.x, top.y, {midt:true, str:12, farve:'rgba(230,240,248,.95)', bag:true, inde:c.W});
+  if(bund) skriv(g, smal ? '+ O → Cl•' : '+ O  →  Cl• + O₂', bund.x, bund.y, {midt:true, str:12, farve:'rgba(230,240,248,.95)', bag:true, inde:c.W});
 }
-function trinPrikker(g, cv, trin){
-  const n = 5, w = 13, x0 = cv.w*0.34 - (n*w)/2;
+function trinPrikker(g, cv, trin, cx){
+  const n = 5, w = 13, x0 = cx - (n*w)/2;
   for(let i=1;i<=n;i++){
-    g.fillStyle = i===trin ? '#C7E85C' : i<trin ? 'rgba(199,232,92,.45)' : 'rgba(60,76,89,.9)';
+    g.fillStyle = i===trin ? '#C7E85C' : i<trin ? 'rgba(199,232,92,.55)' : 'rgba(170,190,206,.45)';
     g.beginPath(); g.arc(x0 + (i-0.5)*w, cv.h-44, i===trin?4.6:3.2, 0, 6.2832); g.fill();
   }
 }
@@ -30636,6 +31183,10 @@ function mol3dMaal(){
   if(!g.roundRect) g.roundRect = function(x,y,w,h){ this.rect(x,y,w,h); };
   MOL3D.g = g;
   MOL3D.kam = mol3dKamera(MOL3D.id, bred, hoej);
+  /* samme baggrund som i zoom-vinduet: lys bag molekylet, mørk ude i siden */
+  const bg = g.createRadialGradient(bred*0.5, hoej*0.44, 10, bred*0.5, hoej*0.44, Math.max(bred*0.55, hoej*0.8));
+  bg.addColorStop(0, '#1b3a58'); bg.addColorStop(0.5, '#0f2338'); bg.addColorStop(1, '#08101b');
+  MOL3D.bag = bg;
   return MOL3D;
 }
 
@@ -30778,7 +31329,7 @@ function bygMolekyle(id){
   function tegn(t, dt){
     if(!MOL3D.g) return;
     const g = MOL3D.g, w = MOL3D.w, h = MOL3D.h, k = MOL3D.kam;
-    g.clearRect(0, 0, w, h);
+    g.fillStyle = MOL3D.bag; g.fillRect(0, 0, w, h);
 
     if(MOL3D.auto && !S.pause && !MOL3D.traek) MOL3D.drej += dt*0.40;
 
@@ -30807,7 +31358,7 @@ function bygMolekyle(id){
 
     /* hvad man ser på */
     skriv(g, sv.note, w - 14, h - 22, {hoejre:true, str:11.5, farve:'rgba(163,181,194,.9)'});
-    skriv(g, 'træk for at dreje', w - 14, h - 7, {hoejre:true, str:10.5, farve:'rgba(143,165,180,.55)'});
+    skriv(g, 'træk for at dreje', w - 14, h - 8, {hoejre:true, str:10.5, farve:'rgba(163,185,200,.85)'});
   }
 
   return {frame:(t, dt, fr) => tegn(t, dt || 0.016)};
@@ -30909,7 +31460,7 @@ function visVis(navn){
   scene.style.display = brug3d ? 'none' : 'block';
   const kilde = brug3d ? V3 : VIS;
   ryd(scene);
-  if(!brug3d) scene.setAttribute('viewBox', VIS[navn].viewBox);
+  if(!brug3d){ scene.setAttribute('viewBox', VIS[navn].viewBox); snitDefs(scene); }
   styring.innerHTML = kilde[navn].styring;
   felter(FELTER[navn]);
   aktiv = brug3d ? kilde[navn].byg(laerredMaal().g, LAERRED) : VIS[navn].byg(scene);
