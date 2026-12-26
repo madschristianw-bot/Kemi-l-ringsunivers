@@ -2423,6 +2423,9 @@
   .kb-model.kb-stor{max-width:420px}
   .kb-model-hd{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
   .kb-svg{width:100%;height:auto;display:block}
+  .ib-x{width:11px;height:11px;display:inline-block;color:#eef3fa;background:linear-gradient(45deg,transparent 42%,currentColor 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
+  .ib-x.ib-gul{color:#f1c75e}
+  .ib-lad{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:12px;line-height:1}
   .kb-3d{line-height:0}
   .kb-3d canvas{max-width:100%}
   .kb-alle{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}
@@ -3646,10 +3649,11 @@
     <p class="nb-sub" id="ib_sub"></p>
     <div class="nb-canvas-shell"><canvas id="ib_cv" aria-label="Animation af et metalatom, der afgiver elektroner til et ikke-metal"></canvas></div>
     <div class="nb-legend">
-      <span><i class="nb-dot" style="background:#9fd0ff"></i> elektron</span>
-      <span><i class="nb-dot" style="background:#f1c75e"></i> elektron, der flytter</span>
-      <span><i class="nb-dot" style="background:#e8533f"></i> positiv ion</span>
-      <span><i class="nb-dot" style="background:#3fa9f5"></i> negativ ion</span>
+      <span><i class="ib-x"></i> <b id="ib_lgM" style="font-weight:400">elektron fra Na</b></span>
+      <span><i class="ib-x ib-gul"></i> elektron, der flytter</span>
+      <span><i class="nb-dot" id="ib_lgP"></i> <b id="ib_lgX" style="font-weight:400">elektron fra Cl</b></span>
+      <span><i class="ib-lad" style="background:#e8533f">+</i> positiv ion</span>
+      <span><i class="ib-lad" style="background:#3fa9f5">−</i> negativ ion</span>
     </div>
   </section>
   <section class="nb-card">
@@ -10409,7 +10413,7 @@ const IB_NOTE = {
             skjuler:'Hvor elektronerne kom fra, og hvordan ionerne sidder i forhold til hinanden.'},
   prik:    {viser:'At elektronerne er flyttet: metallet har afgivet sine yderste, og ikke-metallet har nu otte. Krydsene er dem, der kom fra metallet, og klammerne viser, hvem ladningen sidder på.',
             skjuler:'Gitteret — den tegner kun én formel-enhed, som om ionerne var alene. Størrelsen er heller ikke med.'},
-  skal:    {viser:'Hele elektronfordelingen: Na⁺ er 2-8 ligesom neon, Cl⁻ er 2-8-8 ligesom argon. Og at kernen er urørt — det er kun elektroner, der flytter sig.',
+  skal:    {viser:'Hele elektronfordelingen: Na⁺ er 2-8 ligesom neon, Cl⁻ er 2-8-8 ligesom argon. Krydsene hos ikke-metallet kom fra metallet. Og kernen er urørt — det er kun elektroner, der flytter sig.',
             skjuler:'Gitteret, og den rigtige størrelse: skallerne er tegnet med samme afstand for alle atomer.'},
   gitter:  {viser:'Hvordan ionerne pakker sig: hver ion er omgivet af ioner med modsat ladning, og størrelsesforholdet er rigtigt — Cl⁻ fylder mere end Na⁺.',
             skjuler:'Elektronerne og ladningerne. Man kan ikke se på kuglerne, hvem der afgav, og hvem der optog.'},
@@ -10452,11 +10456,23 @@ function ibFaseAf(f){ return f < 0.18 ? 'foer' : f < 0.46 ? 'flyt' : f < 0.64 ? 
 const ibSkalR = (k, s) => (24 + 15 * k) * s;
 const ibKap = k => k === 0 ? 2 : 8;
 
-/* Et atom eller en ion som skalmodel. o.fremhaev: så mange af de yderste
-   elektroner tegnes gule (dem, der flytter). o.huller: så mange tomme
-   pladser tegnes i yderste skal. o.start: vinkel (grader) for den første
-   plads i yderste skal — metallets elektron vender mod makkeren.
-   o.skjul: så mange af de yderste elektroner tegnes IKKE (de er undervejs). */
+/* en elektron på lærredet med grundstoffets eget tegn (se KB_TEGN): kryds eller prik */
+function ibElektron(ctx, tegn, x, y, r, farve){
+  if(tegn !== 'kryds'){ kbPrik(ctx, x, y, r, farve); return; }
+  const a = r * 0.95;
+  ctx.save(); ctx.strokeStyle = farve; ctx.lineWidth = r * 0.62; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x - a, y - a); ctx.lineTo(x + a, y + a); ctx.moveTo(x + a, y - a); ctx.lineTo(x - a, y + a); ctx.stroke(); ctx.restore();
+}
+const IB_FLYT = '#f1c75e';
+/* på den mørke baggrund er metallets kryds hvide — på papiret er de sorte */
+const ibElFarve = sym => KB_TEGN[sym] === 'kryds' ? '#eef3fa' : atomLys(sym);
+
+/* Et atom eller en ion som skalmodel. Metallets elektroner er kryds, ikke-metallets prikker.
+   o.saer: vinklerne (grader) for de særlige pladser i yderste skal, og o.rolle siger, hvad de er:
+     'afgiver'  — metallets yderste elektroner, der skal af sted (gule; tegnes ikke, når o.skjul)
+     'hul'      — ikke-metallets tomme pladser
+     'modtaget' — de samme pladser, når elektronerne fra metallet (o.fra) er landet
+   Returnerer de særlige pladser, så elektronerne kan flyve præcist fra og til dem. */
 function ibTegnAtom(ctx, x, y, sym, nE, o){
   o = o || {};
   const Z = ibZ(sym), s = o.skala || 1;
@@ -10474,44 +10490,56 @@ function ibTegnAtom(ctx, x, y, sym, nE, o){
   ctx.restore();
   kbPrik(ctx, x, y, 11 * s, ATOM_COL[sym] || '#bfc8d4');
   kbTxt(ctx, x, y + 0.5, sym, {size:11 * s, weight:800, col:'#0b1a2b'});
-  const ud = [];
+  const pladser = [], rE = 3.7 * s, saer = o.saer || [];
   skaller.forEach((n, k) => {
-    const r = ibSkalR(k, s), yd = k === skaller.length - 1;
-    const kap = Math.max(ibKap(k), n + (yd ? (o.huller || 0) : 0));
-    const start = (yd && o.start != null ? o.start : -90) * Math.PI / 180;
+    const r = ibSkalR(k, s), yd = k === skaller.length - 1 && saer.length > 0;
+    const kap = ibKap(k), start = yd ? saer[0] : -90;
+    /* 'hul' ligger ud over atomets egne elektroner, de to andre er en del af dem */
+    let egne = yd && o.rolle !== 'hul' ? n - saer.length : n;
     for(let i = 0; i < kap; i++){
-      const a = start + i * 2 * Math.PI / kap;
-      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
-      if(i < n){
-        const gul = yd && o.fremhaev && i >= n - o.fremhaev;
-        const skjult = yd && o.skjul && i >= n - o.skjul;
-        if(yd) ud.push({x:px, y:py, gul:gul});
-        if(skjult) continue;
-        kbPrik(ctx, px, py, 3.7 * s, gul ? '#f1c75e' : '#9fd0ff');
-      } else if(yd && o.huller){
-        ud.push({x:px, y:py, hul:true});
-        ctx.save(); ctx.strokeStyle = 'rgba(241,199,94,.7)'; ctx.setLineDash([2, 2]); ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(px, py, 3.7 * s, 0, 6.2832); ctx.stroke(); ctx.restore();
-      }
+      const grad = start + i * 360 / kap;
+      if(yd && saer.some(v => Math.abs(((v - grad) % 360 + 540) % 360 - 180) < 1)) continue;
+      if(egne-- <= 0) break;
+      const a = grad * Math.PI / 180;
+      ibElektron(ctx, KB_TEGN[sym], x + Math.cos(a) * r, y + Math.sin(a) * r, rE, ibElFarve(sym));
     }
+    if(yd) saer.forEach(v => {
+      const px = x + Math.cos(v * Math.PI / 180) * r, py = y + Math.sin(v * Math.PI / 180) * r;
+      pladser.push({x:px, y:py});
+      if(o.rolle === 'hul'){
+        ctx.save(); ctx.strokeStyle = 'rgba(241,199,94,.75)'; ctx.setLineDash([2, 2]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(px, py, rE * 1.2, 0, 6.2832); ctx.stroke(); ctx.restore();
+      } else if(!o.skjul) ibElektron(ctx, KB_TEGN[o.fra || sym], px, py, rE * 1.08, IB_FLYT);
+    });
   });
   if(o.ladning){
     const a = Math.abs(o.ladning), txt = (a === 1 ? '' : a) + (o.ladning > 0 ? '+' : '−');
     kbPrik(ctx, x + rYd * 0.72, y - rYd * 0.72, 10 * s, o.ladning > 0 ? '#e8533f' : '#3fa9f5');
     kbTxt(ctx, x + rYd * 0.72, y - rYd * 0.72 + 0.5, txt, {size:11 * s, weight:800, col:'#fff'});
   }
-  return {r:rYd, pladser:ud};
+  return pladser;
 }
 
-/* hvor står atomerne, og hvor langt er de nået — ét regnestykke til begge lærreder */
-function ibOpstil(f, P){
-  const cy = 206, s = (P.nm + P.nx > 2) ? 0.82 : 1;
-  const met = [], ikm = [];
-  for(let i = 0; i < P.nm; i++) met.push({x:214, y:P.nm === 1 ? cy : (i ? cy + 88 : cy - 88)});
-  for(let i = 0; i < P.nx; i++) ikm.push({x:508, y:P.nx === 1 ? cy : (i ? cy + 88 : cy - 88)});
+/* Hvor står atomerne, og hvor langt er de nået? Med to af den ene slags står den, der er
+   én af, i midten — så ender hver + ved siden af et −, aldrig to ens op ad hinanden.
+   saer er pladserne, hvor elektronerne tager fra og lander: altid vendt mod makkeren. */
+function ibOpstil(f, P, rM, rX){
+  const cy = 206, D = rM + rX + 2;
   const flyt = kbSmooth(kbSeg(f, 0.20, 0.42));            /* elektronerne undervejs */
   const traek = kbSmooth(kbSeg(f, 0.48, 0.62));           /* ionerne trækkes sammen */
-  return {met:met, ikm:ikm, s:s, cy:cy, flyt:flyt, traek:traek};
+  const til = (a, b) => kbLerp(a, b, traek);
+  let met, ikm;
+  if(P.nm + P.nx === 2){
+    const q = ibQ(P.m), v = q === 1 ? [0] : [-22.5, 22.5];
+    met = [{x:til(214, 360 - D / 2), saer:v}];
+    ikm = [{x:til(508, 360 + D / 2), saer:v.map(a => 180 - a)}];
+  } else {
+    const midt = [{x:360, saer:[180, 0]}];
+    const rundt = [{x:til(130, 360 - D), saer:[0]}, {x:til(590, 360 + D), saer:[180]}];
+    met = P.nm === 1 ? midt : rundt; ikm = P.nm === 1 ? rundt : midt;
+  }
+  met.concat(ikm).forEach(p => p.y = cy);
+  return {met:met, ikm:ikm, cy:cy, flyt:flyt, traek:traek};
 }
 
 function ibTegnDannelse(ctx, t){
@@ -10520,36 +10548,23 @@ function ibTegnDannelse(ctx, t){
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#0c2331'); bg.addColorStop(1, '#0a1a25');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const O = ibOpstil(f, P), s = O.s;
   const Zm = ibZ(P.m), Zx = ibZ(P.x);
+  /* radierne som ioner, til at lægge dem an mod hinanden */
+  const rIonM = ibSkalR(shellFill(Zm - qm, Zm).length - 1, 1) + 6;
+  const rIonX = ibSkalR(shellFill(Zx + qx, Zx).length - 1, 1) + 6;
+  const O = ibOpstil(f, P, rIonM, rIonX);
   const efter = O.flyt >= 1;                              /* elektronerne er fremme */
 
-  /* radierne som ioner, til at lægge dem an mod hinanden */
-  const rIonM = ibSkalR(shellFill(Zm - qm, Zm).length - 1, s) + 6 * s;
-  const rIonX = ibSkalR(shellFill(Zx + qx, Zx).length - 1, s) + 6 * s;
-  /* de mange trækkes ind mod den ene */
-  const faa = P.nm === 1 ? O.met[0] : O.ikm[0];
-  const mange = P.nm === 1 ? O.ikm : O.met;
-  const posMange = mange.map(p => {
-    const dx = faa.x - p.x, dy = faa.y - p.y, L = Math.hypot(dx, dy) || 1;
-    const maal = rIonM + rIonX + 2;
-    return {x:kbLerp(p.x, faa.x - dx / L * maal, O.traek), y:kbLerp(p.y, faa.y - dy / L * maal, O.traek)};
-  });
-  const metPos = P.nm === 1 ? O.met : posMange;
-  const ikmPos = P.nm === 1 ? posMange : O.ikm;
-
-  /* atomerne — før overførslen med de yderste elektroner gule og hullerne markeret,
-     efter den som ioner med ladning */
+  /* atomerne — før overførslen med de yderste elektroner gule og hullerne markeret, efter den
+     som ioner med ladning. De modtagne elektroner bliver ved med at være metallets gule kryds */
   const fraPl = [], tilPl = [];
-  metPos.forEach((p, i) => {
-    const r = efter ? ibTegnAtom(ctx, p.x, p.y, P.m, Zm - qm, {skala:s, ladning:qm})
-                    : ibTegnAtom(ctx, p.x, p.y, P.m, Zm, {skala:s, fremhaev:qm, start:0, skjul:O.flyt > 0 ? qm : 0});
-    if(!efter) r.pladser.filter(q => q.gul).forEach(q => fraPl.push(q));
+  O.met.forEach(p => {
+    if(efter) ibTegnAtom(ctx, p.x, p.y, P.m, Zm - qm, {ladning:qm});
+    else fraPl.push(...ibTegnAtom(ctx, p.x, p.y, P.m, Zm, {saer:p.saer, rolle:'afgiver', skjul:O.flyt > 0}));
   });
-  ikmPos.forEach((p, i) => {
-    const r = efter ? ibTegnAtom(ctx, p.x, p.y, P.x, Zx + qx, {skala:s, ladning:-qx})
-                    : ibTegnAtom(ctx, p.x, p.y, P.x, Zx, {skala:s, huller:qx, start:180 - (qx === 1 ? 0 : 22)});
-    if(!efter) r.pladser.filter(q => q.hul).forEach(q => tilPl.push(q));
+  O.ikm.forEach(p => {
+    if(efter) ibTegnAtom(ctx, p.x, p.y, P.x, Zx + qx, {ladning:-qx, saer:p.saer, rolle:'modtaget', fra:P.m});
+    else tilPl.push(...ibTegnAtom(ctx, p.x, p.y, P.x, Zx, {saer:p.saer, rolle:'hul'}));
   });
   /* elektronerne undervejs: fra metallets yderste skal til hullerne — i en bue */
   if(O.flyt > 0 && !efter){
@@ -10560,28 +10575,35 @@ function ibTegnDannelse(ctx, t){
       const px = (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * cx + u * u * b.x;
       const py = (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * cyy + u * u * b.y;
       ctx.save(); ctx.shadowColor = 'rgba(241,199,94,.9)'; ctx.shadowBlur = 12;
-      kbPrik(ctx, px, py, 4.2 * s, '#f1c75e'); ctx.restore();
+      ibElektron(ctx, KB_TEGN[P.m], px, py, 4.4, IB_FLYT); ctx.restore();
     }
   }
-  /* pilene, der siger hvem der trækker */
+  /* pilene: + og − trækker i hinanden, så der er én fra hver. De toner ud, når der ikke er plads */
   if(fase === 'traek' && O.traek < 1){
-    ctx.save(); ctx.globalAlpha = 0.85; ctx.strokeStyle = '#f1c75e'; ctx.lineWidth = 2;
-    mange.forEach((p, i) => {
-      const q = posMange[i], dx = faa.x - q.x, dy = faa.y - q.y, L = Math.hypot(dx, dy) || 1;
-      const x1 = q.x + dx / L * (rIonX + 10), y1 = q.y + dy / L * (rIonX + 10), x2 = x1 + dx / L * 26, y2 = y1 + dy / L * 26;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - dx / L * 8 - dy / L * 5, y2 - dy / L * 8 + dx / L * 5);
-      ctx.lineTo(x2 - dx / L * 8 + dy / L * 5, y2 - dy / L * 8 - dx / L * 5); ctx.closePath(); ctx.fillStyle = '#f1c75e'; ctx.fill();
-    });
+    const pil = (x1, y, d) => {
+      const x2 = x1 + d * 26;
+      ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x2 + d * 4, y); ctx.lineTo(x2 - d * 5, y - 5); ctx.lineTo(x2 - d * 5, y + 5); ctx.closePath(); ctx.fill();
+    };
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle = IB_FLYT; ctx.lineWidth = 2;
+    O.met.forEach(p => O.ikm.forEach(q => {
+      const d = Math.sign(q.x - p.x), luft = Math.abs(q.x - p.x) - rIonM - rIonX;
+      ctx.globalAlpha = 0.85 * kbClamp((luft - 84) / 20, 0, 1);
+      if(ctx.globalAlpha > 0){ pil(p.x + d * (rIonM + 8), p.y, d); pil(q.x - d * (rIonX + 8), q.y, -d); }
+    }));
     ctx.restore();
   }
 
   /* mærkater */
   const skalTxt = a => a.join('-');
-  const yLbl = O.cy + (P.nm + P.nx > 2 ? 148 : 108);
+  const yLbl = O.cy + 108;
+  /* to atomer: en linje under hvert. Tre på række: metallet øverst og ikke-metallet på linjen under */
+  const tre = P.nm + P.nx > 2;
+  const lblM = (t, col) => kbTxt(ctx, tre ? 360 : 214, yLbl, t, {size:12.5, col:col});
+  const lblX = (t, col) => kbTxt(ctx, tre ? 360 : 508, tre ? yLbl + 21 : yLbl, t, {size:12.5, col:col});
   if(fase === 'foer'){
-    kbTxt(ctx, 214, yLbl, P.m + ': ' + skalTxt(shellFill(Zm, Zm)) + ' — ' + qm + ' elektron' + (qm > 1 ? 'er' : '') + ' yderst, vil af med ' + (qm > 1 ? 'dem' : 'den'), {size:12.5, col:'#9fd0ff'});
-    kbTxt(ctx, 508, yLbl, P.x + ': ' + skalTxt(shellFill(Zx, Zx)) + ' — mangler ' + qx + ' i at have 8', {size:12.5, col:'#9fd0ff'});
+    lblM((P.nm > 1 ? 'hvert ' : '') + P.m + ': ' + skalTxt(shellFill(Zm, Zm)) + ' — ' + qm + ' elektron' + (qm > 1 ? 'er' : '') + ' yderst, vil af med ' + (qm > 1 ? 'dem' : 'den'), '#9fd0ff');
+    lblX((P.nx > 1 ? 'hvert ' : '') + P.x + ': ' + skalTxt(shellFill(Zx, Zx)) + ' — mangler ' + qx + ' i at have 8', '#9fd0ff');
     kbTxt(ctx, 360, 46, 'Et metal og et ikke-metal', {size:14.5, weight:800, col:'#dff3f0'});
     kbTxt(ctx, 360, 68, 'metallet holder løst på sine yderste elektroner — ikke-metallet mangler nogle', {size:12.5, col:'#9fd6cf'});
   }
@@ -10590,8 +10612,8 @@ function ibTegnDannelse(ctx, t){
     kbTxt(ctx, 360, 46, (P.nm > 1 ? 'Hvert ' : '') + ION_SVAR[P.m].navn + ' afgiver ' + qm + ' elektron' + (qm > 1 ? 'er' : '') + ' — ' + (P.nx > 1 ? 'hvert ' : '') + xNavnC + ' optager ' + qx, {size:14.5, weight:800, col:'#f1c75e'});
     kbTxt(ctx, 360, 68, efter ? 'nu er de ioner: kernerne er urørte, det er kun elektroner, der er flyttet' : 'elektronen flytter helt over — den deles ikke', {size:12.5, col:'#ffd9a0'});
     if(efter){
-      kbTxt(ctx, 214, yLbl, ibIon(P.m) + ': ' + skalTxt(shellFill(Zm - qm, Zm)) + ' — som ' + IB_AEDEL[P.m] + ', og mindre end før', {size:12.5, col:'#ff9d83'});
-      kbTxt(ctx, 508, yLbl, ibIon(P.x) + ': ' + skalTxt(shellFill(Zx + qx, Zx)) + ' — som ' + IB_AEDEL[P.x] + ', og større end før', {size:12.5, col:'#9fd0ff'});
+      lblM(ibIon(P.m) + ': ' + skalTxt(shellFill(Zm - qm, Zm)) + ' — som ' + IB_AEDEL[P.m] + ', og mindre end før', '#ff9d83');
+      lblX(ibIon(P.x) + ': ' + skalTxt(shellFill(Zx + qx, Zx)) + ' — som ' + IB_AEDEL[P.x] + ', og større end før', '#9fd0ff');
     }
   }
   if(fase === 'traek'){
@@ -10684,6 +10706,7 @@ function ibTekster(){
   ib.fase = noegle;
   const el = id => document.getElementById(id);
   const Zm = ibZ(P.m), Zx = ibZ(P.x);
+  if(el('ib_lgM')){ el('ib_lgM').textContent = 'elektron fra ' + P.m; el('ib_lgX').textContent = 'elektron fra ' + P.x; el('ib_lgP').style.background = ibElFarve(P.x); }
   const nAf = ibElektroner(P);
   const mNavn = ION_SVAR[P.m].navn, xNavn = {Cl:'chlor', F:'fluor', O:'oxygen', S:'svovl'}[P.x] || P.x;
   const sub = {
@@ -10809,35 +10832,40 @@ function ibPrikSVG(s){
   out += kbTegnForklaring([s.m, s.x].map(e => [KB_TEGN[e], KB_PAPIR_FARVE[e], 'fra ' + e]), w, h - 16);
   return out + '</svg>';
 }
-/* skalmodellen af ionerne: kernen med protontal, skallerne med elektroner */
+/* skalmodellen: kernen med protontal og skallerne med elektroner, på papir med samme tegn og
+   farver som elektronprikmodellen. Skal eleven selv finde ionen (skjulNavn), er alle elektroner
+   grå ringe — ellers afslørede krydsene, om det er metallet, og hvor mange der er flyttet */
 function ibSkalSVG(s, o){
   o = o || {};
-  const ioner = o.kun ? [o.kun] : [s.m, s.x];
-  const w = 170 * ioner.length, h = 200;
-  let out = ibSvgHoved(w, h);
+  const ioner = o.kun ? [o.kun] : [s.m, s.x], par = !o.kun;
+  const w = 170 * ioner.length, h = par ? 226 : 202, blaek = '#3f4650';
+  let out = '<svg class="kb-svg kb-papir" viewBox="0 0 ' + w + ' ' + h + '" role="img">' +
+            '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="12" fill="' + KB_PAPIR + '" stroke="#d8d0bf"/>';
   ioner.forEach((sym, i) => {
     const Z = ibZ(sym), q = o.neutral ? 0 : ibQ(sym), nE = Z - q;
-    const skaller = shellFill(nE, Z);
-    const cx = 85 + i * 170, cy = 92;
+    const skaller = shellFill(nE, Z), farve = o.skjulNavn ? blaek : KB_PAPIR_FARVE[sym];
+    const cx = 85 + i * 170, cy = 86;
+    /* de modtagne sidder i yderste skal på den side, der vender mod metallet til venstre */
+    const modt = q < 0 && !o.skjulNavn ? -q : 0;
     skaller.forEach((n, k) => {
-      const r = 22 + 14 * k;
-      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(159,208,255,.4)" stroke-width="1"/>';
-      const kap = Math.max(k === 0 ? 2 : 8, n);
+      const r = 22 + 14 * k, yd = k === skaller.length - 1 && modt > 0;
+      out += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#b9b2a2" stroke-width="1"/>';
+      const kap = ibKap(k), start = yd ? 180 - (modt - 1) * 22.5 : -90;
       for(let j = 0; j < n; j++){
-        const a = -Math.PI / 2 + j * 2 * Math.PI / kap;
-        out += '<circle cx="' + (cx + Math.cos(a) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r).toFixed(1) + '" r="3.2" fill="#9fd0ff"/>';
+        const a = (start + j * 360 / kap) * Math.PI / 180, fraM = yd && j < modt;
+        out += kbElektron(o.skjulNavn ? 'ring' : KB_TEGN[fraM ? s.m : sym], cx + Math.cos(a) * r, cy + Math.sin(a) * r, fraM ? KB_PAPIR_FARVE[s.m] : farve);
       }
     });
-    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + (ATOM_COL[sym] || '#bfc8d4') + '"/>' +
-           '<text x="' + cx + '" y="' + (cy + 0.5) + '" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-weight="800" font-size="9" fill="#0b1a2b">' + Z + ' p⁺</text>';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + farve + '"/>' +
+           '<text x="' + cx + '" y="' + (cy + 0.5) + '" text-anchor="middle" dominant-baseline="central" font-family="system-ui,sans-serif" font-weight="800" font-size="9" fill="#fff">' + Z + ' p⁺</text>';
     if(!o.skjulNavn){
-      const lbl = q ? ionLabel(sym, q) : sym;
-      out += '<text x="' + cx + '" y="172" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="' + (q > 0 ? ION_POS : q < 0 ? ION_NEG : atomLys(sym)) + '">' + lbl + '</text>' +
-             '<text x="' + cx + '" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#9fd6cf">' + skaller.join('-') + (q ? ' · som ' + IB_AEDEL[sym] : '') + '</text>';
+      out += '<text x="' + cx + '" y="168" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="' + farve + '">' + (q ? ionLabel(sym, q) : sym) + '</text>' +
+             '<text x="' + cx + '" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="' + blaek + '">' + skaller.join('-') + (q ? ' · som ' + IB_AEDEL[sym] : '') + '</text>';
     } else {
-      out += '<text x="' + cx + '" y="178" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="#9fd6cf">' + nE + ' elektroner om ' + Z + ' protoner</text>';
+      out += '<text x="' + cx + '" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" fill="' + blaek + '">' + nE + ' elektroner om ' + Z + ' protoner</text>';
     }
   });
+  if(par) out += kbTegnForklaring([s.m, s.x].map(e => [KB_TEGN[e], KB_PAPIR_FARVE[e], 'fra ' + e]), w, h - 15);
   return out + '</svg>';
 }
 /* ladningsmodellen: den ene slags i midten, de andre omkring, pile ind mod midten */
