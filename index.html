@@ -4011,8 +4011,8 @@
       <span><i class="nb-dot" style="background:#5ad19a"></i> katode — den der beskyttes</span>
       <span><i class="nb-dot" style="background:#7be0c4"></i> elektron</span>
       <span><i class="nb-dot" style="background:#ff9d83"></i> metal-ion</span>
-      <span><i class="nb-dot" style="background:#e0574a"></i> O</span>
-      <span><i class="nb-dot" style="background:#eef4f4"></i> H</span>
+      <span><i class="nb-dot" style="background:#FF0D0D"></i> O</span>
+      <span><i class="nb-dot" style="background:#FFFFFF"></i> H</span>
       <span id="kr_legProd"><i class="nb-dot" style="background:#b85c2a"></i> tæringsprodukt</span>
     </div>
   </section>
@@ -23892,11 +23892,13 @@ const kr_eseg  = (t, a, b) => kr_smooth(kr_seg(t, a, b));
 function kr_rng(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 const KR_FONT = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 
+/* O, H, Na og Cl har samme farver som i resten af appen (CPK). Metalstykkerne
+   har derimod metallets egen farve (KORR_METFARVE), for dér ser man en overflade. */
 const kr_C = {
   metal:'#93a6bd', metalM:'#63758c', anode:'#ff8a5c', katode:'#5ad19a',
-  elek:'#7be0c4', ion:'#ff9d83', oh:'#8fd6ff', ilt:'#e0574a', brint:'#eef4f4',
+  elek:'#7be0c4', ion:'#ff9d83', oh:'#8fd6ff', ilt:ATOM_COL.O, brint:ATOM_COL.H,
   ink:'#dff3f0', ink2:'#8fbdb9', gold:'#ffb648', glas:'rgba(206,238,236,.45)',
-  vand:'rgba(120,200,235,.16)', salt:'#c084fc'
+  vand:'rgba(120,200,235,.16)', natrium:ATOM_COL.Na, klor:ATOM_COL.Cl
 };
 
 /* ============================================================
@@ -24260,7 +24262,7 @@ function kr_tegnVand(ctx, p, time, alfa){
     ctx.globalAlpha = alfa * 0.62;
     SALT.forEach((s, i) => {
       kr_kugle(ctx, s.x + Math.sin(time*0.42 + i*2.1)*4, s.y + Math.cos(time*0.36 + i*1.3)*3.4, 10,
-               s.plus ? kr_C.salt : '#4cc38a', s.plus ? 'Na⁺' : 'Cl⁻', '#0c1a20', 0.66);
+               s.plus ? kr_C.natrium : kr_C.klor, s.plus ? 'Na⁺' : 'Cl⁻', atomInk(s.plus ? 'Na' : 'Cl'), 0.66);
     });
   }
   ctx.restore();
@@ -24917,7 +24919,7 @@ function kr_sceneA2(ctx, tt){
     }
     const x = q.x + Math.sin(tt*0.5 + i*1.7)*7, y = q.y + Math.cos(tt*0.42 + i)*6;
     if (p.fugt === 1) kr_kugle(ctx, x, y, 16, erMetal(i) ? kr_C.ion : kr_C.oh, erMetal(i) ? p.an.s + p.lad : 'OH⁻', '#0c1a20', 0.66);
-    else kr_kugle(ctx, x, y, 16, i % 2 ? kr_C.salt : '#4cc38a', i % 2 ? 'Na⁺' : 'Cl⁻', '#0c1a20', 0.68);
+    else kr_kugle(ctx, x, y, 16, i % 2 ? kr_C.natrium : kr_C.klor, i % 2 ? 'Na⁺' : 'Cl⁻', atomInk(i % 2 ? 'Na' : 'Cl'), 0.68);
   });
   if (p.fugt === 1)
     kr_txt(ctx, kr_ZW/2, 322, 'få ioner — men nok til at ringen kan sluttes',
@@ -25972,8 +25974,8 @@ function gv_ilt(ctx, x, y, rot){
   const dx = Math.cos(rot)*8.6, dy = Math.sin(rot)*8.6, nx = -Math.sin(rot)*2.2, ny = Math.cos(rot)*2.2;
   korrBinding(ctx, x-dx+nx, y-dy+ny, x+dx+nx, y+dy+ny, 2.4);
   korrBinding(ctx, x-dx-nx, y-dy-ny, x+dx-nx, y+dy-ny, 2.4);
-  korrKugle(ctx, x-dx, y-dy, 6.4, '#e0574a');
-  korrKugle(ctx, x+dx, y+dy, 6.4, '#e0574a');
+  korrKugle(ctx, x-dx, y-dy, 6.4, ATOM_COL.O);
+  korrKugle(ctx, x+dx, y+dy, 6.4, ATOM_COL.O);
 }
 /* et korn tæringsprodukt: mat, med lys fra oven og skygge forneden */
 function gv_korn(ctx, x, y, r, farve){
