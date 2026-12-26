@@ -1896,10 +1896,14 @@
   .ol-hd sub{font-size:.62em;vertical-align:-.18em}
   .ol-mol{width:100%;height:auto;max-height:300px;display:block}
   .ol-fod{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
-  .ol-glas{position:relative;height:300px;border:2px solid #4a6a95;border-top:none;
-    border-radius:0 0 16px 16px;overflow:hidden;margin-bottom:16px;
-    background:linear-gradient(180deg,rgba(63,169,245,.05),rgba(63,169,245,.12))}
-  .ol-glas svg{display:block}
+  .ol-glas{position:relative;height:350px;overflow:hidden;margin-bottom:10px}
+  .ol-glas canvas{display:block;width:100%;height:100%}
+  .ol-bill{margin:0 0 10px;font-size:13.5px;line-height:1.5;font-weight:600}
+  .ol-bill.ok{color:#7be0c4}
+  .ol-bill.lav{color:#ff9d83}
+  .ol-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px;font-size:12.5px;color:var(--muted)}
+  .ol-leg span{display:inline-flex;align-items:center;gap:6px}
+  .ol-leg i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
   .ol-dom{display:inline-block;font-size:11px;letter-spacing:.08em;font-weight:700;padding:5px 13px;
     border-radius:20px;margin-bottom:10px}
   .dom-ok{background:rgba(90,209,154,.18);color:var(--ok);border:1px solid rgba(90,209,154,.45)}
@@ -3745,10 +3749,10 @@
     <p class="nb-sub" id="nb_ovSub">1 M saltsyre og 1 M natriumhydroxid – lige store stofmængder.</p>
     <div class="nb-canvas-shell"><canvas id="nb_cvOverview" aria-label="Animation af bægerglas med ioner"></canvas></div>
     <div class="nb-legend">
-      <span><i class="nb-dot" style="background:#e0574a"></i> O</span>
-      <span><i class="nb-dot" style="background:#eef4f4"></i> H</span>
-      <span><i class="nb-dot" style="background:#a06cd5"></i> Na⁺</span>
-      <span><i class="nb-dot" style="background:#4cc38a"></i> Cl⁻</span>
+      <span><i class="nb-dot" style="background:#FF0D0D"></i> O</span>
+      <span><i class="nb-dot" style="background:#FFFFFF"></i> H</span>
+      <span><i class="nb-dot" style="background:#AB5CF2"></i> Na⁺</span>
+      <span><i class="nb-dot" style="background:#1FF01F"></i> Cl⁻</span>
       <span><i class="nb-dot" style="background:#f6b93b"></i> ⊕ oxonium H₃O⁺</span>
       <span><i class="nb-dot" style="background:#4aa8ff"></i> ⊖ hydroxid OH⁻</span>
       <span>uden ladningsmærke: H₂O</span>
@@ -3895,7 +3899,9 @@
     <div class="grid" style="margin-top:18px">
       <div class="card">
         <h2>Hvad sker der i beholderen?</h2>
+        <p class="ol-bill" id="olieBill"></p>
         <div class="ol-glas" id="olieGlas"></div>
+        <div class="ol-leg" id="olieLeg"></div>
         <div id="olieStatus"></div>
         <div id="olieGlasT"></div>
         <div id="olieDom"></div>
@@ -17126,98 +17132,170 @@ function olieSaetViskT(v){ olieTemp=+v; olieViskVis(); }
 function olieSaetOpl(v){ olieOpl=+v; olieViskVis(); }
 function olieSaetVG(v){ olieVG=+v; olieViskVis(); }
 function olieSaetGlasT(v){
-  const foer=olieGlasT; olieGlasT=+v;
+  olieGlasT=+v;
   const e=document.getElementById('olieGlasTval');
   if(e) e.textContent=olieGlasT+' °C';
   const inp=document.querySelector('#olieGlasT input');
   if(inp && +inp.value!==olieGlasT) inp.value=olieGlasT;
-  const v2=OLIE_MATRIX[olieKM][olieValg], gab=GAB_TEMP[olieKM+'|'+olieValg];
-  const f1=v2.bl==='ingen' || (v2.bl==='delvis' && gab!==undefined && foer<gab);
-  const f2=v2.bl==='ingen' || (v2.bl==='delvis' && gab!==undefined && olieGlasT<gab);
-  // over ca. 10 °C er flydende CO₂ lettere end olien — krydses grænsen, bytter lagene plads
-  const n1=olieKM==='R744'&&foer>10, n2=olieKM==='R744'&&olieGlasT>10;
-  // kun beholderen bygges om — skyderen selv må ikke skiftes ud midt i et træk
-  if(f1!==f2 || (f2 && n1!==n2)) olieBeholder();
+  // beholderen og skyderen bygges ikke om: kun målet ændres, og så skiller
+  // eller blander væsken sig af sig selv
+  olieBillede();
 }
 
-/* et molekyle tegnet som en gruppe, der kan flyttes og drejes */
-function olieMolGruppe(el, bonds, skala, farvet, ring, vsepr){
-  // vsepr: små molekyler som CO₂ skal have deres rigtige bindingsvinkel —
-  // uden flaget tegnes de med zigzag-layoutet, og CO₂ bliver bøjet i stedet
-  // for lineært.
-  const p=drejVandret(olieGeomMedH(el,bonds,ring,vsepr));
-  const K=15*skala;
-  const pts=p.map((q,i)=>({x:q[0]*K, y:-q[1]*K, el:el[i],
-                           r:(el[i]==='H'?4.6:el[i]==='O'?6.2:6.6)*skala}));
-  let s='';
-  bonds.forEach(([i,j,o])=>{
-    const A=pts[i],B=pts[j];
-    const dx=B.y-A.y, dy=A.x-B.x, L=Math.hypot(dx,dy)||1;
-    ((o===2)?[-2.6*skala,2.6*skala]:[0]).forEach(k=>{
-      s+=`<line x1="${(A.x+k*dx/L).toFixed(1)}" y1="${(A.y+k*dy/L).toFixed(1)}"
-                x2="${(B.x+k*dx/L).toFixed(1)}" y2="${(B.y+k*dy/L).toFixed(1)}"
-                stroke="#7e96b8" stroke-width="${((o===2?1.3:1.7)*skala).toFixed(1)}" stroke-linecap="round"/>`;
-    });
-  });
-  pts.forEach(q=>{
-    s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r.toFixed(1)}"
-          fill="${farvet||ATOM_COL[q.el]||'#b0b0b0'}" stroke="rgba(6,14,24,.65)" stroke-width="0.9"/>`;
-  });
-  let R=0; pts.forEach(q=>R=Math.max(R, Math.hypot(q.x,q.y)+q.r));
-  return {svg:s, R:R};
+/* ============================================================
+   BEHOLDEREN — en lukket trykbeholder med skueglas
+
+   Molekylerne er rigtige 3D-modeller med lys og skygge, og de ligger i en
+   væske med en overflade. Skiller de to stoffer, er der en tydelig grænse
+   og et navn på hvert lag. Beholderen er lukket, for i et åbent glas ville
+   kølemidlet koge væk — derfor er der damp over væsken, og den består kun
+   af kølemiddel, for olien fordamper ikke.
+
+   Skyderen bygger ikke beholderen om. Den ændrer kun målet, og så skiller
+   (eller blander) væsken sig for øjnene af eleven.
+============================================================ */
+const OLIE_R = {H:0.36, C:0.54, O:0.52, N:0.52, F:0.50};       // kuglernes radius, i samme mål som bindingerne
+
+/* et molekyle i 3D: skelettet får sine brint, og alle bindinger samme skala */
+function olie3DMol(el, bonds, ring, aro){
+  const f = fyldBrint(el, bonds, ring, aro), p = olie3DGeom(f.el, f.b, f.ring);
+  let L = 0; f.b.forEach(([i, j]) => { L += Math.hypot(p[i][0]-p[j][0], p[i][1]-p[j][1], p[i][2]-p[j][2]); });
+  const k = 1.5/(L/f.b.length || 1.5);
+  return olieFaerdig({el:f.el, b:f.b, p:p.map(q => [q[0]*k, q[1]*k, q[2]*k])});
 }
-function olieStumpFor(navn){
-  const o=OLIER[navn];
-  return {el:o.el, b:o.b, ring:o.ring, aro:o.aro};
+function olieFaerdig(g){
+  g.R = 0; g.p.forEach((q, i) => { g.R = Math.max(g.R, Math.hypot(q[0], q[1], q[2]) + OLIE_R[g.el[i]]); });
+  return g;
+}
+const olieGange = (M, q) => [M[0]*q[0]+M[1]*q[1]+M[2]*q[2], M[3]*q[0]+M[4]*q[1]+M[5]*q[2], M[6]*q[0]+M[7]*q[1]+M[8]*q[2]];
+/* drej matricen M en lille smule om aksen w — og ret den op, så den ikke skrider */
+function olieDrej(M, w, dt){
+  const a = [w[0]*dt, w[1]*dt, w[2]*dt], r = [M.slice(0,3), M.slice(3,6), M.slice(6,9)];
+  const x = [0,1,2].map(i => r[0][i] - a[2]*r[1][i] + a[1]*r[2][i]), y = [0,1,2].map(i => r[1][i] + a[2]*r[0][i] - a[0]*r[2][i]);
+  const n = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0]/l, v[1]/l, v[2]/l]; };
+  const X = n(x), d = X[0]*y[0]+X[1]*y[1]+X[2]*y[2], Y = n([y[0]-d*X[0], y[1]-d*X[1], y[2]-d*X[2]]);
+  return [...X, ...Y, X[1]*Y[2]-X[2]*Y[1], X[2]*Y[0]-X[0]*Y[2], X[0]*Y[1]-X[1]*Y[0]];
+}
+function olieTilfDrej(r){
+  let M = [1,0,0,0,1,0,0,0,1];
+  const w = [r()*2-1, r()*2-1, r()*2-1]; for (let i = 0; i < 40; i++) M = olieDrej(M, w, 0.12);
+  return M;
+}
+
+/* hvad der gælder ved den valgte temperatur */
+function olieTilstand(){
+  const v = OLIE_MATRIX[olieKM][olieValg], gab = GAB_TEMP[olieKM+'|'+olieValg];
+  return {
+    skiller: v.bl==='ingen' || (v.bl==='delvis' && gab!==undefined && olieGlasT<gab),
+    reagerer: v.bl==='reagerer', gab,
+    // flydende CO₂ er tungere end olien, når det er koldt, men lettere over ca. 10 °C
+    olieNederst: ['R717','R290'].includes(olieKM) || (olieKM==='R744' && olieGlasT>10),
+    // over 31 °C findes der ingen flydende CO₂ — så er der heller intet vandspejl
+    flydende: !(olieKM==='R744' && olieGlasT>31)
+  };
+}
+/* Forklaringen står over glasset, ikke inde i det: dér lå den oven på molekylerne */
+function olieForklar(z){
+  const po=POLTAL_OLIE[olieValg], pk=POLTAL_KM[olieKM], ol=OLIER[olieValg].kort, km=OLIE_KM[olieKM].navn;
+  if(z.reagerer) return ['lav','Begge er polære — de blander sig fint, men ammoniak angriber ester-bindingen'];
+  if(olieKM==='R744') return !z.skiller
+    ? ['ok',`CO₂ er upolær, men kvadrupolen griber fat i ${ol}s polære grupper — de blander sig`]
+    : po.pol>0.5
+    ? ['lav',`CO₂'s kvadrupol griber fat i ${ol}s polære grupper — men under ${viskTfmt(z.gab)} °C åbner et blandbarhedsgab`]
+    : ['lav',`CO₂ er upolær, og ${ol} har ingen polære grupper, som CO₂'s kvadrupol kan gribe fat i — de skiller`];
+  if(z.skiller) return ['lav', (po.pol>0.5&&pk.pol>0.5)
+    ? `Begge er polære — men under ${viskTfmt(z.gab)} °C åbner et blandbarhedsgab, og de skiller`
+    : po.pol>pk.pol
+    ? `${ol} er polær, ${km} er upolær — de skyr hinanden`
+    : `${km} er polær, ${ol} er ${OLIER[olieValg].pol} — de skyr hinanden`];
+  return ['ok', (po.pol>0.5&&pk.pol>0.5)?'Begge er polære — de blander sig'
+    :(po.pol<0.4&&pk.pol<0.4)?(OLIER[olieValg].pol==='upolær'?'Begge er upolære':'Begge er næsten upolære')+' — de blander sig'
+    :`${ol}s upolære arme passer til ${km} — de blander sig`];
+}
+function olieBillede(){
+  const z=olieTilstand(), [kl,txt]=olieForklar(z), e=document.getElementById('olieBill'), c=document.getElementById('olieCv');
+  if(e){ e.className='ol-bill '+kl; if(e.textContent!==txt) e.textContent=txt; }
+  if(c) c.setAttribute('aria-label', 'Animation af beholderen. '+txt);
+  olieAnim.maal=z;
+}
+
+const OLIE_LAAG=16;                                            // stålets tykkelse i top og bund
+function olieMaal(A){
+  const host=document.getElementById('olieGlas'), W=host.clientWidth||380, H=host.clientHeight||350, dpr=Math.min(window.devicePixelRatio||1,2);
+  const gl=A.W; A.W=W; A.H=H; A.dpr=dpr;
+  A.x0=9; A.x1=W-9; A.top=OLIE_LAAG; A.bund=H-OLIE_LAAG; A.spejl=OLIE_LAAG+50;
+  A.cv.width=Math.round(W*dpr); A.cv.height=Math.round(H*dpr);
+  A.ctx=A.cv.getContext('2d'); A.ctx.korrK=dpr;
+  if(gl && gl!==W) A.mol.concat(A.damp).forEach(m=>{ m.x*=W/gl; m.hx*=W/gl; });
 }
 
 function olieBeholder(){
   const host=document.getElementById('olieGlas');
   if(!host) return;
   const km=OLIE_KM[olieKM], ol=OLIER[olieValg];
+  host.innerHTML='<canvas id="olieCv" role="img"></canvas>';
+  const A=olieAnim; if(A.raf) cancelAnimationFrame(A.raf);
+  Object.assign(A,{raf:0, W:0, mol:[], damp:[], cv:document.getElementById('olieCv'), skilte:[], angreb:null, pause:1.6});
+  olieMaal(A); olieBillede();
+  const z=A.maal, W=A.W; A.reagerer=z.reagerer; A.sep=z.skiller?1:0; A.vendt=z.olieNederst; A.vaeske=z.flydende?1:0; A.en=z.skiller?0:1;
+  /* AB's ring har tre dobbeltbindinger, og MO's har ingen — det følger med fra OLIER */
+  const gO=olie3DMol(ol.el,ol.b,ol.ring,ol.aro), gK=olie3DMol(km.el,km.b,null);
+  const lag=(A.bund-A.spejl)/2, K=A.K=Math.min(lag*0.43, W*0.155)/gO.R;
+  let fr=7; const rnd=()=>{ const x=Math.sin((fr+=1)*127.1)*43758.5453; return x-Math.floor(x); };
+  /* Hvor mange der er plads til. De to, der reagerer, har altid 4 olier og 7 NH₃,
+     så tallene under beholderen er de samme på alle skærme. */
+  const plads=(R,del)=>W*lag*del/(Math.PI*R*R);
+  const nO=z.reagerer?4:Math.max(3,Math.min(5,Math.round(plads(gO.R*K*0.8,0.42))));
   const v=OLIE_MATRIX[olieKM][olieValg];
-  const gab=GAB_TEMP[olieKM+'|'+olieValg];
-  const skiller = v.bl==='ingen' || (v.bl==='delvis' && gab!==undefined && olieGlasT<gab);
-  const reagerer = v.bl==='reagerer';
-  // flydende CO₂ er tungere end olien, når det er koldt, men lettere over ca. 10 °C
-  const olieNederst = ['R717','R290'].includes(olieKM) || (olieKM==='R744' && olieGlasT>10);
-  const W=host.clientWidth||380, H=300;
-
-  const stump=olieStumpFor(olieValg);
-  const fO=fyldBrint(stump.el, stump.b, stump.ring, stump.aro);
-  const r0=olieMolGruppe(fO.el, fO.b, 1, null, fO.ring).R;
-  const skala=Math.min(1.3, (Math.min(W,H)/2*0.34)/r0);
-  const gOlie=olieMolGruppe(fO.el, fO.b, skala, null, fO.ring);
-  const gKM  =olieMolGruppe(km.el, km.b, skala, null, null, true);
-
-  const nOlie=4, nKM= olieKM==='R290'?6:7, N=nOlie+nKM;
-  const rnd=n=>{const x=Math.sin(n*127.1)*43758.5453; return x-Math.floor(x);};
-  const stoerst=Math.max(gOlie.R,gKM.R);
-  const kol=Math.max(2, Math.min(Math.floor(W/(stoerst*2.1)), Math.ceil(Math.sqrt(N*W/H))));
-  const rk=Math.ceil(N/kol);
-  const mol=[]; const raek=[...Array(N).keys()];
-  for(let k=raek.length-1;k>0;k--){const j=Math.floor(rnd(k+201)*(k+1));[raek[k],raek[j]]=[raek[j],raek[k]];}
-  raek.forEach((plads,i)=>{
-    const erOlie=i<nOlie, g=erOlie?gOlie:gKM;
-    const c=plads%kol, r=Math.floor(plads/kol);
-    mol.push({erOlie, g, R:g.R,
-      x:(c+0.5)*(W/kol)+(rnd(i+1)-0.5)*(W/kol)*0.35,
-      y:(r+0.5)*(H/rk)+(rnd(i+91)-0.5)*(H/rk)*0.35,
-      vx:(rnd(i+31)-0.5), vy:(rnd(i+57)-0.5),
-      rot:rnd(i+13)*360, vrot:(rnd(i+77)-0.5)*2,
-      arme: erOlie&&olieValg==='POE'?4:null, frag:false});
-  });
-  host.innerHTML=`<svg id="olieGlasSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block">
-      <g id="olieLag"></g><g id="olieMolG"></g><g id="olieTekst"></g></svg>`;
-  Object.assign(olieAnim,{W,H,mol,skiller,olieNederst,reagerer,
-    pOlie:POLTAL_OLIE[olieValg], pKM:POLTAL_KM[olieKM],
-    aff:affinitet(POLTAL_OLIE[olieValg],POLTAL_KM[olieKM]),
-    kmNavn:km.navn, olNavn:ol.kort, klip:0,
-    nyGeom:(el,b,ring,aro)=>{const f=fyldBrint(el,b,ring,aro);
-                             return olieMolGruppe(f.el,f.b,skala,null,f.ring);}});
+  const nK=z.reagerer?7:Math.max(6,Math.min(20,Math.round(plads(gK.R*K*1.15,v.bl==='formeget'?0.46:0.34))));
+  const bred=g=>g.R*K*(g===gO?0.80:1);                         // lange kæder må gerne nå ind over hinanden
+  const P=[];
+  const spred=(R,y0,y1,L,sk)=>{                                   // den bedste af 50 tilfældige pladser
+    let b=null,bA=-1e9;
+    for(let n=0;n<50;n++){ const q={x:A.x0+R+rnd()*(A.x1-A.x0-2*R), y:y0+R+rnd()*Math.max(0,y1-y0-2*R), R};
+      // fri af de andre — og af skiltet, der sidder i venstre side i laget
+      let a=Math.hypot(Math.max(0,q.x-190),Math.max(0,Math.min(Math.abs(q.y-sk[0]),Math.abs(q.y-sk[1]))-12))-R*0.8;
+      L.forEach(o=>{ a=Math.min(a,Math.hypot(o.x-q.x,o.y-q.y)-o.R-R); }); if(a>bA){bA=a;b=q;} }
+    L.push(b); return b; };
+  const LO=[], LK=[];
+  for(let i=0;i<nO+nK;i++){
+    const erOlie=i<nO, g=erOlie?gO:gK, R=bred(g);
+    const h=spred(R,A.spejl,A.bund,P,[A.bund-17,A.bund-17]), l=spred(R,0,lag,erOlie?LO:LK,erOlie===A.vendt?[lag-17,lag-17]:[20,20]);
+    A.mol.push({erOlie, g, R, arme:erOlie&&olieValg==='POE'?4:null, frag:false,
+      bx:h.x, by:(h.y-A.spejl)/(A.bund-A.spejl), lx:l.x, ly:l.y/lag, hx:h.x, x:0, y:0, vx:0, vy:0, M:olieTilfDrej(rnd),
+      w:[rnd()*2-1,rnd()*2-1,(rnd()*2-1)*0.7], f:[rnd()*6.28,rnd()*6.28,rnd()*6.28], fart:0.75+rnd()*0.5, z:rnd()});
+  }
+  /* dampen over væsken er kun kølemiddel */
+  const nD=Math.max(2,Math.min(4,Math.round(W/190)));
+  for(let i=0;i<nD;i++) A.damp.push({erOlie:false, g:gK, R:gK.R*K, x:165+(i+0.5)/nD*(A.x1-175), y:(A.top+A.spejl)/2, hx:0,
+    vx:(i%2?-1:1)*(0.7+rnd()*0.6), vy:(rnd()-0.5), M:olieTilfDrej(rnd), w:[rnd()*2-1,rnd()*2-1,rnd()*2-1]});
+  A.mol.forEach(m=>{ const q=olieHjem(A,m); m.x=q[0]; m.y=q[1]; });
+  // lad dem falde på plads, før det første billede vises — men uden at reaktionen går i gang
+  A.reagerer=false; for(let i=0;i<60;i++) olieFysik(A,0.04); A.reagerer=z.reagerer;
+  olieTegnforklaring();
   // ny beholder: tælleren starter forfra — og forsvinder, hvis intet reagerer
   olieOpdaterStatus();
   olieStartAnim();
+}
+/* Hvor molekylet hører til lige nu: spredt i hele væsken, når de blander sig,
+   og i sit eget lag, når de skiller. A.sep glider mellem 0 og 1. */
+function olieGraenser(A,m){
+  const midt=(A.spejl+A.bund)/2, s=A.sep, nede=m.erOlie===A.vendt;
+  const top=m.erOlie?A.spejl:lerpT(A.spejl, A.top+4, (1-A.vaeske)*s);  // CO₂ over 31 °C fylder helt op
+  return nede?[lerpT(A.spejl+5,midt+5,s),A.bund-3]:[top+5,lerpT(A.bund-3,midt-5,s)];
+}
+const lerpT=(a,b,t)=>a+(b-a)*t;
+function olieHjem(A,m){
+  const s=A.sep, [a,b]=olieGraenser(A,m), k=m.W0?A.W/m.W0:1;
+  if(!m.W0) m.W0=A.W;
+  const y=lerpT(A.spejl+m.by*(A.bund-A.spejl), a+m.ly*(b-a), s);
+  return [lerpT(m.bx,m.lx,s)*(A.W/m.W0)+Math.sin(m.f[0])*13+Math.sin(m.f[2]*0.6)*9, Math.max(a+m.R*0.7,Math.min(b-m.R*0.7,y+Math.cos(m.f[1])*12))];
+}
+function olieTegnforklaring(){
+  const e=document.getElementById('olieLeg'); if(!e) return;
+  const f=fyldBrint(OLIER[olieValg].el,OLIER[olieValg].b,OLIER[olieValg].ring,OLIER[olieValg].aro);
+  const har=new Set(f.el.concat(OLIE_KM[olieKM].el));
+  e.innerHTML=['C','H','O','F','N'].filter(x=>har.has(x)).map(x=>`<span><i style="background:${ATOM_COL[x]}"></i>${x} · ${ATOM_NAME[x].toLowerCase()}</span>`).join('');
 }
 
 /* ------------------------------------------------------------
@@ -17225,42 +17303,65 @@ function olieBeholder(){
    POE er et centralt kulstof med fire ester-arme. Når ammoniak
    angriber, klippes én arm af ad gangen: fedtsyren river sig løs
    som et amid, og tilbage bliver en fri OH-gruppe på olien.
+   Det er de samme atomer hele vejen: armen er den, der sad på olien,
+   og nitrogenet kommer fra det NH₃, der ramte. Af ammoniakkens tre H
+   bliver to på nitrogenet, og det tredje går til olien.
 ------------------------------------------------------------ */
-/* POE med n hele ester-arme — resten er frie OH-grupper */
-function poeMedArme(n){
-  n=Math.max(0,Math.min(4,n));
-  const el=['C'], b=[];
-  for(let i=0;i<4;i++){
-    if(i<n){
-      // hel arm: C–C–O–C(=O)–C
-      const k=el.length;
-      el.push('C','O','C','O','C');
-      b.push([0,k],[k,k+1],[k+1,k+2],[k+2,k+3,2],[k+2,k+4]);
-    } else {
-      // afklippet arm: kun en OH-gruppe tilbage på olien
-      const k=el.length;
-      el.push('C','O');
-      b.push([0,k],[k,k+1]);
-    }
-  }
-  return {el, b};
+/* arm nr. a i POE: 1+5a er C, 2+5a er O (de bliver), 3+5a er C i C=O,
+   4+5a er dens O, og 5+5a er resten af fedtsyren (de ryger) */
+function olieArme(m){
+  if(!m.nr) m.nr=m.g.el.map((_,i)=>i);                         // atomernes oprindelige numre
+  return [0,1,2,3].map(a=>({a, C:m.nr.indexOf(3+5*a), O:m.nr.indexOf(2+5*a)})).filter(q=>q.C>=0);
 }
-/* fedtsyren, der river sig løs, bundet til ammoniakkens nitrogen */
-const AMID = {el:['C','C','O','N'], b:[[0,1],[1,2,2],[1,3]]};
-function olieKlip(o,mx,my,nh3){
-  const M=olieAnim.mol;
-  // NH₃ bygges ind i amidet — nitrogenatomet kommer derfra, så ammoniakken forbruges
-  if(nh3){ const k=M.indexOf(nh3); if(k>=0) M.splice(k,1); }
-  o.arme--;
-  const p=poeMedArme(o.arme);
-  o.g=olieAnim.nyGeom(p.el,p.b); o.R=o.g.R;
-  const gA=olieAnim.nyGeom(AMID.el,AMID.b);
-  const a=Math.random()*6.283;
-  M.push({erOlie:true, frag:true, arme:null, g:gA, R:gA.R,
-          x:mx+Math.cos(a)*20, y:my+Math.sin(a)*20,
-          vx:Math.cos(a)*1.3, vy:Math.sin(a)*1.3,
-          rot:Math.random()*360, vrot:(Math.random()-0.5)*3});
+function olieAtomPos(A,m,i){ const q=olieGange(m.M,m.g.p[i]); return [m.x+q[0]*A.K, m.y+q[1]*A.K]; }
+function olieKlip(A,o,arm,nh3){
+  const g=o.g, K=A.K, vaek=new Set([arm.C, o.nr.indexOf(4+5*arm.a), o.nr.indexOf(5+5*arm.a)]);
+  g.b.forEach(([i,j])=>{ [[i,j],[j,i]].forEach(([p,q])=>{ if(vaek.has(p)&&g.el[q]==='H') vaek.add(q); }); });
+  const flyt=(ind)=>{ const ny={}; ind.forEach((i,n)=>ny[i]=n);
+    return {el:ind.map(i=>g.el[i]), p:ind.map(i=>g.p[i]), b:g.b.filter(([i,j])=>i in ny&&j in ny).map(([i,j,x])=>[ny[i],ny[j],x])}; };
+  const alle=g.el.map((_,i)=>i), bliver=alle.filter(i=>!vaek.has(i)), ryger=alle.filter(i=>vaek.has(i));
+  const pO=g.p[arm.O], pC=g.p[arm.C], ret=[0,1,2].map(k=>(pC[k]-pO[k])/1.5);
+  // olien: OH-gruppen får sit brint dér, hvor armen sad
+  const nyO=flyt(bliver), iO=bliver.indexOf(arm.O);
+  nyO.b.push([iO,nyO.el.length]); nyO.el.push('H'); nyO.p.push([0,1,2].map(k=>pO[k]+ret[k]*1.2));
+  o.nr=bliver.map(i=>o.nr[i]).concat([-1]); o.g=olieFaerdig(nyO); o.arme--;
+  // amidet: armen med NH₂ på den plads, hvor bindingen til oliens O var
+  const nyA=flyt(ryger), iC=ryger.indexOf(arm.C), N=nyA.el.length;
+  const pN=[0,1,2].map(k=>pC[k]-ret[k]*1.5);
+  let t=[ret[1]*0.3-ret[2]*0.8, ret[2]*0.5-ret[0]*0.3, ret[0]*0.8-ret[1]*0.5]; const l=Math.hypot(...t)||1; t=t.map(v=>v/l);
+  nyA.el.push('N','H','H'); nyA.p.push(pN,[0,1,2].map(k=>pN[k]-ret[k]*0.6+t[k]*1.25),[0,1,2].map(k=>pN[k]-ret[k]*0.6-t[k]*1.25));
+  nyA.b.push([iC,N],[N,N+1],[N,N+2]);
+  const c=[0,1,2].map(k=>nyA.p.reduce((s,q)=>s+q[k],0)/nyA.p.length); nyA.p=nyA.p.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]);
+  const w=olieGange(o.M,c), r=olieGange(o.M,ret), L=Math.hypot(r[0],r[1])||1, x=o.x+w[0]*K, y=o.y+w[1]*K, gA=olieFaerdig(nyA);
+  /* Atomerne fra NH₃ glider hen på deres nye pladser i stedet for at hoppe:
+     det H, der er nærmest oliens O, bliver til OH, og resten følger med N */
+  const nP=nh3.g.p.map(q=>{ const v=olieGange(nh3.M,q); return [nh3.x+v[0]*K, nh3.y+v[1]*K, v[2]]; }), sted=(m,g,i)=>{ const v=olieGange(m.M,g.p[i]); return [m.x+v[0]*K, m.y+v[1]*K, v[2]]; };
+  const amid={M:o.M,x,y}, oh=sted(o,o.g,o.g.el.length-1), nN=nh3.g.el.indexOf('N'), nH=nh3.g.el.map((e,i)=>i).filter(i=>i!==nN);
+  nH.sort((i,j)=>Math.hypot(nP[i][0]-oh[0],nP[i][1]-oh[1])-Math.hypot(nP[j][0]-oh[0],nP[j][1]-oh[1]));
+  const fra=(gl,ny)=>[0,1,2].map(k=>gl[k]-ny[k]), h1=sted(amid,gA,N+1), h2=sted(amid,gA,N+2), afst=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  if(afst(nP[nH[1]],h1)+afst(nP[nH[2]],h2)>afst(nP[nH[2]],h1)+afst(nP[nH[1]],h2)) [nH[1],nH[2]]=[nH[2],nH[1]];
+  o.glid={t:0, d:{[o.g.el.length-1]:fra(nP[nH[0]],oh)}};
+  const glid={t:0, d:{[N]:fra(nP[nN],sted(amid,gA,N)), [N+1]:fra(nP[nH[1]],h1), [N+2]:fra(nP[nH[2]],h2)}};
+  A.mol.splice(A.mol.indexOf(nh3),1);
+  A.mol.push({glid, erOlie:true, frag:true, arme:null, g:gA, R:gA.R*K*0.9, W0:A.W, bx:x+r[0]/L*70, by:Math.max(0.05,Math.min(0.95,(y+r[1]/L*70-A.spejl)/(A.bund-A.spejl))),
+    lx:x, ly:0.5, hx:x, x, y, vx:r[0]/L*2.2, vy:r[1]/L*2.2, M:o.M.slice(), w:o.w.map(v=>-v), f:[0,0,0], fart:1, z:nh3.z});
   olieOpdaterStatus();
+}
+function olieAngrib(A,dt){
+  const M=A.mol, q=A.angreb;
+  if(!q){
+    if((A.pause-=dt)>0) return;
+    let b=null, bd=1e9;
+    M.filter(o=>o.arme).forEach(o=>olieArme(o).forEach(arm=>{ const p=olieAtomPos(A,o,arm.C);
+      M.forEach(n=>{ if(n.erOlie) return; const d=Math.hypot(n.x-p[0],n.y-p[1]); if(d<bd){bd=d;b={o,a:arm.a,n};} }); }));
+    if(b) A.angreb={o:b.o,a:b.a,n:b.n,kontakt:0,tid:0};
+    return;
+  }
+  const arm=olieArme(q.o).find(x=>x.a===q.a), p=olieAtomPos(A,q.o,arm.C), R=OLIE_R.C*A.K+OLIE_R.N*A.K+1;
+  const dx=p[0]-q.n.x, dy=p[1]-q.n.y, d=Math.hypot(dx,dy)||0.01; q.tid+=dt; q.p=p;
+  const skr=Math.min(Math.max(0,d-R), (46+q.tid*26)*dt); q.n.x+=dx/d*skr; q.n.y+=dy/d*skr; q.n.vx=q.n.vy=0;
+  if(d<R+4) q.kontakt+=dt;
+  if(q.kontakt>1.3){ olieKlip(A,q.o,arm,q.n); A.angreb=null; A.pause=1.1; }
 }
 function olieOpdaterStatus(){
   const e=document.getElementById('olieStatus');
@@ -17275,7 +17376,7 @@ function olieOpdaterStatus(){
   const nh3=M.filter(m=>!m.erOlie).length;
   e.innerHTML=`<div class="ol-status${frag?' skadet':''}">
       <span>Hele: <b>${hele}</b></span><span>Angrebne: <b>${skadet}</b></span>
-      <span>Afklippede stumper: <b>${frag}</b></span><span>NH₃ tilbage: <b>${nh3}</b></span>
+      <span>Afklippede stumper: <b>${frag}</b></span><span>NH₃ tilbage i væsken: <b>${nh3}</b></span>
       <button class="btn" onclick="olieBeholder()">Forfra</button></div>
     <p class="ol-status-txt">Hver gang et <b>NH₃</b> rammer en ester-arm, klippes den af.
       Fedtsyren bliver til et <b>amid</b>, og tilbage sidder en fri <b>OH-gruppe</b>. Olien mister
@@ -17284,118 +17385,163 @@ function olieOpdaterStatus(){
   if(fokus){ const k=e.querySelector('.btn'); if(k) k.focus({preventScroll:true}); }
 }
 
+/* ---------- tegningen ---------- */
+/* Bagfra og frem. En binding tegnes lige efter sin bagerste kugle og begynder
+   ved dens OVERFLADE — ellers lå stregen hen over atomet, som den gjorde i HCl. */
+function olieTegnMol(ctx,m,K){
+  const g=m.g, n=g.el.length;
+  if(!g.nabo){ g.nabo=g.el.map(()=>[]); g.b.forEach(([i,j,o])=>{ g.nabo[i].push([j,o]); g.nabo[j].push([i,o]); }); }
+  const X=new Array(n);
+  for(let i=0;i<n;i++){ const q=olieGange(m.M,g.p[i]); X[i]=[m.x+q[0]*K, m.y+q[1]*K, q[2]]; }
+  if(m.glid&&m.glid.t<1){ const u=1-m.glid.t*m.glid.t*(3-2*m.glid.t); for(const i in m.glid.d) for(let k=0;k<3;k++) X[i][k]+=m.glid.d[i][k]*u; }
+  const orden=X.map((_,i)=>i).sort((a,b)=>X[a][2]-X[b][2]||a-b), plads=[]; orden.forEach((i,k)=>{ plads[i]=k; });
+  ctx.lineCap='butt';
+  const b1=Math.max(1.6,0.27*K), b2=Math.max(0.8,0.13*K);
+  orden.forEach(i=>{ const a=X[i], e=g.el[i];
+    korrKugle(ctx,a[0],a[1],OLIE_R[e]*K*(1+a[2]*0.018),ATOM_COL[e]);
+    g.nabo[i].forEach(([j,o])=>{ if(plads[j]<plads[i]) return;
+      const b=X[j], dx=b[0]-a[0], dy=b[1]-a[1], dz=(b[2]-a[2])*K, L=Math.hypot(dx,dy,dz)||1, f=OLIE_R[e]*K*0.93/L, l=Math.hypot(dx,dy)||1;
+      const nx=o===2?-dy/l*0.2*K:0, ny=o===2?dx/l*0.2*K:0, x=a[0]+dx*f, y=a[1]+dy*f;
+      ctx.beginPath(); (o===2?[-1,1]:[0]).forEach(s=>{ ctx.moveTo(x+nx*s,y+ny*s); ctx.lineTo(b[0]+nx*s,b[1]+ny*s); });
+      ctx.strokeStyle='#54697a'; ctx.lineWidth=b1; ctx.stroke(); ctx.strokeStyle='#c3d3de'; ctx.lineWidth=b2; ctx.stroke(); }); });
+}
+/* et navneskilt på et lag: mørk plade, så teksten kan læses, når noget svømmer bagved */
+const OLIE_F1='700 12.5px Inter,system-ui,sans-serif', OLIE_F2='500 12px Inter,system-ui,sans-serif';
+function olieSkilt(ctx,{x,y,w,h,w1,t1,t2,col,alfa}){
+  if(alfa<0.02) return;
+  const f1=OLIE_F1, f2=OLIE_F2;
+  ctx.save(); ctx.globalAlpha=alfa; ctx.textBaseline='middle'; ctx.textAlign='left';
+  korrRund(ctx,x,y,w,h,7); ctx.fillStyle='rgba(8,20,32,.84)'; ctx.fill(); ctx.strokeStyle=col; ctx.lineWidth=1; ctx.stroke();
+  ctx.font=f1; ctx.fillStyle=col; ctx.fillText(t1,x+9,y+11.5);
+  if(t2){ ctx.font=f2; ctx.fillStyle='#d3dfec'; ctx.fillText(t2,x+16+w1,y+11.5); }
+  ctx.restore();
+}
+/* hvilke skilte der er lige nu, og hvor de sidder */
+function olieSkilte(A){
+  const {ctx,sep,vendt,vaeske,spejl,bund,top}=A, ol=OLIER[olieValg].kort, km=OLIE_KM[olieKM].navn, GUL='#f1c75e', BLAA='#8fd0ff', GR='#a8e0cf';
+  const gasTop=(1-vaeske)*(vendt?sep:0), nede=bund-28, oppe=spejl+9, S=[];
+  const saet=(y,t1,t2,col,alfa)=>{ if(alfa<0.02) return; ctx.font=OLIE_F1; const w1=ctx.measureText(t1).width; ctx.font=OLIE_F2;
+    S.push({x:16,y,w:w1+ctx.measureText(t2).width+25,h:22,w1,t1,t2,col,alfa:Math.min(1,alfa)}); };
+  const lagA=Math.max(0,sep*2-1);
+  saet(vendt?nede:oppe,'Olie ('+ol+')',vendt?'tungest':'lettest',GUL,lagA);
+  saet(vendt?oppe:nede,km,vaeske<0.5?'ikke væske over 31 °C':vendt?'lettest':'tungest',BLAA,lagA);
+  saet(nede,ol+' og '+km,'én væske',GR,A.en);                  // ikke når to lag bare bytter plads
+  const d=Math.abs(vaeske*2-1)*(1-gasTop*2);
+  if(vaeske>=0.5) saet(top+7,'Damp','kun '+km,BLAA,d); else saet(top+7,km,'ikke væske over 31 °C',BLAA,d);
+  return S;
+}
+function olieTegn(A,t){
+  const {ctx,W,H,x0,x1,top,bund,spejl,sep,vendt,vaeske}=A, midt=(spejl+bund)/2, s=t/1000;
+  ctx.setTransform(A.dpr,0,0,A.dpr,0,0); ctx.clearRect(0,0,W,H);
+  /* det indre af beholderen */
+  const bg=ctx.createLinearGradient(0,top,0,bund); bg.addColorStop(0,'#13263a'); bg.addColorStop(1,'#0c1a2a');
+  ctx.fillStyle=bg; ctx.fillRect(x0-3,top-2,x1-x0+6,bund-top+4);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0-3,top-2,x1-x0+6,bund-top+4); ctx.clip();
+  /* væsken. Olien er gylden og kølemidlet svagt blåt; blandet bliver de til én farve. */
+  const bl=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u), OL=[214,158,58,0.30], KM=[92,168,222,0.24], BL=[150,166,140,0.27];
+  const farve=(nede,d)=>{ const q=bl(BL,(nede===vendt)?OL:KM,sep); return 'rgba('+q.slice(0,3).map(Math.round).join(',')+','+(q[3]*d).toFixed(3)+')'; };
+  const boelge=(y,a,f,m)=>x=>y+Math.sin(x*0.021+s*f)*a+Math.sin(x*0.047-s*f*0.7)*a*0.5-op(x)*m;
+  const yS=boelge(spejl,1.1,1.3,1), yG=boelge(midt,1.7*sep,0.9,sep);
+  const N=48, X=k=>x0-3+(x1-x0+6)*k/N, op=x=>7*Math.exp(-(x-x0)/9)+7*Math.exp(-(x1-x)/9);   // op: væsken kravler lidt op ad glasset
+  const flade=(fra,til,nede)=>{ ctx.beginPath(); for(let k=0;k<=N;k++) ctx.lineTo(X(k),fra(X(k))); for(let k=N;k>=0;k--) ctx.lineTo(X(k),til(X(k)));
+    /* skiller de, har hvert lag sit eget forløb; blandet er det ét forløb fra top til bund */
+    ctx.closePath(); const g=ctx.createLinearGradient(0,lerpT(spejl,nede?midt:spejl,sep),0,lerpT(bund,nede?bund:midt,sep));
+    g.addColorStop(0,farve(nede,0.80)); g.addColorStop(1,farve(nede,1.25)); ctx.fillStyle=g; ctx.fill(); };
+  const gasTop=(1-vaeske)*(vendt?sep:0);                         // CO₂ over 31 °C: intet vandspejl
+  flade(gasTop>0?x=>lerpT(yS(x),top-2,gasTop):yS, yG, false); flade(yG, ()=>bund+3, true);
+  /* når de er ved at skille, bliver væsken uklar */
+  const uklar=Math.sin(Math.PI*sep)*0.13;
+  if(uklar>0.004){ ctx.fillStyle='rgba(226,232,226,'+uklar.toFixed(3)+')'; ctx.fillRect(x0-3,spejl,x1-x0+6,bund-spejl+3); }
+
+  A.damp.forEach(m=>{ ctx.globalAlpha=0.95; olieTegnMol(ctx,m,A.K); }); ctx.globalAlpha=1;
+  A.mol.slice().sort((a,b)=>a.z-b.z).forEach(m=>olieTegnMol(ctx,m,A.K));
+
+  /* fladerne tegnes oven på molekylerne, så grænsen altid er hel */
+  const kant=(f,alfa,b)=>{ if(alfa<0.02) return; ctx.beginPath(); for(let k=0;k<=N*2;k++) ctx.lineTo(X(k/2),f(X(k/2)));
+    ctx.strokeStyle='rgba(12,28,42,'+(0.55*alfa)+')'; ctx.lineWidth=b+2.6; ctx.stroke(); ctx.strokeStyle='rgba(222,242,252,'+(0.92*alfa)+')'; ctx.lineWidth=b; ctx.stroke(); };
+  kant(yS,1-gasTop,1.8); kant(yG,sep,2.4);
+
+  /* angrebet: en puls om den ester-binding, der er ved at blive klippet over */
+  if(A.angreb&&A.angreb.p&&A.angreb.kontakt>0){ const p=A.angreb.p, r=1.9*A.K+3*Math.sin(s*7);
+    ctx.beginPath(); ctx.arc(p[0],p[1],r+3,0,6.2832); ctx.strokeStyle='rgba(255,110,84,.95)'; ctx.lineWidth=2.4; ctx.stroke(); }
+  ctx.restore();
+
+  /* skueglasset: reflekser og kanter */
+  const gl=ctx.createLinearGradient(x0-3,0,x1+3,0); gl.addColorStop(0,'rgba(255,255,255,.20)'); gl.addColorStop(0.012,'rgba(255,255,255,.04)');
+  gl.addColorStop(0.03,'rgba(255,255,255,.10)'); gl.addColorStop(0.05,'rgba(255,255,255,0)'); gl.addColorStop(0.965,'rgba(255,255,255,0)'); gl.addColorStop(1,'rgba(255,255,255,.15)');
+  ctx.fillStyle=gl; ctx.fillRect(x0-3,top,x1-x0+6,bund-top);
+  [[x0-6,1],[x1+2,-1]].forEach(([x])=>{ const v=ctx.createLinearGradient(x,0,x+4,0); v.addColorStop(0,'#6f8ba3'); v.addColorStop(0.5,'#d6e6f0'); v.addColorStop(1,'#5d7890'); ctx.fillStyle=v; ctx.fillRect(x,top-1,4,bund-top+2); });
+  /* låg og bund i stål med bolte */
+  [0,bund].forEach(y=>{ const st=ctx.createLinearGradient(0,y,0,y+OLIE_LAAG); st.addColorStop(0,'#9fb0bf'); st.addColorStop(0.25,'#c9d5de'); st.addColorStop(0.7,'#6e7f8e'); st.addColorStop(1,'#46545f');
+    korrRund(ctx,0.5,y+0.5,W-1,OLIE_LAAG-1,5); ctx.fillStyle=st; ctx.fill(); ctx.strokeStyle='rgba(10,20,30,.6)'; ctx.lineWidth=1; ctx.stroke();
+    const n=Math.max(3,Math.round(W/110)); for(let i=0;i<n;i++) korrKugle(ctx,(i+0.5)/n*W,y+OLIE_LAAG/2,4,'#8796a3'); });
+
+  A.skilte.forEach(q=>olieSkilt(ctx,q));
+}
+
+/* ét tidsskridt: målet for lagene, reaktionen, uroen og pladsen mellem molekylerne */
+function olieFysik(A,dt){
+  const z=A.maal, varm=0.35+(olieGlasT+40)/100*0.95, M=A.mol;   // jo varmere, jo hurtigere
+  /* Skifter lagene plads (CO₂ ved ca. 10 °C), blandes de først og skiller så den anden vej */
+  const vend=z.olieNederst!==A.vendt && A.sep>0, maal=vend?0:z.skiller?1:0;
+  A.sep=maal>A.sep?Math.min(maal,A.sep+dt/2.2):Math.max(maal,A.sep-dt/1.5);
+  if(A.sep===0) A.vendt=z.olieNederst;
+  A.en+=Math.max(-dt/0.3,Math.min(dt/0.3,(!z.skiller&&A.sep<0.45?1:0)-A.en));
+  A.vaeske+=Math.max(-dt/1.2,Math.min(dt/1.2,(z.flydende?1:0)-A.vaeske));
+  if(A.reagerer) olieAngrib(A,dt);
+  const g=A.angreb;
+  M.forEach(m=>{
+    m.x0=m.x; m.y0=m.y; if(m.glid) m.glid.t=Math.min(1,m.glid.t+dt/0.55);
+    m.f[0]+=dt*varm*m.fart*1.5; m.f[1]+=dt*varm*m.fart*1.9; m.f[2]+=dt*varm*m.fart;
+    m.M=olieDrej(m.M,m.w,dt*varm*(m.erOlie&&!m.frag?0.7:1.7)*(g&&g.o===m?0.15:1));
+    if(g&&g.n===m) return;                                     // NH₃ på vej mod en ester-arm
+    const h=olieHjem(A,m), k=m.erOlie&&!m.frag?2.6:3.4;
+    m.vx+=(h[0]-m.x)*k*dt; m.vy+=(h[1]-m.y)*k*dt;
+    const br=Math.exp(-dt*2.4); m.vx*=br; m.vy*=br;
+    m.x+=m.vx*dt*3; m.y+=m.vy*dt*3;
+  });
+  /* de fylder noget: to molekyler kan ikke være samme sted */
+  for(let i=0;i<M.length;i++) for(let j=i+1;j<M.length;j++){
+    const a=M[i], c=M[j]; if(g&&(g.n===a||g.n===c)&&(g.o===a||g.o===c)) continue;
+    const dx=c.x-a.x, dy=c.y-a.y, d=Math.hypot(dx,dy)||0.01, min=(a.R+c.R)*0.92;
+    if(d<min){ const s=(min-d)/d*Math.min(0.5,dt*7), w=c.R*c.R/(a.R*a.R+c.R*c.R); a.x-=dx*s*w; a.y-=dy*s*w; c.x+=dx*s*(1-w); c.y+=dy*s*(1-w); }
+  }
+  /* Skiltene dækker ikke noget: molekylerne glider uden om dem */
+  A.skilte=olieSkilte(A);
+  A.skilte.forEach(q=>{ if(q.alfa<0.3) return; M.forEach(m=>{ if(g&&g.n===m) return; const r=m.R*(m.erOlie&&!m.frag?1.18:0.95)+3;
+    const px=Math.max(q.x-12,Math.min(q.x+q.w,m.x)), py=Math.max(q.y,Math.min(q.y+q.h,m.y)), dx=m.x-px, dy=m.y-py, d=Math.hypot(dx,dy);
+    if(d>=r) return; const k=Math.min(1,dt*5)*(r-d);
+    if(d<0.5){ m.x+=k; m.y+=(q.y>A.H/2?-1:1)*k; } else { m.x+=dx/d*k; m.y+=dy/d*k; } }); });
+  /* ingen farer af sted, selv om et helt lag skal flytte sig */
+  M.forEach(m=>{ const dx=m.x-m.x0, dy=m.y-m.y0, d=Math.hypot(dx,dy), max=210*dt; if(d>max&&!(g&&g.n===m)){ m.x=m.x0+dx/d*max; m.y=m.y0+dy/d*max; } });
+  /* Ingen atomer går ud gennem glasset eller over grænsen mellem lagene */
+  M.forEach(m=>{ const [a,b]=olieGraenser(A,m); let l=0,r=0,o=0,n=0, fri=0;
+    m.g.p.forEach((q,i)=>{ const p=olieGange(m.M,q), R=OLIE_R[m.g.el[i]], X=m.x+p[0]*A.K, Y=m.y+p[1]*A.K, D=R*A.K+3;
+      A.skilte.forEach(k=>{ if(k.alfa>0.1&&Y>k.y-D&&Y<k.y+k.h+D) fri=Math.max(fri,Math.min(k.x+k.w+D-X,60)*(X>k.x-60)); });   // så langt til højre er den fri af skiltet
+      l=Math.min(l,p[0]-R); r=Math.max(r,p[0]+R); o=Math.min(o,p[1]-R); n=Math.max(n,p[1]+R); });
+    const K=A.K; if(fri>0&&!(g&&g.n===m)){ m.x+=Math.min(fri,dt*110); m.vx=Math.max(m.vx,0); }
+    m.x=Math.max(A.x0-l*K,Math.min(A.x1-r*K,m.x));
+    const y0=a-o*K, y1=b-n*K; m.y=y0>y1?(y0+y1)/2:Math.max(y0,Math.min(y1,m.y)); });
+  const dS=A.skilte.find(q=>q.y<A.spejl), dV=dS?dS.x+dS.w+3:A.x0;
+  A.damp.forEach(m=>{ const v=varm*46*dt; m.x+=m.vx*v; m.y+=m.vy*v; m.M=olieDrej(m.M,m.w,dt*varm*2.2);
+    if(m.x<dV+m.R){ m.x=Math.max(m.x,Math.min(dV+m.R,m.x+90*dt)); m.vx=Math.abs(m.vx); } if(m.x>A.x1-m.R){ m.x=A.x1-m.R; m.vx=-Math.abs(m.vx); }
+    const a=A.top+m.R*0.9, b=Math.max(a,A.spejl-m.R*0.95); if(m.y<=a){ m.y=a; m.vy=Math.abs(m.vy); } if(m.y>=b){ m.y=b; m.vy=-Math.abs(m.vy); } });
+}
+
 function olieStartAnim(){
-  if(olieAnim.raf) cancelAnimationFrame(olieAnim.raf);
-  const {W,H,skiller,olieNederst}=olieAnim;
-  const txt=document.getElementById('olieTekst');
-  const po=olieAnim.pOlie, pk=olieAnim.pKM;
-  if(txt) txt.innerHTML = olieAnim.reagerer
-    ? `<text x="10" y="18" font-size="10.5" fill="#ff9d83">Begge er polære — de blander sig fint</text>
-       <text x="10" y="34" font-size="10.5" fill="#e8533f">…men ammoniak angriber ester-bindingen</text>`
-    : olieKM==='R744'
-      ? (!skiller
-        ? `<text x="10" y="18" font-size="10.5" fill="#7be0c4">CO₂ er upolær, men kvadrupolen griber fat i</text>
-       <text x="10" y="34" font-size="10.5" fill="#7be0c4">${olieAnim.olNavn}s polære grupper — de blander sig</text>`
-        : po.pol>0.5
-        ? `<text x="10" y="18" font-size="10.5" fill="#ff9d83">CO₂'s kvadrupol griber fat i ${olieAnim.olNavn}s polære grupper —</text>
-       <text x="10" y="34" font-size="10.5" fill="#ff9d83">men under ${GAB_TEMP[olieKM+'|'+olieValg]} °C åbner et blandbarhedsgab</text>`
-        : `<text x="10" y="18" font-size="10.5" fill="#ff9d83">CO₂ er upolær, og ${olieAnim.olNavn} har ingen polære grupper,</text>
-       <text x="10" y="34" font-size="10.5" fill="#ff9d83">som CO₂'s kvadrupol kan gribe fat i — de skiller</text>`)
-    : skiller
-      ? (po.pol>0.5&&pk.pol>0.5)
-        ? `<text x="10" y="18" font-size="10.5" fill="#ff9d83">Begge er polære — men under ${GAB_TEMP[olieKM+'|'+olieValg]} °C</text>
-       <text x="10" y="34" font-size="10.5" fill="#ff9d83">åbner et blandbarhedsgab, og de skiller</text>`
-        : `<text x="10" y="18" font-size="10.5" fill="#ff9d83">${po.pol>pk.pol
-          ? olieAnim.olNavn+' er polær, '+olieAnim.kmNavn+' er upolær — de skyr hinanden'
-          : olieAnim.kmNavn+' er polær, '+olieAnim.olNavn+' er '+OLIER[olieValg].pol+' — de skyr hinanden'}</text>`
-      : `<text x="10" y="18" font-size="10.5" fill="#7be0c4">${
-          (po.pol>0.5&&pk.pol>0.5)?'Begge er polære — de blander sig'
-          :(po.pol<0.4&&pk.pol<0.4)?(OLIER[olieValg].pol==='upolær'?'Begge er upolære':'Begge er næsten upolære')+' — de blander sig'
-          :olieAnim.olNavn+'s upolære arme passer til '+olieAnim.kmNavn+' — de blander sig'}</text>`;
+  const A=olieAnim; if(A.raf) cancelAnimationFrame(A.raf);
   let sidst=0;
   const skridt=t=>{
-    const g=document.getElementById('olieMolG');
     // skjult fane eller afsnit: stop — beholderen bygges forfra, når den vises igen
-    if(!g || !document.body.contains(g) || !g.ownerSVGElement.getClientRects().length){ olieAnim.raf=0; return; }
-    const dt=sidst?Math.min(50,t-sidst):16; sidst=t;
-    const M=olieAnim.mol;
-    const maal=0.22+(olieGlasT+40)/100*1.05;
-    M.forEach(m=>{
-      const v=Math.hypot(m.vx,m.vy)||0.01;
-      const k=(maal/v-1)*0.05+1; m.vx*=k; m.vy*=k;
-      if(!isFinite(m.vx)||!isFinite(m.vy)){ m.vx=maal; m.vy=0; }
-      m.x+=m.vx*dt*0.06; m.y+=m.vy*dt*0.06; m.rot+=m.vrot*dt*0.05;
-      if(m.x<m.R+4){m.x=m.R+4;m.vx=Math.abs(m.vx);}
-      if(m.x>W-m.R-4){m.x=W-m.R-4;m.vx=-Math.abs(m.vx);}
-      if(m.y<m.R+4){m.y=m.R+4;m.vy=Math.abs(m.vy);}
-      if(m.y>H-m.R-4){m.y=H-m.R-4;m.vy=-Math.abs(m.vy);}
-    });
-    // kræfterne: ens overflader søger sammen, forskellige skyr hinanden
-    const dP=olieAnim.skiller?Math.max(0.4,1-olieAnim.aff):0;
-    const varme=Math.max(0.15, 1-(olieGlasT+40)/140*0.75);
-    for(let i=0;i<M.length;i++) for(let j=i+1;j<M.length;j++){
-      const a=M[i], c=M[j];
-      let dx=c.x-a.x, dy=c.y-a.y, d=Math.hypot(dx,dy)||0.01;
-      const nx=dx/d, ny=dy/d, kontakt=(a.R+c.R)*0.95;
-      if(d<kontakt){
-        const skub=(kontakt-d)*0.45;
-        a.x-=nx*skub; a.y-=ny*skub; c.x+=nx*skub; c.y+=ny*skub;
-        const pa=a.vx*nx+a.vy*ny, pb=c.vx*nx+c.vy*ny;
-        if(pa-pb>0){ a.vx+=(pb-pa)*nx; a.vy+=(pb-pa)*ny;
-                     c.vx+=(pa-pb)*nx; c.vy+=(pa-pb)*ny; }
-      }
-      /* Rækkevidden er kort ved fuld blanding: tiltrækker alle hinanden over
-         lang afstand, klumper hele indholdet sig i én dråbe midt i glasset,
-         og de mindste molekyler bliver presset inderst. Kun naboer skal
-         mærke hinanden — så bliver det en sammenhængende, jævn væske. */
-      const raekVidde = olieAnim.skiller ? kontakt*5 : kontakt*2.1;
-      if(d<raekVidde){
-        const ens=a.erOlie===c.erOlie, hvile=kontakt*1.25;
-        let styrke;
-        if(!olieAnim.skiller) styrke=(d>hvile?0.05:-0.07);
-        else if(ens)          styrke=(d>hvile?0.13*(0.3+dP):-0.13);
-        else                  styrke=-0.20*dP;
-        const raek=1-(d-kontakt)/(raekVidde-kontakt);
-        const f=styrke*varme*Math.max(0,Math.min(1,raek))*dt*0.05;
-        a.vx+=nx*f; a.vy+=ny*f; c.vx-=nx*f; c.vy-=ny*f;
-      }
-    }
-    if(olieAnim.skiller){
-      const tung=olieAnim.olieNederst;
-      M.forEach(m=>{
-        const maalY=(m.erOlie===tung)?H*0.74:H*0.26;
-        m.vy+=Math.sign(maalY-m.y)*Math.min(1,Math.abs(maalY-m.y)/50)*0.30*varme*dt*0.05;
-      });
-    }
-    let s='';
-    // ammoniak klipper ester-armene af
-    if(olieAnim.reagerer){
-      M.forEach(o=>{
-        if(!o.erOlie||o.frag||!o.arme) return;
-        let bedst=null, bd=1e9;
-        M.forEach(a=>{ if(a.erOlie) return;
-          const d=Math.hypot(o.x-a.x,o.y-a.y)/(o.R+a.R);
-          if(d<bd){bd=d;bedst=a;} });
-        if(bedst && bd<1.12){
-          const mx=(o.x+bedst.x)/2, my=(o.y+bedst.y)/2;
-          const puls=0.45+0.35*Math.sin(t/220);
-          s+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${((o.R+bedst.R)*bd/2+6).toFixed(1)}"
-                fill="none" stroke="#e8533f" stroke-width="2.4" opacity="${puls.toFixed(2)}"/>`;
-          if(!o.klipT) o.klipT=t;
-          else if(t-o.klipT>2600){ olieKlip(o,mx,my,bedst); o.klipT=0; }
-        } else if(bd>1.5) o.klipT=0;
-      });
-    }
-    M.forEach(m=>{
-      m.x=Math.max(m.R+4,Math.min(W-m.R-4,m.x));
-      m.y=Math.max(m.R+4,Math.min(H-m.R-4,m.y));
-      s+=`<g transform="translate(${m.x.toFixed(1)},${m.y.toFixed(1)}) rotate(${m.rot.toFixed(1)})"
-             opacity="${m.erOlie?0.97:0.92}">${m.g.svg}</g>`;
-    });
-    g.innerHTML=s;
-    olieAnim.raf=requestAnimationFrame(skridt);
+    if(!A.cv || !document.body.contains(A.cv) || !A.cv.getClientRects().length){ A.raf=0; return; }
+    A.raf=requestAnimationFrame(skridt);
+    const dt=sidst?Math.min(0.05,(t-sidst)/1000):0.016; sidst=t;
+    const bredde=document.getElementById('olieGlas').clientWidth;
+    if(bredde && bredde!==A.W) olieMaal(A);
+    olieFysik(A,dt);
+    olieTegn(A,t);
   };
-  olieAnim.raf=requestAnimationFrame(skridt);
+  A.raf=requestAnimationFrame(skridt);
 }
 
 function olieGlasStyr(){
@@ -26831,116 +26977,98 @@ const angLerp = (a, b, nb_t) => a + (b - a) * nb_t;
 function nb_mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let nb_t=Math.imul(a^a>>>15,1|a);nb_t=nb_t+Math.imul(nb_t^nb_t>>>7,61|nb_t)^nb_t;return ((nb_t^nb_t>>>14)>>>0)/4294967296;};}
 const FONT = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 
+/* Atomerne har samme farver som i resten af appen (CPK), så klor og oxygen
+   kan genkendes fra periodesystemet og molekylerne. */
 const nb_C = {
-  O:'#e0574a', H:'#eef4f4', Na:'#a06cd5', Cl:'#4cc38a',
-  nb_bond:'rgba(216,236,235,.85)',
+  O: ATOM_COL.O, H: ATOM_COL.H, Na: ATOM_COL.Na, Cl: ATOM_COL.Cl,
   plus:'#f6b93b', minus:'#4aa8ff',
-  ink:'#dff3f0', ink2:'#8fbdb9', warm:'#ffb648',
-  glass:'rgba(206,238,236,.5)'
+  ink:'#dff3f0', ink2:'#8fbdb9', warm:'#ffb648'
 };
 
 /* ============================================================
    Tegne-primitiver
    ============================================================ */
-function nb_atom(ctx, x, y, r, fill, label, lblCol){
-  ctx.beginPath(); ctx.arc(x, y, r, 0, nb_TAU);
-  ctx.fillStyle = fill; ctx.fill();                       // dækkende kugle
-  const g = ctx.createRadialGradient(x - r*0.36, y - r*0.42, r*0.05, x, y, r*1.02);
-  g.addColorStop(0, 'rgba(255,255,255,0.55)');
-  g.addColorStop(0.65, 'rgba(255,255,255,0.06)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g; ctx.fill();                          // glanslys ovenpå
-  ctx.lineWidth = Math.max(0.7, r*0.085);
-  ctx.strokeStyle = 'rgba(4,26,28,0.38)'; ctx.stroke();
-  if (label && r >= 8){
-    ctx.fillStyle = lblCol || '#0b2224';
-    ctx.font = '700 ' + Math.round(r*1.02) + 'px ' + FONT;
+/* Alle bindinger tegnes FØR kuglerne. I HCl lå stregen før oven på
+   bogstaverne i Cl. */
+function nb_atom(ctx, x, y, r, fill, label, lblCol, lblSkala){
+  korrKugle(ctx, x, y, r, fill);
+  if (label && r >= 5){
+    ctx.fillStyle = lblCol || inkForHex(fill);
+    ctx.font = '800 ' + (r*(lblSkala || 1)).toFixed(1) + 'px ' + FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, x, y + r*0.05);
   }
 }
 function nb_bond(ctx, x1, y1, x2, y2, w, col){
-  ctx.strokeStyle = col || nb_C.nb_bond; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
 }
 function nb_dashLine(ctx, x1, y1, x2, y2, w, col, dash){
   ctx.save(); ctx.setLineDash(dash || [5,5]); ctx.strokeStyle = col; ctx.lineWidth = w;
   ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
 }
+/* ladningsmærket: tegnet med streger, så plus og minus altid sidder midt i skiven */
 function nb_badge(ctx, x, y, r, sign){
   ctx.beginPath(); ctx.arc(x, y, r, 0, nb_TAU);
   ctx.fillStyle = sign === '+' ? nb_C.plus : nb_C.minus; ctx.fill();
-  ctx.lineWidth = r*0.22; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
-  ctx.fillStyle = sign === '+' ? '#4a2f00' : '#04233f';
-  ctx.font = '800 ' + Math.round(r*1.75) + 'px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(sign === '+' ? '+' : '−', x, y + r*0.08);
+  ctx.lineWidth = r*0.22; ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.stroke();
+  const a = r*0.52, col = sign === '+' ? '#4a2f00' : '#04233f';
+  nb_bond(ctx, x - a, y, x + a, y, r*0.36, col);
+  if (sign === '+') nb_bond(ctx, x, y - a, x, y + a, r*0.36, col);
 }
 function nb_txt(ctx, x, y, s, o){
   o = o || {};
   ctx.font = (o.weight || 600) + ' ' + (o.size || 14) + 'px ' + FONT;
-  ctx.fillStyle = o.col || nb_C.ink;
   ctx.textAlign = o.align || 'center';
   ctx.textBaseline = o.base || 'middle';
+  if (o.kant){
+    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, (o.size || 14)*0.22); ctx.strokeStyle = 'rgba(4,22,28,.80)';
+    ctx.strokeText(s, x, y);
+  }
+  ctx.fillStyle = o.col || nb_C.ink;
   ctx.fillText(s, x, y);
 }
 
 /* Ilt-baserede partikler: H2O, H3O+, OH-.
-   hs = liste af {a: vinkel (rad), L: bindingslængde-faktor}            */
+   hs = liste af {a: vinkel (rad), L: bindingslængde-faktor}
+   opt.maerke = vinklen, ladningen sidder i. Uden den sidder den over for
+   brinten (OH⁻) eller midt imellem to af de tre brint (H₃O⁺). */
+const nb_BL = 15.6;
 function nb_oxySpecies(ctx, x, y, hs, s, charge, opt){
   opt = opt || {};
-  const rO = 11*s, rH = 6.2*s, BL = 15.6*s;
+  const rO = 11*s, rH = 6.2*s, BL = nb_BL*s;
   const pts = hs.map(h => ({
     x: x + Math.cos(h.a) * BL * (h.L == null ? 1 : h.L),
     y: y + Math.sin(h.a) * BL * (h.L == null ? 1 : h.L)
   }));
-  pts.forEach(p => nb_bond(ctx, x, y, p.x, p.y, Math.max(1.4, 4.4*s)));
-  pts.forEach(p => nb_atom(ctx, p.x, p.y, rH, nb_C.H, opt.labels ? 'H' : null, '#123'));
-  nb_atom(ctx, x, y, rO, nb_C.O, opt.labels ? 'O' : null, '#fff');
+  pts.forEach(p => korrBinding(ctx, x, y, p.x, p.y, Math.max(1.4, 4.6*s)));
+  pts.forEach(p => nb_atom(ctx, p.x, p.y, rH, nb_C.H, opt.labels ? 'H' : null));
+  nb_atom(ctx, x, y, rO, nb_C.O, opt.labels ? 'O' : null);
   if (charge){
-    // ladningen markeres på den side, hvor de frie elektronpar sidder:
-    // midt i det største mellemrum mellem brintatomerne
-    let a;
-    if (hs.length === 1) a = hs[0].a + Math.PI;
-    else {
-      /* Vinklerne måles i forhold til det FØRSTE brint og ikke i forhold
-         til nul. Ellers skifter rækkefølgen, hver gang molekylet drejer
-         forbi nul. Og i H₃O⁺ er alle tre mellemrum præcis 120°, så det
-         var afrundingen i sidste ciffer, der afgjorde, hvilket der var
-         størst — plusset hoppede 120° i næsten hvert andet billede og
-         lignede et blink. Tærsklen sikrer, at lige store mellemrum altid
-         giver samme svar. */
-      const a0 = hs[0].a;
-      const as = hs.map(h => (((h.a - a0) % nb_TAU) + nb_TAU) % nb_TAU).sort((p, q) => p - q);
-      let best = -1, mid = 0;
-      for (let i = 0; i < as.length; i++){
-        const n = as[(i + 1) % as.length] + (i === as.length - 1 ? nb_TAU : 0);
-        const gap = n - as[i];
-        if (gap > best + 1e-6){ best = gap; mid = as[i] + gap/2; }
-      }
-      a = a0 + mid;
+    const a = opt.maerke != null ? opt.maerke : hs[0].a + (hs.length === 1 ? Math.PI : Math.PI/3);
+    const rM = Math.min(6.6*s, 9.6), d = rO + rM + 0.8*s, vis = opt.maerkeAlfa == null ? 1 : opt.maerkeAlfa;
+    if (vis > 0.01){
+      ctx.save(); ctx.globalAlpha *= vis;
+      nb_badge(ctx, x + Math.cos(a)*d, y + Math.sin(a)*d, rM, charge);
+      ctx.restore();
     }
-    const d = rO + 7.4*s;
-    nb_badge(ctx, x + Math.cos(a)*d, y + Math.sin(a)*d, 6.6*s, charge);
   }
 }
 const waterHs = d => [{a: d - 52.25*DEG}, {a: d + 52.25*DEG}];   // ∡H–O–H = 104,5°
 const hydroniumHs = d => [{a: d}, {a: d + 120*DEG}, {a: d - 120*DEG}];
 const hydroxideHs = d => [{a: d}];
 
-function nb_simpleIon(ctx, x, y, s, kind, dim){
-  const r = (kind === 'Na' ? 10.2 : 15.2) * s;
-  ctx.save(); if (dim) ctx.globalAlpha *= dim;
-  nb_atom(ctx, x, y, r, kind === 'Na' ? nb_C.Na : nb_C.Cl, null);
-  ctx.fillStyle = '#12232a';
-  ctx.font = '800 ' + Math.round(r*0.82) + 'px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(kind === 'Na' ? 'Na⁺' : 'Cl⁻', x, y + r*0.04);
-  ctx.restore();
+/* Na⁺ og Cl⁻ i det rigtige størrelsesforhold: 102 pm mod 181 pm */
+const nb_RNA = 9.6, nb_RCL = 17;
+function nb_simpleIon(ctx, x, y, s, kind){
+  const na = kind === 'Na';
+  nb_atom(ctx, x, y, (na ? nb_RNA : nb_RCL)*s, na ? nb_C.Na : nb_C.Cl, na ? 'Na⁺' : 'Cl⁻', na ? '#fff' : '#06240a', na ? 0.92 : 0.80);
 }
-function nb_proton(ctx, x, y, s){
-  nb_atom(ctx, x, y, 6.2*s, nb_C.H, null);
-  nb_badge(ctx, x + 8.5*s, y - 8.5*s, 5.6*s, '+');
+/* hvor meget plads de fylder, med ladningsmærke */
+const nb_RUM = {Na: 11, Cl: 18, H3O: 21, OH: 19};
+function nb_proton(ctx, x, y, s, navn){
+  nb_atom(ctx, x, y, 6.2*s, nb_C.H, navn ? 'H' : null);
+  nb_badge(ctx, x + 7.4*s, y - 7.4*s, 4.6*s, '+');
 }
 function nb_flash(ctx, x, y, p, s){          // p: 0→1
   if (p <= 0 || p >= 1) return;
@@ -26964,89 +27092,95 @@ function nb_arrow(ctx, x1, y1, x2, y2, col, w){
 /* ============================================================
    Model: 24 ioner, faste positioner (deterministisk)
    ============================================================ */
-const nb_OW = 720, nb_OH = 450;
-/* Kilde-bægrene står stort og centralt i fase 1 og rykker op i hjørnerne
-   i fase 2, hvor det store blande-bæger kommer til. */
-const A0 = {x: 64,  y: 118, w: 200, h: 264};
-const B0 = {x: 456, y: 118, w: 200, h: 264};
-const A1 = {x: 18,  y: 60,  w: 128, h: 170};
-const B1 = {x: 574, y: 60,  w: 128, h: 170};
-const bM = {x: 228, y: 100, w: 264, h: 294};
-const FILL_SRC = 0.50, FILL_MIX = 0.84;
-const liqTop = (b, f) => b.y + b.h - b.h * f;
-const rectLerp = (a, b, k) => ({x: lerp(a.x,b.x,k), y: lerp(a.y,b.y,k), w: lerp(a.w,b.w,k), h: lerp(a.h,b.h,k)});
-const mapPt = (p, from, to) => ({
-  x: to.x + (p.x - from.x) / from.w * to.w,
-  y: to.y + (p.y - from.y) / from.h * to.h
-});
+const nb_OW = 720, nb_OH = 486;
+const S = 0.75;                                   // ionernes størrelse i overblikket
+/* Hvert bæger beskrives ud fra sin tud: (lx, ly) er tuden, side = +1, når
+   der hældes mod højre, og −1 mod venstre. Så kan det vippe om tuden. */
+const A0 = {side: 1, lx: 262, ly: 122, w: 204, h: 272};
+const B0 = {side:-1, lx: 458, ly: 122, w: 204, h: 272};
+const bM = {x: 205, y: 158, w: 310, h: 262};
+/* Væsken er lige så stor efter som før: 2 · 204 · 272 · 0,60 ≈ 310 · 262 · 0,82 */
+const FILL_SRC = 0.60, FILL_MIX = 0.82;
+const mixTop = f => bM.y + bM.h - bM.h * f;
 
-function nb_gridPos(b, f, cols, rows, i, rng, pad){
-  const top = liqTop(b, f), h = b.y + b.h - top;
-  const c = i % cols, r = Math.floor(i / cols);
-  const cw = (b.w - 2*pad) / cols, ch = (h - 2*pad) / rows;
-  return {
-    x: b.x + pad + cw*(c + 0.5) + (rng() - 0.5) * cw * 0.34,
-    y: top  + pad + ch*(r + 0.5) + (rng() - 0.5) * ch * 0.34
-  };
-}
-function nb_scatter(b, f, n, rng, pad){
-  const top = liqTop(b, f), h = b.y + b.h - top, out = [];
-  for (let i = 0; i < n; i++)
-    out.push({x: b.x + pad + rng()*(b.w - 2*pad), y: top + pad + rng()*(h - 2*pad), a: rng()*nb_TAU});
-  return out;
+/* tidsplan for fase 2 */
+const T_VIP = 0.50, T_HAELD0 = 1.30, T_HAELD1 = 3.50;   // vip, hæld, tomt
+const T_FALD = 0.30, T_SYNK = 0.95;                     // ionen falder og synker på plads
+const R_START = k => 4.60 + k*0.85, R_DUR = 1.50;
+const R_HOP = 0.62;                                     // her er H⁺ nået over
+const T_MAX = 26.9, T_MIN = 20.0;
+
+/* hvor stor en del der er hældt over til tiden tt — og omvendt */
+const nb_haeldt = tt => smooth(seg(tt, T_HAELD0, T_HAELD1));
+function nb_haeldtTid(del){
+  let a = T_HAELD0, b = T_HAELD1;
+  for (let i = 0; i < 24; i++){ const m = (a + b)/2; if (nb_haeldt(m) < del) a = m; else b = m; }
+  return (a + b)/2;
 }
 
 const rngA = nb_mulberry32(1207), rngB = nb_mulberry32(4413), rngM = nb_mulberry32(9091), rngS = nb_mulberry32(3355);
 
-/* kilde-positioner: skiftevis ion-typer, 4 × 3 */
-const srcA = [], srcB = [];
-for (let i = 0; i < 12; i++) srcA.push(nb_gridPos(A0, FILL_SRC, 4, 3, i, rngA, 16));
-for (let i = 0; i < 12; i++) srcB.push(nb_gridPos(B0, FILL_SRC, 4, 3, i, rngB, 16));
-
-/* blandet bæger: 24 pladser, 4 × 6. Lige rækker: par til venstre, ulige: par til højre */
+/* Det blandede bæger: 4 rækker med 6 pladser. H/O er et par, der reagerer,
+   C er Cl⁻ og N er Na⁺. Hver række har lige mange plus og minus, og tre
+   ioner fra hvert glas. */
+const nb_RAEK = ['HOCNHO', 'NCHONC', 'HONCHO', 'CNHOCN'];
 const slots = [];
-for (let i = 0; i < 24; i++) slots.push(nb_gridPos(bM, FILL_MIX, 4, 6, i, rngM, 18));
-const pairSlots = [], specSlots = [];
-for (let r = 0; r < 6; r++){
-  const b0 = r*4;
-  if (r % 2 === 0){ pairSlots.push([b0, b0+1]); specSlots.push(b0+2, b0+3); }
-  else            { specSlots.push(b0, b0+1);   pairSlots.push([b0+2, b0+3]); }
-}
+nb_RAEK.forEach((r, j) => [...r].forEach((t, i) => {
+  const cw = (bM.w - 30)/6, ch = (bM.h*FILL_MIX - 26)/4;
+  slots.push({t, j, x: bM.x + 15 + cw*(i + 0.5) + (rngM() - 0.5)*7,
+                    y: mixTop(FILL_MIX) + 13 + ch*(j + 0.5) + (rngM() - 0.5)*7});
+}));
+/* parrene i den rækkefølge, de reagerer — spredt ud over glasset */
+const nb_PAR = [];
+slots.forEach((s, i) => { if (s.t === 'H') nb_PAR.push([slots[i], slots[i+1]]); });
+const nb_ORDEN = [2, 5, 0, 4, 1, 3];
+nb_ORDEN.forEach((n, k) => nb_PAR[n].forEach(s => { s.par = k; }));
 
-/* byg ionlisten */
+/* Kilderne: 4 × 3 i et skaktern, så plus og minus sidder skiftevis.
+   (u, v) er pladsen i VÆSKEN — ikke i glasset — så ionerne følger med,
+   når glasset vippes, og vandspejlet synker. */
 const ents = [];
-for (let k = 0; k < 6; k++){
-  ents.push({kind:'H3O', pair:k, src:srcA[k*2],   mix:slots[pairSlots[k][0]], ph:k*1.9});
-  ents.push({kind:'Cl',  pair:null,src:srcA[k*2+1],mix:slots[specSlots[k*2]],  ph:k*2.3+0.7});
-  ents.push({kind:'OH',  pair:k, src:srcB[k*2],   mix:slots[pairSlots[k][1]], ph:k*1.7+1.1});
-  ents.push({kind:'Na',  pair:null,src:srcB[k*2+1],mix:slots[specSlots[k*2+1]],ph:k*2.1+1.6});
-}
-/* produkt-vand: 2 pr. par, ved parrets midtpunkt */
+[['H3O', 'Cl', rngA, 'H', 'C'], ['OH', 'Na', rngB, 'O', 'N']].forEach(([k1, k2, rng, t1, t2], side) => {
+  const L = [];
+  for (let i = 0; i < 12; i++){
+    const c = i % 4, r = Math.floor(i/4);
+    L.push({kind: (r + c) % 2 ? k2 : k1, kilde: side, u: (c + 0.5)/4 + (rng() - 0.5)*0.07,
+            v: r/2*0.94 + 0.03 + (rng() - 0.5)*0.07, ph: rng()*nb_TAU});
+  }
+  /* de øverste løber ud først, og af dem den, der er nærmest tuden */
+  L.sort((p, q) => (p.v*3 + Math.abs(p.u - (side ? 0 : 1))*0.9) - (q.v*3 + Math.abs(q.u - (side ? 0 : 1))*0.9));
+  L.forEach((e, n) => { e.ud = 0.03 + 0.94*(n + 0.5)/12; e.tUd = nb_haeldtTid(e.ud); });
+  /* og de første til at komme ud får pladserne i bunden */
+  [[k1, t1], [k2, t2]].forEach(([kind, t]) => {
+    const P = slots.filter(s => s.t === t).sort((p, q) => q.j - p.j);
+    L.filter(e => e.kind === kind).forEach((e, n) => { e.mix = P[n]; e.par = P[n].par; });
+  });
+  ents.push(...L);
+});
+const nb_find = (kind, par) => ents.find(e => e.kind === kind && e.par === par);
+const nb_drejIndPaa = (fra, til) => ((til - fra + 3*Math.PI) % nb_TAU + nb_TAU) % nb_TAU - Math.PI;
 const products = [];
 for (let k = 0; k < 6; k++){
-  const p = ents.find(e => e.kind === 'H3O' && e.pair === k).mix;
-  const q = ents.find(e => e.kind === 'OH'  && e.pair === k).mix;
-  const mx = (p.x + q.x)/2, my = (p.y + q.y)/2;
-  const ax = Math.atan2(q.y - p.y, q.x - p.x) + Math.PI/2;
-  products.push({k, mid:{x:mx, y:my},
-    a:{x: mx + Math.cos(ax)*15, y: my + Math.sin(ax)*15, d: ax + 0.6},
-    b:{x: mx - Math.cos(ax)*15, y: my - Math.sin(ax)*15, d: ax + Math.PI - 0.6}});
+  const p = nb_find('H3O', k), q = nb_find('OH', k), a = Math.atan2(q.mix.y - p.mix.y, q.mix.x - p.mix.x);
+  /* H₃O⁺ er ens for hver 120°, så den behøver højst dreje 60° for at vende et H mod OH⁻ */
+  let d = nb_drejIndPaa(p.ph, a); d -= Math.round(d/(120*DEG))*120*DEG;
+  products.push({k, p, q, a, mid: {x: (p.mix.x + q.mix.x)/2, y: (p.mix.y + q.mix.y)/2},
+                 dp: d, dq: nb_drejIndPaa(q.ph, a - 75.5*DEG)});
 }
-const solvA = nb_scatter(A0, FILL_SRC, 26, rngS, 10);
-const solvB = nb_scatter(B0, FILL_SRC, 26, rngS, 10);
-const solvM = nb_scatter(bM, FILL_MIX, 56, rngS, 10);
 
-/* de to ioner, der får tegnet vandkappe i fase 3 – vælg nogle midt i bægeret */
-const mcx = bM.x + bM.w/2, mcy = bM.y + bM.h*0.62;
-const central = k => ents.filter(e => e.kind === k)
-  .sort((a,b) => (Math.abs(a.mix.x-mcx) + Math.abs(a.mix.y-mcy)*0.8) -
-                 (Math.abs(b.mix.x-mcx) + Math.abs(b.mix.y-mcy)*0.8))[0];
-const naHi = central('Na'), clHi = central('Cl');
+/* Vandet omkring ionerne: spredt, så molekylerne ikke ligger i klumper */
+function nb_opl(rng, n, side){
+  const andre = ents.filter(e => e.kilde === side).map(e => ({x: e.u*204, y: e.v*163}));
+  return korrSpred(rng, n, r => ({x: 8 + r()*188, y: 6 + r()*150}), andre)
+    .map(q => ({u: q.x/204, v: q.y/163, a: rng()*nb_TAU})).map(w => Object.assign(w, {ud: 0.05 + 0.9*w.v}));
+}
+const solvA = nb_opl(rngS, 15, 0), solvB = nb_opl(rngS, 15, 1);
+const solvM = korrSpred(rngS, 26, r => ({x: bM.x + 11 + r()*(bM.w - 22), y: mixTop(FILL_MIX) + 16 + r()*(bM.h*FILL_MIX - 28)}), slots)
+  .map(q => Object.assign(q, {a: rngS()*nb_TAU}));
 
-/* tidsplan for fase 2 */
-const T_TRAVEL0 = 0.28, T_STAG = 0.045, T_TRDUR = 1.05;
-const R_START = k => 3.40 + k*0.95, R_DUR = 0.90;
-const T_MAX = 26.9, T_MIN = 20.0;
+/* de to ioner, der får tegnet vandkappe i fase 3: yderst til hver sin side,
+   så pilen fra teksten ikke skal gå hen over andre ioner */
+const naHi = ents.find(e => e.mix === slots[6]), clHi = ents.find(e => e.mix === slots[11]);
 
 /* ============================================================
    Tilstand
@@ -27074,6 +27208,7 @@ function nb_fit(cv, LW, LH){
   const ctx = cv.getContext('2d');
   const k = cssW / LW * dpr;
   ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.korrK = k;                                   // så kuglerne tegnes i den rigtige opløsning
   return ctx;
 }
 function nb_fitAll(){ nb_ctxO = nb_fit(nb_cvO, nb_OW, nb_OH); nb_ctxZ = nb_fit(nb_cvZ, nb_ZW, nb_ZH); }
@@ -27083,66 +27218,203 @@ window.addEventListener('resize', nb_fitAll);
 /* ============================================================
    OVERBLIK
    ============================================================ */
-function nb_beakerPath(ctx, b, top, bottomOnly){
-  const rr = 14;
-  ctx.beginPath();
-  ctx.moveTo(b.x, top);
-  ctx.lineTo(b.x, b.y + b.h - rr);
-  ctx.quadraticCurveTo(b.x, b.y + b.h, b.x + rr, b.y + b.h);
-  ctx.lineTo(b.x + b.w - rr, b.y + b.h);
-  ctx.quadraticCurveTo(b.x + b.w, b.y + b.h, b.x + b.w, b.y + b.h - rr);
-  ctx.lineTo(b.x + b.w, top);
-  if (!bottomOnly) ctx.closePath();
+/* Et punkt på bægeret: a er afstanden fra væggen med tuden, b dybden fra kanten */
+function nb_verden(g, a, b){
+  const c = Math.cos(g.th), s = Math.sin(g.th);
+  return [g.lx - g.side*(a*c + b*s), g.ly - a*s + b*c];
 }
-function nb_drawBeaker(ctx, b, f, alpha, warm){
-  if (alpha <= 0.01) return;
-  ctx.save(); ctx.globalAlpha = alpha;
-  const top = liqTop(b, f);
-  if (f > 0.015){
-    const g = ctx.createLinearGradient(0, top, 0, b.y + b.h);
-    g.addColorStop(0, 'rgba(' + Math.round(lerp(122,168,warm)) + ',' + Math.round(lerp(214,206,warm)) + ',' + Math.round(lerp(208,190,warm)) + ',0.20)');
-    g.addColorStop(1, 'rgba(' + Math.round(lerp(26,70,warm))  + ',' + Math.round(lerp(120,116,warm)) + ',' + Math.round(lerp(124,108,warm)) + ',0.42)');
-    nb_beakerPath(ctx, b, top); ctx.fillStyle = g; ctx.fill();
-    ctx.strokeStyle = 'rgba(198,238,232,.55)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(b.x + 1, top); ctx.lineTo(b.x + b.w - 1, top); ctx.stroke();
-  }
-  // glasvæg
-  ctx.strokeStyle = nb_C.glass; ctx.lineWidth = 2.4;
-  nb_beakerPath(ctx, b, b.y, true); ctx.stroke();
-  // kant
-  ctx.strokeStyle = 'rgba(226,246,244,.75)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(b.x - 7, b.y); ctx.lineTo(b.x + b.w + 7, b.y); ctx.stroke();
-  // målestreger
-  ctx.strokeStyle = 'rgba(206,238,236,.28)'; ctx.lineWidth = 1.4;
-  for (let i = 1; i <= 4; i++){
-    const yy = b.y + b.h - b.h * (i * 0.2);
-    ctx.beginPath(); ctx.moveTo(b.x + b.w - 26, yy); ctx.lineTo(b.x + b.w - 4, yy); ctx.stroke();
-  }
-  ctx.restore();
-}
-function nb_drawSolvent(ctx, list, from, to, f, alpha, time, s){
-  if (alpha <= 0.02) return;
-  ctx.save(); ctx.globalAlpha = alpha * 0.32;
-  const top = liqTop(to, f);
-  ctx.beginPath(); nb_beakerPath(ctx, to, top); ctx.clip();
-  list.forEach((w, i) => {
-    const p = mapPt(w, from, to);
-    const x = p.x + Math.sin(time*0.55 + i*1.7)*3.0;
-    const y = p.y + Math.cos(time*0.47 + i*2.3)*2.6;
-    nb_oxySpecies(ctx, x, y, waterHs(w.a + Math.sin(time*0.3 + i)*0.35), 0.42*s, null);
+/* Væsken i et bæger, der vipper: vandspejlet er ALTID vandret. del er, hvor
+   meget af glasset der er fyldt. Når det hældes, går vandspejlet gennem tuden. */
+function nb_vaeske(g, del){
+  const yM = g.ly - g.w/2*Math.sin(g.th) + g.h*(1 - del)*Math.cos(g.th);
+  const yL = Math.max(g.ly, yM);
+  const K = [[0, 0], [g.w, 0], [g.w, g.h], [0, g.h]].map(q => nb_verden(g, q[0], q[1])), P = [];
+  K.forEach((p, i) => {
+    const q = K[(i + 1) % 4], ip = p[1] >= yL - 1e-6, iq = q[1] >= yL - 1e-6;
+    if (ip) P.push(p);
+    if (ip !== iq){ const t = (yL - p[1])/(q[1] - p[1]); P.push([p[0] + (q[0] - p[0])*t, yL]); }
   });
+  return {yL, yB: P.length ? Math.max(...P.map(p => p[1])) : yL, P};
+}
+/* vinklen, hvor der netop er delen "del" tilbage, når vandspejlet går gennem tuden */
+function nb_vip(g, del){
+  return del >= 0.5 ? Math.atan(2*g.h/g.w*(1 - del)) : Math.atan2(g.h, 2*g.w*Math.max(del, 1e-6));
+}
+function nb_snit(P, y){
+  let a = 1e9, b = -1e9;
+  P.forEach((p, i) => {
+    const q = P[(i + 1) % P.length];
+    if ((p[1] - y)*(q[1] - y) > 0) return;
+    const x = Math.abs(q[1] - p[1]) < 1e-6 ? null : p[0] + (q[0] - p[0])*(y - p[1])/(q[1] - p[1]);
+    (x == null ? [p[0], q[0]] : [x]).forEach(v => { a = Math.min(a, v); b = Math.max(b, v); });
+  });
+  return [a, b];
+}
+/* Pladsen (u, v) i væsken, holdt fri af glasset med afstanden pad. v er en
+   andel af AREALET og ikke af højden: i et glas på skrå er der kun lidt
+   plads nede i hjørnet, og ellers ville en hel række ioner ligge dér. */
+function nb_plads(V, u, v, pad){
+  const n = 18, y0 = V.yL + pad, y1 = V.yB - pad, B = [];
+  if (y1 <= y0){ const y = (V.yL + V.yB)/2, [a, b] = nb_snit(V.P, y); return [b - a > 2*pad ? lerp(a + pad, b - pad, u) : (a + b)/2, y]; }
+  let sum = 0;
+  for (let i = 0; i < n; i++){ const [a, b] = nb_snit(V.P, lerp(y0, y1, (i + 0.5)/n)); B.push(Math.max(b - a - 2.6*pad, 0.02)); sum += B[i]; }
+  let m = clamp(v, 0, 1)*sum, i = 0;
+  while (i < n - 1 && m > B[i]) m -= B[i++];
+  const y = lerp(y0, y1, (i + clamp(m/B[i], 0, 1))/n), [a, b] = nb_snit(V.P, y);
+  return [b - a > 2*pad ? lerp(a + pad, b - pad, clamp(u, 0, 1)) : (a + b)/2, y];
+}
+function nb_glasSti(ctx, g, aaben){
+  const r = Math.min(15, g.w*0.09);
+  ctx.beginPath();
+  ctx.moveTo(-g.w, 0); ctx.lineTo(-g.w, g.h - r);
+  ctx.quadraticCurveTo(-g.w, g.h, -g.w + r, g.h);
+  ctx.lineTo(-r, g.h); ctx.quadraticCurveTo(0, g.h, 0, g.h - r); ctx.lineTo(0, 0);
+  if (!aaben) ctx.closePath();
+}
+function nb_iGlas(ctx, g){ ctx.translate(g.lx, g.ly); ctx.scale(g.side, 1); ctx.rotate(g.th); }
+/* væsken og det, der er bag ionerne */
+function nb_glasBag(ctx, g, V, varme){
+  ctx.save(); nb_iGlas(ctx, g); nb_glasSti(ctx, g);
+  ctx.fillStyle = 'rgba(150,205,215,.055)'; ctx.fill(); ctx.restore();
+  if (!V || V.yB - V.yL < 0.8) return;
+  ctx.save();
+  ctx.save(); nb_iGlas(ctx, g); nb_glasSti(ctx, g); ctx.restore(); ctx.clip();
+  const f = ctx.createLinearGradient(0, V.yL, 0, V.yB);
+  f.addColorStop(0, 'rgba(96,178,196,.36)'); f.addColorStop(0.5, 'rgba(44,124,150,.44)'); f.addColorStop(1, 'rgba(18,76,104,.62)');
+  ctx.fillStyle = f; ctx.fillRect(0, V.yL, nb_OW, V.yB - V.yL + 2);
+  if (varme > 0.01){                              // et svagt, varmt skær nedefra
+    const w = ctx.createLinearGradient(0, V.yL, 0, V.yB);
+    w.addColorStop(0, 'rgba(255,170,80,0)'); w.addColorStop(1, 'rgba(255,170,80,' + (0.07*varme) + ')');
+    ctx.fillStyle = w; ctx.fillRect(0, V.yL, nb_OW, V.yB - V.yL + 2);
+  }
+  /* vandspejlet, set en anelse fra oven */
+  const [a, b] = nb_snit(V.P, V.yL + 0.05);
+  if (b - a > 2){
+    ctx.beginPath(); ctx.ellipse((a + b)/2, V.yL + 2, (b - a)/2, Math.min(5, (b - a)*0.03 + 1), 0, 0, nb_TAU);
+    ctx.fillStyle = 'rgba(190,235,240,.26)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(205,242,246,.70)'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
   ctx.restore();
+}
+/* glasset foran ionerne: vægge, lysreflekser, målestreger, kant og tud */
+function nb_glasFor(ctx, g){
+  const w = g.w, h = g.h, k = Math.min(1, w/200);
+  ctx.save(); nb_iGlas(ctx, g); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const l = ctx.createLinearGradient(-w, 0, 0, 0);
+  l.addColorStop(0, 'rgba(255,255,255,.17)'); l.addColorStop(0.05, 'rgba(255,255,255,.03)');
+  l.addColorStop(0.09, 'rgba(255,255,255,.11)'); l.addColorStop(0.13, 'rgba(255,255,255,0)');
+  l.addColorStop(0.93, 'rgba(255,255,255,0)'); l.addColorStop(1, 'rgba(255,255,255,.12)');
+  nb_glasSti(ctx, g); ctx.fillStyle = l; ctx.fill();
+  nb_glasSti(ctx, g, true);
+  ctx.strokeStyle = 'rgba(200,232,236,.70)'; ctx.lineWidth = 3*k; ctx.stroke();
+  nb_bond(ctx, -w + 14*k, h - 3.5*k, -14*k, h - 3.5*k, 2.6*k, 'rgba(210,240,244,.26)');
+  for (let i = 1; i <= 4; i++) nb_bond(ctx, -w + 5*k, h*(1 - i*0.2), -w + (i % 2 ? 15 : 22)*k, h*(1 - i*0.2), 1.6*k, 'rgba(222,244,246,.46)');
+  ctx.beginPath(); ctx.ellipse(-w/2, 0, w/2 + 3*k, 5.5*k, 0, 0, nb_TAU);
+  ctx.fillStyle = 'rgba(200,232,236,.07)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(214,240,243,.52)'; ctx.lineWidth = 1.7*k; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-w/2, 0, w/2 + 3*k, 5.5*k, 0, 0, Math.PI);
+  ctx.strokeStyle = 'rgba(236,250,251,.92)'; ctx.lineWidth = 2.6*k; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-1*k, 9*k); ctx.quadraticCurveTo(1*k, 1*k, 9*k, -3.5*k);      // tuden
+  ctx.strokeStyle = 'rgba(236,250,251,.92)'; ctx.lineWidth = 2.6*k; ctx.stroke();
+  ctx.restore();
+}
+function nb_skygge(ctx, x, y, w, alfa){
+  const g = ctx.createRadialGradient(0, 0, 4, 0, 0, w*0.62);
+  g.addColorStop(0, 'rgba(0,10,14,' + (0.60*alfa) + ')'); g.addColorStop(1, 'rgba(0,10,14,0)');
+  ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.07); ctx.fillStyle = g; ctx.fillRect(-w, -w, 2*w, 2*w); ctx.restore();
 }
 const jig = (i, time, m) => ({
   x: Math.sin(time*0.85 + i*1.7)*(m||2.2),
   y: Math.cos(time*1.06 + i*2.4)*(m||2.0)
 });
+/* skubber ioner fri af hinanden. m er, hvor villig ionen er til at vige. */
+function nb_skub(I, runder){
+  for (let n = 0; n < runder; n++) for (let a = 0; a < I.length; a++) for (let b = a + 1; b < I.length; b++){
+    const p = I[a], q = I[b];
+    if (p.sted !== q.sted) continue;
+    const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 0.01, min = p.r + q.r;
+    if (d >= min) continue;
+    const k = (min - d)/d, w = p.m/(p.m + q.m);
+    p.x -= dx*k*w; p.y -= dy*k*w; q.x += dx*k*(1 - w); q.y += dy*k*(1 - w);
+  }
+}
+const nb_sving = (e, i, time) => e.ph + 0.45*Math.sin(time*0.6 + i*1.9);
 
+/* Kildebægeret til tiden tt: det løftes ud til siden, så det store bæger får
+   plads, og vippes så om tuden. Først når væsken når tuden, løber der noget ud. */
+function nb_kilde(g0, tt){
+  const m = nb_OW/2, ud = eseg(tt, 0, 0.55), ind = eseg(tt, T_VIP + 0.05, T_HAELD0);
+  const X = [262, 176, 228], Y = [122, 104, 126], sk = lerp(1, 0.60, ud);
+  const lx = lerp(lerp(X[0], X[1], ud), X[2], ind), ly = lerp(lerp(Y[0], Y[1], ud), Y[2], ind);
+  const g = {side: g0.side, lx: g0.side > 0 ? lx : 2*m - lx, ly, w: g0.w*sk, h: g0.h*sk, th: 0, sk};
+  const P = nb_haeldt(tt), del = FILL_SRC*(1 - P);
+  g.th = P > 0 ? nb_vip(g, del) : nb_vip(g, FILL_SRC)*eseg(tt, T_VIP, T_HAELD0);
+  g.V = nb_vaeske(g, del); g.P = P;
+  return g;
+}
+
+function nb_tekstFoer(ctx, a1, a2, a3){
+  const xA = A0.lx - A0.w/2, xB = B0.lx + B0.w/2;
+  ctx.save(); ctx.globalAlpha = a1;
+  nb_txt(ctx, xA, 62, 'SYRE  ·  saltsyre', {size:16, weight:800, col:'#ffb0a4'});
+  nb_txt(ctx, xA, 86, 'HCl(aq)   1 M   ·   pH ≈ 0', {size:14, col:nb_C.ink2});
+  nb_txt(ctx, xB, 62, 'BASE  ·  natriumhydroxid', {size:16, weight:800, col:'#a6d2ff'});
+  nb_txt(ctx, xB, 86, 'NaOH(aq)   1 M   ·   pH ≈ 14', {size:14, col:nb_C.ink2});
+  ctx.globalAlpha = a2;
+  nb_txt(ctx, nb_OW/2, 252, '+', {size:56, weight:800, col:'#4f9694'});
+  nb_txt(ctx, nb_OW/2, 298, 'ikke blandet', {size:13, col:'#7fb0ab'});
+  nb_txt(ctx, nb_OW/2, 316, 'endnu', {size:13, col:'#7fb0ab'});
+  ctx.globalAlpha = a3;
+  nb_txt(ctx, xA, 428, '6 H₃O⁺   +   6 Cl⁻', {size:16, weight:800, col:nb_C.ink});
+  nb_txt(ctx, xB, 428, '6 Na⁺   +   6 OH⁻', {size:16, weight:800, col:nb_C.ink});
+  nb_txt(ctx, xA, 452, 'ingen HCl-molekyler tilbage', {size:13, col:nb_C.ink2});
+  nb_txt(ctx, xB, 452, 'ingen NaOH-enheder tilbage', {size:13, col:nb_C.ink2});
+  ctx.restore();
+}
+function nb_tekstUnder(ctx, a1, a2, reacted){
+  ctx.save(); ctx.globalAlpha = a1;
+  nb_txt(ctx, nb_OW/2, 76, 'BLANDINGEN', {size:16, weight:800, col:nb_C.ink});
+  nb_txt(ctx, nb_OW/2, 100, 'H₃O⁺ + OH⁻ → 2 H₂O', {size:16, weight:800, col:nb_C.warm});
+  ctx.globalAlpha = a2;
+  nb_txt(ctx, nb_OW/2, 446, 'Na⁺ og Cl⁻ reagerer ikke – de er tilskuer-ioner', {size:15, weight:700, col:'#e0cb92'});
+  nb_txt(ctx, nb_OW/2, 469, 'reagerede ionpar: ' + reacted + ' af 6', {size:13, col:nb_C.ink2});
+  ctx.restore();
+}
+
+/* én af de 24 ioner. Et par, der reagerer, tegnes samlet i nb_drawPar. */
 function nb_drawEnt(ctx, e, x, y, s, time, i){
-  const d = (time*0.22 + i) % nb_TAU;
-  if (e.kind === 'H3O') nb_oxySpecies(ctx, x, y, hydroniumHs(d), s, '+');
-  else if (e.kind === 'OH') nb_oxySpecies(ctx, x, y, hydroxideHs(d), s, '−');
-  else nb_simpleIon(ctx, x, y, s, e.kind);
+  if (e.kind === 'H3O' || e.kind === 'OH'){
+    const d = nb_sving(e, i, time);
+    nb_oxySpecies(ctx, x, y, e.kind === 'H3O' ? hydroniumHs(d) : hydroxideHs(d), s, e.kind === 'H3O' ? '+' : '−');
+  } else nb_simpleIon(ctx, x, y, s, e.kind);
+}
+/* H₃O⁺ og OH⁻ går hen til hinanden, H⁺ springer over, og de to vand-
+   molekyler glider hver til sit. Det er de SAMME atomer hele vejen — intet
+   tones ud og erstattes, og ladningerne forsvinder, når H⁺ er nået over. */
+function nb_drawPar(ctx, pr, rp, time){
+  const app = smooth(seg(rp, 0, 0.42)), hop = smooth(seg(rp, 0.46, R_HOP)), fri = smooth(seg(rp, 0.66, 1));
+  const ip = ents.indexOf(pr.p), iq = ents.indexOf(pr.q), jp = jig(ip, time), jq = jig(iq, time);
+  const c = Math.cos(pr.a), s = Math.sin(pr.a), naer = app*(1 - fri), D = nb_BL*S + 3.2;
+  const px = lerp(pr.p.mix.x + jp.x, pr.mid.x - c*D, naer), py = lerp(pr.p.mix.y + jp.y, pr.mid.y - s*D, naer);
+  const qx = lerp(pr.q.mix.x + jq.x, pr.mid.x + c*D, naer), qy = lerp(pr.q.mix.y + jq.y, pr.mid.y + s*D, naer);
+  const sv = 0.30*fri;                                         // vandet vugger bagefter
+  const ap = lerp(nb_sving(pr.p, ip, time), pr.p.ph + pr.dp, app) + sv*Math.sin(time*0.6 + ip);
+  const aq = lerp(nb_sving(pr.q, iq, time), pr.q.ph + pr.dq, app) + sv*Math.sin(time*0.7 + iq);
+  /* retningen, som det H⁺, der flytter, sidder i — den nærmeste af de tre */
+  const v = pr.a + nb_drejIndPaa(pr.a, ap + Math.round(-(pr.dp + pr.p.ph - pr.a)/(120*DEG))*120*DEG);
+  const vid = lerp(120, 127.75, smooth(seg(hop, 0.2, 1)))*DEG, lad = 1 - smooth(seg(hop, 0.35, 1));
+  const hP = [{a: v + vid}, {a: v - vid}], hQ = [{a: aq}];
+  if (hop <= 0) hP.unshift({a: v});
+  if (hop >= 1) hQ.push({a: aq - 104.5*DEG});
+  if (app > 0.15 && hop <= 0)
+    nb_dashLine(ctx, px + c*nb_BL*S, py + s*nb_BL*S, qx, qy, 1.8, 'rgba(255,214,140,' + (0.25 + app*0.5) + ')', [4,4]);
+  nb_oxySpecies(ctx, px, py, hP, S, '+', {maerke: v + Math.PI, maerkeAlfa: lad});
+  nb_oxySpecies(ctx, qx, qy, hQ, S, '−', {maerke: aq + Math.PI, maerkeAlfa: lad});
+  if (hop > 0 && hop < 1){
+    const b = aq - 104.5*DEG;
+    nb_atom(ctx, lerp(px + Math.cos(v)*nb_BL*S, qx + Math.cos(b)*nb_BL*S, hop), lerp(py + Math.sin(v)*nb_BL*S, qy + Math.sin(b)*nb_BL*S, hop), 6.2*S, nb_C.H);
+  }
+  return [px, py, qx, qy];
 }
 
 function nb_drawOverview(ctx, time){
@@ -27150,242 +27422,184 @@ function nb_drawOverview(ctx, time){
   const g = ctx.createLinearGradient(0, 0, 0, nb_OH);
   g.addColorStop(0, '#0b3236'); g.addColorStop(1, '#072225');
   ctx.fillStyle = g; ctx.fillRect(0, 0, nb_OW, nb_OH);
-  const S = 0.75;
 
-  if (nb_stage === 'foer'){
-    nb_drawBeaker(ctx, A0, FILL_SRC, 1, 0);
-    nb_drawBeaker(ctx, B0, FILL_SRC, 1, 0);
-    nb_drawSolvent(ctx, solvA, A0, A0, FILL_SRC, 1, time, 1);
-    nb_drawSolvent(ctx, solvB, B0, B0, FILL_SRC, 1, time, 1);
-    ents.forEach((e, i) => {
-      const j = jig(i, time);
-      nb_drawEnt(ctx, e, e.src.x + j.x, e.src.y + j.y, S, time, i);
-    });
-    const a1 = eseg(nb_t, 0.1, 1.0), a2 = eseg(nb_t, 1.1, 2.1), a3 = eseg(nb_t, 2.2, 3.4);
-    ctx.save(); ctx.globalAlpha = a1;
-    nb_txt(ctx, A0.x + A0.w/2, 58, 'SYRE  ·  saltsyre', {size:16, weight:800, col:'#ffb0a4'});
-    nb_txt(ctx, A0.x + A0.w/2, 82, 'HCl(aq)   1 M   ·   pH ≈ 0', {size:14, col:nb_C.ink2});
-    nb_txt(ctx, B0.x + B0.w/2, 58, 'BASE  ·  natriumhydroxid', {size:16, weight:800, col:'#a6d2ff'});
-    nb_txt(ctx, B0.x + B0.w/2, 82, 'NaOH(aq)   1 M   ·   pH ≈ 14', {size:14, col:nb_C.ink2});
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = a2;
-    nb_txt(ctx, nb_OW/2, 236, '+', {size:56, weight:800, col:'#3f7d7c'});
-    nb_txt(ctx, nb_OW/2, 282, 'ikke blandet', {size:13, col:'#4f8c8a'});
-    nb_txt(ctx, nb_OW/2, 300, 'endnu', {size:13, col:'#4f8c8a'});
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = a3;
-    nb_txt(ctx, A0.x + A0.w/2, 414, '6 H₃O⁺   +   6 Cl⁻', {size:16, weight:800, col:nb_C.ink});
-    nb_txt(ctx, B0.x + B0.w/2, 414, '6 Na⁺   +   6 OH⁻', {size:16, weight:800, col:nb_C.ink});
-    nb_txt(ctx, A0.x + A0.w/2, 436, 'ingen HCl-molekyler tilbage', {size:13, col:nb_C.ink2});
-    nb_txt(ctx, B0.x + B0.w/2, 436, 'ingen NaOH-enheder tilbage', {size:13, col:nb_C.ink2});
-    ctx.restore();
-    return;
-  }
-
-  /* ---- fase 2 og 3 ---- */
-  const isU = nb_stage === 'under';
-  const tt = isU ? nb_t : 99;                        // fase 3 = slut-tilstanden
-  const k       = eseg(tt, 0.0, 1.3);             // bægrene skifter opstilling
-  const rA      = rectLerp(A0, A1, k), rB = rectLerp(B0, B1, k);
-  const sSrc    = S * (rA.w / A0.w);
-  /* Tømning og fyldning kørte før på ét og samme tal — det, der forsvinder
-     ét sted, kommer til et andet. Pænt tænkt, men det gav to fejl, man kunne
-     se: kildebægrene stod tomme, mens der stadig var ioner i dem, og de
-     første ioner landede i et bæger, der ikke var fyldt endnu. Nu har de
-     hver sin kurve. Modtageren fyldes i forvejen, og kilden er først helt
-     tom, når den sidste ion er ude (tt = 0,28 + 23·0,045 + 1,05 = 2,37). */
-  const drain   = eseg(tt, 0.20, 2.40);
-  const fillM   = eseg(tt, 0.20, 1.55);
-  const srcAlpha= 1 - eseg(tt, 2.45, 3.30);
-  /* Blande-bægeret tonede frem, mens kildebægrene endnu var store: A0 går
-     til x = 264 og bM begynder ved x = 228, så dets glasvæg blev tegnet
-     tværs gennem syrebægeret. Nu kommer det først, når de to har trukket
-     sig ud i hjørnerne. */
-  const mixAlpha= eseg(tt, 0.35, 1.0);
+  const isU = nb_stage === 'under', efter = nb_stage === 'efter';
+  const tt = isU ? nb_t : efter ? 99 : 0;          // fase 1 = begyndelsen, fase 3 = slutningen
+  const srcAlfa = 1 - eseg(tt, T_HAELD1 + 0.15, T_HAELD1 + 0.85);
+  /* Det store bæger kommer først, når de to små er trukket ud til siden.
+     Ellers ville dets væg blive tegnet tværs gennem syrebægeret. */
+  const mixAlfa = eseg(tt, 0.50, 1.0);
   const reacted = nb_countReacted(tt);
-  const warm    = reacted / 6;
+  const niveau = t => FILL_MIX*nb_haeldt(t - T_FALD);
+  const f = niveau(tt), yM = mixTop(f);
+  /* glassene er væk, før den sidste ion er på plads — men dens bane begynder stadig ved tuden */
+  const kilder = tt < 9 ? [nb_kilde(A0, tt), nb_kilde(B0, tt)] : [];
 
-  nb_drawBeaker(ctx, rA, FILL_SRC * (1 - drain), srcAlpha, 0);
-  nb_drawBeaker(ctx, rB, FILL_SRC * (1 - drain), srcAlpha, 0);
-  nb_drawSolvent(ctx, solvA, A0, rA, FILL_SRC * (1 - drain), srcAlpha, time, rA.w/A0.w);
-  nb_drawSolvent(ctx, solvB, B0, rB, FILL_SRC * (1 - drain), srcAlpha, time, rB.w/B0.w);
+  if (!isU && !efter) [A0, B0].forEach(b => nb_skygge(ctx, b.lx - b.side*b.w/2, b.ly + b.h + 3, b.w, 1));
 
-  // hældestrømme ned i det store bæger
-  /* Strålen skal slukke samtidig med, at kilden løber tør — ikke 0,3 s før
-     og et halvt sekund efter, som da tømningen sluttede ved 1,55. */
-  const sflow = Math.sin(Math.PI * clamp(seg(tt, 0.15, 2.45), 0, 1));
-  if (sflow > 0.03){
-    ctx.save(); ctx.globalAlpha = sflow * 0.38; ctx.strokeStyle = 'rgba(150,226,216,.8)';
-    ctx.lineWidth = 6; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(rA.x + rA.w - 4, rA.y + 8);
-    ctx.quadraticCurveTo(rA.x + rA.w + 62, rA.y + 2, bM.x + 54, bM.y + 1); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(rB.x + 4, rB.y + 8);
-    ctx.quadraticCurveTo(rB.x - 62, rB.y + 2, bM.x + bM.w - 54, bM.y + 1); ctx.stroke();
+  /* ---- det store bæger ---- */
+  const gM = {side: 1, lx: bM.x + bM.w, ly: bM.y, w: bM.w, h: bM.h, th: 0};
+  if (mixAlfa > 0.01){
+    ctx.save(); ctx.globalAlpha = mixAlfa;
+    nb_skygge(ctx, nb_OW/2, bM.y + bM.h + 3, bM.w, 1);
+    nb_glasBag(ctx, gM, nb_vaeske(gM, f), reacted/6);
+    solvM.forEach((w, i) => {
+      const x = w.x + Math.sin(time*0.55 + i*1.7)*2.4, y = w.y + Math.cos(time*0.47 + i*2.3)*2.2;
+      const vis = seg(y - yM, 5, 16);
+      if (vis <= 0) return;
+      ctx.save(); ctx.globalAlpha = mixAlfa*0.34*vis;
+      nb_oxySpecies(ctx, x, y, waterHs(w.a + Math.sin(time*0.3 + i)*0.35), 0.42, null);
+      ctx.restore();
+    });
     ctx.restore();
   }
 
-  nb_drawBeaker(ctx, bM, FILL_MIX * (isU ? fillM : 1), mixAlpha, warm);
-  nb_drawSolvent(ctx, solvM, bM, bM, FILL_MIX * (isU ? fillM : 1), mixAlpha, time, 1);
-
-  // ioner: undervejs eller på plads
-  ents.forEach((e, i) => {
-    const p = eseg(tt, T_TRAVEL0 + i*T_STAG, T_TRAVEL0 + i*T_STAG + T_TRDUR);
-    const j = jig(i, time);
-    let x, y, sc = S;
-    if (p < 1){
-      /* Ionen mappes ind i VÆSKEN, ikke i glasset. Før lå den fast i
-         bægerets rektangel, så vandspejlet sank ned forbi den, og ionerne
-         blev hængende i luften — til sidst i et glas helt uden væske.
-         Nu synker de med fladen, og de sidste ligger på bunden. */
-      const kilde = (e.kind === 'H3O' || e.kind === 'Cl');
-      const b0 = kilde ? A0 : B0, b1 = kilde ? rA : rB;
-      const fs = FILL_SRC * (1 - drain);
-      const s0 = mapPt(e.src,
-        {x: b0.x, y: liqTop(b0, FILL_SRC), w: b0.w, h: b0.h * FILL_SRC},
-        {x: b1.x, y: liqTop(b1, fs),       w: b1.w, h: b1.h * fs});
-      /* Ionen skal samme vej som hældestrålen: op over KANTEN dér, hvor
-         der hældes, og først derefter ned i væsken. Én enkelt bue fra
-         glas til plads toppede midtvejs — og for de ioner, der skal hen
-         til en plads i den nære ende, ligger midtvejs uden for bægeret,
-         så de gled gennem glasvæggen på vej ned, helt nede omkring
-         y = 250-345, dybt under vandoverfladen. Derfor to buer med et
-         knæk på kanten, i samme punkt som strålen rammer. */
-      const hp = {x: kilde ? bM.x + 54 : bM.x + bM.w - 54, y: bM.y - 12};
-      const DEL = 0.52;                           // hvor på rejsen kanten passeres
-      let ax, ay;
-      if (p < DEL){                               // op og ud over kanten
-        const q = p/DEL, v = 1 - q;
-        const c1x = (s0.x + hp.x)/2, c1y = Math.min(s0.y, hp.y) - 34;
-        ax = v*v*s0.x + 2*v*q*c1x + q*q*hp.x;
-        ay = v*v*s0.y + 2*v*q*c1y + q*q*hp.y;
-      } else {                                    // ned i væsken på sin plads
-        const q = (p - DEL)/(1 - DEL), v = 1 - q;
-        const c2x = (hp.x + e.mix.x)/2, c2y = hp.y + 6;
-        ax = v*v*hp.x + 2*v*q*c2x + q*q*e.mix.x;
-        ay = v*v*hp.y + 2*v*q*c2y + q*q*e.mix.y;
+  /* ---- strålen: et stykke væske, der falder fra tuden til vandspejlet ---- */
+  if (tt > T_HAELD0 && tt < T_HAELD1 + T_FALD) kilder.forEach(k => {
+    const q1 = seg(tt, T_HAELD0, T_HAELD0 + T_FALD), q0 = seg(tt, T_HAELD1, T_HAELD1 + T_FALD);
+    const styrke = Math.sqrt(clamp(4*seg(tt, T_HAELD0, T_HAELD1)*(1 - seg(tt, T_HAELD0, T_HAELD1)), 0.06, 1));
+    [[7*styrke + 1.5, 'rgba(120,196,212,.50)'], [2.2*styrke, 'rgba(220,246,250,.62)']].forEach(([b, col]) => {
+      ctx.strokeStyle = col; ctx.lineWidth = b; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let n = 0; n <= 14; n++){
+        const q = lerp(q0, q1, n/14), x = k.lx + k.side*(3 + 25*q) + Math.sin(time*9 - q*7)*0.8*q, y = k.ly + 1 + (Math.min(yM, bM.y + bM.h - 7) - k.ly)*q*q;
+        if (n) ctx.lineTo(x, y); else ctx.moveTo(x, y);
       }
-      /* Uroen lægges på med p², så den vokser frem undervejs. Før blev den
-         slået til på én gang i det øjeblik ionen var landet, og da farten
-         netop var gået i nul, gav det et synligt ryk på 2-3 px — 24 gange
-         i træk. */
-      x = ax + j.x*p*p;
-      y = ay + j.y*p*p;
-      sc = lerp(sSrc, S, p);
-    } else {
-      x = e.mix.x + j.x; y = e.mix.y + j.y;
-    }
-    if (e.pair == null){ nb_drawEnt(ctx, e, x, y, sc, time, i); return; }
-
-    // reagerende ion
-    const rp = seg(tt, R_START(e.pair), R_START(e.pair) + R_DUR);
-    if (rp >= 0.55) return;                       // væk – er blevet til vand
-    const pr = products[e.pair];
-    /* De to skal helt hen til hinanden. Før stoppede de 7-10 px fra
-       midtpunktet og blev slukket dér, mens vandet dukkede op inde i
-       midten — så de mødtes aldrig rigtigt. */
-    const app = smooth(seg(rp, 0, 0.55));
-    const gx = lerp(x, lerp(x, pr.mid.x, 0.88), app);
-    const gy = lerp(y, lerp(y, pr.mid.y, 0.88), app);
-    /* Ionen toner ud, mens vandet toner ind. Før forsvandt den på ét
-       billede med fuld dækkraft, og der gik en femtedel af et sekund, før
-       vandet var til at se. Seks gange i træk lignede det et billede, der
-       faldt på gulvet — ikke en reaktion. */
-    ctx.save(); ctx.globalAlpha = 1 - eseg(rp, 0.36, 0.55);
-    if (rp > 0.05 && rp < 0.55 && e.kind === 'H3O'){
-      const q = ents.find(o => o.kind === 'OH' && o.pair === e.pair);
-      const j2 = jig(ents.indexOf(q), time);
-      const qx = lerp(q.mix.x + j2.x, lerp(q.mix.x, pr.mid.x, 0.88), app);
-      const qy = lerp(q.mix.y + j2.y, lerp(q.mix.y, pr.mid.y, 0.88), app);
-      nb_dashLine(ctx, gx, gy, qx, qy, 1.8, 'rgba(255,214,140,' + (0.25 + app*0.5) + ')', [4,4]);
-    }
-    nb_drawEnt(ctx, e, gx, gy, sc, time, i);
-    ctx.restore();
-  });
-
-  // produkt-vand + blink
-  products.forEach((pr, kk) => {
-    const rp = seg(tt, R_START(kk), R_START(kk) + R_DUR);
-    /* Vandet skal være halvt fremme, allerede mens ionerne toner ud —
-       det er overlappet, der gør det til en omdannelse i stedet for et
-       hul i billedet. */
-    if (rp <= 0.34) return;
-    nb_flash(ctx, pr.mid.x, pr.mid.y, seg(rp, 0.40, 0.90), 1);
-    const ap = smooth(seg(rp, 0.34, 0.72));
-    ctx.save(); ctx.globalAlpha = ap;
-    const j1 = jig(kk*2 + 40, time), j2 = jig(kk*2 + 41, time);
-    const w1x = lerp(pr.mid.x, pr.a.x, ap) + j1.x, w1y = lerp(pr.mid.y, pr.a.y, ap) + j1.y;
-    const w2x = lerp(pr.mid.x, pr.b.x, ap) + j2.x, w2y = lerp(pr.mid.y, pr.b.y, ap) + j2.y;
-    // kort glorie om de nydannede vandmolekyler
-    const halo = isU ? 1 - seg(tt, R_START(kk) + R_DUR, R_START(kk) + R_DUR + 2.2) : 0;
-    if (halo > 0.02){
-      ctx.save(); ctx.globalAlpha = ap * halo * 0.5;
-      ctx.strokeStyle = 'rgba(159,224,214,.95)'; ctx.lineWidth = 1.6;
-      [[w1x, w1y], [w2x, w2y]].forEach(([hx, hy]) => {
-        ctx.beginPath(); ctx.arc(hx, hy, 20, 0, nb_TAU); ctx.stroke();
-      });
-      ctx.restore();
-    }
-    nb_oxySpecies(ctx, w1x, w1y, waterHs(pr.a.d), S, null);
-    nb_oxySpecies(ctx, w2x, w2y, waterHs(pr.b.d), S, null);
-    ctx.restore();
-    if (rp > 0.40 && rp < 1 && isU){
-      /* Teksten tændte som en lampe: fra ingenting til fuld dækkraft på ét
-         billede. Nu toner den ind som alt andet i fanen. */
-      ctx.save(); ctx.globalAlpha = eseg(rp, 0.40, 0.53) * (1 - seg(rp, 0.72, 1));
-      nb_txt(ctx, pr.mid.x, pr.mid.y - 20 - seg(rp,0.40,1)*22, '+ varme', {size:12, weight:800, col:nb_C.warm});
-      ctx.restore();
+      ctx.stroke();
+    });
+    if (q1 >= 1 && q0 < 0.9 && f > 0.03){                      // ringe, hvor strålen rammer
+      const r = (time*1.6) % 1;
+      ctx.beginPath(); ctx.ellipse(k.lx + k.side*28, yM + 2, 7 + 17*r, 1.8 + 2.4*r, 0, 0, nb_TAU);
+      ctx.strokeStyle = 'rgba(225,248,250,' + (0.6*(1 - r)) + ')'; ctx.lineWidth = 1.3; ctx.stroke();
     }
   });
 
-  /* tekster */
-  if (isU){
-    ctx.save(); ctx.globalAlpha = srcAlpha;
-    nb_txt(ctx, rA.x + rA.w/2, rA.y - 14, 'HCl(aq)', {size:14, weight:800, col:'#ffb0a4'});
-    nb_txt(ctx, rB.x + rB.w/2, rB.y - 14, 'NaOH(aq)', {size:14, weight:800, col:'#a6d2ff'});
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = mixAlpha;
-    /* Rykket op, fordi ionernes bue nu går over kanten af bægeret og
-       ellers ville løbe hen over teksten. */
-    nb_txt(ctx, nb_OW/2, 30, 'BLANDINGEN', {size:16, weight:800, col:nb_C.ink});
-    nb_txt(ctx, nb_OW/2, 52, 'H₃O⁺ + OH⁻ → 2 H₂O', {size:16, weight:800, col:nb_C.warm});
-    ctx.restore();
-    const c = eseg(tt, 4.2, 5.2);
-    ctx.save(); ctx.globalAlpha = c;
-    nb_txt(ctx, nb_OW/2, 414, 'Na⁺ og Cl⁻ reagerer ikke – de er tilskuer-ioner', {size:15, weight:700, col:'#e0cb92'});
-    nb_txt(ctx, nb_OW/2, 436, 'reagerede ionpar: ' + reacted + ' af 6', {size:13, col:nb_C.ink2});
-    ctx.restore();
-  } else {
-    // fase 3: fremhæv hydratiseringen om én Na⁺ og én Cl⁻
-    const hyd = eseg(nb_t, 0.6, 1.9);
-    [[naHi, 'Na', 27], [clHi, 'Cl', 31]].forEach(([e, kind, R]) => {
-      ctx.save(); ctx.globalAlpha = 0.95 * hyd;
-      for (let i = 0; i < 4; i++){
-        const a = time*0.16 + i*nb_TAU/4 + (kind === 'Na' ? 0 : 0.7);
-        const wx = e.mix.x + Math.cos(a)*R, wy = e.mix.y + Math.sin(a)*R;
-        // kation: O-siden ind → H'erne peger væk.  anion: H-siden ind.
-        nb_oxySpecies(ctx, wx, wy, waterHs(kind === 'Na' ? a : a + Math.PI), 0.52, null);
-      }
-      ctx.strokeStyle = 'rgba(159,224,214,.35)'; ctx.lineWidth = 1.2;
-      ctx.setLineDash([3,4]); ctx.beginPath(); ctx.arc(e.mix.x, e.mix.y, R + 12, 0, nb_TAU); ctx.stroke();
-      ctx.setLineDash([]);
+  /* ---- de to kildebægre ---- */
+  if (srcAlfa > 0.01) kilder.forEach((k, side) => {
+    ctx.save(); ctx.globalAlpha = srcAlfa;
+    nb_glasBag(ctx, k, k.V, 0);
+    (side ? solvB : solvA).forEach((w, i) => {
+      if (k.P >= w.ud) return;
+      const [x, y] = nb_plads(k.V, w.u, w.v*(1 - k.P/w.ud), 8*k.sk);
+      ctx.save(); ctx.globalAlpha = srcAlfa*0.34*(1 - seg(k.P/w.ud, 0.8, 1));
+      nb_oxySpecies(ctx, x + Math.sin(time*0.55 + i*1.7)*2.4*k.sk, y + Math.cos(time*0.47 + i*2.3)*2*k.sk,
+        waterHs(w.a + Math.sin(time*0.3 + i)*0.35), 0.42*k.sk, null);
       ctx.restore();
     });
-    ctx.save(); ctx.globalAlpha = eseg(nb_t, 0.1, 1.0);
-    nb_txt(ctx, nb_OW/2, 30, 'NaCl(aq)  ·  saltvand', {size:17, weight:800, col:nb_C.ink});
-    nb_txt(ctx, nb_OW/2, 52, 'pH = 7  ·  hverken syre eller base i overskud', {size:14, col:nb_C.ink2});
     ctx.restore();
-    ctx.save(); ctx.globalAlpha = eseg(nb_t, 1.9, 2.9);
-    nb_bond(ctx, 152, 218, naHi.mix.x - 42, naHi.mix.y - 6, 1.2, 'rgba(159,224,214,.4)');
-    nb_txt(ctx, 108, 200, 'vandkappe', {size:13, weight:700, col:'#9fd6cf'});
-    nb_txt(ctx, 108, 220, 'om hver ion', {size:13, col:'#7fb6b0'});
-    nb_txt(ctx, nb_OW/2, 414, '12 nye H₂O  +  6 Na⁺  +  6 Cl⁻', {size:15, weight:800, col:nb_C.ink});
-    nb_txt(ctx, nb_OW/2, 436, 'saltet findes ikke som molekyler – ionerne svæver frit', {size:13, col:nb_C.ink2});
+  });
+
+  /* ---- ionerne ---- */
+  const forrest = [], I = [];
+  if (tt < R_START(0)) ents.forEach((e, i) => {
+    const j = jig(i, time);
+    if (tt < e.tUd){
+      /* I kilden: ionen har sin plads i VÆSKEN og synker med vandspejlet.
+         Når turen er kommet til den, er den nået op til tuden. */
+      const k = kilder[e.kilde], d = k.P/e.ud, ud = smooth(seg(tt, e.tUd - 0.36, e.tUd));
+      const [x, y] = nb_plads(k.V, e.u, e.v*(1 - d), 19*S*k.sk);
+      I.push({e, i, x: lerp(x + j.x*k.sk, k.lx, ud), y: lerp(y + j.y*k.sk, k.ly - 1, ud), s: S*k.sk, m: 1 - 0.9*ud, sted: e.kilde});
+      return;
+    }
+    const q = (tt - e.tUd)/T_FALD, p = seg(tt, e.tUd + T_FALD, e.tUd + T_FALD + T_SYNK);
+    if (p >= 1){ I.push({e, i, x: e.mix.x + j.x, y: e.mix.y + j.y, s: S, m: 0.5, sted: 2}); return; }
+    const k = kilder[e.kilde], yInd = mixTop(niveau(e.tUd + T_FALD));
+    if (q < 1){                                    // med strålen ned
+      forrest.push(() => nb_drawEnt(ctx, e, k.lx + k.side*(3 + 25*q), k.ly + (yInd - k.ly)*q*q, S*lerp(k.sk, 0.8, q), time, i));
+      return;
+    }
+    /* Ned under vandspejlet og hen på sin plads. Spejlet stiger imens, og
+       ionen kommer aldrig op over det. Uroen vokser frem med p², så den
+       ikke begynder med et ryk. */
+    const w = 1 - Math.pow(1 - p, 2.2), v = 1 - w, x0 = k.lx + k.side*28;
+    const cy = Math.min(yInd + 70, bM.y + bM.h - 22);
+    const x = v*v*x0 + 2*v*w*lerp(x0, e.mix.x, 0.35) + w*w*e.mix.x;
+    const y = v*v*yInd + 2*v*w*cy + w*w*e.mix.y;
+    I.push({e, i, x: x + j.x*p*p, y: Math.max(y + j.y*p*p, yM + 10), s: S*lerp(0.8, 1, p), m: 1 - 0.5*p, sted: 2});
+  });
+  /* To ioner kan ikke være samme sted. Den, der er på vej, viger mest. */
+  I.forEach(o => { o.r = nb_RUM[o.e.kind]*o.s; });
+  nb_skub(I, 5);
+  I.forEach(o => {
+    if (o.sted === 2){ const r = nb_RUM[o.e.kind]*o.s; o.x = clamp(o.x, bM.x + r, bM.x + bM.w - r); o.y = clamp(o.y, yM + 6, bM.y + bM.h - r); }
+    nb_drawEnt(ctx, o.e, o.x, o.y, o.s, time, o.i);
+  });
+  if (tt >= R_START(0)) ents.forEach((e, i) => {
+    if (e.par == null){ const j = jig(i, time); nb_drawEnt(ctx, e, e.mix.x + j.x, e.mix.y + j.y, S, time, i); }
+  });
+  if (tt >= R_START(0)) products.forEach(pr => {
+      const rp = seg(tt, R_START(pr.k), R_START(pr.k) + R_DUR);
+      const [px, py, qx, qy] = nb_drawPar(ctx, pr, rp, time);
+      if (!isU) return;
+      nb_flash(ctx, pr.mid.x, pr.mid.y, seg(rp, 0.50, 0.95), 0.9);
+      const halo = seg(rp, 0.62, 0.8)*(1 - seg(tt, R_START(pr.k) + R_DUR, R_START(pr.k) + R_DUR + 2.0));
+      if (halo > 0.02){                            // en kort ring om de to nye vandmolekyler
+        ctx.strokeStyle = 'rgba(170,232,224,' + (0.55*halo) + ')'; ctx.lineWidth = 1.5;
+        [[px, py], [qx, qy]].forEach(h => { ctx.beginPath(); ctx.arc(h[0], h[1], 20, 0, nb_TAU); ctx.stroke(); });
+      }
+      /* Varmen går ud af glasset. Teksten står ved siden af, ikke hen over ionerne. */
+      const va = seg(rp, 0.50, 0.62)*(1 - seg(tt, R_START(pr.k) + R_DUR + 0.05, R_START(pr.k) + R_DUR + 0.45));
+      if (va > 0.02){
+        const vm = pr.mid.x < nb_OW/2 - 40, x0 = vm ? bM.x - 10 : bM.x + bM.w + 10, r = vm ? -1 : 1;
+        ctx.save(); ctx.globalAlpha = va;
+        nb_arrow(ctx, x0, pr.mid.y, x0 + r*(26 + 10*seg(rp, 0.5, 1)), pr.mid.y, nb_C.warm, 2.6);
+        nb_txt(ctx, x0 + r*78, pr.mid.y, '+ varme', {size:15, weight:800, col:nb_C.warm});
+        ctx.restore();
+      }
+  });
+
+  /* fase 3: vandkappen om én Na⁺ og én Cl⁻ */
+  if (efter){
+    const hyd = eseg(nb_t, 0.6, 1.9);
+    [[naHi, 'Na', 4], [clHi, 'Cl', 5]].forEach(([e, kind, n]) => {
+      const i = ents.indexOf(e), j = jig(i, time), x = e.mix.x + j.x, y = e.mix.y + j.y, na = kind === 'Na';
+      const R = na ? 13.2 : 20.4;
+      ctx.save(); ctx.globalAlpha = hyd;
+      for (let m = 0; m < n; m++){
+        const a = time*(na ? 0.16 : -0.14) + m*nb_TAU/n;
+        // kation: O-siden ind → H'erne peger væk.  anion: H-siden ind.
+        nb_oxySpecies(ctx, x + Math.cos(a)*R, y + Math.sin(a)*R, waterHs(na ? a : a + Math.PI), 0.40, null);
+      }
+      ctx.strokeStyle = 'rgba(170,232,224,.75)'; ctx.lineWidth = 1.4;
+      ctx.setLineDash([3,4]); ctx.beginPath(); ctx.arc(x, y, R + 9, 0, nb_TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.restore();
+    });
+  }
+
+  if (mixAlfa > 0.01){ ctx.save(); ctx.globalAlpha = mixAlfa; nb_glasFor(ctx, gM); ctx.restore(); }
+  if (srcAlfa > 0.01) kilder.forEach(k => { ctx.save(); ctx.globalAlpha = srcAlfa; nb_glasFor(ctx, k); ctx.restore(); });
+  forrest.forEach(fn => fn());
+
+  /* ---- tekster ---- */
+  if (!isU && !efter) nb_tekstFoer(ctx, eseg(nb_t, 0.1, 1.0), eseg(nb_t, 1.1, 2.1), eseg(nb_t, 2.2, 3.4));
+  if (isU){
+    if (tt < 0.3){ const a = 1 - eseg(tt, 0, 0.3); nb_tekstFoer(ctx, a, a, a); }
+    ctx.save(); ctx.globalAlpha = srcAlfa*eseg(tt, 0.4, 0.9);
+    nb_txt(ctx, 112, 290, 'HCl(aq)', {size:14, weight:800, col:'#ffb0a4'});
+    nb_txt(ctx, nb_OW - 112, 290, 'NaOH(aq)', {size:14, weight:800, col:'#a6d2ff'});
+    ctx.restore();
+    nb_tekstUnder(ctx, mixAlfa, eseg(tt, T_HAELD1 + 0.8, T_HAELD1 + 1.8), reacted);
+  }
+  if (efter){
+    if (nb_t < 0.3){ const a = 1 - eseg(nb_t, 0, 0.3); nb_tekstUnder(ctx, a, a, 6); }
+    ctx.save(); ctx.globalAlpha = eseg(nb_t, 0.3, 1.1);
+    nb_txt(ctx, nb_OW/2, 76, 'NaCl(aq)  ·  saltvand', {size:17, weight:800, col:nb_C.ink});
+    nb_txt(ctx, nb_OW/2, 100, 'pH = 7  ·  hverken syre eller base i overskud', {size:14, col:nb_C.ink2});
+    ctx.globalAlpha = eseg(nb_t, 1.9, 2.9);
+    const yN = naHi.mix.y, yC = clHi.mix.y;
+    nb_bond(ctx, 178, yN, bM.x + 5, yN, 1.4, 'rgba(170,232,224,.75)');
+    nb_bond(ctx, nb_OW - 178, yC, bM.x + bM.w - 5, yC, 1.4, 'rgba(170,232,224,.75)');
+    [[92, yN, 'Na⁺', 'O-siden vender ind'], [nb_OW - 92, yC, 'Cl⁻', 'H-siden vender ind']].forEach(([x, y, i, t]) => {
+      nb_txt(ctx, x, y - 10, 'vandkappe om ' + i, {size:13.5, weight:700, col:'#aee6de'});
+      nb_txt(ctx, x, y + 10, t, {size:13, col:'#86bdb6'});
+    });
+    nb_txt(ctx, nb_OW/2, 446, '12 nye H₂O  +  6 Na⁺  +  6 Cl⁻', {size:15, weight:800, col:nb_C.ink});
+    nb_txt(ctx, nb_OW/2, 469, 'saltet findes ikke som molekyler – ionerne svæver frit', {size:13, col:nb_C.ink2});
     ctx.restore();
   }
 }
 function nb_countReacted(tt){
   let n = 0;
-  for (let k = 0; k < 6; k++) if (tt >= R_START(k) + R_DUR*0.5) n++;
+  for (let k = 0; k < 6; k++) if (tt >= R_START(k) + R_DUR*R_HOP) n++;
   return n;
 }
 
@@ -27395,102 +27609,103 @@ function nb_countReacted(tt){
 function nb_zbg(ctx){
   ctx.clearRect(0, 0, nb_ZW, nb_ZH);
   const g = ctx.createRadialGradient(nb_ZW/2, nb_ZH*0.45, 40, nb_ZW/2, nb_ZH*0.45, nb_ZW*0.72);
-  g.addColorStop(0, '#0e3b40'); g.addColorStop(1, '#061e21');
+  g.addColorStop(0, '#0f4249'); g.addColorStop(1, '#061e21');
   ctx.fillStyle = g; ctx.fillRect(0, 0, nb_ZW, nb_ZH);
 }
 function nb_zeq(ctx, s, extra){
-  nb_txt(ctx, nb_ZW/2, nb_ZH - 30, s, {size:19, weight:800, col:nb_C.ink});
-  if (extra) nb_txt(ctx, nb_ZW/2, nb_ZH - 9, extra, {size:12.5, col:'#7fb0ab'});
+  nb_txt(ctx, nb_ZW/2, nb_ZH - 32, s, {size:19, weight:800, col:nb_C.ink});
+  if (extra) nb_txt(ctx, nb_ZW/2, nb_ZH - 11, extra, {size:12.5, col:'#8fbdb9'});
 }
 function nb_zhead(ctx, s){ nb_txt(ctx, nb_ZW/2, 26, s, {size:15, weight:800, col:'#9fe0d6'}); }
-function nb_deltaMark(ctx, x, y, s, sign, col){
-  nb_txt(ctx, x, y, sign === '-' ? 'δ−' : 'δ+', {size:13*s, weight:800, col: col || '#ffd98a'});
+function nb_deltaMark(ctx, x, y, s, sign){
+  nb_txt(ctx, x, y, sign === '-' ? 'δ−' : 'δ+', {size:13*s, weight:800, col:'#ffd98a'});
 }
 
 /* --- A1: syren ioniseres --- */
 function nb_sceneA1(ctx, tt){
   nb_zbg(ctx); nb_zhead(ctx, 'Stærk syre i vand: HCl giver sin H⁺ videre');
-  const s = 1.75, y = 172;
+  const s = 1.9, y = 158, rCl = nb_RCL*s;
   const app = eseg(tt, 0.5, 2.0);
   const tr  = eseg(tt, 2.5, 3.8);
   const part= eseg(tt, 3.9, 5.0);
 
-  const xCl = lerp(148, 176, app) - part*26;
-  const xO  = lerp(474, 430, app) + part*26;
-
-  const rCl = 15.2*s;
-  const hx = xCl + rCl + 16*s, hy = y;
+  const xCl = lerp(150, 212, app) - part*36;
+  const xO  = lerp(474, 402, app) + part*36;
+  const hx = xCl + rCl + 4.6*s, land = xO - nb_BL*s, gaaet = tr > 0.02;
 
   // brintbinding før overførsel
-  if (app > 0.25 && tr < 0.6)
-    nb_dashLine(ctx, hx + 10*s, y, xO - 15*s, y, 2.4, 'rgba(255,216,140,' + (0.3 + app*0.55) + ')', [6,6]);
+  if (app > 0.25 && !gaaet)
+    nb_dashLine(ctx, hx + 8*s, y, xO - 13*s, y, 2.4, 'rgba(255,216,140,' + (0.3 + app*0.55) + ')', [6,6]);
 
-  // venstre: HCl → Cl⁻
-  nb_atom(ctx, xCl, y, rCl, nb_C.Cl, null);
-  ctx.fillStyle = '#12232a'; ctx.font = '800 ' + Math.round(rCl*0.8) + 'px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(tr > 0.02 ? 'Cl⁻' : 'Cl', xCl, y + 1);
-  if (tr > 0.02) nb_badge(ctx, xCl - rCl*0.72, y - rCl*0.72, 7*s, '−');
+  // venstre: HCl → Cl⁻. Bindingen tegnes først, så den ligger bag kuglerne.
+  if (!gaaet) korrBinding(ctx, xCl, y, hx, y, 5.2*s);
+  nb_atom(ctx, xCl, y, rCl, nb_C.Cl, gaaet ? 'Cl⁻' : 'Cl', '#06240a', 0.80);
 
   // højre: H2O → H3O⁺  (den tredje H tegnes først, når protonen er landet)
   const hsR = tr < 1
     ? waterHs(0)
     : [{a: -lerp(52.25, 60, part)*DEG}, {a: lerp(52.25, 60, part)*DEG}, {a: Math.PI}];
-  nb_oxySpecies(ctx, xO, y, hsR, s, tr >= 1 ? '+' : null, {labels:true});
+  nb_oxySpecies(ctx, xO, y, hsR, s, tr >= 1 ? '+' : null, {labels:true, maerke:0});
 
-  // brinten: bundet til Cl, undervejs som fri nb_proton, eller landet
-  if (tr <= 0){
-    nb_bond(ctx, xCl, y, hx, y, 4.4*s);
-    nb_atom(ctx, hx, hy, 6.2*s, nb_C.H, 'H', '#123');
-  } else if (tr < 1){
-    nb_proton(ctx, lerp(hx, xO - 15.6*s, tr), y, s);
+  // brinten: bundet til Cl, undervejs som fri H⁺, eller landet
+  if (!gaaet) nb_atom(ctx, hx, y, 6.2*s, nb_C.H, 'H');
+  else if (tr < 1) nb_proton(ctx, lerp(hx, land, tr), y, s, true);
+
+  if (!gaaet){
+    ctx.save(); ctx.globalAlpha = eseg(tt, 0.8, 1.6);
+    nb_deltaMark(ctx, xCl - 6, y - rCl - 13, 1.25, '-');
+    nb_deltaMark(ctx, hx + 6, y - 28, 1.25, '+');
+    nb_deltaMark(ctx, xO - 20, y - 34, 1.25, '-');
+    ctx.restore();
   }
-
-  if (app > 0.45 && tr < 0.5) nb_deltaMark(ctx, xO - 26*s, y - 24*s, 1.4, '-');
-  nb_txt(ctx, nb_ZW/2, 296, tr > 0.9
+  nb_txt(ctx, nb_ZW/2, 298, tr > 0.9
       ? 'saltsyre er en stærk syre – alle molekyler har afgivet deres H⁺'
-      : 'vandmolekylets O-side (δ−) trækker i syrens brintatom', {size:13, col:'#7fb0ab'});
-  nb_txt(ctx, xCl, y + 78, tr > 0.02 ? 'chlorid-ion  Cl⁻' : 'saltsyre  HCl', {size:14, weight:700, col:'#8fbdb9'});
-  nb_txt(ctx, xO,  y + 78, tr >= 1 ? 'oxonium-ion  H₃O⁺' : 'vand  H₂O', {size:14, weight:700, col:'#8fbdb9'});
+      : 'vandmolekylets O-side (δ−) trækker i syrens brintatom (δ+)', {size:13, col:'#8fbdb9'});
+  nb_txt(ctx, xCl + (gaaet ? 0 : 10), y + 76, gaaet ? 'chlorid-ion  Cl⁻' : 'HCl-molekyle', {size:14, weight:700, col:'#a9d2ce'});
+  nb_txt(ctx, xO,  y + 76, tr >= 1 ? 'oxonium-ion  H₃O⁺' : 'vand  H₂O', {size:14, weight:700, col:'#a9d2ce'});
   nb_zeq(ctx, 'HCl + H₂O → H₃O⁺ + Cl⁻', 'H₃O⁺ er i virkeligheden pyramideformet (∡H–O–H ≈ 113°) – her vist fladt');
 }
 
 /* --- A2: basen opløses --- */
+/* Et stykke af krystallen, hvor Na⁺ og OH⁻ sidder skiftevis. Vandet trækker
+   én af hver ud. Før stod der ét Na⁺ ved siden af ét OH⁻, og så lignede
+   NaOH et molekyle. */
 function nb_sceneA2(ctx, tt){
   nb_zbg(ctx); nb_zhead(ctx, 'Basen opløses: vandet trækker ionerne fra hinanden');
-  const s = 1.45, y = 176;
-  const app = eseg(tt, 0.7, 2.4);
-  const sep = eseg(tt, 2.2, 4.2);
-  const naX = lerp(292, 168, sep), ohX = lerp(348, 452, sep);
+  const s = 1.40, y0 = 158, cx = nb_ZW/2, gx = 52, gy = 54;
+  const app = eseg(tt, 0.4, 1.9), sep = eseg(tt, 2.0, 4.0), luk = eseg(tt, 3.4, 4.5);
+  const uro = (n, m) => Math.sin(tt*2.1 + n*2.3)*m;
+  const naX = lerp(cx - gx, 128, sep), naY = lerp(y0 - gy/2, y0, sep);
+  const ohX = lerp(cx + gx, nb_ZW - 128, sep), ohY = lerp(y0 + gy/2, y0, sep);
 
-  for (let i = 0; i < 4; i++){
-    const a = tt*0.22 + i*nb_TAU/4;
-    const R = lerp(150, 66, app);
-    const wx = naX + Math.cos(a)*R, wy = y + Math.sin(a)*R*0.86;
-    ctx.save(); ctx.globalAlpha = 0.3 + app*0.7;
-    nb_oxySpecies(ctx, wx, wy, waterHs(a), s*0.72, null);          // O-siden ind mod Na⁺
-    ctx.restore();
-  }
-  for (let i = 0; i < 4; i++){
-    const a = -tt*0.19 + i*nb_TAU/4 + 0.7;
-    const R = lerp(160, 74, app);
-    const wx = ohX + Math.cos(a)*R, wy = y + Math.sin(a)*R*0.86;
-    ctx.save(); ctx.globalAlpha = 0.3 + app*0.7;
-    nb_oxySpecies(ctx, wx, wy, waterHs(a + Math.PI), s*0.72, null); // H-siden ind mod OH⁻
-    ctx.restore();
-  }
-  nb_simpleIon(ctx, naX, y, s*1.05, 'Na');
-  nb_oxySpecies(ctx, ohX, y, hydroxideHs(-42*DEG), s*1.05, '−', {labels:true});
+  // resten af krystallen
+  nb_oxySpecies(ctx, cx + uro(1, 0.8), y0 - gy/2, hydroxideHs(-90*DEG), s, '−', {labels:true, maerke:-38*DEG});
+  nb_simpleIon(ctx, cx + gx + uro(2, 0.8), y0 - gy/2, s, 'Na');
+  nb_oxySpecies(ctx, cx - gx + uro(3, 0.8), y0 + gy/2, hydroxideHs(90*DEG), s, '−', {labels:true, maerke:142*DEG});
+  nb_simpleIon(ctx, cx + uro(4, 0.8), y0 + gy/2, s, 'Na');
 
+  /* Vandet kommer først til på den frie side; de sidste lukker kappen, når
+     ionen er kommet fri af krystallen. */
+  const vand = (x, y, v, R, fra, frem, anion) => {
+    if (frem <= 0.01) return;
+    const a = v*DEG + 0.10*Math.sin(tt*0.9 + v), r = lerp(R + fra, R, frem);
+    ctx.save(); ctx.globalAlpha = Math.min(1, 0.25 + frem);
+    nb_oxySpecies(ctx, x + Math.cos(a)*r, y + Math.sin(a)*r, waterHs(anion ? a + Math.PI : a), s*0.72, null);
+    ctx.restore();
+  };
+  [[225, app, 86], [135, app, 86], [315, luk, 34], [45, luk, 34]].forEach(([v, f, d]) => vand(naX, naY, v, 34, d, f, false));   // O-siden ind mod Na⁺
+  [[-48, app, 86], [10, app, 86], [-106, luk, 34], [196, luk, 34]].forEach(([v, f, d]) => vand(ohX, ohY, v, 53, d, f, true));  // H-siden ind mod OH⁻
+  nb_simpleIon(ctx, naX, naY, s, 'Na');
+  nb_oxySpecies(ctx, ohX, ohY, hydroxideHs(lerp(90, 98, sep)*DEG), s, '−', {labels:true, maerke:142*DEG});
+
+  nb_txt(ctx, cx, y0 - 84, 'NaOH – fast stof', {size:14, weight:700, col:'#a9d2ce'});
   if (sep > 0.25){
-    ctx.save(); ctx.globalAlpha = sep;
-    nb_txt(ctx, naX, y + 86, 'Na⁺(aq)', {size:14, weight:800, col:'#d5b8ff'});
-    nb_txt(ctx, ohX, y + 86, 'OH⁻(aq)', {size:14, weight:800, col:'#a6d2ff'});
-    nb_txt(ctx, naX, y + 106, 'O-siden (δ−) vender ind', {size:12.5, col:'#ffd98a'});
-    nb_txt(ctx, ohX, y + 106, 'H-siden (δ+) vender ind', {size:12.5, col:'#ffd98a'});
+    ctx.save(); ctx.globalAlpha = seg(sep, 0.25, 1);
+    nb_txt(ctx, naX, y0 + 88, 'Na⁺(aq)', {size:14, weight:800, col:'#d5b8ff'});
+    nb_txt(ctx, ohX, y0 + 88, 'OH⁻(aq)', {size:14, weight:800, col:'#a6d2ff'});
+    nb_txt(ctx, naX, y0 + 109, 'O-siden (δ−) vender ind', {size:12.5, col:'#ffd98a'});
+    nb_txt(ctx, ohX, y0 + 109, 'H-siden (δ+) vender ind', {size:12.5, col:'#ffd98a'});
     ctx.restore();
-  } else {
-    nb_txt(ctx, (naX + ohX)/2, y - 72, 'NaOH – fast stof', {size:14, weight:700, col:'#8fbdb9'});
   }
   nb_zeq(ctx, 'NaOH(s) → Na⁺(aq) + OH⁻(aq)', 'vandmolekylerne vender altid den modsatte ladning ind mod ionen');
 }
@@ -27498,15 +27713,15 @@ function nb_sceneA2(ctx, tt){
 /* --- B1: selve neutralisationen --- */
 function nb_sceneB1(ctx, tt){
   nb_zbg(ctx); nb_zhead(ctx, 'Neutralisation: H⁺ springer fra oxonium til hydroxid');
-  const s = 1.7, y = 168;
+  const s = 1.9, y = 172;
   const app  = eseg(tt, 0.4, 1.9);
   const move = eseg(tt, 2.3, 3.6);
   const relax= eseg(tt, 2.6, 4.1);
   const done = eseg(tt, 4.1, 4.7);
   const drift= eseg(tt, 4.5, 6.3);
 
-  const xL = lerp(146, 214, app) - drift*20;
-  const xR = lerp(478, 400, app) + drift*20;
+  const xL = lerp(140, 214, app) - drift*24;
+  const xR = lerp(480, 402, app) + drift*24;
 
   /* Ladningsregnskab undervejs:
      før overførsel  H₃O⁺ (+)   ·   OH⁻ (−)
@@ -27514,108 +27729,117 @@ function nb_sceneB1(ctx, tt){
      efter           H₂O (0)    ·   H₂O (0)                       */
   const gone = move > 0.015;
 
+  // brintbinding + tiltrækning mellem plus og minus
+  if (app > 0.2 && !gone){
+    nb_dashLine(ctx, xL + 23*s, y, xR - 13*s, y, 2.4, 'rgba(255,216,140,' + (0.3 + app*0.6) + ')', [7,6]);
+    ctx.save(); ctx.globalAlpha = eseg(tt, 0.8, 1.6)*(0.75 + 0.25*Math.sin(tt*4));
+    nb_arrow(ctx, xL + 14*s, y - 58, xL + 38*s, y - 58, 'rgba(255,216,140,.95)', 2.6);
+    nb_arrow(ctx, xR - 14*s, y - 58, xR - 38*s, y - 58, 'rgba(255,216,140,.95)', 2.6);
+    ctx.restore();
+  }
+
   // venstre: H₃O⁺ → H₂O. Den H, der afgives, peger direkte mod højre (a = 0).
-  const wide = angLerp(120, 127.75, relax) * DEG;
+  const wide = lerp(120, 127.75, relax) * DEG;
   const hsL = gone ? [{a: wide}, {a: -wide}] : [{a: 0}, {a: 120*DEG}, {a: -120*DEG}];
-  nb_oxySpecies(ctx, xL, y, hsL, s, gone ? null : '+', {labels:true});
+  nb_oxySpecies(ctx, xL, y, hsL, s, gone ? null : '+', {labels:true, maerke:Math.PI});
 
   // højre: OH⁻ → H₂O. Protonen lander i retning 180°, så ∡H–O–H bliver 104,5°.
-  const hsR = move >= 1 ? [{a: -75.5*DEG}, {a: Math.PI}] : [{a: -75.5*DEG}];
-  nb_oxySpecies(ctx, xR, y, hsR, s, move >= 1 ? null : '−', {labels:true});
+  const hsR = move >= 1 ? [{a: 75.5*DEG}, {a: Math.PI}] : [{a: 75.5*DEG}];
+  nb_oxySpecies(ctx, xR, y, hsR, s, move >= 1 ? null : '−', {labels:true, maerke:-40*DEG});
 
-  // brintbinding + elektrostatisk tiltrækning
-  if (app > 0.2 && !gone){
-    nb_dashLine(ctx, xL + 24*s, y, xR - 17*s, y, 2.4, 'rgba(255,216,140,' + (0.3 + app*0.6) + ')', [7,6]);
-    ctx.save(); ctx.globalAlpha = 0.6 + 0.4*Math.sin(tt*4);
-    nb_arrow(ctx, xL + 36*s, y - 54, xR - 42*s, y - 54, 'rgba(255,216,140,.85)', 2.4);
-    nb_arrow(ctx, xR - 42*s, y + 54, xL + 36*s, y + 54, 'rgba(255,216,140,.85)', 2.4);
-    ctx.restore();
-    nb_deltaMark(ctx, xR - 28*s, y - 24*s, 1.4, '-');
-  }
-  // fri nb_proton undervejs
-  if (gone && move < 1){
-    const p = seg(move, 0.015, 1);
-    nb_proton(ctx, lerp(xL + 15.6*s, xR - 15.6*s, p), y, s*0.95);
-  }
-  nb_flash(ctx, (xL + xR)/2, y, seg(tt, 3.95, 4.8), 1.2);
+  // fri H⁺ undervejs
+  if (gone && move < 1)
+    nb_proton(ctx, lerp(xL + nb_BL*s, xR - nb_BL*s, seg(move, 0.015, 1)), y, s, true);
+  nb_flash(ctx, (xL + xR)/2, y, seg(tt, 3.75, 4.8), 1.3);
   if (done > 0){
-    ctx.save(); ctx.globalAlpha = done * (1 - seg(tt, 5.8, 6.8));
-    nb_txt(ctx, (xL + xR)/2, y - 112, '+ energi   (ca. 57 kJ pr. mol H₃O⁺ + OH⁻)', {size:14.5, weight:800, col:nb_C.warm});
+    ctx.save(); ctx.globalAlpha = done * (1 - seg(tt, 6.4, 7.0));
+    nb_txt(ctx, nb_ZW/2, 62, '+ energi   (ca. 57 kJ pr. mol H₃O⁺ + OH⁻)', {size:14.5, weight:800, col:nb_C.warm});
     ctx.restore();
-    // vinkelmarkering på det nydannede vandmolekyle: den korte vej mellem de to bindinger
+    /* Vinklen måles UDEN OM de to brintatomer, så buen ikke går hen over dem */
     ctx.save(); ctx.globalAlpha = done;
-    ctx.strokeStyle = 'rgba(159,224,214,.9)'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.arc(xR, y, 19*s, 180*DEG, 284.5*DEG); ctx.stroke();
-    const la = 232.25*DEG;
-    nb_txt(ctx, xR + Math.cos(la)*34*s, y + Math.sin(la)*34*s, '104,5°', {size:13.5, weight:800, col:'#9fe0d6'});
+    const R = 26*s; ctx.strokeStyle = 'rgba(159,224,214,.95)'; ctx.lineWidth = 1.8; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.arc(xR, y, R, 75.5*DEG, 180*DEG); ctx.stroke();
+    [75.5, 180].forEach(v => nb_bond(ctx, xR + Math.cos(v*DEG)*(R - 5), y + Math.sin(v*DEG)*(R - 5), xR + Math.cos(v*DEG)*(R + 5), y + Math.sin(v*DEG)*(R + 5), 1.8, 'rgba(159,224,214,.95)'));
+    nb_txt(ctx, xR + Math.cos(127.75*DEG)*(R + 44), y + Math.sin(127.75*DEG)*(R + 20), '104,5°', {size:14, weight:800, col:'#9fe0d6'});
     ctx.restore();
   }
-  nb_txt(ctx, xL, y + 92, gone ? 'H₂O' : 'H₃O⁺   syre', {size:14.5, weight:800, col: gone ? '#9fe0d6' : '#ffb0a4'});
-  nb_txt(ctx, xR, y + 92, move >= 1 ? 'H₂O' : 'OH⁻   base',  {size:14.5, weight:800, col: move >= 1 ? '#9fe0d6' : '#a6d2ff'});
+  nb_txt(ctx, xL, y + 98, gone ? 'H₂O' : 'H₃O⁺   syre', {size:14.5, weight:800, col: gone ? '#9fe0d6' : '#ffb0a4'});
+  nb_txt(ctx, xR + 6, y + 98, move >= 1 ? 'H₂O' : 'OH⁻   base',  {size:14.5, weight:800, col: move >= 1 ? '#9fe0d6' : '#a6d2ff'});
   nb_zeq(ctx, 'H₃O⁺ + OH⁻ → 2 H₂O', 'ladningerne udligner hinanden – tilbage er kun neutralt vand');
 }
 
 /* --- C1: tilskuer-ionerne --- */
+/* Hvert vandmolekyle har sit δ stående mellem sig og ionen, så man kan se,
+   hvilken side der vender ind — og intet står oven på noget andet. */
 function nb_sceneC1(ctx, tt){
   nb_zbg(ctx); nb_zhead(ctx, 'Tilbage i glasset: Na⁺ og Cl⁻ – hver med sin vandkappe');
-  const s = 1.5, y = 172, naX = 166, clX = 452;
-  const app = eseg(tt, 0.3, 1.6);
-  for (let i = 0; i < 4; i++){
-    const a = tt*0.2 + i*nb_TAU/4;
-    const wx = naX + Math.cos(a)*66, wy = y + Math.sin(a)*66;
+  const s = 1.55, y = 162, app = eseg(tt, 0.3, 1.6);
+  [[166, 'Na', 4, 57, 29], [450, 'Cl', 5, 77, 41]].forEach(([x, kind, n, R, rD]) => {
+    const na = kind === 'Na';
     ctx.save(); ctx.globalAlpha = app;
-    nb_oxySpecies(ctx, wx, wy, waterHs(a), s*0.72, null);            // O-siden ind
+    for (let i = 0; i < n; i++){
+      const a = (na ? 45 : -90)*DEG + i*nb_TAU/n + 0.13*Math.sin(tt*0.8 + i*1.9), r = lerp(R + 30, R, app);
+      nb_oxySpecies(ctx, x + Math.cos(a)*r, y + Math.sin(a)*r, waterHs(na ? a : a + Math.PI), s*0.72, null);
+      nb_deltaMark(ctx, x + Math.cos(a)*rD, y + Math.sin(a)*rD, 0.92, na ? '-' : '+');
+    }
     ctx.restore();
-  }
-  for (let i = 0; i < 5; i++){
-    const a = -tt*0.17 + i*nb_TAU/5 + 0.4;
-    const wx = clX + Math.cos(a)*78, wy = y + Math.sin(a)*78;
+    nb_simpleIon(ctx, x, y, s, kind);
     ctx.save(); ctx.globalAlpha = app;
-    nb_oxySpecies(ctx, wx, wy, waterHs(a + Math.PI), s*0.72, null);  // H-siden ind
+    nb_txt(ctx, x, 272, na ? 'O-siden (δ−) vender ind mod Na⁺' : 'H-siden (δ+) vender ind mod Cl⁻', {size:12.5, weight:700, col:'#ffd98a'});
     ctx.restore();
-  }
-  nb_simpleIon(ctx, naX, y, s*1.1, 'Na');
-  nb_simpleIon(ctx, clX, y, s*1.1, 'Cl');
+  });
   ctx.save(); ctx.globalAlpha = app;
-  nb_deltaMark(ctx, naX + 44, y - 52, 1.3, '-');
-  nb_deltaMark(ctx, clX - 52, y - 58, 1.3, '+');
-  nb_txt(ctx, nb_ZW/2, 296, 'Cl⁻ er meget større end Na⁺ (181 pm mod 102 pm) – derfor tegnes den større', {size:12.5, col:'#7fb0ab'});
+  nb_txt(ctx, nb_ZW/2, 306, 'Cl⁻ er meget større end Na⁺ (181 pm mod 102 pm) – derfor tegnes den større', {size:12.5, col:'#8fbdb9'});
   ctx.restore();
   nb_zeq(ctx, 'NaCl(aq)  =  Na⁺(aq) + Cl⁻(aq)', 'de reagerede aldrig – derfor kaldes de tilskuer-ioner');
 }
 
 /* --- C2: inddampning til krystal --- */
+/* En skål, hvor vandspejlet synker. Vandet går op som damp, og de 12 ioner
+   fra bægerglasset lægger sig skiftevis plus og minus på bunden. */
+const nb_SK = {x0: 96, x1: 524, top: 74, bund: 284};
+const nb_KRY = (function(){
+  const g = 40, L = [], rng = nb_mulberry32(1919);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++)
+    L.push({kind: (r + c) % 2 ? 'Cl' : 'Na', x: nb_ZW/2 + (c - 1.5)*g, y: nb_SK.bund - 27 - r*g});
+  const P = korrSpred(rng, 12, r => ({x: 136 + r()*348, y: 134 + r()*116}));
+  /* hver ion får den ledige plads, der er nærmest dens egen søjle */
+  L.sort((a, b) => b.y - a.y || a.x - b.x).forEach(q => {
+    let k = 0; P.forEach((p, i) => { if (Math.hypot((p.x - q.x)*0.5, p.y - q.y) < Math.hypot((P[k].x - q.x)*0.5, P[k].y - q.y)) k = i; });
+    q.fra = P.splice(k, 1)[0];
+  });
+  return L;
+})();
+const nb_DAMP = korrSpred(nb_mulberry32(77), 16, r => ({x: 118 + r()*384, y: 116 + r()*150}), nb_KRY.map(q => q.fra))
+  .sort((a, b) => a.y - b.y).map((q, i) => Object.assign(q, {t: 0.5 + i*0.24, a: i*1.9}));
 function nb_sceneC2(ctx, tt){
   nb_zbg(ctx); nb_zhead(ctx, 'Damper vandet væk, sætter ionerne sig i et gitter');
-  const s = 1.3;
-  const evap = eseg(tt, 0.4, 2.6);
-  const form = eseg(tt, 1.6, 4.2);
+  const {x0, x1, top, bund} = nb_SK, form = eseg(tt, 1.4, 4.0);
+  const spejl = tt < 4.0 ? lerp(104, 146, eseg(tt, 0.4, 4.0)) : lerp(146, bund, smooth(seg(tt, 4.0, 5.4)));
+  const g = {side: 1, lx: x1, ly: top, w: x1 - x0, h: bund - top, th: 0};
+  nb_glasBag(ctx, g, spejl < bund - 1 ? nb_vaeske(g, (bund - spejl)/(bund - top)) : null, 0);
 
-  const rw = nb_mulberry32(77);
-  for (let i = 0; i < 14; i++){
-    const x0 = 80 + rw()*460, y0 = 300 - rw()*90, ph = rw();
-    const p = clamp(evap*1.4 - ph*0.5, 0, 1);
-    ctx.save(); ctx.globalAlpha = (1 - p) * 0.7;
-    nb_oxySpecies(ctx, x0 + Math.sin(tt + i)*10, y0 - p*230, waterHs(tt*0.4 + i), 0.7, null);
+  const K = [];
+  nb_DAMP.forEach((w, i) => {
+    const p = seg(tt, w.t, w.t + 1.7);
+    if (p >= 1) return;
+    const y1 = Math.max(w.y, spejl + 9) + Math.cos(tt*0.9 + i*2)*2, x = w.x + Math.sin(tt*0.8 + i)*5;
+    K.push({vand: w, m: 6, r: 12, p, x, y: lerp(y1, 50, Math.pow(p, 1.4))});
+  });
+  const u = 1 - form;
+  nb_KRY.forEach((q, i) => K.push({kind: q.kind, m: 1, r: (q.kind === 'Na' ? nb_RNA : nb_RCL)*1.46 + 1.5*u,
+    x: lerp(q.fra.x, q.x, form) + Math.sin(tt*1.1 + i*1.7)*4*u, y: lerp(q.fra.y, q.y, form) + Math.cos(tt*1.3 + i*2.4)*3*u}));
+  nb_skub(K, 8);
+  K.forEach(q => {
+    const y = Math.min(q.y, bund - 3 - q.r);
+    if (!q.vand){ nb_simpleIon(ctx, q.x, y, 1.46, q.kind); return; }
+    ctx.save(); ctx.globalAlpha = 0.62*(1 - seg(q.p, 0.55, 1));
+    nb_oxySpecies(ctx, q.x, y, waterHs(q.vand.a + tt*0.4), 0.66, null);
     ctx.restore();
-  }
-  const cx = nb_ZW/2, cy = 164, gap = 62;
-  const rl = nb_mulberry32(1919);
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++){
-    const tx = cx + (c - 1.5)*gap, ty = cy + (r - 1)*gap;
-    const sx = cx + (rl() - 0.5)*440, sy = cy + (rl() - 0.5)*240;
-    const x = lerp(sx, tx, form), y = lerp(sy, ty, form);
-    const kind = (r + c) % 2 === 0 ? 'Na' : 'Cl';
-    if (form > 0.75){
-      ctx.save(); ctx.globalAlpha = seg(form, 0.75, 1)*0.45;
-      if (c < 3) nb_bond(ctx, x, y, x + gap, y, 2, 'rgba(190,230,226,.6)');
-      if (r < 2) nb_bond(ctx, x, y, x, y + gap, 2, 'rgba(190,230,226,.6)');
-      ctx.restore();
-    }
-    nb_simpleIon(ctx, x, y, s*0.9, kind);
-  }
+  });
+  nb_glasFor(ctx, g);
   ctx.save(); ctx.globalAlpha = seg(form, 0.8, 1);
-  nb_txt(ctx, nb_ZW/2, 302, 'et saltkrystal – ikke NaCl-molekyler, men et regelmæssigt iongitter', {size:13, col:'#8fbdb9'});
+  nb_txt(ctx, nb_ZW/2, 310, 'et saltkrystal – ikke NaCl-molekyler, men et regelmæssigt iongitter', {size:13, col:'#a9d2ce'});
   ctx.restore();
   nb_zeq(ctx, 'Na⁺(aq) + Cl⁻(aq) → NaCl(s)', 'derfor dannes fast køkkensalt, når vandet fordamper');
 }
@@ -27755,12 +27979,12 @@ function nb_updateReadouts(){
     /* En opløsning har kun én pH. Før gled to markører mod 7 fra hver sin
        side, og ved 5 af 6 stod der pH 3,4 og pH 10,6 på én gang – som om
        blandingen var sur og basisk samtidig. Nu hører de to markører til
-       kildebægrene og toner ud med dem, når alt er hældt over (nb_t = 2,4).
+       kildebægrene og toner ud med dem, når alt er hældt over.
        Blandingen får én markør på 7: der er lige mange H₃O⁺ og OH⁻, så
        ingen af dem er i overskud. Syremarkøren toner ud og kommer igen på
        7, mens basemarkøren stadig er ved at tone ud – så intet skifter
        på ét billede, og der står aldrig et pH-tal, blandingen ikke har. */
-    const m = eseg(nb_t, 2.4, 3.3);
+    const m = eseg(nb_t, T_HAELD1, T_HAELD1 + 0.9);
     pa = m < 0.5 ? 0 : 7; pb = 14;
     oa = m < 0.5 ? 1 - 2*m : 2*m - 1; ob = 1 - m;
     if (m >= 0.5) pinA = 'blandingen';
@@ -27786,12 +28010,19 @@ function nb_updateReadouts(){
 }
 
 /* ============================================================
-   Hovedløkke – tegner ALTID, "nb_playing" styrer kun tiden
+   Hovedløkke – tegner, når fanen er fremme. "nb_playing" styrer kun tiden
    ============================================================ */
 let last = performance.now();
+let nb_maalt = nb_cvO.parentElement.clientWidth;
 function nb_loop(now){
+  requestAnimationFrame(nb_loop);
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
+  /* Er fanen skjult, står forløbet stille. Blev skærmen drejet imens, har
+     lærredet målt sig efter et element uden bredde og skal måles om. */
+  const bredde = nb_cvO.parentElement.clientWidth;
+  if (!bredde) return;
+  if (bredde !== nb_maalt){ nb_maalt = bredde; nb_fitAll(); }
   const time = now / 1000;
 
   if (nb_playing){
@@ -27839,7 +28070,6 @@ function nb_loop(now){
       }
     }
   }
-  requestAnimationFrame(nb_loop);
 }
 requestAnimationFrame(nb_loop);
 
