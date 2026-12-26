@@ -509,8 +509,11 @@
   .fr-model-host{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
   .fr-comp{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 10px}
   .fr-comp svg{width:100%;height:auto;display:block}
-  .fr-comp-canvas{display:flex;justify-content:center}
-  .fr-main-canvas{display:flex;justify-content:center;margin-bottom:4px}
+  .fr-comp-canvas{height:170px;margin-bottom:4px;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 42% 30%,#24436b 0,#1a3150 48%,#13243b 100%)}
+  .fr-main-canvas{width:100%;max-width:560px;height:320px;margin:0 auto 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:radial-gradient(ellipse at 42% 30%,#24436b 0,#182f4e 46%,#0f1d31 100%)}
+  .km-cv{display:block;cursor:grab;touch-action:pan-y}
+  .km-cv:active{cursor:grabbing}
   .fr-viewtoggle{display:flex;gap:4px;justify-content:center;margin-bottom:12px}
   .fr-viewtoggle button{font-size:12px;padding:5px 12px;border:1px solid var(--line);background:#0e1d31;
     color:var(--muted);cursor:pointer;transition:.12s}
@@ -7919,12 +7922,12 @@ function geom3D(r){
 function co2_3D(){
   // Lineær, 180°
   return {atoms:[
-    {el:"C",p:[0,0,0]},{el:"O",p:[-BL.CO*1.3,0,0]},{el:"O",p:[BL.CO*1.3,0,0]}],
+    {el:"C",p:[0,0,0]},{el:"O",p:[-BL.CO,0,0]},{el:"O",p:[BL.CO,0,0]}],
     bonds:[[0,1,true],[0,2,true]], angle:"180° (lineær)"};
 }
 function water_3D(){
   // Bøjet, 104,5°
-  const a=104.5/2*Math.PI/180, L=BL.OH*1.5;
+  const a=104.5/2*Math.PI/180, L=BL.OH;
   return {atoms:[
     {el:"O",p:[0,0,0]},
     {el:"H",p:[-L*Math.sin(a), -L*Math.cos(a), 0]},
@@ -7933,7 +7936,7 @@ function water_3D(){
 }
 function ammonia_3D(){
   // Trigonal pyramide, 107° mellem N–H. N i toppen, 3 H i en cirkel nedenunder.
-  const L=BL.NH*1.5;
+  const L=BL.NH;
   // pyramide-geometri: H-vinkel til aksen så H–N–H = 107°
   const theta=68*Math.PI/180; // ned-vinkel fra +y-aksen (giver ~107° mellem bindinger)
   const atoms=[{el:"N",p:[0,L*0.35,0]}];
@@ -7949,7 +7952,7 @@ function propane_3D(){
   // CH3–CH2–CH3, alle C tetraedriske, C–C–C ≈ 109,5°, zigzag
   const d=BL.CC;
   // tre carbon i zigzag i xy-planet
-  const C0=[-d*0.80, -d*0.27, 0], C1=[0, d*0.27, 0], C2=[d*0.80, -d*0.27, 0];
+  const C0=[-d*0.829, -d*0.28, 0], C1=[0, d*0.28, 0], C2=[d*0.829, -d*0.28, 0];   // C–C–C 112° som målt i propan
   const atoms=[{el:"C",p:C0},{el:"C",p:C1},{el:"C",p:C2}];
   const bonds=[[0,1],[1,2]];
   // C1 (midt): 2 H — i retninger vinkelret på C-C-C-planet (±z)
@@ -7963,7 +7966,7 @@ function propane_3D(){
 function butane_3D(){
   // CH3–CH2–CH2–CH3, lige kæde, alle C tetraedriske, zigzag i xy-planet
   const d=BL.CC;
-  const C0=[-d*1.22,-d*0.27,0], C1=[-d*0.41,d*0.27,0], C2=[d*0.41,-d*0.27,0], C3=[d*1.22,d*0.27,0];
+  const C0=[-d*1.248,-d*0.2775,0], C1=[-d*0.416,d*0.2775,0], C2=[d*0.416,-d*0.2775,0], C3=[d*1.248,d*0.2775,0];
   const atoms=[{el:"C",p:C0},{el:"C",p:C1},{el:"C",p:C2},{el:"C",p:C3}];
   const bonds=[[0,1],[1,2],[2,3]];
   // ende-CH3 (C0): 3 H væk fra kæden — tetraeder-retninger, forskudt i forhold til C1
@@ -8010,9 +8013,10 @@ function halo3D(a){
     // ethan-base: to tetraedriske C, hver med 3 substituenter
     const C0=[-BL.CC/2,0,0], C1=[BL.CC/2,0,0];
     const atoms=[{el:"C",p:C0},{el:"C",p:C1}]; const bonds=[[0,1]];
-    // substituent-retninger om hvert C (de 3 TET-retninger væk fra C–C-aksen)
-    const dirsR=[[0.4,0.9,0],[0.4,-0.45,0.8],[0.4,-0.45,-0.8]];
-    const dirsL=[[-0.4,0.9,0],[-0.4,-0.45,0.8],[-0.4,-0.45,-0.8]];
+    /* substituenterne om hvert C: 109,5° til C–C-aksen og til hinanden, og de to ender er
+       forskudt 60° for hinanden — så er der bedst plads, og sådan står molekylet i virkeligheden */
+    const dirsR=[[0.3333,0.9428,0],[0.3333,-0.4714,0.8165],[0.3333,-0.4714,-0.8165]];
+    const dirsL=[[-0.3333,-0.9428,0],[-0.3333,0.4714,0.8165],[-0.3333,0.4714,-0.8165]];
     const half=Math.ceil(subs.length/2);
     let li=0,ri=0;
     subs.forEach((el,idx)=>{
@@ -8132,12 +8136,247 @@ function makeViewer(container, geom, opts){
 
 let _raf=null;
 function animateViewers(t){
-  viewers.forEach(v=>{ if(v.spin && !v.dragging){ v.ry+=0.006; v.draw(); } });
+  viewers.forEach(v=>{ if(v.tik) v.tik(t); else if(v.spin && !v.dragging){ v.ry+=0.006; v.draw(); } });
   _raf=requestAnimationFrame(animateViewers);
 }
 function clearViewers(){
   viewers.length=0;
   if(!_raf) _raf=requestAnimationFrame(animateViewers);
+}
+
+/* ============================================================
+   KØLEMIDDEL-MODELLERNE I 3D
+   Kugle-pind med rigtigt lys: kuglerne er regnet punkt for punkt (diffust lys, genskin og
+   skygge langs kanten), pindene er runde rør, der går ud af kuglens overflade, og en
+   dobbeltbinding er to rør, der sidder fast på molekylet og drejer med rundt.
+   Perspektiv, dis på det bagerste og skygge på gulvet gør dybden tydelig.
+   Farver og størrelsesforhold er de samme som i resten af appen (ATOM_COL og ATOM_R3).
+   De andre 3D-visninger bruger makeViewer ovenfor og er ikke berørt.
+   Akser: x mod højre, y op, z mod beskueren.
+============================================================ */
+const KM_LYS = (() => { const v = [-0.50, 0.66, 0.56], L = Math.hypot(...v); return v.map(t => t / L); })();
+const KM_HALV = (() => { const v = [KM_LYS[0], KM_LYS[1], KM_LYS[2] + 1], L = Math.hypot(...v); return v.map(t => t / L); })();
+const KM_DIS = [18, 35, 58];                     /* farven, det bagerste toner over mod */
+const KM_DISMAX = 0.34, KM_FYLD = 1.12;          /* højeste dis, og kuglerne en anelse større end i makeViewer */
+const kmR = el => (ATOM_R3[el] || 0.35) * KM_FYLD;
+const KM_DISTRIN = 5, KM_ROER = 0.088, KM_ROER2 = 0.058, KM_ROER2AF = 0.115;   /* rørenes radius og afstand i Å */
+const kmHex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+
+/* farven af et punkt på en flade med normalen n (peger ud), grundfarven c og disen d (0–1) */
+function kmFarve(nx, ny, nz, c, d, glans){
+  const l = nx * KM_LYS[0] + ny * KM_LYS[1] + nz * KM_LYS[2];
+  const h = Math.max(0, nx * KM_HALV[0] + ny * KM_HALV[1] + nz * KM_HALV[2]);
+  const diff = Math.pow(Math.max(0, (l + 0.38) / 1.38), 1.15);
+  const kant = 0.68 + 0.32 * Math.min(1, Math.max(0, nz) / 0.42);
+  const styrke = (0.34 + 0.07 * ny + 0.82 * diff) * kant;
+  const blink = glans * (0.80 * Math.pow(h, 90) + 0.20 * Math.pow(h, 16));
+  const bag = 0.30 * Math.pow(Math.max(0, 1 - Math.max(0, nz)), 2.5) * Math.max(0, 0.75 * nx - 0.55 * ny);   /* svagt modlys forneden til højre */
+  const ud = [0, 0, 0], koel = [120, 165, 225];
+  for(let i = 0; i < 3; i++){
+    let v = c[i] * 0.97 * styrke + koel[i] * bag;
+    v += (255 - v) * Math.min(1, blink);
+    ud[i] = Math.max(0, Math.min(255, Math.round(v + (KM_DIS[i] - v) * d)));
+  }
+  return ud;
+}
+/* kuglen som færdigt billede — ét pr. farve og dis-trin, regnet første gang den skal bruges */
+const kmKugler = {};
+function kmKugle(hex, trin){
+  const k = hex + trin;
+  if(kmKugler[k]) return kmKugler[k];
+  const N = 176, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const g = cv.getContext('2d'), im = g.createImageData(N, N), c = kmHex(hex), R = N / 2 - 1;
+  for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
+    const x = (i + 0.5 - N / 2) / R, y = -(j + 0.5 - N / 2) / R, r = Math.hypot(x, y);
+    if(r > 1 + 1 / R) continue;
+    const s = r > 0.999 ? 0.999 / r : 1, X = x * s, Y = y * s, Z = Math.sqrt(Math.max(0, 1 - X * X - Y * Y));
+    const f = kmFarve(X, Y, Z, c, trin / KM_DISTRIN * KM_DISMAX, 1), o = (j * N + i) * 4;
+    im.data[o] = f[0]; im.data[o + 1] = f[1]; im.data[o + 2] = f[2];
+    im.data[o + 3] = Math.round(255 * Math.max(0, Math.min(1, (1 - r) * R + 0.5)));
+  }
+  g.putImageData(im, 0, 0);
+  return (kmKugler[k] = cv);
+}
+let kmSkyggeCv = null;
+function kmSkygge(){
+  if(kmSkyggeCv) return kmSkyggeCv;
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d'), G = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  [[0, .95], [.35, .72], [.65, .30], [.85, .07], [1, 0]].forEach(([t, a]) => G.addColorStop(t, 'rgba(2,8,18,' + a + ')'));
+  g.fillStyle = G; g.fillRect(0, 0, 128, 128);
+  return (kmSkyggeCv = cv);
+}
+/* molekylets mål: midten, det drejer om, og hvor langt det når ud til siden og op */
+function kmMaal(g){
+  const at = g.atoms, r = a => kmR(a.el);
+  let x = 0, z = 0;
+  at.forEach(a => { x += a.p[0] / at.length; z += a.p[2] / at.length; });
+  /* mindste cirkel set ovenfra: gå et lille skridt mod den fjerneste, igen og igen */
+  for(let i = 1; i < 400; i++){
+    let f = null, mx = -1;
+    at.forEach(a => { const d = Math.hypot(a.p[0] - x, a.p[2] - z) + r(a); if(d > mx){ mx = d; f = a; } });
+    x += (f.p[0] - x) / (i + 4); z += (f.p[2] - z) / (i + 4);
+  }
+  const y0 = Math.min(...at.map(a => a.p[1] - r(a))), y1 = Math.max(...at.map(a => a.p[1] + r(a)));
+  const ym = (y0 + y1) / 2, ud = at.map(a => Math.hypot(a.p[0] - x, a.p[2] - z));
+  return {c:[x, ym, z], ud:Math.max(...at.map((a, i) => ud[i] + r(a))),
+          /* så højt når det på skærmen ved hældningen rx, uanset hvordan det er drejet */
+          lod:rx => Math.max(...at.map((a, i) => Math.abs(a.p[1] - ym) * Math.abs(Math.cos(rx)) + ud[i] * Math.abs(Math.sin(rx)) + r(a)))};
+}
+const KM_AFST = 13;                              /* kameraets afstand i Å — svagt perspektiv */
+/* px pr. Å, så molekylet fylder billedet uden at ramme kanten, uanset hvordan det vippes */
+function kmPasser(m, W, H, rx){
+  const p = 1 - 0.6 * m.ud / KM_AFST;
+  return Math.min(H * 0.32, (W / 2 - 14) / m.ud * p, H * 0.415 / m.lod(rx) * p);
+}
+
+/* opts: hoejde, skala (fælles for komponenterne i en blanding), rx, navn */
+function kmViewer(vaert, g, opts){
+  opts = opts || {};
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+  cv.className = 'km-cv'; cv.setAttribute('role', 'img');
+  cv.setAttribute('aria-label', '3D-model af ' + (opts.navn || 'molekylet'));
+  vaert.appendChild(cv);
+  const m = kmMaal(g), H = opts.hoejde || 300, nul = opts.rx != null ? opts.rx : 0.34;
+  const v = {cv:cv, geom:g, rx:nul, ry:opts.ry != null ? opts.ry : 0.6, spin:!ggRoligt(), dragging:false, W:0, H:H, fart:0, t:0, ind:ggRoligt() ? 1 : 0, sidst:0, maal:m};
+
+  function stoerrelse(){
+    const W = Math.round(vaert.clientWidth); if(!W || W === v.W) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    v.W = W; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  /* et rør fra a til b (kamera-koordinater) i farven c. Enderne er runde, som et rør set skråt */
+  function roer(a, b, w, hex, S){
+    if(a[2] > b[2]){ const t = a; a = b; b = t; }                       /* a er bagerst */
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d); if(L < 1e-4) return;
+    const u = d.map(t => t / L), f = Math.hypot(u[0], u[1]);
+    if(f < 0.02) return;                                               /* ses lige fra enden: kuglen dækker */
+    const e1 = [-u[1] / f, u[0] / f, 0];                               /* på tværs, i skærmens plan */
+    const e2 = [e1[1] * u[2] - e1[2] * u[1], e1[2] * u[0] - e1[0] * u[2], e1[0] * u[1] - e1[1] * u[0]];
+    const s2 = e2[2] < 0 ? -1 : 1;
+    const A = S(a), B = S(b), wa = w * A.k, wb = w * B.k, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, wm = Math.max(wa, wb);
+    const G = ctx.createLinearGradient(mx - e1[0] * wm, my + e1[1] * wm, mx + e1[0] * wm, my - e1[1] * wm);
+    const c = kmHex(hex), dis = dybde((a[2] + b[2]) / 2) * KM_DISMAX;
+    for(let i = 0; i <= 10; i++){
+      const q = -1 + i / 5, k = Math.sqrt(Math.max(0, 1 - q * q)) * s2;
+      const n = kmFarve(e1[0] * q + e2[0] * k, e1[1] * q + e2[1] * k, e2[2] * k, c, dis, 0.55);
+      G.addColorStop(i / 10, 'rgb(' + n.join(',') + ')');
+    }
+    /* e1 på skærmen er (e1x, −e1y); røret peger ad vinklen v */
+    const vk = Math.atan2(-u[1], u[0]);
+    ctx.fillStyle = G; ctx.beginPath();
+    ctx.ellipse(A.x, A.y, Math.max(0.01, wa * Math.abs(u[2])), wa, vk, Math.PI / 2, Math.PI * 1.5);
+    ctx.lineTo(B.x + e1[0] * wb, B.y - e1[1] * wb); ctx.lineTo(B.x - e1[0] * wb, B.y + e1[1] * wb);
+    ctx.closePath(); ctx.fill();
+  }
+  /* 0 forrest, 1 bagerst */
+  const dybde = z => Math.max(0, Math.min(1, 0.5 - z / (2 * m.ud)));
+
+  function draw(){
+    stoerrelse(); const W = v.W; if(!W) return;
+    const cx = W / 2, cy = H * 0.455;
+    const skala = (opts.skala ? Math.min(opts.skala, kmPasser(m, W, H, v.rx)) : kmPasser(m, W, H, v.rx)) * (0.86 + 0.14 * v.ind);
+    const rx = v.rx + (v.vip || 0), cyR = Math.cos(v.ry), sy = Math.sin(v.ry), cxR = Math.cos(rx), sx = Math.sin(rx);
+    const drej = p => {
+      const x = p[0] - m.c[0], y = p[1] - m.c[1], z = p[2] - m.c[2], x1 = cyR * x + sy * z, z1 = -sy * x + cyR * z;
+      return [x1, cxR * y - sx * z1, sx * y + cxR * z1];
+    };
+    const drejV = p => { const x1 = cyR * p[0] + sy * p[2], z1 = -sy * p[0] + cyR * p[2]; return [x1, cxR * p[1] - sx * z1, sx * p[1] + cxR * z1]; };
+    const S = q => { const k = skala * KM_AFST / (KM_AFST - q[2]); return {x:cx + q[0] * k, y:cy - q[1] * k, k:k}; };
+    ctx.clearRect(0, 0, W, H); ctx.globalAlpha = v.ind;
+    const at = g.atoms.map(a => ({el:a.el, r:kmR(a.el), q:drej(a.p), col:ATOM_COL[a.el] || '#cccccc'}));
+    /* skyggen: hvert atom kaster en blød plet på et vandret gulv, lysere jo højere oppe atomet er */
+    const gulv = Math.min(H - 17, cy + m.lod(v.rx) * skala + 20), fald = 0.24;
+    at.forEach(a => {
+      const h = (a.q[1] + m.ud) / (2 * m.ud), R = a.r * skala * (1.5 + 0.7 * h);
+      ctx.globalAlpha = v.ind * (0.44 - 0.20 * Math.max(0, Math.min(1, h)));
+      ctx.drawImage(kmSkygge(), cx + a.q[0] * skala * 0.96 - R, gulv + a.q[2] * skala * fald * 0.55 - R * fald, 2 * R, 2 * R * fald);
+    });
+    ctx.globalAlpha = v.ind;
+    const ting = at.map(a => ({z:a.q[2], a:a}));
+    g.bonds.forEach(b => {
+      const A = at[b[0]], B = at[b[1]], d = [0, 1, 2].map(i => B.q[i] - A.q[i]), L = Math.hypot(...d), u = d.map(t => t / L);
+      const nn = b[2] === 3 ? 3 : b[2] ? 2 : 1, w = nn > 1 ? KM_ROER2 : KM_ROER;
+      /* dobbeltbindingens to rør ligger i molekylets plan (b[3] hvis den er givet) og følger med rundt */
+      let af = [0, 0, 0];
+      if(nn > 1){
+        const p = g.atoms[b[0]].p, r = g.atoms[b[1]].p, a0 = [0, 1, 2].map(i => (r[i] - p[i]) / L), t = kmPlan(g, b, a0);
+        af = drejV(t);
+      }
+      for(let i = 0; i < nn; i++){
+        const k = (i - (nn - 1) / 2) * 2 * KM_ROER2AF * (nn === 3 ? 0.8 : 1), P = A.q.map((t, j) => t + af[j] * k), Q = B.q.map((t, j) => t + af[j] * k);
+        const fA = Math.sqrt(Math.max(0, A.r * A.r - Math.pow(Math.abs(k) + w, 2))) - 0.012, fB = Math.sqrt(Math.max(0, B.r * B.r - Math.pow(Math.abs(k) + w, 2))) - 0.012;
+        const pkt = s => P.map((t, j) => t + u[j] * s), midt = (fA + (L - fB)) / 2;
+        const h1 = {z:0, r:[pkt(fA), pkt(midt), w, A.col]}, h2 = {z:0, r:[pkt(midt), pkt(L - fB), w, B.col]};
+        const zz = P[2] + u[2] * midt;
+        /* de to halvdele: den bagerste først, så samlingen er rund den rigtige vej */
+        h1.z = zz - (u[2] >= 0 ? 1e-4 : 0); h2.z = zz - (u[2] >= 0 ? 0 : 1e-4);
+        ting.push(h1, h2);
+      }
+    });
+    ting.sort((a, b) => a.z - b.z);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ting.forEach(e => {
+      if(e.r){ roer(e.r[0], e.r[1], e.r[2], e.r[3], S); return; }
+      const a = e.a, s = S(a.q), R = a.r * s.k;
+      ctx.drawImage(kmKugle(a.col, Math.round(dybde(a.q[2]) * KM_DISTRIN)), s.x - R, s.y - R, 2 * R, 2 * R);
+      ctx.font = '700 ' + (R * (a.el.length > 1 ? 0.92 : 1.05)).toFixed(1) + 'px Georgia, serif';
+      ctx.fillStyle = atomInk(a.el); ctx.globalAlpha = v.ind * (1 - 0.35 * dybde(a.q[2]));
+      ctx.fillText(a.el, s.x, s.y + R * 0.05); ctx.globalAlpha = v.ind;
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  /* kaldes af animateViewers: tiden styrer farten, så den er ens på alle skærme.
+     Er fanen skjult, eller er intet i bevægelse, bliver der ikke tegnet */
+  v.tik = t => {
+    if(!cv.offsetParent){ v.sidst = 0; return; }
+    const dt = v.sidst ? Math.min(0.05, (t - v.sidst) / 1000) : 0; v.sidst = t;
+    let ny = vaert.clientWidth !== v.W;
+    if(v.ind < 1){ v.ind = Math.min(1, v.ind + dt / 0.35); ny = true; }
+    if(v.spin && !v.dragging){
+      v.t += dt; v.ry += 0.45 * dt; v.vip = 0.10 * Math.sin(v.t * 0.55); ny = true;   /* vipper en anelse, så man ser det lidt fra oven og neden */
+    } else if(Math.abs(v.fart) > 0.02 && !v.dragging){ v.ry += v.fart * dt; v.fart *= Math.exp(-3.2 * dt); ny = true; }
+    if(ny) draw();
+  };
+  /* Træk drejer, og modellen bliver stående, hvor man slipper den. Et klik stopper og starter.
+     På telefon: træk til siden drejer, træk op og ned ruller siden som normalt */
+  let px = 0, py = 0, flyt = 0, pt = 0;
+  cv.addEventListener('pointerdown', e => {
+    if(e.button) return;
+    v.dragging = true; flyt = 0; px = e.clientX; py = e.clientY; pt = e.timeStamp; v.fart = 0;
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  cv.addEventListener('pointermove', e => {
+    if(!v.dragging) return;
+    const dx = e.clientX - px, dy = e.clientY - py; flyt += Math.abs(dx) + Math.abs(dy);
+    if(flyt < 4) return;
+    if(v.spin){ v.spin = false; v.rx += v.vip || 0; v.vip = 0; }
+    const dt = Math.max(1, e.timeStamp - pt) / 1000;
+    v.ry += dx * 0.011; v.rx = Math.max(-1.45, Math.min(1.45, v.rx + dy * 0.011));
+    v.fart = 0.6 * v.fart + 0.4 * Math.max(-7, Math.min(7, dx * 0.011 / dt));
+    px = e.clientX; py = e.clientY; pt = e.timeStamp; draw();
+  });
+  const slip = e => {
+    if(!v.dragging) return; v.dragging = false;
+    if(e.type === 'pointerup' && flyt < 4){ v.spin = !v.spin; v.fart = 0; if(!v.spin){ v.rx += v.vip || 0; v.vip = 0; } else v.t = 0; }
+    else if(e.timeStamp - pt > 90) v.fart = 0;
+  };
+  cv.addEventListener('pointerup', slip); cv.addEventListener('pointercancel', slip);
+  v.draw = draw; viewers.push(v); draw();
+  return v;
+}
+/* retningen på tværs af en dobbeltbinding i molekylets plan. CO₂ har intet plan: dér er det lodret */
+function kmPlan(g, b, u){
+  let n = null;
+  g.bonds.forEach(c => {
+    if(n || c === b) return;
+    const i = c[0] === b[0] || c[0] === b[1] ? 0 : c[1] === b[0] || c[1] === b[1] ? 1 : -1; if(i < 0) return;
+    const p = g.atoms[c[i]].p, q = g.atoms[c[1 - i]].p, w = [0, 1, 2].map(k => q[k] - p[k]), h = w[0] * u[0] + w[1] * u[1] + w[2] * u[2];
+    const t = w.map((x, k) => x - h * u[k]), L = Math.hypot(...t); if(L > 0.2) n = t.map(x => x / L);
+  });
+  return n || [0, 1, 0];
 }
 
 /* ============================================================
@@ -8262,6 +8501,7 @@ function setMolView(v){
   if(curRefr) renderMol(curRefr);
 }
 
+const KM_HJAELP = ' · træk for at dreje, klik for at stoppe og starte';
 function drawMolecule(r){ curRefr=r; renderMol(r); }
 
 function renderMol(r){
@@ -8301,10 +8541,13 @@ function renderMol(r){
       </div>`).join('');
     r.blend.forEach(comp=>{
       const slot=host.querySelector(`.fr-comp-canvas[data-comp="${comp.r}"]`);
-      makeViewer(slot, halo3D(comp.atoms), {w:150,h:140,scale:26});
+      slot._g = halo3D(comp.atoms);
     });
+    /* samme målestok for alle komponenterne, så man kan se, hvilket molekyle der er størst */
+    const slots=[...host.querySelectorAll('.fr-comp-canvas')], skala=Math.min(...slots.map(q=>kmPasser(kmMaal(q._g), q.clientWidth, 170, 0.34)));
+    r.blend.forEach((comp,i)=>kmViewer(slots[i], slots[i]._g, {hoejde:170, skala, navn:comp.name, ry:0.6+i*0.5}));
     const hfo=r.blend.filter(k=>k.r==='R1234yf'||k.r==='R1234ze(E)').map(k=>k.r), harCO2=r.blend.some(k=>k.r==='R744');
-    angleEl.innerHTML='Bindingsvinkel pr. carbon: <b>109,5°</b> (tetraedrisk)'+(hfo.length?' · men <b>120°</b> ved dobbeltbindingen i '+hfo.join(' og '):'')+(harCO2?' · og <b>180°</b> i CO₂, der er lineært':'')+' · træk for at rotere';
+    angleEl.innerHTML='Bindingsvinkel pr. carbon: <b>109,5°</b> (tetraedrisk)'+(hfo.length?' · men <b>120°</b> ved dobbeltbindingen i '+hfo.join(' og '):'')+(harCO2?' · og <b>180°</b> i CO₂, der er lineært':'')+KM_HJAELP;
     return;
   }
 
@@ -8312,8 +8555,8 @@ function renderMol(r){
   host.style.gridTemplateColumns='1fr';
   host.innerHTML='<div class="fr-main-canvas" id="frMainCanvas"></div>';
   const g=geom3D(r);
-  makeViewer(document.getElementById('frMainCanvas'), g, {w:300,h:230,scale:g.scale||46,rx:g.rx});   // C₅-molekylerne: egen målestok, ringen ses mere ovenfra
-  angleEl.innerHTML = (g.angle ? `Bindingsvinkel: <b>${g.angle}</b>` : '') + ' · træk for at rotere';
+  kmViewer(document.getElementById('frMainCanvas'), g, {hoejde:318, rx:g.rx, navn:r.name});   // cyclopentan: ringen ses mere ovenfra
+  angleEl.innerHTML = (g.angle ? `Bindingsvinkel: <b>${g.angle}</b>` : '') + KM_HJAELP;
 }
 
 let fridgeFilter = "alle";
@@ -16560,30 +16803,30 @@ Object.assign(ERSTAT, {
    tegning. p3 (Å): alle carbon tetraedriske, C–C 1,54 og C–H 1,09 som BL; pentan som zigzag, isopentan med
    methylgruppen på carbon 2, cyclopentan som en lidt foldet ring (C–C–C 103–106°), der ligger ned, så den altid
    ses som en ring, mens den drejer. p2 er struktur-formlen (SVG 300 × 220) i lærebogs-stil som butan; ringen er
-   en regulær femkant. scale: pentan er længere end butan, så de tre tegnes i samme, lidt mindre målestok.
-   rx: ringen vippes mere mod beskueren end de andre modeller (−0,8 mod −0,35), så den ikke ses næsten fra kanten. */
+   en regulær femkant. rx: ringen vippes mere mod beskueren end de andre modeller (0,8 mod 0,34), så den ikke
+   ses næsten fra kanten. Endegrupperne er forskudt 60° for det, de sidder på. */
 Object.assign(STRUCT, {
   R601:{el:['C','C','C','C','C','H','H','H','H','H','H','H','H','H','H','H','H'],
     b:[[0,1],[1,2],[2,3],[3,4],[0,5],[0,6],[0,7],[1,8],[1,9],[2,10],[2,11],[3,12],[3,13],[4,14],[4,15],[4,16]],
-    p3:[[-2.51,-0.31,0.0],[-1.26,0.58,0.0],[-0.0,-0.31,0.0],[1.26,0.58,0.0],[2.51,-0.31,0.0],[-2.22,-1.36,0.0],[-3.11,-0.1,-0.89],[-3.11,-0.1,0.89],[-1.26,1.2,0.89],[-1.26,1.2,-0.89],[-0.0,-0.94,-0.89],[-0.0,-0.94,0.89],[1.26,1.2,0.89],[1.26,1.2,-0.89],[3.4,0.32,0.0],[2.51,-0.94,-0.89],[2.51,-0.94,0.89]],
+    p3:[[-2.51,-0.31,0],[-1.26,0.58,0],[0,-0.31,0],[1.26,0.58,0],[2.51,-0.31,0],[-3.4,0.32,0],[-2.51,-0.93,-0.89],[-2.51,-0.93,0.89],[-1.26,1.2,0.89],[-1.26,1.2,-0.89],[0,-0.94,-0.89],[0,-0.94,0.89],[1.26,1.2,0.89],[1.26,1.2,-0.89],[3.4,0.32,0],[2.51,-0.93,-0.89],[2.51,-0.93,0.89]],
     p2:[[58,110],[104,110],[150,110],[196,110],[242,110],[14,110],[58,66],[58,154],[104,66],[104,154],[150,66],[150,154],[196,66],[196,154],[286,110],[242,66],[242,154]],
-    scale:38, angle:"109,5° pr. C (tetraedrisk)"},
+    angle:"109,5° pr. C (tetraedrisk)"},
   R601a:{el:['C','C','C','C','C','H','H','H','H','H','H','H','H','H','H','H','H'],
     b:[[0,1],[1,2],[2,3],[1,4],[0,5],[0,6],[0,7],[1,8],[2,9],[2,10],[3,11],[3,12],[3,13],[4,14],[4,15],[4,16]],
-    p3:[[-1.78,-0.73,-0.3],[-0.52,0.16,-0.3],[0.74,-0.73,-0.3],[2.0,0.16,-0.3],[-0.52,1.05,0.96],[-1.48,-1.78,-0.3],[-2.37,-0.52,-1.19],[-2.37,-0.52,0.59],[-0.52,0.79,-1.19],[0.74,-1.36,-1.19],[0.74,-1.36,0.59],[1.7,1.21,-0.3],[2.59,-0.05,-1.19],[2.59,-0.05,0.59],[-0.52,2.09,0.66],[0.37,0.84,1.55],[-1.41,0.84,1.55]],
+    p3:[[-1.78,-0.73,-0.3],[-0.52,0.16,-0.3],[0.74,-0.73,-0.3],[2,0.16,-0.3],[-0.52,1.05,0.96],[-2.67,-0.1,-0.3],[-1.78,-1.36,0.59],[-1.78,-1.36,-1.19],[-0.52,0.79,-1.19],[0.74,-1.36,-1.19],[0.74,-1.36,0.59],[2.89,-0.47,-0.3],[2,0.79,0.59],[2,0.79,-1.19],[0.37,1.68,0.96],[-0.52,0.42,1.85],[-1.41,1.68,0.96]],
     p2:[[72,130],[124,130],[176,130],[228,130],[124,78],[28,130],[72,86],[72,174],[124,174],[176,86],[176,174],[272,130],[228,86],[228,174],[124,34],[92,48],[156,48]],
-    scale:38, angle:"109,5° pr. C (tetraedrisk)"},
+    angle:"109,5° pr. C (tetraedrisk)"},
   Cyclopentan:{el:['C','C','C','C','C','H','H','H','H','H','H','H','H','H','H'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,5],[0,6],[1,7],[1,8],[2,9],[2,10],[3,11],[3,12],[4,13],[4,14]],
     p3:[[-1.26,-0.24,-0.0],[-0.41,0.19,-1.21],[1.04,-0.07,-0.77],[1.04,-0.07,0.77],[-0.42,0.19,1.21],[-1.42,-1.32,-0.0],[-2.23,0.26,-0.0],[-0.57,1.25,-1.42],[-0.67,-0.4,-2.09],[1.69,0.71,-1.15],[1.38,-1.04,-1.15],[1.69,0.71,1.15],[1.37,-1.04,1.15],[-0.57,1.25,1.42],[-0.67,-0.39,2.09]],
     p2:[[150.0,70.0],[193.7,101.8],[177.0,153.2],[123.0,153.2],[106.3,101.8],[128.0,31.9],[172.0,31.9],[223.2,69.1],[236.8,110.9],[217.2,171.1],[181.6,197.0],[118.4,197.0],[82.8,171.1],[63.2,110.9],[76.8,69.1]],
-    scale:38, rx:-0.8, angle:"ca. 105° i ringen, der er lidt foldet"}
+    rx:0.8, angle:"ca. 105° i ringen, der er lidt foldet"}
 });
 (function(){
   const g3=geom3D, f2=flat2D, C5=['R601','R601a','Cyclopentan'];
   const fladC5 = k => { const st=STRUCT[k];
     return {atoms:st.el.map((e,i)=>({el:e, x:st.p2[i][0], y:st.p2[i][1]})), bonds:st.b.map(b=>[b[0],b[1],1])}; };
-  geom3D = r => (r && C5.includes(r.r)) ? Object.assign(structGeom(r.r), {scale:STRUCT[r.r].scale, rx:STRUCT[r.r].rx}) : g3(r);
+  geom3D = r => (r && C5.includes(r.r)) ? Object.assign(structGeom(r.r), {rx:STRUCT[r.r].rx}) : g3(r);
   flat2D = r => (r && C5.includes(r.r)) ? fladC5(r.r) : f2(r);
 })();
 
