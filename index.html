@@ -1135,8 +1135,9 @@
     background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
   .gaet-igen:hover{border-color:var(--gold);color:var(--gold)}
   /* ===== idealgasloven ===== */
-  /* Smal flaskekolonne, så grafen får hele den brede plads */
-  .ig-grid{display:grid;grid-template-columns:200px minmax(340px,1fr);gap:18px;align-items:start}
+  /* Flasken i sin egen kolonne, så grafen får resten af bredden */
+  .ig-grid{display:grid;grid-template-columns:272px minmax(340px,1fr);gap:18px;align-items:start}
+  .ig-grid>*{min-width:0}
   @media(max-width:820px){.ig-grid{grid-template-columns:1fr}}
   .ig-flaskekort{padding-bottom:10px}
   .ig-styr{display:flex;flex-wrap:wrap;gap:12px 22px}
@@ -1707,6 +1708,10 @@
   .gv-rnote{font-size:12.5px;line-height:1.6;color:var(--muted);margin:9px 0 0}
   .gv-rnote b{color:var(--ink)}
   .gv-hoejre{position:sticky;top:12px}
+  .gv-cv{width:100%;max-width:400px;aspect-ratio:340/350;height:auto;display:block;margin:0 auto}
+  .gv-bt{display:flex;flex-direction:column;gap:1px;margin:6px 0 0;min-height:58px;font-size:12.5px;line-height:1.5;color:var(--muted);text-align:center}
+  .gv-bt b{color:var(--gold);font-family:var(--serif);font-style:italic;font-size:15px;margin-right:3px}
+  .gv-bt .ud{color:var(--gold)}
   .gv-omregn{margin-top:12px;background:var(--panel-2);border:1px solid var(--line);
     border-radius:11px;padding:11px 13px}
   .gv-omregn div{font-size:12px;color:var(--muted);padding:3px 0}
@@ -1723,7 +1728,11 @@
   .ig-styr label{align-items:flex-start}
 
   .ig-vis{display:flex;gap:6px;margin-top:14px}
-  .ig-flaske{width:100%;max-width:158px;height:auto;display:block;margin:0 auto 4px}
+  .ig-flaske{width:100%;max-width:250px;aspect-ratio:240/384;height:auto;display:block;margin:0 auto 6px}
+  .ig-ftxt{display:flex;flex-direction:column;align-items:center;gap:1px;margin:0;min-height:62px;
+    font-size:12.5px;line-height:1.55;color:var(--muted);text-align:center}
+  .ig-ftxt b{font-size:14px;color:var(--ink)}
+  .ig-ftxt .fare{color:#ff9d83;font-weight:600}
   .ig-graf{width:100%;height:auto;display:block;background:#0b1726;border:1px solid var(--line);
     border-radius:12px;margin-bottom:12px}
   /* Nøgletallene som en vandret række bokse — de skal kunne skimmes */
@@ -18204,6 +18213,7 @@ const IG_FLASKE = {
   N2:{sv:230, test:300}, O2:{sv:230, test:300}
 };
 let igKM='R134a', igVol=15, igMasse=10, igTemp=20, igVisIdeal=true;
+let igFyld=10/15;                    // kg pr. liter, som eleven har valgt
 
 /* Hvor hurtigt stiger trykket pr. grad ved den aktuelle tilstand?
    I to-fase-området følger det mætningskurven og er beskedent. Er flasken
@@ -18221,6 +18231,7 @@ function igSaetKM(k){
   igMasse = igPerm(k)
     ? Math.floor(igMaksMasse(k, igVol)*10)/10
     : Math.floor(Math.min(ADR[k].fr, igVol<30?0.60:0.75)*igVol*10)/10;
+  igFyld=igMasse/igVol;
   renderIG();
 }
 /* er gassen permanent i fanens temperaturområde? */
@@ -18238,10 +18249,16 @@ function igMaksMasse(k, vol){
 function igSaetVol(v){
   const gl=igVol;
   igVol=Math.max(5, Math.min(200, +v||5));
-  if(gl>0 && gl!==igVol) igMasse = Math.round(igMasse*igVol/gl*10)/10;
+  if(gl!==igVol){
+    /* Samme kg pr. liter som før. Der regnes ud fra igFyld og ikke fra det
+       afrundede tal, ellers løber det skævt, når skyderen trækkes frem og tilbage. */
+    const m=igFyld*igVol, maks=igMaksMasse(igKM, igVol);
+    igMasse = Math.round(m*10)/10;
+    if(m<=maks*1.0001 && igMasse>maks) igMasse = Math.floor(maks*10)/10;   // afrundingen må ikke skubbe den over grænsen
+  }
   renderIG();
 }
-function igSaetMasse(v){ igMasse=Math.max(0, Math.min(500, +v||0)); renderIG(); }
+function igSaetMasse(v){ igMasse=Math.max(0, Math.min(500, +v||0)); igFyld=igMasse/igVol; renderIG(); }
 function igSaetTemp(v){ igTemp=Math.max(-40, Math.min(120, Math.round(+v||0))); renderIG(); }
 function igSaetIdeal(v){ igVisIdeal=v; renderIG(); }
 /* markér den valgte knap — må ikke stå fast i markuppen */
@@ -18317,139 +18334,436 @@ function igVaeskefyldt(k, rho){
   return (d.rf[0]!=null && d.rf[0]<=rho) ? T[0] : null;
 }
 
-/* ---------- kurven ---------- */
+/* ---------- fælles for flasken her og cylinderen under Idealgasloven ---------- */
+const ggFont=(px,v)=>(v||600)+' '+px+'px '+(ggFont.f||(ggFont.f=getComputedStyle(document.body).fontFamily));
+const ggRoligt=()=>!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* LB × LH er tegningens egne mål. Lærredet skaleres til den plads, der er. */
+function ggLaerred(cv, LB, LH){
+  const k=(cv.clientWidth||LB)/LB*Math.min(2, window.devicePixelRatio||1);
+  const w=Math.round(LB*k), h=Math.round(LH*k);
+  if(cv.width!==w || cv.height!==h){ cv.width=w; cv.height=h; }
+  const ctx=cv.getContext('2d');
+  ctx.setTransform(k,0,0,k,0,0); ctx.korrK=k; ctx.clearRect(0,0,LB,LH);
+  return ctx;
+}
+/* Løkken stopper af sig selv, når fanen eller afsnittet er skjult, og startes
+   igen, næste gang der tegnes. Vil brugeren have ro på skærmen, tegnes der ét
+   stillestående billede for hver ændring. */
+function ggStart(A, skridt){
+  if(A.raf) return;
+  A.sidst=0;
+  const f=t=>{
+    if(!A.cv || !A.cv.getClientRects().length){ A.raf=0; return; }
+    const rolig=ggRoligt(), dt=A.sidst && !rolig ? Math.min(0.05,(t-A.sidst)/1000) : 0;
+    A.sidst=t;
+    A.raf=rolig ? 0 : requestAnimationFrame(f);
+    skridt(dt, rolig ? 0 : t/1000, rolig ? 1 : 1-Math.exp(-dt*6));   // sidste tal: hvor langt der glides mod målet
+  };
+  A.raf=requestAnimationFrame(f);
+}
+/* blankt metal på tværs af et rør: mørk kant, lys stribe, mørk kant */
+function ggMetal(ctx, x0, x1, f, lodret){
+  const g=lodret ? ctx.createLinearGradient(0,x0,0,x1) : ctx.createLinearGradient(x0,0,x1,0);
+  g.addColorStop(0, korrBland(f,0,0.50)); g.addColorStop(0.16, korrBland(f,0,0.10));
+  g.addColorStop(0.32, korrBland(f,255,0.55)); g.addColorStop(0.50, korrBland(f,255,0.08));
+  g.addColorStop(0.80, korrBland(f,0,0.26)); g.addColorStop(1, korrBland(f,0,0.56));
+  return g;
+}
+
+/* ---------- flasken set indefra ----------
+   Afstanden mellem kuglerne følger den virkelige massefylde: den er
+   proportional med ∛(1/ρ), og væske og damp tegnes i samme mål. Derfor
+   ligger de tæt i væsken og spredt i dampen, og N₂ ved 200 bar ser tættere
+   ud end kølemiddeldamp ved 5 bar. */
+const IG_LB=240, IG_LH=384, IG_BUND=362, IG_L0=8.8;
+const IG_REF={N2:807, O2:1141};                 // væske ved kogepunktet, kg/m³ — kun som mål for kuglernes afstand
+const igA={cv:null, raf:0, gas:[], z:null};
+const igSlank=k=>igPerm(k) || k==='R744';       // højtryksflasker er smalle og tykvæggede
+const igSkala=test=>[[25,5],[30,10],[40,10],[50,10],[60,20],[100,20],[160,40],[250,50],[400,100]].find(s=>s[0]>=test*1.15) || [600,100];
+
+function igTilstand(){
+  const k=igKM, d=GASD.km[k], rho=igMasse/(igVol/1000), rf=igSat(k,igTemp,'rf'), rg=igSat(k,igTemp,'rg');
+  const p=igTryk(k,rho,igTemp), fl=IG_FLASKE[k]||{sv:20,test:48};
+  const z={k, rho, rf, rg, fl, farve:d.farve, perm:igPerm(k), andel:0, fuld:false, superkrit:false, ukendt:false, toer:false,
+           ref:IG_REF[k]||d.rf.find(x=>x!=null), over:p==null?null:p-1.013};
+  if(z.perm){}                                    // permanent gas: der er aldrig væske
+  else if(igTemp>=d.Tc) z.superkrit=true;         // over kritisk temperatur: én fase
+  else if(rf==null) z.ukendt=true;                // ingen stofdata her
+  else if(rho>=rf){ z.andel=1; z.fuld=true; }
+  else if(rho<=rg) z.toer=true;
+  else z.andel=(rho-rg)/(rf-rg);
+  z.toFaser=!z.perm && !z.superkrit && !z.ukendt;
+  z.rhoGas=z.toFaser && !z.toer ? rg : rho;
+  z.blaeser=z.over!=null && z.over>fl.sv;
+  return z;
+}
+/* de to linjer under flasken */
+function igFlaskeTekst(z){
+  if(z.perm)      return ['kun gas', 'kondenserer ikke'];
+  if(z.superkrit) return ['superkritisk — én fase', 'hverken væske eller damp'];
+  if(z.ukendt)    return ['ingen stofdata', ''];
+  if(z.fuld)      return ['HELT VÆSKEFYLDT', 'ingen damppude tilbage'];
+  if(z.toer)      return ['0 % væske', igMasse>0 ? 'kun overhedet damp' : 'flasken er tom'];
+  const v=Math.max(1, Math.min(99, Math.round(z.andel*100)));   // 100 % er kun den væskefyldte flaske
+  return [v+' % væske', (100-v)+' % damp'];
+}
+
+/* flaskens form: ydre mål, og hvor bred den er indvendig i højden y */
+function igForm(vol, slank){
+  const s=Math.min(1, Math.cbrt(vol/60)), t=slank?9:6;
+  const hw=slank ? 34+10*s : 50+22*s, h=slank ? 160+72*s : 110+122*s;
+  const f={cx:IG_LB/2, bund:IG_BUND, top:IG_BUND-h, hw, t, rt:slank?40:34, rb:slank?12:24};
+  f.hi=hw-t; f.yT=f.top+t; f.yB=f.bund-t; f.rti=f.rt-2; f.rbi=f.rb-2;
+  f.bred=y=>{
+    if(y<=f.yT || y>=f.yB) return 0;
+    const u = y<f.yT+f.rti ? (f.yT+f.rti-y)/f.rti : y>f.yB-f.rbi ? (y-f.yB+f.rbi)/f.rbi : 0;
+    return f.hi*Math.sqrt(Math.max(0,1-u*u));
+  };
+  return f;
+}
+/* Væskespejlets højde. Rumfanget i en rund flaske går som bredden i anden, og
+   den hvælvede top og bund tæller med — ellers stod 90 % for lavt. */
+function igSpejl(f, andel){
+  if(andel<=0) return f.yB; if(andel>=1) return f.yT;
+  const N=80, dy=(f.yB-f.yT)/N; let sum=0; const a=[];
+  for(let i=0;i<N;i++){ const b=f.bred(f.yB-(i+0.5)*dy); sum+=b*b; a.push(sum); }
+  const m=andel*sum; let i=0; while(a[i]<m) i++;
+  const foer=i?a[i-1]:0;
+  return f.yB-(i+(m-foer)/(a[i]-foer))*dy;
+}
+/* Molekylernes pladser i væsken: uordnede som i en rigtig væske, men aldrig
+   oven i hinanden. En lille flise på 9 × 9 afstande gentages. */
+let igFlise=null;
+function igVaeskePladser(){
+  if(igFlise) return igFlise;
+  const S=9, n=Math.round(S*S/0.90), rng=(a=>()=>{ a=(a*16807)%2147483647; return a/2147483647; })(4711);
+  const P=Array.from({length:n},()=>({x:rng()*S, y:rng()*S, f:rng()*6.283}));
+  for(let g=0;g<120;g++) P.forEach((p,i)=>{
+    let fx=0, fy=0;
+    P.forEach((q,j)=>{ if(i===j) return;
+      let dx=p.x-q.x, dy=p.y-q.y; dx-=S*Math.round(dx/S); dy-=S*Math.round(dy/S);
+      const a=Math.hypot(dx,dy)||0.01; if(a<1.05){ const k=(1.05-a)*0.32/a; fx+=dx*k; fy+=dy*k; } });
+    p.x=(p.x+fx+S)%S; p.y=(p.y+fy+S)%S; });
+  P.S=S; return igFlise=P;
+}
+function igNyGas(f, ys, fra){
+  const v=Math.random()*6.283, m={z:0.78+Math.random()*0.34, a:0, vx:Math.cos(v), vy:Math.sin(v), fart:0.6+Math.random()*0.8, ud:0};
+  if(fra){ m.vy=-Math.abs(m.vy)*0.7-0.3; m.y=ys+3; }                          // fordamper fra overfladen
+  else m.y=f.yT+8+Math.random()*Math.max(1, ys-f.yT-14);
+  const b=Math.max(0, f.bred(m.y)-6); m.x=f.cx+(Math.random()*2-1)*b;
+  return m;
+}
+
+/* ét billede: gå et skridt frem og tegn */
+function igSkridt(dt, s, u){
+  const A=igA, z=A.z, glid=(n,maal)=>{ A[n]=A[n]==null ? maal : A[n]+(maal-A[n])*u; if(Math.abs(A[n]-maal)<1e-4) A[n]=maal; return A[n]; };
+  const f=igForm(glid('vol',igVol), igSlank(z.k));
+  const flyd=glid('flyd', z.toFaser?1:0), andel=glid('andel', z.toFaser?z.andel:A.andel||0);
+  const nTaet=z.toFaser && z.rf ? Math.max(z.rf, z.rho) : z.ref, taet=glid('taet', nTaet), rg=glid('rhoGas', z.ukendt?0:z.rhoGas);
+  const naal=glid('naal', z.over==null?0:z.over), farligt=glid('farligt', z.fuld?1:0), bl=glid('blaes', z.blaeser?1:0);
+  const ys=igSpejl(f, andel), vaad=flyd>0.5 && andel>0.0005, gulv=vaad ? ys : f.yB, varme=Math.sqrt((igTemp+273.15)/293.15);
+
+  /* dampen: hvor mange kugler passer til massefylden? */
+  let areal=0; for(let y=f.yT+2;y<gulv;y+=4) areal+=8*f.bred(y);
+  const lg=rg>0 ? IG_L0*Math.cbrt(z.ref/rg) : 1e9, maal=areal<90 || rg<=0 ? 0 : Math.max(2, Math.min(260, Math.round(areal/(lg*lg*0.9))));
+  const levende=A.gas.filter(m=>!m.ud);
+  for(let i=levende.length;i<maal;i++){ const m=igNyGas(f, gulv, false); if(u===1) m.a=1; A.gas.push(m); }
+  for(let i=maal;i<levende.length;i++) levende[i].ud=1;
+  A.gas=A.gas.filter(m=>!(m.ud && m.a<=0));
+  A.gas.forEach(m=>{
+    m.a=u===1 ? (m.ud?0:1) : Math.max(0, Math.min(1, m.a+(m.ud?-4:3)*dt));
+    const v=44*varme*m.fart*dt, r=4.1*m.z; m.x+=m.vx*v; m.y+=m.vy*v;
+    /* den hvælvede top (og bunden, når der ikke er væske): kast tilbage fra den krumme flade */
+    const a=f.hi-r, top=m.y<f.yT+f.rti, bund=!vaad && m.y>f.yB-f.rbi;
+    if(top||bund){
+      const b=(top?f.rti:f.rbi)-r, y0=top?f.yT+f.rti:f.yB-f.rbi, dx=m.x-f.cx, dy=m.y-y0, e=(dx/a)**2+(dy/b)**2;
+      if(e>1){ const q=1/Math.sqrt(e); m.x=f.cx+dx*q; m.y=y0+dy*q;
+        let nx=dx/(a*a), ny=dy/(b*b); const l=Math.hypot(nx,ny); nx/=l; ny/=l; const vn=m.vx*nx+m.vy*ny;
+        if(vn>0){ m.vx-=2*vn*nx; m.vy-=2*vn*ny; } }
+    } else if(Math.abs(m.x-f.cx)>a){ const sg=Math.sign(m.x-f.cx); m.x=f.cx+sg*a; if(m.vx*sg>0) m.vx=-m.vx; }
+    if(vaad){
+      if(m.y>ys-r && m.vy>0 && !m.ud){
+        /* halvdelen kastes tilbage, halvdelen fortætter — og lige så mange fordamper et andet sted */
+        if(Math.random()<0.5) m.vy=-m.vy; else m.ud=1;
+        if(m.ud){ const ny=igNyGas(f, ys, true); A.gas.push(ny); }
+      }
+      if(m.y>ys+4) m.y=ys+4;
+    } else if(m.y>f.yB-r){ m.y=f.yB-r; m.vy=-Math.abs(m.vy); }
+  });
+
+  igTegn(A, z, f, {s, flyd, ys, andel, taet, rg, naal, farligt, bl, varme});
+}
+
+function igTegn(A, z, f, q){
+  const ctx=ggLaerred(A.cv, IG_LB, IG_LH), {cx,top,bund,hw,hi,yT,yB}=f, slank=igSlank(z.k);
+  const krop=(d)=>{                                              // flaskens omrids, d px inden for ydersiden
+    const w=hw-d, t0=top+d, b0=bund-d, rt=f.rt-(d?2:0), rb=f.rb-(d?2:0);
+    ctx.beginPath(); ctx.moveTo(cx-w, t0+rt); ctx.ellipse(cx, t0+rt, w, rt, 0, Math.PI, 0);
+    ctx.lineTo(cx+w, b0-rb); ctx.ellipse(cx, b0-rb, w, rb, 0, 0, Math.PI); ctx.closePath(); };
+  /* skyggen under flasken */
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx, bund+(slank?2:13), hw*1.02, 5, 0, 0, 6.2832); ctx.fill();
+
+  /* kraven, der bærer flasken og skærmer ventilen — højtryksflasker har en hætte i stedet */
+  if(!slank){
+    const kw=hw-9, y0=top-50;
+    ctx.beginPath(); korrRund(ctx, cx-kw, y0, 2*kw, top+26-y0, 13); ctx.fillStyle=ggMetal(ctx, cx-kw, cx+kw, '#8b9cab'); ctx.fill();
+    ctx.strokeStyle='rgba(8,18,28,.55)'; ctx.lineWidth=1; ctx.stroke();
+    korrRund(ctx, cx-kw+12, y0+12, 2*kw-24, top+20-y0, 7); ctx.fillStyle='#11233a'; ctx.fill(); ctx.stroke();
+  }
+  /* foden */
+  const fw=slank ? hw+1 : hw*0.84;
+  if(!slank){ korrRund(ctx, cx-fw, bund-9, 2*fw, 23, 4); ctx.fillStyle=ggMetal(ctx, cx-fw, cx+fw, '#74838f'); ctx.fill(); ctx.strokeStyle='rgba(8,18,28,.55)'; ctx.lineWidth=1; ctx.stroke(); }
+
+  /* halsen, ventilen, rattet og sikkerhedsventilen */
+  const vy=top-19, messing='#c9a24a';
+  ctx.fillStyle=ggMetal(ctx, cx-14, cx+14, '#93a3b0'); korrRund(ctx, cx-14, top-8, 28, 20, 3); ctx.fill();
+  ctx.fillStyle=ggMetal(ctx, vy-4, vy+4, messing, true); ctx.fillRect(cx-28, vy-4, 58, 8);
+  ctx.fillStyle=ggMetal(ctx, cx-5, cx+5, messing); ctx.fillRect(cx-5, top-44, 10, 14);
+  ctx.fillStyle=ggMetal(ctx, cx-11, cx+11, messing); korrRund(ctx, cx-11, vy-13, 22, 26, 3); ctx.fill(); ctx.strokeStyle='rgba(40,26,4,.55)'; ctx.lineWidth=0.9; ctx.stroke();
+  ctx.fillStyle=ggMetal(ctx, vy-15, vy+15, '#3f9d5c', true); korrRund(ctx, cx-36, vy-15, 9, 30, 4); ctx.fill(); ctx.strokeStyle='rgba(4,30,14,.6)'; ctx.stroke();
+  const sx=cx+31; ctx.fillStyle=ggMetal(ctx, sx-6, sx+6, messing); korrRund(ctx, sx-6, vy-12, 12, 18, 2.5); ctx.fill(); ctx.strokeStyle='rgba(40,26,4,.55)'; ctx.stroke();
+  ctx.fillStyle='#7d6326'; ctx.fillRect(sx-3, vy-16, 6, 5);
+
+  /* selve flasken: stål hele vejen rundt, skåret op, så man ser ind */
+  if(q.farligt>0.01){                                            // væskefyldt: stålet står for hele trykket
+    const puls=0.55+0.25*Math.sin(q.s*4); krop(0); ctx.lineJoin='round';
+    [[15,0.10],[9,0.20],[5,0.55]].forEach(([b,al])=>{ ctx.strokeStyle='rgba(255,92,64,'+(al*q.farligt*(b>5?puls*1.5:1)).toFixed(3)+')'; ctx.lineWidth=b; ctx.stroke(); });
+  }
+  krop(0); ctx.fillStyle=ggMetal(ctx, cx-hw, cx+hw, '#9aa9b6'); ctx.fill(); ctx.strokeStyle='rgba(8,18,28,.6)'; ctx.lineWidth=1; ctx.stroke();
+  ctx.save(); krop(f.t); ctx.clip();
+  const bg=ctx.createLinearGradient(cx-hi,0,cx+hi,0); bg.addColorStop(0,'#081320'); bg.addColorStop(0.5,'#12253a'); bg.addColorStop(1,'#081320');
+  ctx.fillStyle=bg; ctx.fillRect(cx-hi, yT, 2*hi, yB-yT);
+  /* gassen farver rummet lidt, og mere jo tættere den er */
+  const tyk=Math.min(1, q.rg/z.ref);
+  if(tyk>0){ ctx.fillStyle=korrBland(z.farve,0,0.25,(0.42*Math.sqrt(tyk)*tyk+0.03).toFixed(3)); ctx.fillRect(cx-hi, yT, 2*hi, yB-yT); }
+
+  if(q.flyd>0.01 && q.andel>0.0005){
+    const fuldt=q.andel>=0.9995, ys=fuldt ? yT-2 : q.ys, b=f.bred(ys), ry=fuldt ? 0 : Math.min(5, b*0.075);
+    const flade=x=>ys+Math.sin(x*0.09+q.s*1.5)*0.7+Math.sin(x*0.05-q.s*1.1)*0.6;
+    ctx.globalAlpha=q.flyd;
+    /* væsken, lidt mørkere mod bunden */
+    ctx.beginPath(); for(let i=0;i<=24;i++) ctx.lineTo(cx-hi+2*hi*i/24, flade(cx-hi+2*hi*i/24)); ctx.lineTo(cx+hi,yB+1); ctx.lineTo(cx-hi,yB+1); ctx.closePath();
+    const vg=ctx.createLinearGradient(0,ys,0,yB); vg.addColorStop(0,korrBland(z.farve,0,0.34)); vg.addColorStop(1,korrBland(z.farve,0,0.62));
+    ctx.fillStyle='#0b1726'; ctx.fill(); ctx.globalAlpha=0.80*q.flyd; ctx.fillStyle=vg; ctx.fill();
+    /* molekylerne i væsken: tæt sammen, men de glider rundt mellem hinanden */
+    const P=igVaeskePladser(), l=IG_L0*Math.cbrt(z.ref/q.taet), S=P.S*l, r=l*0.47, uro=0.9*q.varme;
+    for(let ix=-Math.ceil(hi/S); ix*S<hi+r; ix++) for(let iy=0; iy*S<yB-ys+S; iy++) for(const p of P){
+      let x=cx+ix*S+p.x*l, y=yB-1-iy*S-p.y*l;
+      const X=x, Y=y;
+      x+=3.0*Math.sin(Y*0.052+q.s*0.62)+2.0*Math.sin(X*0.061-Y*0.03-q.s*0.81)+uro*Math.sin(q.s*5.1+p.f);
+      y+=2.6*Math.sin(X*0.057-q.s*0.55)+1.8*Math.cos(X*0.04+Y*0.05+q.s*0.74)+uro*Math.cos(q.s*4.3+p.f*2);
+      const ov=fuldt ? 1 : Math.min(1, (y-ys-r*0.5)/r); if(ov<=0) continue;
+      if(Math.abs(x-cx)>f.bred(Math.max(yT+0.5,Math.min(yB-0.5,y)))+r*0.35) continue;
+      ctx.globalAlpha=0.62*ov*q.flyd; korrKugle(ctx, x, y, r, z.farve);
+    }
+    /* overfladen — den bliver svagere, når væske og damp nærmer sig samme massefylde */
+    if(!fuldt){ const skarp=Math.max(0, Math.min(1, (q.taet-q.rg)/z.ref*2.2))*q.flyd;
+      ctx.globalAlpha=skarp*0.55; ctx.fillStyle=korrBland(z.farve,255,0.35); ctx.beginPath(); ctx.ellipse(cx, ys, b, ry, 0, 0, 6.2832); ctx.fill();
+      ctx.globalAlpha=skarp; ctx.strokeStyle='rgba(235,248,255,.85)'; ctx.lineWidth=1.3; ctx.stroke(); }
+    ctx.globalAlpha=1;
+  }
+  A.gas.slice().sort((a,b)=>a.z-b.z).forEach(m=>{ ctx.globalAlpha=m.a*Math.min(1, 0.55+(m.z-0.78)*1.3); korrKugle(ctx, m.x, m.y, 4.1*m.z, z.farve); });
+  ctx.globalAlpha=1;
+  /* væsken presser på stålet hele vejen rundt */
+  if(q.farligt>0.05){
+    const ud=2.5*Math.sin(q.s*4);
+    [[-1,0,0.30],[-1,0,0.55],[-1,0,0.80],[1,0,0.30],[1,0,0.55],[1,0,0.80]].forEach(([dx,,h])=>{
+      const y=yT+(yB-yT)*h, x1=cx+dx*(hi-5+ud*0.6), x0=x1-dx*21;
+      [['rgba(20,8,6,.75)',7.5],['#ffe3da',3.6]].forEach(([c,b])=>{ ctx.globalAlpha=q.farligt; ctx.strokeStyle=ctx.fillStyle=c; ctx.lineWidth=b; ctx.lineCap='round'; ctx.lineJoin='round';
+        ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(x1-dx*5,y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x1-dx*8,y-5.5); ctx.lineTo(x1-dx*8,y+5.5); ctx.closePath(); ctx.lineWidth=b-3; if(b>4) ctx.stroke(); ctx.fill(); });
+    });
+    ctx.globalAlpha=1;
+  }
+  /* lyset i den opskårne flade */
+  const ly=ctx.createLinearGradient(cx-hi,0,cx+hi,0); [[0,.02],[0.07,.20],[0.15,.05],[0.2,0],[0.86,0],[0.94,.10],[1,.02]].forEach(([p,al])=>ly.addColorStop(p,'rgba(255,255,255,'+al+')'));
+  ctx.fillStyle=ly; ctx.fillRect(cx-hi, yT, 2*hi, yB-yT);
+  ctx.restore();
+  krop(f.t); ctx.strokeStyle='rgba(6,14,24,.8)'; ctx.lineWidth=1.4; ctx.stroke();
+  /* damp fra sikkerhedsventilen */
+  if(q.bl>0.02) for(let i=0;i<16;i++){
+    const t=(q.s*1.1+i/16)%1, x=sx+t*34+Math.sin(i*2.4+q.s*3)*5*t, y=vy-18-t*62, r=2.5+t*11;
+    const g=ctx.createRadialGradient(x,y,0,x,y,r); const al=0.5*q.bl*(1-t); g.addColorStop(0,'rgba(232,244,250,'+al.toFixed(3)+')'); g.addColorStop(1,'rgba(232,244,250,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
+  }
+  igManometer(ctx, cx, top-83, 42, z, q);
+}
+
+/* Manometeret viser overtryk, som et rigtigt manometer. Det røde felt
+   begynder, hvor flaskens sikkerhedsventil åbner. */
+function igManometer(ctx, x, y, R, z, q){
+  const [maks,trin]=igSkala(z.fl.test), V=p=>Math.PI*(0.75+1.5*Math.max(-0.02,Math.min(1.045,p/maks)));
+  ctx.beginPath(); ctx.arc(x,y,R,0,6.2832); ctx.fillStyle=ggMetal(ctx, x-R, x+R, '#a3b1bc'); ctx.fill(); ctx.strokeStyle='rgba(8,18,28,.7)'; ctx.lineWidth=1; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,R-4.5,0,6.2832); const sk=ctx.createRadialGradient(x-8,y-12,4,x,y,R); sk.addColorStop(0,'#ffffff'); sk.addColorStop(1,'#d8e2e9'); ctx.fillStyle=sk; ctx.fill();
+  ctx.lineCap='butt'; ctx.strokeStyle='#e8533f'; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(x,y,R-7.5,V(z.fl.sv),V(maks)); ctx.stroke();
+  ctx.strokeStyle='#22313d'; ctx.fillStyle='#22313d'; ctx.font=ggFont(9.5,700); ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let i=0;i<=maks/trin*2;i++){ const p=i*trin/2, v=V(p), c=Math.cos(v), n=Math.sin(v), stor=i%2===0; ctx.lineWidth=stor?1.5:0.9;
+    ctx.beginPath(); ctx.moveTo(x+c*(R-5.5),y+n*(R-5.5)); ctx.lineTo(x+c*(R-(stor?10.5:9)),y+n*(R-(stor?10.5:9))); ctx.stroke();
+    if(stor) ctx.fillText(String(p), x+c*(R-(p>99?20.5:18)), y+n*(R-17)); }
+  const v=V(q.naal), c=Math.cos(v), n=Math.sin(v);
+  ctx.strokeStyle='#c0301f'; ctx.lineWidth=2.4; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x-c*6,y-n*6); ctx.lineTo(x+c*(R-12),y+n*(R-12)); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,3.6,0,6.2832); ctx.fillStyle='#22313d'; ctx.fill();
+  ctx.font=ggFont(9,700); ctx.fillStyle='#51626f'; ctx.fillText('bar', x, y+R-14);
+  /* det samme tal på et skilt ved siden af, så det kan læses på en telefon */
+  const b=66, h=23, x1=x-R-3, x0=x1-7-b;
+  ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x1-7,y-6); ctx.arcTo(x1-7,y-h/2,x0,y-h/2,4); ctx.arcTo(x0,y-h/2,x0,y,5); ctx.arcTo(x0,y+h/2,x1-7,y+h/2,5); ctx.arcTo(x1-7,y+h/2,x1-7,y,4); ctx.lineTo(x1-7,y+6); ctx.closePath();
+  ctx.fillStyle='#0b1726'; ctx.fill(); ctx.strokeStyle=z.blaeser ? '#ff7d66' : '#8fa6c6'; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.font=ggFont(12,700); ctx.fillStyle=z.blaeser ? '#ff9d83' : '#eaf2ff'; ctx.fillText(z.over==null ? '— bar' : z.over+1.013>250 ? '>250 bar' : mbNum(z.over,1).replace('-','−')+' bar', x0+b/2, y+0.5);
+  ctx.font=ggFont(10.5,500); ctx.fillStyle='#a9bdd8'; ctx.fillText('overtryk', x0+b/2, y+h/2+9);
+}
+
+function igFlaskeVis(){
+  const host=document.getElementById('igFlaske'); if(!host) return;
+  const A=igA, z=igTilstand();
+  if(!A.cv || !host.contains(A.cv)){
+    host.innerHTML='<canvas class="ig-flaske" id="igCv" role="img"></canvas><p class="ig-ftxt"><b id="igF1"></b><span id="igF2"></span><span class="fare" id="igF3"></span></p>';
+    A.cv=document.getElementById('igCv');
+  }
+  if(!A.z || A.z.k!==z.k){ ['flyd','andel','taet','rhoGas','farligt','blaes','naal'].forEach(n=>A[n]=null); A.gas=[]; }   // nyt stof: begynd forfra
+  A.z=z;
+  const t=igFlaskeTekst(z), t3=z.blaeser ? 'sikkerhedsventilen åbner' : '';
+  [['igF1',t[0]],['igF2',t[1]],['igF3',t3]].forEach(([id,x])=>{ const e=document.getElementById(id); if(e.textContent!==x) e.textContent=x; });
+  document.getElementById('igF1').className=z.fuld ? 'fare' : '';
+  A.cv.setAttribute('aria-label', `Tegning af flasken: ${GASD.km[z.k].navn}, ${t[0]}${t[1]?', '+t[1]:''}. Manometeret viser ${z.over==null?'ikke noget':mbNum(z.over,1)+' bar'}${t3?', '+t3:''}.`);
+  ggStart(A, igSkridt);
+}
+
+/* ---------- kurven ----------
+   Tegnes i den bredde, der er, så skriften har samme størrelse på telefon
+   og computer. Før blev en bred tegning krympet, og på en telefon var
+   tallene ikke til at læse. */
 function igGraf(){
-  const k=igKM, d=GASD.km[k];
+  const k=igKM, d=GASD.km[k], host=document.getElementById('igGraf');
   const rho=igMasse/(igVol/1000);
-  const W=940,H=330,mL=58,mR=18,mT=18,mB=44;   // bred graf — den er hovedbilledet
-  const t0=-20, t1=75;
+  const W=Math.max(270, Math.min(940, Math.round((host && host.clientWidth) || 760)-2)), smal=W<480;
+  const H=smal?300:330, mL=46, mR=14, mT=24, mB=44;
+  const t0=-20, t1=75, grad=t=>String(t).replace('-','−');
   const X=t=>mL+(t-t0)/(t1-t0)*(W-mL-mR);
   const lo=Math.log10(0.5), hi=Math.log10(300);
   const Y=p=>H-mB-((Math.log10(Math.max(p,0.5))-lo)/(hi-lo))*(H-mT-mB);
-  let s='';
+  const tegn=t=>t.replace(/<[^>]*>/g,'').length*(smal?5.9:6.1);
+  let s=`<defs><clipPath id="igKlip"><rect x="${mL}" y="${mT-2}" width="${W-mL-mR}" height="${H-mT-mB+2}"/></clipPath></defs>`;
   [1,3,10,30,100,300].forEach(p=>{
     s+=`<line x1="${mL}" y1="${Y(p).toFixed(1)}" x2="${W-mR}" y2="${Y(p).toFixed(1)}" stroke="#1e3554"/>`;
     s+=`<text x="${mL-7}" y="${Y(p).toFixed(1)}" text-anchor="end" dominant-baseline="central"
-          font-size="10" fill="#8fa6c6">${p}</text>`;
+          font-size="11" fill="#a9bdd8">${p}</text>`;
   });
   [-20,0,20,40,60].forEach(t=>{
     s+=`<line x1="${X(t).toFixed(1)}" y1="${mT}" x2="${X(t).toFixed(1)}" y2="${H-mB}" stroke="#1e3554"/>`;
-    s+=`<text x="${X(t).toFixed(1)}" y="${H-mB+15}" text-anchor="middle" font-size="10" fill="#8fa6c6">${t}</text>`;
+    s+=`<text x="${X(t).toFixed(1)}" y="${H-mB+16}" text-anchor="middle" font-size="11" fill="#a9bdd8">${grad(t)}</text>`;
   });
-  s+=`<text x="${(mL+W-mR)/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="#eaf2ff">temperatur [°C]</text>`;
-  s+=`<text x="13" y="${(mT+H-mB)/2}" text-anchor="middle" font-size="11" fill="#eaf2ff"
-        transform="rotate(-90 13 ${(mT+H-mB)/2})">tryk [bar abs.]</text>`;
+  s+=`<text x="${(mL+W-mR)/2}" y="${H-7}" text-anchor="middle" font-size="12" fill="#eaf2ff">temperatur [°C]</text>`;
+  s+=`<text x="12" y="${(mT+H-mB)/2}" text-anchor="middle" font-size="12" fill="#eaf2ff"
+        transform="rotate(-90 12 ${(mT+H-mB)/2})">tryk [bar abs.]</text>`;
 
-  /* Flaskens grænser. Etiketterne sættes i en fane ude i venstre margen, hvor
-     kurven aldrig kommer — før stod de oven i selve grafen og var svære at læse. */
-  const fl=IG_FLASKE[k]||{sv:20,test:48};
-  const graense=(vaerdi,kl,tekst,tyk,streg,yEtiket)=>{
-    let g=`<line x1="${mL}" y1="${Y(vaerdi).toFixed(1)}" x2="${W-mR}" y2="${Y(vaerdi).toFixed(1)}"
-             stroke="${kl}" stroke-width="${tyk}" stroke-dasharray="${streg}" opacity=".8"/>`;
-    const bredde=tekst.length*5.6+14, ye=yEtiket;
-    // en tynd forbindelse, hvis etiketten er flyttet væk fra sin linje
-    if(Math.abs(ye-Y(vaerdi))>3)
-      g+=`<line x1="${(mL+8).toFixed(1)}" y1="${ye.toFixed(1)}" x2="${(mL+8).toFixed(1)}"
-            y2="${Y(vaerdi).toFixed(1)}" stroke="${kl}" stroke-width="1" opacity=".6"/>`;
-    g+=`<rect x="${(mL+6).toFixed(1)}" y="${(ye-9).toFixed(1)}" width="${bredde.toFixed(0)}"
-          height="18" rx="5" fill="#0b1726" stroke="${kl}" opacity=".95"/>`;
-    g+=`<text x="${(mL+13).toFixed(1)}" y="${ye.toFixed(1)}" dominant-baseline="central"
-          font-size="9.5" fill="${kl}">${tekst}</text>`;
-    return g;
-  };
-  /* Skub etiketterne fra hinanden, hvis de to grænser ligger tæt. Prøvetrykket
-     står altid over sikkerhedsventilen, så den skubbes opad. */
-  let yTest=Y(fl.test), ySv=Y(fl.sv);
-  if(ySv-yTest < 20){ const midt=(yTest+ySv)/2; yTest=midt-11; ySv=midt+11; }
-  s+=graense(fl.sv,  '#f1c75e', `sikkerhedsventil ${fl.sv} bar`, 1.2, '3 4', ySv);
-  s+=graense(fl.test,'#e8533f', `prøvetryk ${fl.test} bar`,      1.6, '7 5', yTest);
-
-  const tlf=igVaeskefyldt(k,rho);
-  if(tlf!=null && tlf<t1){
-    s+=`<rect x="${X(tlf).toFixed(1)}" y="${mT}" width="${(X(t1)-X(tlf)).toFixed(1)}"
-          height="${H-mT-mB}" fill="rgba(232,83,63,.11)"/>`;
-    s+=`<line x1="${X(tlf).toFixed(1)}" y1="${mT}" x2="${X(tlf).toFixed(1)}" y2="${H-mB}"
-          stroke="#e8533f" stroke-width="1.8"/>`;
-    s+=`<text x="${(X(tlf)+6).toFixed(1)}" y="${mT+13}" font-size="10" fill="#ff9d83">væskefyldt fra ${mbNum(tlf,0)} °C</text>`;
-  }
-  /* Mangler der stofdata under den kritiske temperatur (R448A over 60 °C),
-     stopper kurverne dér i stedet for at tegne forkerte tal. */
-  const tilT=igDataTil(k);
-  if(tilT<t1) s+=`<text x="${(X(tilT)+6).toFixed(1)}" y="${mT+28}" font-size="10" fill="#8fa6c6">ingen stofdata over ${tilT} °C</text>`;
-  // virkelig kurve
+  /* kurverne regnes først, så skriften kan lægges, hvor de ikke går */
+  const tlf=igVaeskefyldt(k,rho), tilT=igDataTil(k), prik=[];
   let dv='', di='', brud=false;
-  for(let t=t0;t<=t1;t+=1){
+  const Ts=[]; for(let t=t0;t<=t1;t+=1) Ts.push(t);
+  if(tlf!=null && tlf>t0 && tlf<t1){ Ts.push(tlf-0.001); Ts.sort((a,b)=>a-b); }   // knækket skal ligge præcis på den røde streg
+  Ts.forEach(t=>{
     const p=igTryk(k,rho,t);
-    if(p!=null) dv+=(dv?' L':'M')+X(t).toFixed(1)+','+Y(p).toFixed(1);
+    if(p!=null){ dv+=(dv?' L':'M')+X(t).toFixed(1)+','+Y(p).toFixed(1); prik.push([X(t),Y(p)]); }
     /* Idealkurven afbrydes, hvor loven ikke kan bruges (væskefyldt flaske) —
        ellers falder den lodret ned til bunden af grafen. */
     const pi=igTrykIdeal(k,rho,t);
     if(pi==null){ brud=true; }
-    else { di+=(di&&!brud?' L':'M')+X(t).toFixed(1)+','+Y(pi).toFixed(1); brud=false; }
-  }
-  if(igVisIdeal){
-    s+=`<path d="${di}" fill="none" stroke="#7be0c4" stroke-width="2.2" stroke-dasharray="6 4"/>`;
-    /* Etiketten sættes i en boks nederst til højre, hvor kurverne aldrig
-       kommer. Brøken tegnes med SVG-elementer — HTML-spans virker ikke i SVG. */
-    const bx=W-mR-136, by=H-mB-46;
-    s+=`<rect x="${bx}" y="${by}" width="128" height="38" rx="7"
-          fill="#0b1726" stroke="#7be0c4" opacity=".9"/>`;
-    s+=`<text x="${bx+10}" y="${by+16}" font-size="9.5" fill="#7be0c4">idealgasloven</text>`;
-    s+=`<text x="${bx+12}" y="${by+31}" font-size="10" fill="#7be0c4">p =</text>`;
-    const xB=bx+66;
-    s+=`<text x="${xB}" y="${by+27}" font-size="9" fill="#7be0c4" text-anchor="middle">ρ · R · T</text>`;
-    s+=`<line x1="${xB-21}" y1="${by+30}" x2="${xB+21}" y2="${by+30}" stroke="#7be0c4" stroke-width="1"/>`;
-    s+=`<text x="${xB}" y="${by+40}" font-size="9" fill="#7be0c4" text-anchor="middle">M</text>`;
-  }
-  s+=`<path d="${dv}" fill="none" stroke="${d.farve}" stroke-width="3" stroke-linecap="round"/>`;
-  const pn=igTryk(k,rho,igTemp);
-  if(pn!=null){
-    s+=`<line x1="${X(igTemp).toFixed(1)}" y1="${mT}" x2="${X(igTemp).toFixed(1)}" y2="${H-mB}"
-          stroke="#f1c75e" stroke-dasharray="4 4" opacity=".7"/>`;
-    s+=`<circle cx="${X(igTemp).toFixed(1)}" cy="${Y(pn).toFixed(1)}" r="6" fill="${d.farve}"
-          stroke="#0d1b2a" stroke-width="1.6"/>`;
-  }
-  return `<svg class="ig-graf" viewBox="0 0 ${W} ${H}">${s}</svg>`;
-}
+    else { di+=(di&&!brud?' L':'M')+X(t).toFixed(1)+','+Y(pi).toFixed(1); brud=false; if(igVisIdeal) prik.push([X(t),Y(pi)]); }
+  });
+  /* den plads af flere mulige, hvor færrest punkter på kurverne — og ingen anden tekst — ligger i vejen */
+  const pn=igTryk(k,rho,igTemp), vis=pn!=null && igTemp>=t0 && igTemp<=t1, xn=X(igTemp).toFixed(1);
+  const optaget=vis ? [[X(igTemp)-10, pn>300 ? mT : Y(pn)-10, 20, 20]] : [];      // punktet på kurven skal kunne ses
+  const plads=(muligt,b,h)=>{
+    let bedst=null, bA=1e9;
+    muligt.forEach(([x,y],i)=>{
+      const n=prik.filter(q=>q[0]>x-5&&q[0]<x+b+5&&q[1]>y-5&&q[1]<y+h+5).length*3
+             +optaget.filter(o=>x<o[0]+o[2]+4&&x+b+4>o[0]&&y<o[1]+o[3]+2&&y+h+2>o[1]).length*100+i*0.01;
+      if(n<bA){ bA=n; bedst=[x,y]; } });
+    optaget.push([bedst[0],bedst[1],b,h]); return bedst;
+  };
+  const skrift=(x,y,t,f)=>`<text x="${x.toFixed(1)}" y="${(y+11).toFixed(1)}" font-size="11" font-weight="600" fill="${f}"
+      stroke="#0b1726" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
 
-/* ---------- flasken set indefra ---------- */
-function igFlaske(){
-  const k=igKM, d=GASD.km[k];
-  const rho=igMasse/(igVol/1000);
-  const rf=igSat(k,igTemp,'rf'), rg=igSat(k,igTemp,'rg');
-  const W=150,H=270;
-  let andel;                                  // hvor stor del af flasken er væske
-  let fuld=false, superkrit=false, ukendt=false;
-  if(igPerm(k)){ andel=0; }                   // permanent gas: der er aldrig væske
-  else if(igTemp>=d.Tc){ andel=0; superkrit=true; }   // over kritisk temperatur: én fase
-  else if(rf==null){ andel=0; ukendt=true; }          // ingen stofdata her
-  else if(rho>=rf){ andel=1; fuld=true; }
-  else if(rho<=rg){ andel=0; }
-  else andel=(rho-rg)/(rf-rg);
-  const bh=190, by=52;
-  let s='';
-  s+=`<rect x="35" y="${by}" width="80" height="${bh}" rx="10" fill="#0b1726"
-        stroke="${fuld?'#e8533f':'#6b8bb5'}" stroke-width="${fuld?3:2.4}"/>`;
-  s+=`<rect x="62" y="${by-24}" width="26" height="26" rx="3" fill="#0b1726" stroke="#6b8bb5" stroke-width="2"/>`;
-  s+=`<rect x="56" y="${by-34}" width="38" height="12" rx="3" fill="#4a6a95"/>`;
-  const vh=Math.max(0,Math.min(bh-6, andel*(bh-6)));
-  s+=`<rect x="38" y="${(by+bh-3-vh).toFixed(1)}" width="74" height="${vh.toFixed(1)}"
-        rx="7" fill="${d.farve}" opacity=".55"/>`;
-  /* superkritisk: én ensartet, tæt fase i hele flasken — ingen væskeflade */
-  if(superkrit) s+=`<rect x="38" y="${by+3}" width="74" height="${bh-6}" rx="7" fill="${d.farve}" opacity=".3"/>`;
-  if(andel<0.97 && !superkrit && !ukendt){
-    for(let i=0;i<7;i++){
-      const y=by+6+((i*17)%(bh-vh-14));
-      s+=`<circle cx="${48+(i*13)%58}" cy="${y.toFixed(0)}" r="2.6" fill="${d.farve}" opacity=".8"/>`;
-    }
+  if(tlf!=null && tlf<t1){
+    const xt=Math.max(X(tlf), mL);
+    s+=`<rect x="${xt.toFixed(1)}" y="${mT}" width="${(X(t1)-xt).toFixed(1)}"
+          height="${H-mT-mB}" fill="rgba(232,83,63,.11)"/>`;
+    s+=`<line x1="${xt.toFixed(1)}" y1="${mT}" x2="${xt.toFixed(1)}" y2="${H-mB}"
+          stroke="#e8533f" stroke-width="1.8"/>`;
   }
-  s+=`<text x="75" y="${by+bh+20}" text-anchor="middle" font-size="11" fill="#eaf2ff">
-        ${igPerm(k)?'kun gas':superkrit?'superkritisk — én fase':ukendt?'ingen stofdata':fuld?'HELT VÆSKEFYLDT':mbNum(andel*100,0)+' % væske'}</text>`;
-  if(igPerm(k)) s+=`<text x="75" y="${by+bh+35}" text-anchor="middle" font-size="10" fill="#8fa6c6">kondenserer ikke</text>`;
-  if(superkrit) s+=`<text x="75" y="${by+bh+35}" text-anchor="middle" font-size="10" fill="#8fa6c6">hverken væske eller damp</text>`;
-  if(fuld) s+=`<text x="75" y="${by+bh+35}" text-anchor="middle" font-size="10" fill="#ff9d83">ingen damppude tilbage</text>`;
-  return `<svg class="ig-flaske" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+  /* Flaskens grænser: prøvetrykket skrives over sin streg og ventilen under sin,
+     så de to aldrig støder sammen, heller ikke når de ligger tæt. */
+  const fl=IG_FLASKE[k]||{sv:20,test:48};
+  let tekster='';
+  [[fl.test,'#ff8a74','prøvetryk '+fl.test+' bar','7 5',1.6,-16],[fl.sv,'#f1c75e','sikkerhedsventil '+fl.sv+' bar','3 4',1.3,4]].forEach(([p,f,t,streg,tyk,dy])=>{
+    s+=`<line x1="${mL}" y1="${Y(p).toFixed(1)}" x2="${W-mR}" y2="${Y(p).toFixed(1)}" stroke="${f}" stroke-width="${tyk}" stroke-dasharray="${streg}" opacity=".85"/>`;
+    const b=tegn(t), y=Y(p)+dy, q=plads([[mL+8,y],[W-mR-b-6,y],[(mL+W-mR-b)/2,y],[mL+8,Y(p)+(dy<0?-16:20)],[W-mR-b-6,Y(p)+(dy<0?-16:20)]],b,13);
+    if(Math.abs(q[1]-y)>2) s+=`<line x1="${(q[0]+5).toFixed(1)}" y1="${Y(p).toFixed(1)}" x2="${(q[0]+5).toFixed(1)}" y2="${(q[1]+(dy<0?13:1)).toFixed(1)}" stroke="${f}" stroke-width="1.2"/>`;
+    tekster+=skrift(q[0],q[1],t,f);
+  });
+  if(tlf!=null && tlf<t1){
+    const t='væskefyldt fra '+mbNum(tlf,0).replace('-','−')+' °C', b=tegn(t), xt=Math.max(X(tlf), mL), y=[mT+3,mT+20,H-mB-20,H-mB-60];
+    const m=[]; y.forEach(v=>{ if(xt+7+b<W-mR) m.push([xt+7,v]); }); y.forEach(v=>{ if(xt-7-b>mL) m.push([xt-7-b,v]); });
+    if(!m.length) m.push([Math.max(mL+4, W-mR-b), mT+3]);
+    const q=plads(m,b,13); tekster+=skrift(q[0],q[1],t,'#ff9d83');
+  }
+  /* Mangler der stofdata under den kritiske temperatur (R448A over 60 °C),
+     stopper kurverne dér i stedet for at tegne forkerte tal. */
+  if(tilT<t1){
+    const t='ingen stofdata over '+tilT+' °C', b=tegn(t), x=Math.min(X(tilT)+6, W-mR-b);
+    s+=`<rect x="${X(tilT).toFixed(1)}" y="${mT}" width="${(X(t1)-X(tilT)).toFixed(1)}" height="${H-mT-mB}" fill="rgba(143,166,198,.08)"/>`;
+    const q=plads([[x,mT+3],[x,mT+20],[x,H-mB-60]],b,13); tekster+=skrift(q[0],q[1],t,'#a9bdd8');
+  }
+  if(vis) s+=`<line x1="${xn}" y1="${mT}" x2="${xn}" y2="${H-mB}" stroke="#f1c75e" stroke-dasharray="4 4" opacity=".7"/>`;
+  s+=`<g clip-path="url(#igKlip)" fill="none" stroke-linejoin="round" stroke-linecap="round">`;
+  if(igVisIdeal) s+=`<path d="${di}" stroke="#7be0c4" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+  s+=`<path d="${dv}" stroke="${d.farve}" stroke-width="7" opacity=".18"/><path d="${dv}" stroke="${d.farve}" stroke-width="3"/></g>`;
+  if(igVisIdeal){
+    /* Brøken tegnes med SVG-elementer — HTML-spans virker ikke i SVG. */
+    const bb=118, bh=52, [bx,by]=plads([[W-mR-bb-6,H-mB-bh-6],[mL+8,H-mB-bh-6],[(mL+W-mR-bb)/2,H-mB-bh-6],[mL+8,mT+6],[W-mR-bb-6,mT+6],[(mL+W-mR-bb)/2,(mT+H-mB-bh)/2]],bb,bh);
+    s+=`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bb}" height="${bh}" rx="8" fill="#0b1726" stroke="#7be0c4" stroke-dasharray="6 5"/>`;
+    s+=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)})" fill="#7be0c4" font-size="11.5">
+          <text x="10" y="15" font-size="11">idealgasloven</text><text x="22" y="36">p =</text>
+          <text x="72" y="31" text-anchor="middle">ρ · R · T</text><line x1="46" y1="34.5" x2="98" y2="34.5" stroke="#7be0c4"/>
+          <text x="72" y="46" text-anchor="middle">M</text></g>`;
+  }
+  /* ligger trykket over skalaen, peger en pil op ud af grafen */
+  if(vis) s+= pn>300 ? `<path d="M${xn} ${mT+2} l7 12 h-14 z" fill="${d.farve}" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/>`
+    : `<circle cx="${xn}" cy="${Y(pn).toFixed(1)}" r="10" fill="${d.farve}" opacity=".25"/>
+        <circle cx="${xn}" cy="${Y(pn).toFixed(1)}" r="6" fill="${d.farve}" stroke="#fff" stroke-width="1.6"/>`;
+  return `<svg class="ig-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tryk mod temperatur for ${d.navn}. Ved ${grad(igTemp)} °C er trykket ${pn==null?'ukendt':mbNum(pn,1)+' bar absolut'}.">${s}${tekster}</svg>`;
 }
+function igGrafVis(){
+  const g=document.getElementById('igGraf');
+  if(igInit && g && g.clientWidth) g.innerHTML=igGraf();
+}
+window.addEventListener('resize', igGrafVis);
+
+/* Knapper, skydere og talfelter bygges én gang og rettes derefter. Blev de
+   bygget om for hvert ryk, slap skyderen grebet efter ét trin. */
+function igStyrVis(maks){
+  const kn=document.getElementById('igKM'), st=document.getElementById('igStyr');
+  if(!kn.firstElementChild) kn.innerHTML = Object.keys(GASD.km).map(x=>
+    `<button class="mb-task" data-km="${x}" onclick="igSaetKM('${x}')">${GASD.km[x].navn}
+      <span style="opacity:.6">${GASD.km[x].type}</span></button>`).join('');
+  [...kn.children].forEach(b=>b.classList.toggle('on', b.dataset.km===igKM));
+  if(!st.firstElementChild){
+    const rk=(navn,id,saet,enh,f,s)=>`<label>${navn}
+      <span class="ig-felt"><input type="number" id="${id}F" min="${f[0]}" max="${f[1]}" step="${f[2]}" aria-label="${navn} i ${enh}"
+        onchange="${saet}(this.value);igStyrVis.nu(this)" onkeydown="if(event.key==='Enter')this.blur()"><span class="ig-enh">${enh}</span></span>
+      <input type="range" id="${id}S" min="${s[0]}" max="${s[1]}" step="${s[2]}" aria-label="${navn} i ${enh}" oninput="${saet}(this.value)"></label>`;
+    st.innerHTML = rk('Flaske','igV','igSaetVol','L',[5,200,1],[5,60,1])
+      + rk('Påfyldt','igM','igSaetMasse','kg',[0,500,0.1],[0.2,2,0.1])
+      + rk('Temperatur','igT','igSaetTemp','°C',[-40,120,1],[-20,70,1]);
+    st.querySelector('label').insertAdjacentHTML('afterbegin','<span class="ig-lille" id="igLille" style="margin:0 0 2px">under minimum</span>');
+  }
+  document.getElementById('igLille').style.display = igVol<14 ? '' : 'none';
+  document.getElementById('igMS').max = Math.max(2, Math.ceil((maks||20)*1.6));
+  [['igV',igVol],['igM',igMasse],['igT',igTemp]].forEach(([id,v])=>['F','S'].forEach(x=>{
+    const e=document.getElementById(id+x); if(document.activeElement!==e) e.value=v; }));
+}
+/* feltet, der lige er skrevet i, viser det tal, der faktisk regnes med */
+igStyrVis.nu=e=>{ e.value={igVF:igVol, igMF:igMasse, igTF:igTemp}[e.id]; };
 
 function renderIG(){
   const k=igKM, d=GASD.km[k];
@@ -18472,30 +18786,9 @@ function renderIG(){
   const binder  = perm ? 'tryk' : (atFR < adr.fr ? 'at' : 'adr');
   const maks    = igMaksMasse(k, igVol);
 
-  document.getElementById('igKM').innerHTML = Object.keys(GASD.km).map(x=>
-    `<button class="mb-task${x===igKM?' on':''}" onclick="igSaetKM('${x}')">${GASD.km[x].navn}
-      <span style="opacity:.6">${GASD.km[x].type}</span></button>`).join('');
-
-  const maxKg = Math.max(2, Math.ceil((maks||20)*1.6));
-  document.getElementById('igStyr').innerHTML = `
-    <label>Flaske${igVol<14?' <span class="ig-lille">under minimum</span>':''}
-      <span class="ig-felt"><input type="number" min="5" max="200" step="1" value="${igVol}"
-        onchange="igSaetVol(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><span class="ig-enh">L</span></span>
-      <input type="range" min="5" max="60" step="1" value="${Math.min(60,igVol)}"
-        oninput="igSaetVol(this.value)"></label>
-    <label>Påfyldt
-      <span class="ig-felt"><input type="number" min="0" max="500" step="0.1" value="${igMasse}"
-        onchange="igSaetMasse(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><span class="ig-enh">kg</span></span>
-      <input type="range" min="0.2" max="${maxKg}" step="0.1" value="${Math.min(maxKg,igMasse)}"
-        oninput="igSaetMasse(this.value)"></label>
-    <label>Temperatur
-      <span class="ig-felt"><input type="number" min="-40" max="120" step="1" value="${igTemp}"
-        onchange="igSaetTemp(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><span class="ig-enh">°C</span></span>
-      <input type="range" min="-20" max="70" step="1" value="${Math.max(-20,Math.min(70,igTemp))}"
-        oninput="igSaetTemp(this.value)"></label>`;
-
+  igStyrVis(maks);
   igMarkerVis();
-  document.getElementById('igFlaske').innerHTML = igFlaske();
+  igFlaskeVis();
   document.getElementById('igGraf').innerHTML = igGraf();
 
   // Fyldningsgrænserne bor nu på fanen Returflasker; her vises kun nøgletallene
@@ -26715,7 +27008,6 @@ const R_ATM = 0.082057;             // L·atm/(mol·K)
 let gvP=1.0, gvV=22.40, gvN=1.00, gvT=273.15;   // altid gemt i atm, L, mol, K
 let gvLaas='p';                                  // hvilken størrelse beregnes
 let gvSI=true, gvCels=false;   // altid SI — Pa og m³, som resten af appen                    // enhedsvalg
-let gvRaf=0, gvUr=0, gvUrY=0, gvSidst=0;
 
 /* Vis en division som en rigtig brøk med tæller over nævner — en skråstreg
    er svær at læse, når der står flere led på hver side. */
@@ -26792,68 +27084,157 @@ function gvOmraade(hvad){
 }
 
 /* ---------- cylinderen med stempel ----------
-   Stemplet står højt, når rumfanget er stort, og presses ned, når det er
-   lille. Antallet af molekyler følger stofmængden, farten følger
-   temperaturen, og stemplets farve følger trykket. Så kan man se alle fire
-   størrelser i ligningen på én gang. */
-function gvCylinder(dt){
-  const W=300, H=330;
-  const lx=88, rx=212, bund=H-34, loft=52;
-  const maksH=bund-loft;
-  // stemplets højde er proportional med rumfanget (op til 60 L)
-  const vRel=Math.max(0.09, Math.min(1, gvV/60));
-  const h=Math.max(26, maksH*vRel);
-  const top=bund-h;
+   Alle fire størrelser kan aflæses på tegningen: rumfanget på glassets skala,
+   temperaturen på termometeret, trykket på manometeret, og stofmængden som
+   antallet af kugler. Kuglernes farve er den samme som termometerets, og
+   farten følger kun temperaturen. Et lavere stempel giver altså flere stød
+   mod væggene — ikke hurtigere molekyler. Molekylerne støder ikke mod
+   hinanden, for det er netop dét, idealgasloven ser bort fra. */
+const GV_LB=340, GV_LH=350, GV_CX=130, GV_HW=60, GV_BUND=322, GV_PRL=4, GV_RY=6;   // GV_PRL: 4 px pr. liter
+const gvA={cv:null, raf:0, mol:[], stoed:[]};
+const gvLiter=()=>Math.max(5, Math.min(60, gvV));          // det rumfang, stemplet kan vise
+const gvAntal=()=>Math.max(4, Math.min(52, Math.round(gvN*9)));
+const gvCif=v=>v.toLocaleString('da-DK',{maximumSignificantDigits:3});
+function gvTrykTekst(){
+  if(!gvSI) return [mbNum(gvP,2),'atm'];
+  const pa=gvP*101325;
+  return pa<1000 ? [gvCif(pa),'Pa'] : pa<1e5 ? [gvCif(pa/1000),'kPa'] : pa<1e7 ? [mbNum(pa/1000,0),'kPa'] : [mbNum(pa/1e6,0),'MPa'];
+}
+/* koldt er blågrønt, varmt er rødt — i 24 trin, så kuglerne kan genbruges */
+function gvFarve(T){
+  const v=Math.round(Math.max(0, Math.min(1, (T-120)/500))*24)/24;
+  return '#'+[60+v*195, 210-v*120, 190-v*140].map(c=>Math.round(c).toString(16).padStart(2,'0')).join('');
+}
+function gvSkridt(dt, s, u){
+  const A=gvA, glid=(n,maal)=>{ A[n]=A[n]==null ? maal : A[n]+(maal-A[n])*u; return A[n]; };
+  const h0=A.liter*GV_PRL, h=glid('liter', gvLiter())*GV_PRL, T=glid('T', gvT), top=GV_BUND-h, kul=gvFarve(T), R=4.6;
+  const bul=x=>GV_RY*Math.sqrt(Math.max(0, 1-((x-GV_CX)/GV_HW)**2));      // cylinderens flader er runde og set lidt fra oven
+  const lev=A.mol.filter(m=>!m.ud), maal=gvAntal();
+  for(let i=lev.length;i<maal;i++){ const v=Math.random()*6.283;
+    A.mol.push({x:GV_CX+(Math.random()*2-1)*(GV_HW-8), q:Math.random(), y:null, vx:Math.cos(v), vy:Math.sin(v), f:0.6+Math.random()*0.8, a:u===1?1:0}); }
+  for(let i=maal;i<lev.length;i++) lev[i].ud=1;
+  A.mol=A.mol.filter(m=>!(m.ud && m.a<=0));
+  const fart=62*Math.sqrt(T/273.15), stoed=(x,y,k)=>{ if(A.stoed.length<60) A.stoed.push({x,y,t:0,k}); };
+  A.mol.forEach(m=>{
+    m.a=u===1 ? (m.ud?0:1) : Math.max(0, Math.min(1, m.a+(m.ud?-4:4)*dt));
+    if(m.y==null) m.y=top+R+m.q*Math.max(1, h-2*R)+bul(m.x);
+    else if(h!==h0) m.y=GV_BUND-(GV_BUND-m.y)*h/h0;                // gassen fylder altid hele rummet, også mens stemplet flytter sig
+    m.x+=m.vx*fart*m.f*dt; m.y+=m.vy*fart*m.f*dt;
+    const side=GV_HW-R-1;
+    if(Math.abs(m.x-GV_CX)>side){ const g=Math.sign(m.x-GV_CX); m.x=GV_CX+g*side; if(m.vx*g>0){ m.vx=-m.vx; stoed(GV_CX+g*(GV_HW-1), m.y, 0); } }
+    const b=bul(m.x), y0=top+b+R, y1=GV_BUND+b*0.6-R;
+    if(m.y<y0){ m.y=y0; if(m.vy<0){ m.vy=-m.vy; stoed(m.x, b, 2); } }
+    if(m.y>y1){ m.y=y1; if(m.vy>0){ m.vy=-m.vy; stoed(m.x, y1+R, 1); } }
+  });
+  A.stoed=A.stoed.filter(q=>(q.t+=dt)<0.28);
+  gvTegn(A, {top, h, T, kul, R, fart, tr:glid('tr', Math.max(0, Math.min(1, Math.pow(gvP/4, 0.7))))});
+}
 
-  const antal=Math.max(4, Math.min(52, Math.round(gvN*9)));
-  const fart=Math.sqrt(gvT/273.15);
-  // varmt gas tegnes rødt, koldt blågrønt
-  const varm=Math.max(0, Math.min(1, (gvT-120)/500));
-  const kul=`rgb(${Math.round(60+varm*195)},${Math.round(210-varm*120)},${Math.round(190-varm*140)})`;
-  // stemplets farve følger trykket
-  const pRel=Math.max(0, Math.min(1, Math.pow(gvP/4, 0.7)));
-  const stKul=`hsl(${(148-pRel*148).toFixed(0)},62%,${(54-pRel*8).toFixed(0)}%)`;
+function gvTegn(A, q){
+  const ctx=ggLaerred(A.cv, GV_LB, GV_LH), cx=GV_CX, hw=GV_HW, x0=cx-hw, x1=cx+hw, bund=GV_BUND, ry=GV_RY, {top,kul}=q, kant=62, PT=20;   // PT: stemplets tykkelse
+  const oval=(y,w,b,fra,til)=>ctx.ellipse(cx,y,w,b,0,fra,til,fra>til);
+  const rund=(x,y,w,h,r,f,k)=>{ korrRund(ctx,x,y,w,h,r); ctx.fillStyle=f; ctx.fill(); if(k){ ctx.strokeStyle=k; ctx.lineWidth=1; ctx.stroke(); } };
+  const trykkul=`hsl(${(148-q.tr*148).toFixed(0)},62%,${(56-q.tr*4).toFixed(0)}%)`;
 
-  let s='';
-  s+=`<rect x="${lx-3}" y="${bund-6}" width="${rx-lx+6}" height="12" rx="3" fill="#4a5568"/>`;
-  s+=`<rect x="${lx}" y="${top}" width="${rx-lx}" height="${h.toFixed(1)}"
-        fill="rgba(63,169,245,.07)"/>`;
-  // molekylerne
-  /* Hvert molekyle får sin egen frekvens — bruger de alle samme, tegner de
-     synlige kurver i stedet for at se ud som tilfældig varmebevægelse.
-     De flyver i rette linjer og støder mod væggene (en trekantbølge, ikke en
-     sinus). Farten følger kun temperaturen: uret går med fart·dt, og i højden
-     deles med kassens højde. Et lavere stempel giver altså flere stød mod
-     væggen — ikke langsommere molekyler. */
-  const bx=rx-lx-12, byy=h-15;               // fri bane i bredden og i højden
-  gvUr  += (dt||0)*fart;
-  gvUrY += (dt||0)*fart*bx/byy;
-  const tri=v=>0.5+Math.asin(Math.sin(v))/Math.PI;   // 0…1 med konstant fart og skarpt tilbagestød
-  for(let i=0;i<antal;i++){
-    const f1=(i*2.3999)%6.283, f2=(i*1.6180)%6.283;
-    const k1=0.00052*(1+((i*7)%11)*0.085), k2=0.00047*(1+((i*5)%13)*0.075);
-    const x=lx+6 + bx *tri(gvUr*k1 + f1);
-    const y=top+6 + byy*tri(gvUrY*k2 + f2);
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.3" fill="${kul}" opacity=".92"/>`;
+  /* foden */
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx,bund+20,hw+20,5,0,0,6.2832); ctx.fill();
+  rund(x0-10, bund+1, 2*hw+20, 17, 4, ggMetal(ctx,x0-10,x1+10,'#74838f'), 'rgba(8,18,28,.55)');
+
+  /* glassets bagside og gassen */
+  ctx.beginPath(); ctx.moveTo(x0,kant); ctx.lineTo(x0,bund); oval(bund,hw,ry,Math.PI,0); ctx.lineTo(x1,kant); oval(kant,hw,ry,0,Math.PI); ctx.closePath();
+  const bg=ctx.createLinearGradient(x0,0,x1,0); bg.addColorStop(0,'#0a1a2b'); bg.addColorStop(0.5,'#17304a'); bg.addColorStop(1,'#0a1a2b'); ctx.fillStyle=bg; ctx.fill();
+  ctx.save(); ctx.clip(); ctx.fillStyle=korrBland(kul,255,0,(0.05+Math.min(0.16, A.mol.length/q.h*0.12)).toFixed(3)); ctx.fillRect(x0,top,2*hw,q.h+ry); ctx.restore();
+  ctx.strokeStyle='rgba(190,222,240,.45)'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.ellipse(cx,kant,hw,ry,0,Math.PI,2*Math.PI); ctx.stroke();
+
+  /* stempelstangen går op gennem låget og ud af billedet */
+  const st=ggMetal(ctx,cx-6,cx+6,'#9fb0bf'); ctx.fillStyle=st; ctx.fillRect(cx-6,0,12,top-PT);
+  const tone=ctx.createLinearGradient(0,0,0,26); tone.addColorStop(0,'rgba(18,34,56,1)'); tone.addColorStop(1,'rgba(18,34,56,0)'); ctx.fillStyle=tone; ctx.fillRect(cx-7,0,14,26);
+
+  /* molekylerne med en kort hale, der viser retning og fart */
+  ctx.lineCap='round';
+  A.mol.forEach(m=>{ const l=q.fart*m.f*0.13; ctx.globalAlpha=0.30*m.a; ctx.strokeStyle=kul; ctx.lineWidth=q.R*1.1;
+    ctx.beginPath(); ctx.moveTo(m.x,m.y); ctx.lineTo(Math.max(x0+3,Math.min(x1-3,m.x-m.vx*l)), Math.max(top+3,Math.min(bund+2,m.y-m.vy*l))); ctx.stroke(); });
+  A.mol.forEach(m=>{ ctx.globalAlpha=m.a; korrKugle(ctx,m.x,m.y,q.R,kul); });
+  /* hvert stød mod en flade er det, der giver trykket */
+  A.stoed.forEach(p=>{ const v=1-p.t/0.28; ctx.globalAlpha=0.85*v; ctx.strokeStyle='#fff3c9'; ctx.lineWidth=2.2; const l=3+6*(1-v);
+    const y=p.k===2 ? top+p.y : p.y;                             // et stød mod stemplet følger med stemplet
+    if(y<top) return;
+    ctx.beginPath(); if(p.k){ ctx.moveTo(p.x-l,y); ctx.lineTo(p.x+l,y); } else { ctx.moveTo(p.x,p.y-l); ctx.lineTo(p.x,p.y+l); } ctx.stroke(); });
+  ctx.globalAlpha=1;
+
+  /* stemplet: en stålskive med to gummitætninger */
+  const w=hw-1.5;
+  ctx.beginPath(); ctx.moveTo(cx-w,top-PT); ctx.lineTo(cx-w,top); oval(top,w,ry,Math.PI,0); ctx.lineTo(cx+w,top-PT); oval(top-PT,w,ry,0,Math.PI); ctx.closePath();
+  ctx.fillStyle=ggMetal(ctx,cx-w,cx+w,'#a9b8c5'); ctx.fill(); ctx.strokeStyle='rgba(6,14,24,.7)'; ctx.lineWidth=1; ctx.stroke();
+  [0.32,0.70].forEach(p=>{ ctx.beginPath(); oval(top-PT+PT*p,w,ry,Math.PI,0); ctx.strokeStyle='#1d2730'; ctx.lineWidth=3.2; ctx.stroke(); });
+  ctx.beginPath(); ctx.ellipse(cx,top-PT,w,ry,0,0,6.2832); const lk=ctx.createLinearGradient(cx-w,0,cx+w,0); lk.addColorStop(0,'#8fa1b0'); lk.addColorStop(0.4,'#e3ebf1'); lk.addColorStop(1,'#7d8f9e'); ctx.fillStyle=lk; ctx.fill(); ctx.strokeStyle='rgba(6,14,24,.5)'; ctx.stroke();
+  ctx.fillStyle=st; ctx.beginPath(); ctx.moveTo(cx-6,top-PT-12); ctx.lineTo(cx-6,top-PT); ctx.ellipse(cx,top-PT,6,2.2,0,Math.PI,0,true); ctx.lineTo(cx+6,top-PT-12); ctx.fill();
+
+  /* glassets forside: lys, kanter og skala i liter */
+  const ly=ctx.createLinearGradient(x0,0,x1,0); [[0,.20],[0.04,.05],[0.09,.18],[0.16,.03],[0.22,0],[0.86,0],[0.93,.10],[1,.04]].forEach(([p,a])=>ly.addColorStop(p,'rgba(255,255,255,'+a+')'));
+  ctx.fillStyle=ly; ctx.fillRect(x0,kant,2*hw,bund-kant);
+  ctx.strokeStyle='rgba(205,230,244,.85)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x0,kant); ctx.lineTo(x0,bund); oval(bund,hw,ry,Math.PI,0); ctx.lineTo(x1,kant); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx,kant,hw,ry,0,0,Math.PI); ctx.strokeStyle='rgba(205,230,244,.75)'; ctx.lineWidth=1.6; ctx.stroke();
+  ctx.font=ggFont(11,600); ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.lineCap='butt';
+  for(let l=0;l<=60;l+=5){ const y=bund-l*GV_PRL, stor=l%10===0;
+    ctx.strokeStyle='rgba(214,236,248,'+(stor?.8:.45)+')'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(x0+1,y); ctx.lineTo(x0+(stor?12:7),y); ctx.stroke();
+    if(stor && Math.abs(y-top)>15){ ctx.fillStyle='#a9bdd8'; ctx.fillText(l+(l===60?' L':''), x0-8, y); } }
+
+  /* skilt med pil: størrelsens bogstav i guld og tallet ved siden af */
+  const skilt=(spids,y,b,sym,txt)=>{                             // spids: hvor pilen peger, b: skiltets bredde til venstre for den
+    const h=21, x=spids-8-b; ctx.beginPath(); ctx.moveTo(spids,y); ctx.lineTo(spids-8,y-6); ctx.lineTo(spids-8,y-h/2+3); ctx.arcTo(spids-8,y-h/2,spids-12,y-h/2,4); ctx.arcTo(x,y-h/2,x,y,5); ctx.arcTo(x,y+h/2,spids-8,y+h/2,5); ctx.arcTo(spids-8,y+h/2,spids-8,y,4); ctx.lineTo(spids-8,y+6); ctx.closePath();
+    ctx.fillStyle='#0b1726'; ctx.fill(); ctx.strokeStyle='#f1c75e'; ctx.lineWidth=1.2; ctx.stroke();
+    ctx.textAlign='left'; ctx.fillStyle='#f1c75e'; ctx.font='italic 700 14px Georgia,serif'; ctx.fillText(sym,x+6,y+0.5);
+    let px=11.5; do{ ctx.font=ggFont(px,700); px-=0.5; }while(ctx.measureText(txt).width>b-24 && px>7);
+    ctx.fillStyle='#eaf2ff'; ctx.textAlign='right'; ctx.fillText(txt,spids-12,y+0.5); };
+  skilt(x0-1, top, 60, 'V', gvCif(gvV)+' L');
+
+  /* termometeret: 0 til 800 K */
+  const tx=292, ty0=204, ty1=40, TY=T=>ty0-Math.max(0,Math.min(800,T))/800*(ty0-ty1), ky=bund-13;
+  ctx.strokeStyle='#53667a'; ctx.lineWidth=2.4; ctx.lineJoin='round'; ctx.beginPath(); ctx.moveTo(tx,ty0+20); ctx.lineTo(tx,ty0+30); ctx.lineTo(x1+18,ty0+30); ctx.lineTo(x1+18,ky); ctx.stroke();   // føleren
+  rund(tx-7, ty1-12, 14, ty0-ty1+20, 7, '#0e2034', 'rgba(205,230,244,.75)');
+  ctx.beginPath(); ctx.arc(tx,ty0+12,11.5,0,6.2832); ctx.fillStyle='#0e2034'; ctx.fill(); ctx.stroke();
+  ctx.fillStyle='#0e2034'; ctx.fillRect(tx-6.2,ty0-2,12.4,8);
+  korrKugle(ctx,tx,ty0+12,9,kul); ctx.fillStyle=kul; ctx.fillRect(tx-3,TY(q.T),6,ty0+8-TY(q.T));
+  ctx.fillStyle='rgba(255,255,255,.28)'; ctx.fillRect(tx-4.6,ty1-6,1.8,ty0-ty1+2);
+  ctx.font=ggFont(11,600); ctx.textAlign='left';
+  (gvCels?[-200,0,200,400]:[0,200,400,600,800]).forEach(v=>{ const y=TY(gvCels?v+273.15:v); ctx.strokeStyle='#8fa6c6'; ctx.lineWidth=1.1; ctx.beginPath(); ctx.moveTo(tx+8,y); ctx.lineTo(tx+13,y); ctx.stroke();
+    ctx.fillStyle='#a9bdd8'; ctx.fillText(String(v).replace('-','−'), tx+16, y); });
+  skilt(tx-8, TY(q.T), 66, 'T', gvTekst('T', gvVis('T')).replace('-','−')+' '+gvEnhed('T'));
+
+  /* manometeret, koblet på cylinderen nederst — dér er der altid gas */
+  const mx=222, my=243, mb=112, mh=54;
+  const roer=(f,b)=>{ ctx.strokeStyle=f; ctx.lineWidth=b; ctx.beginPath(); ctx.moveTo(x1+4,ky); ctx.lineTo(mx+18,ky); ctx.lineTo(mx+18,my+mh-2); ctx.stroke(); };
+  roer('#5c4718',7); roer('#c9a24a',4.4); roer('#f0d596',1.4);
+  rund(x1-1, ky-7, 9, 14, 2, ggMetal(ctx,ky-7,ky+7,'#c9a24a',true), 'rgba(40,26,4,.6)');
+  rund(mx, my, mb, mh, 9, '#42566a', 'rgba(150,180,205,.5)');
+  rund(mx+5, my+5, mb-10, mh-10, 6, '#0a1522', trykkul); ctx.strokeStyle=trykkul; ctx.lineWidth=2; ctx.stroke();
+  const [tal,enh]=gvTrykTekst();
+  ctx.textAlign='left'; ctx.fillStyle='#f1c75e'; ctx.font='italic 700 15px Georgia,serif'; ctx.fillText('p',mx+13,my+17);
+  ctx.textAlign='right'; ctx.fillStyle='#a9bdd8'; ctx.font=ggFont(10.5,500); ctx.fillText('absolut tryk',mx+mb-13,my+16);
+  let px=18; do{ ctx.font=ggFont(px,700); px-=1; }while(ctx.measureText(tal).width>mb-54 && px>8);
+  ctx.fillStyle='#eaf2ff'; ctx.fillText(tal,mx+mb-42,my+36); ctx.textAlign='left'; ctx.font=ggFont(12,600); ctx.fillStyle='#a9bdd8'; ctx.fillText(enh,mx+mb-38,my+37);
+}
+
+/* teksten under tegningen */
+const gvHoej=n=>String(n).replace(/./g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+function gvBilledtekst(){
+  const N=gvN*6.02214e23, e=Math.floor(Math.log10(N)+1e-9), t=document.getElementById('gvBt'); if(!t) return;
+  const fart=Math.sqrt(gvT/273.15), antal=gvAntal();
+  t.innerHTML=`<span><b>n</b> ${antal} kugler står for ${mbNum(N/Math.pow(10,e),2)} · 10${gvHoej(e)} molekyler</span>
+    <span>farten er ${mbNum(fart,2)} gange farten ved 0 °C</span>${gvV<4.95||gvV>60.5
+      ? `<span class="ud">${gvV<5?'under 5 L tegnes stemplet ikke lavere':'over 60 L tegnes stemplet ikke højere'}</span>`:''}`;
+  const [p,pe]=gvTrykTekst();
+  gvA.cv.setAttribute('aria-label',`Cylinder med stempel. Trykket er ${p} ${pe}, rumfanget ${gvCif(gvV)} liter, stofmængden ${gvTekst('n',gvN)} mol og temperaturen ${gvTekst('T',gvVis('T'))} ${gvEnhed('T')}.`);
+}
+function gvBillede(){
+  const host=document.getElementById('gvMol'); if(!host) return;
+  if(!gvA.cv || !host.contains(gvA.cv)){
+    host.innerHTML='<canvas class="gv-cv" id="gvCv" role="img"></canvas><p class="gv-bt" id="gvBt"></p>';
+    gvA.cv=document.getElementById('gvCv');
   }
-  // cylindervæggene tegnes over gassen
-  s+=`<line x1="${lx}" y1="${loft-14}" x2="${lx}" y2="${bund}" stroke="#8fa6c6" stroke-width="2.4"/>`;
-  s+=`<line x1="${rx}" y1="${loft-14}" x2="${rx}" y2="${bund}" stroke="#8fa6c6" stroke-width="2.4"/>`;
-  // stemplet og stangen
-  s+=`<rect x="${(W/2-4).toFixed(1)}" y="10" width="8" height="${(top-10).toFixed(1)}" rx="2" fill="#6b7f9e"/>`;
-  s+=`<rect x="${lx-4}" y="${(top-13).toFixed(1)}" width="${rx-lx+8}" height="13" rx="3"
-        fill="${stKul}" stroke="#0d1b2a" stroke-width="1.2"/>`;
-  s+=`<text x="${W/2}" y="${(top-19).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#8fa6c6">
-        stempel · ${!gvSI ? mbNum(gvP,2)+' atm' : gvP*101325<1000 ? gvTekst('p', gvP*101325)+' Pa' : mbNum(gvP*101325/1000,0)+' kPa'}</text>`;
-  // målepile
-  s+=`<line x1="${lx-16}" y1="${top}" x2="${lx-16}" y2="${bund}" stroke="#4a6a95" stroke-width="1"/>`;
-  s+=`<line x1="${lx-20}" y1="${top}" x2="${lx-12}" y2="${top}" stroke="#4a6a95" stroke-width="1"/>`;
-  s+=`<line x1="${lx-20}" y1="${bund}" x2="${lx-12}" y2="${bund}" stroke="#4a6a95" stroke-width="1"/>`;
-  s+=`<text x="${lx-22}" y="${((top+bund)/2).toFixed(1)}" text-anchor="end" dominant-baseline="central"
-        font-size="9.5" fill="#9fd0ff">V</text>`;
-  s+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="10" fill="#8fa6c6">
-        ${antal} molekyler · fart ×${mbNum(fart,2)}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
+  gvBilledtekst();
+  ggStart(gvA, gvSkridt);
 }
 
 /* ---------- tegning af hele fanen ----------
@@ -26896,6 +27277,7 @@ function gvOpdater(){
   const rb=document.getElementById('gvRboks');
   if(rb){ rb.classList.toggle('skaev', Math.abs(rVist-rFacit)/rFacit*100>=1);
           document.getElementById('gvRtal').textContent = mbNum(rVist, gvSI?3:5); }
+  gvBillede();
 }
 function renderGas(){
   const rk=document.getElementById('gvRaekker');
@@ -26936,17 +27318,7 @@ function renderGas(){
     fm.innerHTML = `<b><span class="br-lig">${gvLaas} =</span> ${udtryk}</b>
       <span>de tre andre — ${kilde.join(', ')} — bestemmer den låste</span>`;
   }
-  const mk=document.getElementById('gvMol');
-  if(mk) mk.innerHTML = gvCylinder();
   gvOpdater();
-  if(!gvRaf){ gvSidst=0; gvRaf=requestAnimationFrame(gvLoop); }
-}
-function gvLoop(ts){
-  const m=document.getElementById('gvMol');
-  if(!m || !document.body.contains(m)){ gvRaf=0; return; }
-  const dt=gvSidst?Math.min(60,ts-gvSidst):16; gvSidst=ts;
-  m.innerHTML=gvCylinder(dt);          // uret går inde i gvCylinder, så farten kan følge T
-  gvRaf=requestAnimationFrame(gvLoop);
 }
 function initGas(){ if(document.getElementById('gvRaekker')){ gvBeregn(); renderGas(); } }
 
