@@ -512,6 +512,10 @@
   .fr-comp-canvas{height:170px;margin-bottom:4px;border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 42% 30%,#24436b 0,#1a3150 48%,#13243b 100%)}
   .fr-main-canvas{width:100%;max-width:560px;height:320px;margin:0 auto 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
     background:radial-gradient(ellipse at 42% 30%,#24436b 0,#182f4e 46%,#0f1d31 100%)}
+  .km-scene{width:100%;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:radial-gradient(ellipse at 42% 30%,#24436b 0,#182f4e 46%,#0f1d31 100%)}
+  #gmHost,.kb-3d{width:100%}
+  #gmSam{flex:0 0 240px;max-width:100%}
   .km-cv{display:block;cursor:grab;touch-action:pan-y}
   .km-cv:active{cursor:grabbing}
   .fr-viewtoggle{display:flex;gap:4px;justify-content:center;margin-bottom:12px}
@@ -949,7 +953,6 @@
   .gm-stil button.on{background:var(--gold);color:#3a2c00;border-color:var(--gold);font-weight:600}
   .gm-boks{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:6px;
     display:flex;justify-content:center}
-  .gm-boks canvas{max-width:100%;height:auto}
   .gm-legend{display:flex;flex-wrap:wrap;gap:7px 18px;margin:10px 0 14px;font-size:12px;color:var(--muted)}
   .gm-legend span{display:inline-flex;align-items:center;gap:7px}
   .gm-legend i{width:13px;height:13px;border-radius:50%;display:inline-block;border:1px solid #0004}
@@ -1899,7 +1902,6 @@
   .ol-vis button:first-child{border-radius:8px 0 0 8px}
   .ol-vis button:last-child{border-radius:0 8px 8px 0;border-left:none}
   .ol-vis button.on{background:var(--gold);color:#3a2c00;border-color:var(--gold);font-weight:600}
-  .ol-boks canvas{max-width:100%;height:auto;display:block;margin:0 auto}
   .ol-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
   .ol-boks{background:var(--panel-2);border:1px solid var(--line);border-radius:13px;padding:12px}
   .ol-hd{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
@@ -2430,7 +2432,6 @@
   .ib-x.ib-gul{color:#f1c75e}
   .ib-lad{width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:12px;line-height:1}
   .kb-3d{line-height:0}
-  .kb-3d canvas{max-width:100%}
   .kb-alle{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}
   .kb-alle .kb-model{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:11px;padding:8px 8px 10px}
   .kb-sum{font-family:var(--serif);font-size:46px;font-weight:700;color:var(--ink);line-height:1.1;padding:26px 0 4px}
@@ -8031,134 +8032,43 @@ function halo3D(a){
   return Object.assign(carbonCenter([0,0,0], subs), {angle:"109,5° (tetraedrisk)"});
 }
 
-/* ---------- 3D-renderer (egen, let projektion + rotation) ---------- */
+/* ---------- 3D-visningerne: størrelser og den fælles drejesløjfe. Selve tegningen er kmViewer nedenfor ---------- */
 const ATOM_R3 = {C:0.42, H:0.28, F:0.38, Cl:0.50, N:0.42, O:0.40, Br:0.56, S:0.52};
-const viewers = []; // aktive 3D-visninger {canvas, geom, rot, ...}
-
-function makeViewer(container, geom, opts){
-  opts=opts||{};
-  const cv=document.createElement('canvas');
-  const W=opts.w||300, H=opts.h||230;
-  const dpr=Math.min(2, window.devicePixelRatio||1);
-  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
-  cv.style.display='block'; cv.style.margin='0 auto'; cv.style.cursor='grab'; cv.style.touchAction='none';
-  container.appendChild(cv);
-  const ctx=cv.getContext('2d'); ctx.scale(dpr,dpr);
-
-  const v={cv,ctx,W,H,geom,rx:opts.rx!==undefined?opts.rx:-0.35,ry:0.6,scale:opts.scale||44,dragging:false,spin:true,lastT:0};
-
-  function rotate(p){
-    let [x,y,z]=p;
-    // ry om Y-aksen
-    let c=Math.cos(v.ry), s=Math.sin(v.ry);
-    let x1=c*x+s*z, z1=-s*x+c*z;
-    // rx om X-aksen
-    c=Math.cos(v.rx); s=Math.sin(v.rx);
-    let y1=c*y-s*z1, z2=s*y+c*z1;
-    return [x1,y1,z2];
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    const cx=W/2, cy=H/2;
-    // beregn projicerede positioner
-    const pts=v.geom.atoms.map(a=>{
-      const r=rotate(a.p);
-      return {el:a.el, col:a.col, rad:a.rad, x:cx+r[0]*v.scale, y:cy-r[1]*v.scale, z:r[2]};
-    });
-    // tegn bindinger (sorteret efter dybde via midtpunkt)
-    const bondList=v.geom.bonds.map(b=>{
-      const p1=pts[b[0]], p2=pts[b[1]];
-      return {p1,p2,dbl:b[2],z:(p1.z+p2.z)/2};
-    });
-    // saml alt og sortér bagfra-frem
-    const items=[];
-    bondList.forEach(b=>items.push({type:'bond',z:b.z,b}));
-    pts.forEach(p=>items.push({type:'atom',z:p.z,p}));
-    items.sort((a,b)=>a.z-b.z);
-    items.forEach(it=>{
-      if(it.type==='bond'){
-        const {p1,p2,dbl}=it.b;
-        // PubChem-stil: pinden farves halvt af hvert atom
-        const cA=shade(p1.col||ATOM_COL[p1.el]||'#B0B0B0',-18), cB=shade(p2.col||ATOM_COL[p2.el]||'#B0B0B0',-18);
-        const mx=(p1.x+p2.x)/2, my=(p1.y+p2.y)/2;
-        const dx=p2.y-p1.y, dy=p1.x-p2.x, L=Math.hypot(dx,dy)||1;
-        const off = dbl===3 ? [-5,0,5] : dbl ? [-4.4,4.4] : [0];
-        const bw  = dbl===3 ? 2.2 : dbl ? 2.8 : 5.4;
-        ctx.lineCap='round'; ctx.lineWidth=bw;
-        off.forEach(k=>{
-          const ox=k*dx/L, oy=k*dy/L;
-          ctx.strokeStyle=cA;
-          ctx.beginPath();ctx.moveTo(p1.x+ox,p1.y+oy);ctx.lineTo(mx+ox,my+oy);ctx.stroke();
-          ctx.strokeStyle=cB;
-          ctx.beginPath();ctx.moveTo(mx+ox,my+oy);ctx.lineTo(p2.x+ox,p2.y+oy);ctx.stroke();
-        });
-        if(false){
-          ctx.strokeStyle='#3f5d86'; ctx.lineWidth=5; ctx.lineCap='round';
-          ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
-        }
-      } else {
-        const p=it.p, R=(p.rad||ATOM_R3[p.el]||0.35)*v.scale;
-        const col=p.col||ATOM_COL[p.el]||'#ccc';
-        // skygge-gradient for 3D-look
-        const g=ctx.createRadialGradient(p.x-R*0.38,p.y-R*0.38,R*0.06,p.x,p.y,R*1.05);
-        g.addColorStop(0,'#ffffff'); g.addColorStop(0.10,shade(col,48));
-        g.addColorStop(0.40,col); g.addColorStop(1,shade(col,-68));
-        ctx.fillStyle=g;
-        ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill();
-        ctx.lineWidth=1; ctx.strokeStyle=shade(col,-85); ctx.stroke();
-        // label — kalotmodellen tegnes uden
-        if(opts.labels!==false){
-          ctx.fillStyle=p.col?inkForHex(p.col):atomInk(p.el); ctx.font=`700 ${Math.round(R*0.92)}px Georgia, serif`;
-          ctx.textAlign='center'; ctx.textBaseline='middle';
-          ctx.fillText(p.el, p.x, p.y+0.5);
-        }
-      }
-    });
-  }
-  function shade(hex,amt){
-    const n=parseInt(hex.slice(1),16);
-    let r=(n>>16)+amt, g=((n>>8)&255)+amt, b=(n&255)+amt;
-    r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
-    return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
-  }
-  // interaktion
-  let px,py;
-  function down(e){v.dragging=true;v.spin=false;cv.style.cursor='grabbing';const t=e.touches?e.touches[0]:e;px=t.clientX;py=t.clientY;e.preventDefault();}
-  function move(e){if(!v.dragging)return;const t=e.touches?e.touches[0]:e;v.ry+=(t.clientX-px)*0.01;v.rx+=(t.clientY-py)*0.01;px=t.clientX;py=t.clientY;draw();e.preventDefault();}
-  function up(){v.dragging=false;cv.style.cursor='grab';}
-  cv.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
-  cv.addEventListener('touchstart',down,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',up);
-  v.draw=draw;
-  viewers.push(v);
-  draw();
-  return v;
-}
+const viewers = []; // aktive 3D-visninger
 
 let _raf=null;
 function animateViewers(t){
-  viewers.forEach(v=>{ if(v.tik) v.tik(t); else if(v.spin && !v.dragging){ v.ry+=0.006; v.draw(); } });
+  viewers.forEach(v=>v.tik(t));
   _raf=requestAnimationFrame(animateViewers);
 }
+/* fjerner de modeller, der ikke længere er på siden — de andre på samme fane drejer videre */
 function clearViewers(){
-  viewers.length=0;
+  for(let i=viewers.length-1;i>=0;i--) if(!viewers[i].cv.isConnected) viewers.splice(i,1);
   if(!_raf) _raf=requestAnimationFrame(animateViewers);
 }
 
 /* ============================================================
-   KØLEMIDDEL-MODELLERNE I 3D
+   MOLEKYLERNE I 3D
+   Bruges alle steder, hvor et molekyle eller et gitter kan drejes: kølemidler, Byg molekyler,
+   kovalente bindinger, salte, olie og R-numre.
    Kugle-pind med rigtigt lys: kuglerne er regnet punkt for punkt (diffust lys, genskin og
    skygge langs kanten), pindene er runde rør, der går ud af kuglens overflade, og en
    dobbeltbinding er to rør, der sidder fast på molekylet og drejer med rundt.
    Perspektiv, dis på det bagerste og skygge på gulvet gør dybden tydelig.
    Farver og størrelsesforhold er de samme som i resten af appen (ATOM_COL og ATOM_R3).
-   De andre 3D-visninger bruger makeViewer ovenfor og er ikke berørt.
    Akser: x mod højre, y op, z mod beskueren.
 ============================================================ */
 const KM_LYS = (() => { const v = [-0.50, 0.66, 0.56], L = Math.hypot(...v); return v.map(t => t / L); })();
 const KM_HALV = (() => { const v = [KM_LYS[0], KM_LYS[1], KM_LYS[2] + 1], L = Math.hypot(...v); return v.map(t => t / L); })();
 const KM_DIS = [18, 35, 58];                     /* farven, det bagerste toner over mod */
-const KM_DISMAX = 0.34, KM_FYLD = 1.12;          /* højeste dis, og kuglerne en anelse større end i makeViewer */
-const kmR = el => (ATOM_R3[el] || 0.35) * KM_FYLD;
+const KM_DISMAX = 0.34, KM_FYLD = 1.12;          /* højeste dis, og kuglernes størrelse i forhold til ATOM_R3 */
+/* kuglernes radier. Sidder to atomer tæt med en dobbelt- eller tripelbinding, bliver kuglerne lidt mindre,
+   så man kan se og tælle rørene imellem dem */
+function kmRadier(g){
+  let f = KM_FYLD; const r = a => ATOM_R3[a.el] || 0.35;
+  g.bonds.forEach(b => { if(!b[2]) return; const A = g.atoms[b[0]], B = g.atoms[b[1]]; f = Math.min(f, 0.70 * Math.hypot(...A.p.map((t, k) => t - B.p[k])) / (r(A) + r(B))); });
+  return g.atoms.map(a => a.rad || r(a) * f);
+}
 const KM_DISTRIN = 5, KM_ROER = 0.088, KM_ROER2 = 0.058, KM_ROER2AF = 0.115;   /* rørenes radius og afstand i Å */
 const kmHex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 
@@ -8208,7 +8118,7 @@ function kmSkygge(){
 }
 /* molekylets mål: midten, det drejer om, og hvor langt det når ud til siden og op */
 function kmMaal(g){
-  const at = g.atoms, r = a => kmR(a.el);
+  const at = g.atoms, R = kmRadier(g), r = a => R[at.indexOf(a)];
   let x = 0, z = 0;
   at.forEach(a => { x += a.p[0] / at.length; z += a.p[2] / at.length; });
   /* mindste cirkel set ovenfra: gå et lille skridt mod den fjerneste, igen og igen */
@@ -8218,19 +8128,24 @@ function kmMaal(g){
     x += (f.p[0] - x) / (i + 4); z += (f.p[2] - z) / (i + 4);
   }
   const y0 = Math.min(...at.map(a => a.p[1] - r(a))), y1 = Math.max(...at.map(a => a.p[1] + r(a)));
-  const ym = (y0 + y1) / 2, ud = at.map(a => Math.hypot(a.p[0] - x, a.p[2] - z));
-  return {c:[x, ym, z], ud:Math.max(...at.map((a, i) => ud[i] + r(a))),
+  let kant = null; const ym = (y0 + y1) / 2, ud = at.map(a => Math.hypot(a.p[0] - x, a.p[2] - z));
+  const bredt = Math.max(...at.map((a, i) => ud[i] + r(a)));
+  return {c:[x, ym, z], ud:bredt, rad:R, afst:Math.max(KM_AFST, 3.4 * bredt),
           /* så højt når det på skærmen ved hældningen rx, uanset hvordan det er drejet */
+          /* det yderste, noget når ud til siden og op eller ned, når perspektivet er regnet med */
+          kant:rx => { if(kant && kant[2] === rx) return kant; const A = Math.max(KM_AFST, 3.4 * bredt), c = Math.cos(rx), s = Math.sin(rx); kant = [0, 0, rx];
+            at.forEach((a, i) => { const h = a.p[1] - ym; for(let t = -6; t <= 6; t++){ const z1 = ud[i] * t / 6, k = A / (A - s*h - c*z1);
+              kant[0] = Math.max(kant[0], (Math.sqrt(Math.max(0, ud[i]*ud[i] - z1*z1)) + r(a)) * k); kant[1] = Math.max(kant[1], (Math.abs(c*h - s*z1) + r(a)) * k); } }); return kant; },
           lod:rx => Math.max(...at.map((a, i) => Math.abs(a.p[1] - ym) * Math.abs(Math.cos(rx)) + ud[i] * Math.abs(Math.sin(rx)) + r(a)))};
 }
 const KM_AFST = 13;                              /* kameraets afstand i Å — svagt perspektiv */
 /* px pr. Å, så molekylet fylder billedet uden at ramme kanten, uanset hvordan det vippes */
 function kmPasser(m, W, H, rx){
-  const p = 1 - 0.6 * m.ud / KM_AFST;
-  return Math.min(H * 0.32, (W / 2 - 14) / m.ud * p, H * 0.415 / m.lod(rx) * p);
+  const p = 1 - 0.6 * m.ud / m.afst, frit = m.kant(rx);
+  return Math.min(H * 0.32, (W / 2 - 14) / m.ud * p, H * 0.415 / m.lod(rx) * p, (W / 2 - 4) / frit[0], (H * 0.455 - 4) / frit[1]);
 }
 
-/* opts: hoejde, skala (fælles for komponenterne i en blanding), rx, navn */
+/* opts: hoejde, skala (fælles for komponenterne i en blanding), rx, navn, kalot, bogstaver:false, roer (rørenes radius) */
 function kmViewer(vaert, g, opts){
   opts = opts || {};
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
@@ -8258,10 +8173,11 @@ function kmViewer(vaert, g, opts){
     const A = S(a), B = S(b), wa = w * A.k, wb = w * B.k, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, wm = Math.max(wa, wb);
     const G = ctx.createLinearGradient(mx - e1[0] * wm, my + e1[1] * wm, mx + e1[0] * wm, my - e1[1] * wm);
     const c = kmHex(hex), dis = dybde((a[2] + b[2]) / 2) * KM_DISMAX;
-    for(let i = 0; i <= 10; i++){
-      const q = -1 + i / 5, k = Math.sqrt(Math.max(0, 1 - q * q)) * s2;
+    const trin = wm < 3 ? 4 : 10;                                        /* tynde rør behøver færre farvetrin */
+    for(let i = 0; i <= trin; i++){
+      const q = -1 + 2 * i / trin, k = Math.sqrt(Math.max(0, 1 - q * q)) * s2;
       const n = kmFarve(e1[0] * q + e2[0] * k, e1[1] * q + e2[1] * k, e2[2] * k, c, dis, 0.55);
-      G.addColorStop(i / 10, 'rgb(' + n.join(',') + ')');
+      G.addColorStop(i / trin, 'rgb(' + n.join(',') + ')');
     }
     /* e1 på skærmen er (e1x, −e1y); røret peger ad vinklen v */
     const vk = Math.atan2(-u[1], u[0]);
@@ -8283,21 +8199,25 @@ function kmViewer(vaert, g, opts){
       return [x1, cxR * y - sx * z1, sx * y + cxR * z1];
     };
     const drejV = p => { const x1 = cyR * p[0] + sy * p[2], z1 = -sy * p[0] + cyR * p[2]; return [x1, cxR * p[1] - sx * z1, sx * p[1] + cxR * z1]; };
-    const S = q => { const k = skala * KM_AFST / (KM_AFST - q[2]); return {x:cx + q[0] * k, y:cy - q[1] * k, k:k}; };
+    const S = q => { const k = skala * m.afst / (m.afst - q[2]); return {x:cx + q[0] * k, y:cy - q[1] * k, k:k}; };
     ctx.clearRect(0, 0, W, H); ctx.globalAlpha = v.ind;
-    const at = g.atoms.map(a => ({el:a.el, r:kmR(a.el), q:drej(a.p), col:ATOM_COL[a.el] || '#cccccc'}));
+    const at = g.atoms.map((a, i) => ({el:a.el, r:m.rad[i], q:drej(a.p), col:a.col || ATOM_COL[a.el] || '#cccccc', eget:a.col}));
     /* skyggen: hvert atom kaster en blød plet på et vandret gulv, lysere jo højere oppe atomet er */
     const gulv = Math.min(H - 17, cy + m.lod(v.rx) * skala + 20), fald = 0.24;
     at.forEach(a => {
       const h = (a.q[1] + m.ud) / (2 * m.ud), R = a.r * skala * (1.5 + 0.7 * h);
-      ctx.globalAlpha = v.ind * (0.44 - 0.20 * Math.max(0, Math.min(1, h)));
+      ctx.globalAlpha = v.ind * (0.44 - 0.20 * Math.max(0, Math.min(1, h))) * Math.min(1, Math.pow(18 / at.length, 0.8));
       ctx.drawImage(kmSkygge(), cx + a.q[0] * skala * 0.96 - R, gulv + a.q[2] * skala * fald * 0.55 - R * fald, 2 * R, 2 * R * fald);
     });
     ctx.globalAlpha = v.ind;
+    if(opts.kalot){
+      kmKalot(ctx, W, H, at.map(a => { const s = S(a.q); return {x:s.x, y:s.y, R:a.r * s.k, z:a.q[2], r:a.r, hex:a.col, dis:dybde(a.q[2]) * KM_DISMAX}; }));
+      ctx.globalAlpha = 1; return;
+    }
     const ting = at.map(a => ({z:a.q[2], a:a}));
     g.bonds.forEach(b => {
       const A = at[b[0]], B = at[b[1]], d = [0, 1, 2].map(i => B.q[i] - A.q[i]), L = Math.hypot(...d), u = d.map(t => t / L);
-      const nn = b[2] === 3 ? 3 : b[2] ? 2 : 1, w = nn > 1 ? KM_ROER2 : KM_ROER;
+      const nn = b[2] === 3 ? 3 : b[2] ? 2 : 1, w = opts.roer || (nn > 1 ? KM_ROER2 : KM_ROER);
       /* dobbeltbindingens to rør ligger i molekylets plan (b[3] hvis den er givet) og følger med rundt */
       let af = [0, 0, 0];
       if(nn > 1){
@@ -8321,8 +8241,9 @@ function kmViewer(vaert, g, opts){
       if(e.r){ roer(e.r[0], e.r[1], e.r[2], e.r[3], S); return; }
       const a = e.a, s = S(a.q), R = a.r * s.k;
       ctx.drawImage(kmKugle(a.col, Math.round(dybde(a.q[2]) * KM_DISTRIN)), s.x - R, s.y - R, 2 * R, 2 * R);
+      if(!a.el || opts.bogstaver === false || R < 5) return;
       ctx.font = '700 ' + (R * (a.el.length > 1 ? 0.92 : 1.05)).toFixed(1) + 'px Georgia, serif';
-      ctx.fillStyle = atomInk(a.el); ctx.globalAlpha = v.ind * (1 - 0.35 * dybde(a.q[2]));
+      ctx.fillStyle = a.eget ? inkForHex(a.eget) : atomInk(a.el); ctx.globalAlpha = v.ind * (1 - 0.35 * dybde(a.q[2]));
       ctx.fillText(a.el, s.x, s.y + R * 0.05); ctx.globalAlpha = v.ind;
     });
     ctx.globalAlpha = 1;
@@ -8377,6 +8298,178 @@ function kmPlan(g, b, u){
     const t = w.map((x, k) => x - h * u[k]), L = Math.hypot(...t); if(L > 0.2) n = t.map(x => x / L);
   });
   return n || [0, 1, 0];
+}
+
+/* ---------- formen: rigtige bindingslængder, rigtige vinkler, forskudte ender ----------
+   mbRelax og olie3DGeom giver et godt udgangspunkt, men endegrupperne kan stå lige over for
+   hinanden, og længderne bliver trukket skæve. kmForm gør det færdigt:
+   1) længder og vinkler sættes nøjagtigt, og alt omkring en dobbeltbinding lægges i ét plan
+   2) hver enkeltbinding drejes til den stilling, hvor der er bedst plads (60° forskudt)     */
+const KM_LAENGDE = {HH1:0.74, ClCl1:1.99, ClH1:1.27, FH1:0.92, BrH1:1.41, FF1:1.42, BrBr1:2.28, OO2:1.21, OO1:1.48, NN3:1.10, NN2:1.25, NN1:1.45,
+  HO1:0.96, HN1:1.01, CH1:1.09, HS1:1.34, HP1:1.42, CC1:1.54, CC2:1.34, CC3:1.20, CO1:1.43, CO2:1.21, CN1:1.47, CN2:1.28, CN3:1.16,
+  CF1:1.35, CCl1:1.77, BrC1:1.94, CS1:1.82, FO1:1.42, FN1:1.37, NO1:1.40, NO2:1.21};
+const KM_FYLDE = {H:1.2, C:1.7, N:1.55, O:1.52, F:1.47, Cl:1.75, Br:1.85, S:1.8, P:1.8};
+function kmForm(el, bonds, p0, vO){
+  const n = el.length, start = p0.map(q => [q[0], q[1], q[2] || 0]); let p = start.map(q => q.slice()); if(n < 2) return p;
+  const V = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], D = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], len = a => Math.hypot(a[0], a[1], a[2]) || 1e-9;
+  const X = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], nk = (i, j) => Math.min(i, j) * 1000 + Math.max(i, j);
+  const B = bonds.map(b => ({i:b[0], j:b[1], o:b[2] === true ? 2 : (b[2] || 1)}));
+  const nb = el.map(() => []); B.forEach(b => { nb[b.i].push({j:b.j, b:b}); nb[b.j].push({j:b.i, b:b}); });
+  const dom = el.map((e, i) => { const brugt = nb[i].reduce((s, x) => s + x.b.o, 0); return nb[i].length + Math.max(0, Math.floor(((MB_OUTER[e] || 4) - brugt) / 2)); });
+  const vink = el.map((e, i) => { const fri = dom[i] - nb[i].length; return dom[i] <= 2 ? 180 : dom[i] === 3 ? (fri ? 117 : 120) : dom[i] === 4 ? (fri >= 2 ? (vO && el[i] === 'O' && nb[i].every(x => el[x.j] === 'C') ? vO : 104.5) : fri ? 107 : 109.47) : 90; });
+  /* korteste vej fra i til j uden om k — sådan findes ringene */
+  const vej = (i, j, uden, udenB) => { const f = new Map([[i, -1]]), k = [i]; while(k.length){ const a = k.shift(); if(a === j){ const r = []; for(let x = j; x !== -1; x = f.get(x)) r.push(x); return r; }
+    nb[a].forEach(x => { if(x.j !== uden && x.b !== udenB && !f.has(x.j)){ f.set(x.j, a); k.push(x.j); } }); } return null; };
+  B.forEach(b => { b.ring = vej(b.i, b.j, -1, b); });
+  /* benzenringen kendes på seks C i ring med skiftevis enkelt- og dobbeltbindinger: den er flad med seks ens bindinger */
+  const ring6 = new Set(); B.forEach(b => { if(b.ring && b.ring.length === 6 && b.ring.every(i => el[i] === 'C' && dom[i] === 3) && B.filter(x => x.o === 2 && b.ring.includes(x.i) && b.ring.includes(x.j)).length === 3) b.ring.forEach(i => ring6.add(i)); });
+  B.forEach(b => {
+    const s = [el[b.i], el[b.j]].sort(); b.L = KM_LAENGDE[s[0] + s[1] + b.o] || ((MB_COVR[s[0]] || 0.8) + (MB_COVR[s[1]] || 0.8)) * (b.o === 3 ? 0.80 : b.o === 2 ? 0.88 : 1);
+    const flad = [b.i, b.j].filter(c => el[c] === 'C' && dom[c] < 4).length;                      /* ved siden af en dobbeltbinding er enkeltbindingen kortere */
+    if(b.o === 1 && flad && s[0] === 'C') b.L = s[1] === 'C' ? (flad === 2 ? 1.47 : 1.50) : s[1] === 'O' ? 1.35 : b.L;
+    if(ring6.has(b.i) && ring6.has(b.j)) b.L = 1.39;
+    [b.i, b.j].forEach(c => { if(el[c] === 'C' && nb[c].length === 2 && nb[c].every(x => x.b.o === 2 && el[x.j] === 'O')) b.L = 1.16; });   /* CO₂ */
+  });
+  const maal = new Map(); B.forEach(b => maal.set(nk(b.i, b.j), b.L));
+  const bundet = new Set(maal.keys());
+  nb.forEach((N, c) => {
+    const par = []; for(let a = 0; a < N.length; a++) for(let d = a + 1; d < N.length; d++) par.push([N[a], N[d], N[a].b.ring && N[d].b.ring ? vej(N[a].j, N[d].j, c) : null]);
+    /* i en ring på 3, 4 eller 5 atomer er vinklen mindre, og så bliver der bedre plads uden om */
+    const rp = par.filter(q => q[2] && q[2].length < 5), al = rp.length === 1 ? [60, 88, 105][rp[0][2].length - 2] : 0, be = al === 60 ? 115 : 110, gr = Math.PI / 180;
+    const ud = dom[c] === 3 ? (360 - al) / 2 : Math.acos(-Math.cos(al / 2 * gr) * Math.cos(be / 2 * gr)) / gr;
+    par.forEach(q => { const i = q[0].j, j = q[1].j; if(bundet.has(nk(i, j))) return;
+      const iR = al && rp[0].slice(0, 2).includes(q[0]), jR = al && rp[0].slice(0, 2).includes(q[1]);
+      const th = (!al || dom[c] < 3 ? vink[c] : iR && jR ? Math.min(al, vink[c]) : iR || jR ? ud : be) * gr, L1 = q[0].b.L, L2 = q[1].b.L;
+      maal.set(nk(i, j), Math.sqrt(L1*L1 + L2*L2 - 2*L1*L2*Math.cos(th))); });
+  });
+  const drejning = (x, a, c, y) => { const ax = V(p[c], p[a]), u = X(V(p[x], p[a]), ax), w = X(V(p[y], p[c]), ax); return Math.atan2(D(X(u, w), ax) / len(ax), D(u, w)); };
+  const flade = b => (b.o === 2 || (ring6.has(b.i) && ring6.has(b.j))) && dom[b.i] === 3 && dom[b.j] === 3;
+  B.filter(flade).forEach(b => { const xs = nb[b.i].filter(x => x.j !== b.j), ys = nb[b.j].filter(y => y.j !== b.i); if(!xs.length || !ys.length) return;
+    const iR = b.ring && b.ring.length < 8, x0 = iR ? xs.find(x => b.ring.includes(x.j)) : xs[0], y0 = iR ? ys.find(y => b.ring.includes(y.j)) : ys[0], s0 = iR ? 1 : Math.cos(drejning(x0.j, b.i, b.j, y0.j)) >= 0 ? 1 : -1;
+    xs.forEach(x => ys.forEach(y => { if(y.j === x.j) return;
+    const k = nk(x.j, y.j); if(maal.has(k)) return;
+    const s = s0 * (x === x0 ? 1 : -1) * (y === y0 ? 1 : -1), ta = vink[b.i] * Math.PI / 180, tc = vink[b.j] * Math.PI / 180;
+    maal.set(k, Math.hypot(b.L - y.b.L*Math.cos(tc) - x.b.L*Math.cos(ta), s*y.b.L*Math.sin(tc) - x.b.L*Math.sin(ta)));
+  })); });
+  const M = [...maal].map(([k, d]) => [Math.floor(k / 1000), k % 1000, d]);
+  /* drej enkeltbindingerne på plads */
+  const gren = (s0, fra) => { const s = new Set([s0]), k = [s0]; while(k.length){ const a = k.pop(); nb[a].forEach(x => { if(!(a === s0 && x.j === fra) && !s.has(x.j)){ s.add(x.j); k.push(x.j); } }); } return s; };
+  const drej = [];
+  B.forEach(b => {
+    if(b.o !== 1 || b.ring || nb[b.i].length < 2 || nb[b.j].length < 2 || dom[b.i] < 3 || dom[b.j] < 3) return;
+    let a = b.i, c = b.j; let S = gren(c, a); if(S.size > n / 2){ [a, c] = [c, a]; S = gren(c, a); }
+    const dob = i => nb[i].find(x => x.b.o === 2 && !x.b.ring), foerste = (i, u) => nb[i].find(x => x.j !== u);
+    const x = (dob(a) || foerste(a, c)).j, y = (dob(c) || foerste(c, a)).j, fa = dom[a] === 3, fc = dom[c] === 3;
+    const st = fa && fc ? [180, 0] : fa || fc ? ((fa ? el[c] : el[a]) !== 'C' ? [0, 180] : dob(fa ? a : c) ? [0, 120, 240, 60, 180, 300] : [90, 30, 150, 210, 270, 330]) : [180, 60, 300];
+    drej.push({a:a, c:c, x:x, y:y, S:S, ved:st.length === 6 && st[0] === 0, st:st.map(v => v * Math.PI / 180)});
+  });
+  const dreje = (e, v) => { const ax = V(p[e.c], p[e.a]), L = len(ax), u = ax.map(t => t / L), co = Math.cos(v), si = Math.sin(v), o = p[e.c];
+    e.S.forEach(i => { if(i === e.c) return; const r = V(p[i], o), d = D(u, r), x = X(u, r); p[i] = [0, 1, 2].map(k => o[k] + r[k]*co + x[k]*si + u[k]*d*(1 - co)); }); };
+  const trangt = e => { let s = 0; for(const i of e.S) for(let j = 0; j < n; j++){ if(e.S.has(j) || maal.has(nk(i, j))) continue;
+    const v = V(p[i], p[j]), q = v[0]*v[0] + v[1]*v[1] + v[2]*v[2], r = (KM_FYLDE[el[i]] || 1.7) + (KM_FYLDE[el[j]] || 1.7); s += Math.pow(r*r / q, 6); } return s; };
+  const loesn = () => {
+    for(let g = 0; g < 8; g++){
+      let flyt = false;
+      drej.forEach(e => {
+        let bedst = null; const nu = drejning(e.x, e.a, e.c, e.y);
+        e.st.forEach((v, nr) => { const w = v - drejning(e.x, e.a, e.c, e.y); dreje(e, w); const t = trangt(e); if(!bedst || t < bedst.t * (e.ved && nr > 2 ? 0.4 : 0.98)) bedst = {t:t, v:v}; });
+        dreje(e, bedst.v - drejning(e.x, e.a, e.c, e.y));
+        if(Math.cos(bedst.v - nu) < 0.999) flyt = true;
+      });
+      if(!flyt) break;
+    }
+  };
+  /* en mættet ring er ikke flad: skub hvert andet atom op og ned (vej: hvilken side der er op), og sæt så længderne */
+  let harRing = false;
+  const opstil = vej => {
+    p = start.map(q => q.slice()); const set = new Set();
+    B.forEach(b => { const r = b.ring; if(!r || r.length < 4 || r.some(i => set.has(i) || dom[i] !== 4)) return; r.forEach(i => set.add(i)); harRing = true;
+      const m = [0, 1, 2].map(k => r.reduce((s, i) => s + p[i][k], 0) / r.length), N = X(V(p[r[0]], m), V(p[r[1]], m)), L = len(N);
+      r.forEach((i, t) => [i, ...nb[i].map(x => x.j).filter(j => !r.includes(j))].forEach(g => { for(let k = 0; k < 3; k++) p[g][k] += (t % 2 ? -vej : vej) * 0.25 * N[k] / L; })); });
+    for(let g = 0; g < 1500; g++){
+      let fejl = 0;
+      M.forEach(([i, j, d]) => { const v = V(p[j], p[i]), q = len(v), s = (q - d) / q * 0.5; fejl = Math.max(fejl, Math.abs(q - d)); for(let k = 0; k < 3; k++){ p[i][k] += v[k]*s; p[j][k] -= v[k]*s; } });
+      if(fejl < 0.0008) break;
+    }
+  };
+  /* hvor trangt der er i alt, og hvor tæt de to nærmeste er på hinanden */
+  const samlet = () => { let s = 0, t = 9; for(let i = 0; i < n; i++) for(let j = i + 1; j < n; j++){ if(maal.has(nk(i, j))) continue;
+    const q = len(V(p[i], p[j])) / ((KM_FYLDE[el[i]] || 1.7) + (KM_FYLDE[el[j]] || 1.7)); t = Math.min(t, q); s += Math.pow(q, -12); } return {s:s, t:t}; };
+  /* først med kæderne strakt ud. Støder noget sammen, prøves andre stillinger, og den bedste vælges.
+     Tallene er ikke tilfældige: samme molekyle ser altid ens ud */
+  let bedste = null, fro = 7;
+  for(let f = 0; f < (n > 30 ? 10 : 16); f++){
+    opstil(f % 2 ? -1 : 1);
+    drej.forEach(e => { fro = (fro * 16807) % 2147483647; const v = e.st[f < 2 ? 0 : fro % Math.min(3, e.st.length)]; dreje(e, v - drejning(e.x, e.a, e.c, e.y)); });
+    loesn();
+    const t = samlet(); if(!bedste || t.s < bedste.s) bedste = {s:t.s, t:t.t, p:p};
+    if(bedste.t > 0.78 && (f || !harRing)) break;
+  }
+  return bedste.p;
+}
+/* vender molekylet, så det ses bedst, mens det drejer om den lodrette akse: den lange led ligger
+   vandret, NH₃ og CHF₃ står som en pyramide, og de tungeste atomer er øverst (O i vand, N i ammoniak) */
+function kmRejs(el, p){
+  const n = p.length, m = [0, 1, 2].map(k => p.reduce((s, q) => s + q[k], 0) / n), q = p.map(a => a.map((t, k) => t - m[k]));
+  const A = [0, 1, 2].map(i => [0, 1, 2].map(j => q.reduce((s, a) => s + a[i]*a[j], 0) / n)), E = [[1,0,0],[0,1,0],[0,0,1]];
+  for(let g = 0; g < 40; g++) [[0,1],[0,2],[1,2]].forEach(([i, j]) => {                /* Jacobis metode: egenvektorerne i E */
+    if(Math.abs(A[i][j]) < 1e-12) return;
+    const t = 0.5 * Math.atan2(2*A[i][j], A[j][j] - A[i][i]), c = Math.cos(t), s = Math.sin(t);
+    for(let k = 0; k < 3; k++){ const x = A[k][i], y = A[k][j]; A[k][i] = c*x - s*y; A[k][j] = s*x + c*y; }
+    for(let k = 0; k < 3; k++){ const x = A[i][k], y = A[j][k]; A[i][k] = c*x - s*y; A[j][k] = s*x + c*y; }
+    for(let k = 0; k < 3; k++){ const x = E[k][i], y = E[k][j]; E[k][i] = c*x - s*y; E[k][j] = s*x + c*y; }
+  });
+  const o = [0, 1, 2].sort((a, b) => A[b][b] - A[a][a]), l = o.map(k => A[k][k]), e = o.map(k => [E[0][k], E[1][k], E[2][k]]);
+  const kr = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], pr = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], nm = a => { const L = Math.hypot(...a) || 1; return a.map(t => t / L); };
+  let X = e[0], Y = e[1]; const ens = (a, b) => Math.abs(a - b) < 0.04 * l[0];
+  if(n > 2 && ens(l[0], l[1])){
+    if(l[2] > 0.02 * l[0] && !ens(l[1], l[2])){ Y = e[2]; X = e[0]; }                    /* pyramide */
+    else { Y = nm(p[1].map((t, k) => t - p[0][k])); X = ens(l[1], l[2]) ? nm(kr(Y, Math.abs(Y[0]) < 0.9 ? [1,0,0] : [0,0,1])) : nm(kr(Y, e[2])); }   /* CH₄ og CO₃²⁻: én binding lige op */
+  }
+  const tung = q.reduce((s, a, i) => s + pr(a, Y) * ((KM_FYLDE[el[i]] || 1.7) - 1), 0);
+  if(tung < -1e-6) Y = Y.map(t => -t);
+  const Z = kr(X, Y); return q.map(a => [pr(a, X), pr(a, Y), pr(a, Z)]);
+}
+/* fra grundstoffer og bindinger til en færdig model. vO: vinklen C–O–C, når den ikke skal være som i vand */
+function kmMolekyle(el, bonds, p0, vO){
+  const p = kmRejs(el, kmForm(el, bonds, p0, vO));
+  return {atoms:el.map((e, i) => ({el:e, p:p[i]})), bonds:bonds.map(b => [b[0], b[1], b[2] === 3 ? 3 : b[2] === 2 || b[2] === true ? true : 0])};
+}
+/* scenen, modellen står på: w er den største bredde, og den følger med ned på en telefon */
+function kmScene(vaert, g, w, h, opts){
+  const s = document.createElement('div'); s.className = 'km-scene'; s.style.maxWidth = w + 'px'; s.style.height = h + 'px';
+  vaert.appendChild(s); return kmViewer(s, g, Object.assign({hoejde:h - 2}, opts));
+}
+
+/* Kalotmodellen: kuglerne går ind i hinanden, og derfor afgøres det punkt for punkt, hvilken kugle der er forrest */
+const kmBuf = {cv:null, d:null, z:null, W:0, H:0};
+const kmGlat = {};
+function kmGlatKugle(hex){
+  if(kmGlat[hex]) return kmGlat[hex];
+  const N = 256, d = new Uint8Array(N * N * 3), c = kmHex(hex);
+  for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
+    let x = (i + 0.5) / N * 2 - 1, y = 1 - (j + 0.5) / N * 2; const r = Math.hypot(x, y); if(r > 1.03) continue; if(r > 0.999){ x *= 0.999 / r; y *= 0.999 / r; }
+    const f = kmFarve(x, y, Math.sqrt(Math.max(0, 1 - x*x - y*y)), c, 0, 1), o = (j * N + i) * 3; d[o] = f[0]; d[o + 1] = f[1]; d[o + 2] = f[2];
+  }
+  return (kmGlat[hex] = d);
+}
+function kmKalot(ctx, W, H, kugler){                       /* kugler: {x, y, R i px, z, r i Å, hex, dis} */
+  const w = W * 2, h = H * 2, b = kmBuf;
+  if(b.W !== w || b.H !== h){ b.cv = b.cv || document.createElement('canvas'); b.cv.width = w; b.cv.height = h; b.W = w; b.H = h; b.d = b.cv.getContext('2d').createImageData(w, h); b.z = new Float32Array(w * h); }
+  const d = b.d.data, zb = b.z; d.fill(0); zb.fill(-1e9);
+  kugler.forEach(k => {
+    const t = kmGlatKugle(k.hex), X = k.x * 2, Y = k.y * 2, R = k.R * 2, f = k.dis;
+    const y0 = Math.max(0, Math.floor(Y - R - 1)), y1 = Math.min(h - 1, Math.ceil(Y + R + 1)), x0 = Math.max(0, Math.floor(X - R - 1)), x1 = Math.min(w - 1, Math.ceil(X + R + 1));
+    for(let j = y0; j <= y1; j++){ const v = (j + 0.5 - Y) / R, tj = Math.max(0, Math.min(255, (v + 1) * 128 | 0)) * 256;
+      for(let i = x0; i <= x1; i++){
+        const u = (i + 0.5 - X) / R, q = u*u + v*v, o = j * w + i; let al = 255;
+        if(q > 1){ if(zb[o] > -1e8) continue; al = 255 * (1 - (Math.sqrt(q) - 1) * R); if(al <= d[o * 4 + 3]) continue; }      /* blød kant mod baggrunden */
+        else { const z = k.z + k.r * Math.sqrt(1 - q); if(z <= zb[o]) continue; zb[o] = z; }
+        const s = (tj + Math.max(0, Math.min(255, (u + 1) * 128 | 0))) * 3, a = o * 4;
+        d[a] = t[s] + (KM_DIS[0] - t[s]) * f; d[a + 1] = t[s + 1] + (KM_DIS[1] - t[s + 1]) * f; d[a + 2] = t[s + 2] + (KM_DIS[2] - t[s + 2]) * f; d[a + 3] = al;
+      } }
+  });
+  b.cv.getContext('2d').putImageData(b.d, 0, 0); ctx.drawImage(b.cv, 0, 0, W, H);
 }
 
 /* ============================================================
@@ -8509,7 +8602,7 @@ function renderMol(r){
   const lewis=document.getElementById('frLewisHost');
   const angleEl=document.getElementById('frAngle');
   document.getElementById('frModel').style.display='none';
-  clearViewers();
+  host.innerHTML=''; clearViewers();
 
   if(molView==='lewis'){
     host.style.display='none';
@@ -9736,10 +9829,7 @@ function mbDraw3D(){
   const els=mb.atoms.map(a=>({el:a.el}));
   const bs=mb.bonds.map(b=>[idx[b.a],idx[b.b],b.order]);
   const p=mbRelax(els,bs,3);
-  const geom={ atoms: els.map((e,i)=>({el:e.el,p:p[i]})),
-               bonds: bs.map(b=>[b[0],b[1], b[2]===3?3 : b[2]===2?true : 0]) };
-  let mx=0.6; p.forEach(q=>mx=Math.max(mx,Math.hypot(q[0],q[1],q[2])));
-  makeViewer(host, geom, {w:340,h:250,scale:Math.min(52, 100/mx)});
+  kmScene(host, kmMolekyle(els.map(e=>e.el), bs, p), 520, 280);
   const angs=[...new Set(mb.atoms.map(a=>{
     const nb=mb.bonds.filter(b=>b.a===a.id||b.b===a.id);
     if(nb.length<2) return null;
@@ -9749,7 +9839,7 @@ function mbDraw3D(){
     return dom<=2?'180° (lineær)':dom===3?(lone?'117°':'120° (trekantet)'):
            (lone>=2?'104,5° (bøjet)':lone===1?'107° (pyramide)':'109,5° (tetraedrisk)');
   }).filter(Boolean))];
-  note.innerHTML = (angs.length?`Bindingsvinkler: <b>${angs.join(' · ')}</b> — `:'') + 'træk i modellen for at rotere.';
+  note.innerHTML = (angs.length?`Bindingsvinkler: <b>${angs.join(' · ')}</b> — træk`:'Træk') + ' for at dreje, klik for at stoppe og starte.';
 }
 
 /* ============================================================
@@ -10339,23 +10429,16 @@ function kbSkySVG(m){
   });
   return s + '</svg>';
 }
-/* 3D: pladserne regnes én gang pr. molekyle med byggebordets egen motor */
+/* 3D: pladserne regnes én gang pr. molekyle — samme vej som på byggebordet */
 function kbGeom3D(m){
   if(kb.geom[m.id]) return kb.geom[m.id];
-  const p = mbRelax(m.els.map(el => ({el:el})), m.bonds, 3);
-  let mx = 0.6; p.forEach(q => mx = Math.max(mx, Math.hypot(q[0], q[1], q[2])));
-  kb.geom[m.id] = {atoms:m.els.map((el, i) => ({el:el, p:p[i]})), bonds:m.bonds, mx:mx};
+  kb.geom[m.id] = kmMolekyle(m.els, m.bonds, mbRelax(m.els.map(el => ({el:el})), m.bonds, 3));
   return kb.geom[m.id];
 }
 function kbViewer(host, m, model, w, h){
   const g = kbGeom3D(m);
-  const halv = Math.min(w, h) / 2;
-  if(model === 'kalot'){
-    const geom = {atoms:g.atoms.map(a => ({el:a.el, p:a.p, rad:KB_VDW[a.el] * 0.78})), bonds:[]};
-    return makeViewer(host, geom, {w:w, h:h, scale:Math.min(46, (halv - 6) / (g.mx + 1.35)), labels:false});
-  }
-  const geom = {atoms:g.atoms, bonds:g.bonds.map(b => [b[0], b[1], b[2] === 3 ? 3 : b[2] === 2 ? true : 0])};
-  return makeViewer(host, geom, {w:w, h:h, scale:Math.min(52, (halv - 10) / (g.mx + 0.55))});
+  if(model === 'kalot') return kmScene(host, {atoms:g.atoms.map(a => ({el:a.el, p:a.p, rad:KB_VDW[a.el] * 0.78})), bonds:[]}, w, h, {kalot:true});
+  return kmScene(host, g, w, h);
 }
 /* de 3D-visninger, der er tegnet ind i et stykke HTML, sættes i gang bagefter */
 function kbMonter3D(rod){
@@ -10391,7 +10474,7 @@ function kbTegnModeller(){
     host.innerHTML = '<div class="kb-alle">' + KB_MODEL_ORDEN.map(k =>
       '<div class="kb-model"><div class="kb-model-hd">' + KB_MODEL[k].navn + '</div>' + kbModelHTML(m, k, 220, 170) + '</div>').join('') + '</div>';
   } else {
-    host.innerHTML = '<div class="kb-model kb-stor"><div class="kb-model-hd">' + KB_MODEL[kb.model].navn + '</div>' + kbModelHTML(m, kb.model, 320, 240) + '</div>';
+    host.innerHTML = '<div class="kb-model kb-stor"><div class="kb-model-hd">' + KB_MODEL[kb.model].navn + '</div>' + kbModelHTML(m, kb.model, 420, 270) + '</div>';
   }
   const v = kbMonter3D(host);
   const note = document.getElementById('kb_modelNote');
@@ -15172,15 +15255,15 @@ function koordTal(nk,na){
   const k = Math.max(2, Math.min(4, Math.floor(8/Math.max(nk,na))));
   return [na*k, nk*k];
 }
-/* de sammensatte ioners egen form */
+/* de sammensatte ioners egen form. L er bindingslængden i Å */
 const SAM_FORM = {
-  SO4 :{c:'S', l:'O', n:4, navn:'Sulfat-ionen er en <b>tetraeder</b>: svovl i midten med fire oxygen omkring.'},
-  PO4 :{c:'P', l:'O', n:4, navn:'Phosphat-ionen er en <b>tetraeder</b> ligesom sulfat, men med tre negative ladninger.'},
-  NH4 :{c:'N', l:'H', n:4, navn:'Ammonium-ionen er en <b>tetraeder</b>: nitrogen i midten med fire brint omkring.'},
-  CO3 :{c:'C', l:'O', n:3, navn:'Carbonat-ionen er <b>flad som en trekant</b> — de tre oxygen ligger i samme plan.'},
-  NO3 :{c:'N', l:'O', n:3, navn:'Nitrat-ionen er <b>flad som en trekant</b>, ligesom carbonat.'},
-  HCO3:{c:'C', l:'O', n:3, navn:'Hydrogencarbonat er carbonat-trekanten med en ekstra brint sat på det ene oxygen.'},
-  OH  :{c:'O', l:'H', n:1, navn:'Hydroxid-ionen er blot ét oxygen og ét brint — lille og aflang.'}
+  SO4 :{c:'S', l:'O', n:4, L:1.49, navn:'Sulfat-ionen er en <b>tetraeder</b>: svovl i midten med fire oxygen omkring.'},
+  PO4 :{c:'P', l:'O', n:4, L:1.54, navn:'Phosphat-ionen er en <b>tetraeder</b> ligesom sulfat, men med tre negative ladninger.'},
+  NH4 :{c:'N', l:'H', n:4, L:1.03, navn:'Ammonium-ionen er en <b>tetraeder</b>: nitrogen i midten med fire brint omkring.'},
+  CO3 :{c:'C', l:'O', n:3, L:1.28, navn:'Carbonat-ionen er <b>flad som en trekant</b> — de tre oxygen ligger i samme plan.'},
+  NO3 :{c:'N', l:'O', n:3, L:1.24, navn:'Nitrat-ionen er <b>flad som en trekant</b>, ligesom carbonat.'},
+  HCO3:{c:'C', l:'O', n:3, L:1.25, navn:'Hydrogencarbonat er carbonat-trekanten med en ekstra brint sat på det ene oxygen.'},
+  OH  :{c:'O', l:'H', n:1, L:0.97, navn:'Hydroxid-ionen er blot ét oxygen og ét brint — lille og aflang.'}
 };
 
 const ION_POS='#e8533f', ION_NEG='#3fa9f5';
@@ -15188,17 +15271,18 @@ const ION_POS='#e8533f', ION_NEG='#3fa9f5';
 /* de sammensatte ioners egen 3D-form */
 function samModel(host, f, w, h){
   const st=SAM_FORM[f]; if(!st) return null;
-  const R=1.5;
   const atoms=[{el:st.c, p:[0,0,0]}], bonds=[];
   polyeder(st.n===1?2:st.n).slice(0,st.n).forEach((v,i)=>{
+    const R=f==='HCO3' && i===0 ? 1.35 : st.L;                       // C–OH er lidt længere end de to andre
     atoms.push({el:st.l, p:[v[0]*R, v[1]*R, v[2]*R]});
     bonds.push([0,i+1,0]);
   });
   if(f==='HCO3'){
-    atoms.push({el:'H', p:[atoms[1].p[0]+0.35, atoms[1].p[1]+0.95, 0]});   // C–O–H ≈ 110°, vinklet som i vand
+    atoms.push({el:'H', p:[atoms[1].p[0]+0.33, atoms[1].p[1]+0.91, 0]});   // C–O–H ≈ 110°, vinklet som i vand
     bonds.push([1,atoms.length-1,0]);
   }
-  makeViewer(host, {atoms,bonds}, {w, h, scale:(Math.min(w,h)/2-14)/(R+0.9)});
+  const p=kmRejs(atoms.map(a=>a.el), atoms.map(a=>a.p));
+  kmScene(host, {atoms:atoms.map((a,i)=>({el:a.el, p:p[i]})), bonds}, w, h);
   return st;
 }
 function ryddDoedeViewers(){
@@ -15245,8 +15329,7 @@ function gitterModel(host, k, a, nk, na, w, h, stil){
         if(B!==undefined) bonds.push([A,B,0]);
       });
     }
-    const halvdiag=Math.hypot(n-1,n-1,n-1)/2;
-    makeViewer(host, {atoms,bonds}, {w,h, scale:(Math.min(w,h)/2-10)/(halvdiag+Math.max(rK,rA)+0.35)});
+    kmScene(host, {atoms, bonds:kalot?[]:bonds}, w, h, {roer:0.045});
     return {kat:antalK, ani:antalA, hul:false};
   }
 
@@ -15293,8 +15376,7 @@ function gitterModel(host, k, a, nk, na, w, h, stil){
   atoms.forEach(o=>{ c[0]+=o.p[0]; c[1]+=o.p[1]; c[2]+=o.p[2]; });
   c.forEach((v,i)=>c[i]=v/atoms.length);
   atoms.forEach(o=>{ o.p=[o.p[0]-c[0], o.p[1]-c[1], o.p[2]-c[2]]; });
-  let ydre=0; atoms.forEach(o=>{ ydre=Math.max(ydre, Math.hypot(o.p[0],o.p[1],o.p[2])); });
-  makeViewer(host, {atoms,bonds}, {w,h, scale:(Math.min(w,h)/2-10)/(ydre+Math.max(rRamme,rHul)+0.25)});
+  kmScene(host, {atoms, bonds:kalot?[]:bonds}, w, h, {roer:0.035});
   return {kat:antalK, ani:antalA, hul:true, ramme: katFlest?k:a, ihul: katFlest?a:k};
 }
 
@@ -15401,7 +15483,7 @@ function saltModel(){
        ${ionRadius(a)>ionRadius(k)?a.ion:k.ion} er den største, og naboerne rører hinanden som i den
        virkelige krystal. Skift til <b>kugle og pind</b> for at kunne se ind i gitteret.
        Der findes ikke ét molekyle i et gitter; formlen angiver kun <b>forholdet</b>.
-       Træk i modellen for at dreje den.`;
+       Træk for at dreje modellen, og klik for at stoppe og starte den.`;
 
   if(sam){
     const s2 = k.sam ? k : a;
@@ -17413,14 +17495,12 @@ function olie3DGeom(el, bonds, ring){
   c.forEach((v,i)=>c[i]=v/n);
   return p.map(q=>[q[0]-c[0],q[1]-c[1],q[2]-c[2]]);
 }
+const olieForm={};
 function olie3DHost(host, el, bonds, ring, aro, w, h){
   const f=fyldBrint(el,bonds,ring,aro);
-  const p=olie3DGeom(f.el,f.b,f.ring);
-  const rr=p.map(q=>Math.hypot(...q)).sort((a,b)=>a-b);
-  const R=rr[Math.floor(rr.length*0.82)] || rr[rr.length-1] || 1;
-  makeViewer(host, {atoms:f.el.map((e,i)=>({el:e,p:p[i]})),
-                    bonds:f.b.map(b=>[b[0],b[1], b[2]===2?true:0])},
-             {w, h, scale:(Math.min(w,h)/2-10)/(R+0.7)});
+  const nk=f.el.join('')+JSON.stringify(f.b);                       // formen regnes kun første gang
+  if(!olieForm[nk]) olieForm[nk]=kmMolekyle(f.el, f.b, olie3DGeom(f.el,f.b,f.ring), 112);   // C–O–C er ca. 112° i en æter
+  kmScene(host, olieForm[nk], w, h);
 }
 
 
@@ -18182,15 +18262,15 @@ function renderOlie(){
         ${olie3D?'<div id="ol3dOL"></div>'
           :(()=>{const f=fyldBrint(ol.el, ol.b, ol.ring, ol.aro);
                  return olieMolSVG(f.el, f.b, ol.grupper, '#c8b273', f.ring);})()}
-        <div class="ol-fod">${olie3D?'Træk for at dreje modellen'
+        <div class="ol-fod">${olie3D?'Træk for at dreje, klik for at stoppe og starte'
           :ol.pol+(ol.grupper.length?' — den markerede gruppe er den polære del':'')}</div>
       </div>
     </div>`;
   if(olie3D){
     for(let i=viewers.length-1;i>=0;i--)
       if(!viewers[i].cv || !document.body.contains(viewers[i].cv)) viewers.splice(i,1);
-    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 330, 280);
-    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 330, 280);
+    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 520, 300);
+    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 520, 300);
   }
 
   document.getElementById('olieDom').innerHTML = `
@@ -21949,7 +22029,7 @@ function rnr3dVis(r, st){
     '<button class="mb-task' + (s.valgt ? ' on' : '') + '" onclick="rnrSaet(\'' + s.nr + '\')">' +
     s.nr + ' <i>' + mbFmt(s.kort) + '</i></button>').join('');
   fod.textContent = st.sikker
-    ? 'Træk i modellen for at dreje den.'
+    ? 'Træk for at dreje, klik for at stoppe og starte.'
     : 'Uden det rigtige bogstav ved man ikke, hvilken isomer det er — her vises den mest symmetriske form.';
 
   if(RNR3D.nr === nrVis && RNR3D.v){ rnr3dFarv(); return; }
@@ -21957,14 +22037,8 @@ function rnr3dVis(r, st){
   const bred = vaert.clientWidth || 0;
   if(bred < 60) return;            /* panelet er skjult — vi prøver igen, når det vises */
 
-  const w = Math.max(190, Math.min(300, bred)), h = 210;
   const p = mbRelax(st.el.map(e => ({el:e})), st.bind, 3);
-  const rr = p.map(q => Math.hypot(q[0], q[1], q[2])).sort((a,b) => a - b);
-  const R = rr[Math.floor(rr.length*0.82)] || rr[rr.length-1] || 1;
-  RNR3D.v = makeViewer(vaert,
-    {atoms: st.el.map((e,i) => ({el:e, p:p[i]})),
-     bonds: st.bind.map(b => [b[0], b[1], b[2] === 3 ? 3 : (b[2] === 2 ? true : 0)])},
-    {w:w, h:h, scale:(Math.min(w,h)/2 - 10)/(R + 0.7)});
+  RNR3D.v = kmScene(vaert, kmMolekyle(st.el, st.bind, p), 340, 230);
   RNR3D.nr = nrVis;
   /* den fælles drejesløjfe kører først, når noget har startet den */
   if(typeof _raf !== 'undefined' && !_raf && typeof animateViewers === 'function')
