@@ -495,7 +495,7 @@
     padding:11px 13px;cursor:pointer;transition:.12s;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .fr-item:hover{border-color:var(--gold)}
   .fr-item.active{outline:2px solid var(--gold);background:#2a3f5e}
-  .fr-item .rname{font-family:var(--serif);font-weight:600;font-size:15px}
+  .fr-item .rname{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink)}
   .fr-item .rsub{font-size:11.5px;color:var(--muted)}
   .fr-item .rchip{font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:12px;flex-shrink:0;font-weight:600}
   .chip-nat{background:rgba(123,224,196,.18);color:var(--noble)}
@@ -4000,7 +4000,7 @@
     <p class="nb-sub" id="kr_ovSub">To metalstykker i den samme væske — endnu uden forbindelse.</p>
     <div class="nb-canvas-shell"><canvas id="kr_cvOverview" aria-label="Animation af to metaller i elektrolyt"></canvas></div>
     <div class="nb-legend">
-      <span><i class="nb-dot" style="background:#93a6bd"></i> metal</span>
+      <span id="kr_legMet"><i class="nb-dot" style="background:#8b9199"></i> jern <i class="nb-dot" style="background:#cf7a45"></i> kobber</span>
       <span><i class="nb-dot" style="background:#ff8a5c"></i> anode — den der tærer</span>
       <span><i class="nb-dot" style="background:#5ad19a"></i> katode — den der beskyttes</span>
       <span><i class="nb-dot" style="background:#7be0c4"></i> elektron</span>
@@ -4070,7 +4070,7 @@
       <div class="nb">
         <div class="nb-controls">
           <span class="vt-lbl" style="margin:0 4px 0 2px">Belægning</span>
-          <div class="nb-stages" role="group" aria-label="Vælg belægning">
+          <div class="nb-stages" style="flex-wrap:wrap;max-width:100%" role="group" aria-label="Vælg belægning">
             <button id="gv_bzn" aria-pressed="true">VARMFORZINKET</button>
             <button id="gv_bsn" aria-pressed="false">FORTINNET</button>
             <button id="gv_bma" aria-pressed="false">MALET</button>
@@ -4091,11 +4091,11 @@
             <p class="nb-sub" id="gv_sub">Stålplade med belægning. Ridsen går helt ned til stålet.</p>
             <div class="nb-canvas-shell"><canvas id="gv_cv" aria-label="Tværsnit af en belagt stålplade med en ridse"></canvas></div>
             <div class="nb-legend">
-              <span><i class="nb-dot" style="background:#93a6bd"></i> stål</span>
+              <span><i class="nb-dot" style="background:#8496ad"></i> stål</span>
               <span id="gv_legBel"><i class="nb-dot" style="background:#cfe0ee"></i> zinklag</span>
               <span><i class="nb-dot" style="background:#7be0c4"></i> elektron</span>
               <span><i class="nb-dot" style="background:#6fc9f0"></i> vandfilm</span>
-              <span id="gv_legProd"><i class="nb-dot" style="background:#e2e8ee"></i> hvidrust</span>
+              <span id="gv_legProd"><i class="nb-dot" style="background:#e8eef4"></i> hvidrust</span>
             </div>
           </section>
 
@@ -23635,7 +23635,94 @@ function kr_vandart(sym){
 }
 /* %S og %M i teksterne bliver til symbolet og metallets navn. */
 function kr_navn(s, m){
-  return String(s).split('%S').join(m.s).split('%M').join(m.navn.toLowerCase());
+  return String(s).replace(/^%M/, m.navn).split('%S').join(m.s).split('%M').join(m.navn.toLowerCase());
+}
+
+/* ============================================================
+   FÆLLES TEGNEREDSKABER — karret, nærbillederne og galvaniseringen
+
+   Alle seksten metaller blev før tegnet i den samme grå, så kobber-
+   stangen lignede jernstangen på en prik. Nu har hvert metal sin egen
+   farve, og kuglerne får lys og skygge. Hver kugle tegnes én gang til
+   et lille billede og genbruges — ellers skulle der beregnes et par
+   hundrede farveforløb pr. billede.
+============================================================ */
+const KORR_METFARVE = {
+  Li:'#c9c3bd', K:'#b7bdca', Ca:'#cdc6ab', Na:'#c9c9cd', Mg:'#b3bbbf', Al:'#c6ced6',
+  Zn:'#9db4ca', Cr:'#b3cbd8', Fe:'#8b9199', Ni:'#c2b897', Sn:'#cbd0cb', Pb:'#747c90',
+  Cu:'#cf7a45', Ag:'#dde2e6', Pt:'#cfccc4', Au:'#e6b73c', Ti:'#a9a8ad'
+};
+/* farven f (#rrggbb) blandet mod sort (0) eller hvid (255). Med a bliver
+   svaret gennemsigtigt, uden a er det igen en #rrggbb. */
+function korrBland(f, mod, u, a){
+  const n = parseInt(f.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (mod - v)*u));
+  return a == null ? '#' + c.map(v => v.toString(16).padStart(2, '0')).join('')
+                   : 'rgba(' + c.join(',') + ',' + a + ')';
+}
+/* mørk eller lys skrift oven på farven f */
+function korrPaa(f){
+  const n = parseInt(f.slice(1), 16);
+  return (n >> 16)*0.299 + ((n >> 8) & 255)*0.587 + (n & 255)*0.114 > 128 ? '#0d1d24' : '#f2f8fb';
+}
+/* potentialet med rigtigt minustegn: −0,44 og +0,34 */
+function korrE(E){ return (E < 0 ? '−' : '+') + mbNum(Math.abs(E), 2); }
+const KORR_KUGLER = {};
+function korrKugle(ctx, x, y, r, farve){
+  const px = 2*r*(ctx.korrK || 1), n = px <= 16 ? 16 : px <= 32 ? 32 : px <= 64 ? 64 : 128;
+  let b = KORR_KUGLER[farve + n];
+  if (!b){
+    b = KORR_KUGLER[farve + n] = document.createElement('canvas');
+    b.width = b.height = n;
+    const g = b.getContext('2d'), m = n/2, R = m*0.94;
+    const f = g.createRadialGradient(m - R*0.36, m - R*0.42, R*0.03, m - R*0.10, m - R*0.12, R*1.12);
+    f.addColorStop(0,    korrBland(farve, 255, 0.80));
+    f.addColorStop(0.16, korrBland(farve, 255, 0.44));
+    f.addColorStop(0.44, korrBland(farve, 255, 0.07));
+    f.addColorStop(0.72, korrBland(farve, 0, 0.16));
+    f.addColorStop(1,    korrBland(farve, 0, 0.56));
+    g.beginPath(); g.arc(m, m, R, 0, Math.PI*2); g.fillStyle = f; g.fill();
+    /* et svagt, køligt modlys i den nederste kant løsner kuglen fra baggrunden */
+    const ml = g.createRadialGradient(m - R*0.30, m - R*0.34, R*1.12, m - R*0.30, m - R*0.34, R*1.46);
+    ml.addColorStop(0, 'rgba(170,220,240,0)'); ml.addColorStop(1, 'rgba(170,220,240,.55)');
+    g.beginPath(); g.arc(m, m, R, 0, Math.PI*2); g.fillStyle = ml; g.fill();
+  }
+  const h = r/0.94;
+  ctx.drawImage(b, x - h, y - h, 2*h, 2*h);
+}
+/* en binding: en lys stav med skygge på undersiden */
+function korrBinding(ctx, x1, y1, x2, y2, w){
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = '#5d747d'; ctx.lineWidth = w;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.strokeStyle = '#d9e8ec'; ctx.lineWidth = w*0.52;
+  const o = w*0.14;
+  ctx.beginPath(); ctx.moveTo(x1 - o, y1 - o); ctx.lineTo(x2 - o, y2 - o); ctx.stroke();
+}
+/* et rektangel med runde hjørner */
+function korrRund(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+/* Punkter, der ikke ligger oven i hinanden: hvert nyt punkt er det bedste
+   af mange forsøg, altså det, der ligger længst fra de andre. Rene
+   tilfældige pladser gav klumper — tre vandmolekyler i ét. */
+function korrSpred(rng, antal, plads, tidligere){
+  const P = [];
+  for (let i = 0; i < antal; i++){
+    let bedst = null, bA = -1;
+    for (let k = 0; k < 60; k++){
+      const q = plads(rng);
+      let a = 1e9;
+      P.concat(tidligere || []).forEach(o => { a = Math.min(a, Math.hypot(o.x - q.x, o.y - q.y)); });
+      if (a > bA){ bA = a; bedst = q; }
+    }
+    P.push(bedst);
+  }
+  return P;
 }
 
 let krStartet = false;
@@ -23670,21 +23757,23 @@ const kr_C = {
    Tegne-primitiver
    ============================================================ */
 function kr_kugle(ctx, x, y, r, fill, label, lblCol, lblSkala){
-  ctx.beginPath(); ctx.arc(x, y, r, 0, kr_TAU);
-  ctx.fillStyle = fill; ctx.fill();
-  const g = ctx.createRadialGradient(x - r*0.36, y - r*0.42, r*0.05, x, y, r*1.02);
-  g.addColorStop(0, 'rgba(255,255,255,0.55)');
-  g.addColorStop(0.65, 'rgba(255,255,255,0.06)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g; ctx.fill();
-  ctx.lineWidth = Math.max(0.7, r*0.085);
-  ctx.strokeStyle = 'rgba(4,26,28,0.38)'; ctx.stroke();
+  korrKugle(ctx, x, y, r, fill);
   if (label && r >= 7){
     ctx.fillStyle = lblCol || '#0b2224';
     ctx.font = '800 ' + Math.round(r*(lblSkala || 0.82)) + 'px ' + KR_FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(label, x, y + r*0.05);
   }
+}
+/* en brintboble: tom indeni, med en lys rand og et glimt */
+function kr_boble(ctx, x, y, r){
+  ctx.beginPath(); ctx.arc(x, y, r, 0, kr_TAU);
+  const g = ctx.createRadialGradient(x, y, r*0.35, x, y, r);
+  g.addColorStop(0, 'rgba(226,244,250,.10)'); g.addColorStop(0.75, 'rgba(226,244,250,.26)');
+  g.addColorStop(1, 'rgba(240,250,253,.80)');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.beginPath(); ctx.arc(x - r*0.36, y - r*0.40, Math.max(0.7, r*0.22), 0, kr_TAU);
+  ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
 }
 function kr_streg(ctx, x1, y1, x2, y2, w, col){
   ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
@@ -23694,12 +23783,18 @@ function kr_stiplet(ctx, x1, y1, x2, y2, w, col, dash){
   ctx.save(); ctx.setLineDash(dash || [5,5]); ctx.strokeStyle = col; ctx.lineWidth = w;
   ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.restore();
 }
+/* o.kant giver en mørk kant om bogstaverne, så de kan læses, også når
+   der svømmer noget forbi bagved */
 function kr_txt(ctx, x, y, s, o){
   o = o || {};
   ctx.font = (o.weight || 600) + ' ' + (o.size || 14) + 'px ' + KR_FONT;
-  ctx.fillStyle = o.col || kr_C.ink;
   ctx.textAlign = o.align || 'center';
   ctx.textBaseline = o.base || 'middle';
+  if (o.kant){
+    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, (o.size || 14)*0.22); ctx.strokeStyle = 'rgba(4,22,28,.80)';
+    ctx.strokeText(s, x, y);
+  }
+  ctx.fillStyle = o.col || kr_C.ink;
   ctx.fillText(s, x, y);
 }
 /* Samme, men skrumper skriften, hvis linjen er bredere end der er plads.
@@ -23712,70 +23807,106 @@ function kr_txtPlads(ctx, x, y, s, o, maxW){
   ctx.font = (o.weight || 600) + ' ' + st + 'px ' + KR_FONT;
   const w = ctx.measureText(s).width;
   const sz = w > maxW ? Math.max(8.5, st * maxW / w) : st;
-  kr_txt(ctx, x, y, s, {size: sz, weight: o.weight, col: o.col, align: o.align, base: o.base});
+  kr_txt(ctx, x, y, s, {size: sz, weight: o.weight, col: o.col, align: o.align, base: o.base, kant: o.kant});
 }
 /* et ladningsmærke — plus eller minus i en lille skive */
 function kr_maerke(ctx, x, y, r, tegn, farve){
   ctx.beginPath(); ctx.arc(x, y, r, 0, kr_TAU);
   ctx.fillStyle = farve; ctx.fill();
   ctx.lineWidth = r*0.22; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
-  ctx.fillStyle = '#10262b';
-  ctx.font = '800 ' + Math.round(r*1.6) + 'px ' + KR_FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(tegn, x, y + r*0.08);
+  const a = r*0.52;
+  kr_streg(ctx, x - a, y, x + a, y, r*0.34, '#10262b');
+  if (tegn === '+') kr_streg(ctx, x, y - a, x, y + a, r*0.34, '#10262b');
 }
 /* en elektron: lille, kold, med minus */
 function kr_elektron(ctx, x, y, s){
   s = s || 1;
-  kr_kugle(ctx, x, y, 5.4*s, kr_C.elek, null);
-  ctx.fillStyle = '#0b2f2a';
-  ctx.font = '800 ' + Math.round(7.4*s) + 'px ' + KR_FONT;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText('−', x, y);
+  korrKugle(ctx, x, y, 5.4*s, kr_C.elek);
+  kr_streg(ctx, x - 2.4*s, y, x + 2.4*s, y, 1.6*s, '#0b2f2a');
 }
 /* et vandmolekyle: bøjet, O rød og to hvide H. rot vender O-siden. */
 function kr_vand(ctx, x, y, rot, s, alfa){
   s = s || 1;
   ctx.save(); if (alfa != null) ctx.globalAlpha *= alfa;
-  const BL = 14*s, rO = 10*s, rH = 5.6*s;
-  [-52.25, 52.25].forEach(v => {
-    const a = rot + v*kr_DEG;
-    const hx = x + Math.cos(a)*BL, hy = y + Math.sin(a)*BL;
-    kr_streg(ctx, x, y, hx, hy, Math.max(1.3, 3.9*s), 'rgba(216,236,235,.85)');
-  });
-  [-52.25, 52.25].forEach(v => {
-    const a = rot + v*kr_DEG;
-    kr_kugle(ctx, x + Math.cos(a)*BL, y + Math.sin(a)*BL, rH, kr_C.brint, null);
-  });
-  kr_kugle(ctx, x, y, rO, kr_C.ilt, null);
+  const BL = 14*s, rO = 10*s, rH = 5.8*s;
+  const H = [-52.25, 52.25].map(v => { const a = rot + v*kr_DEG; return [x + Math.cos(a)*BL, y + Math.sin(a)*BL]; });
+  H.forEach(h => korrBinding(ctx, x, y, h[0], h[1], Math.max(1.6, 4.4*s)));
+  H.forEach(h => korrKugle(ctx, h[0], h[1], rH, kr_C.brint));
+  korrKugle(ctx, x, y, rO, kr_C.ilt);
   ctx.restore();
 }
-/* iltmolekylet: to røde kugler med dobbeltbinding */
+/* iltmolekylet: to røde kugler med dobbeltbinding. Kuglerne står så langt
+   fra hinanden, at begge streger i bindingen kan ses. */
 function kr_ilt(ctx, x, y, rot, s){
   s = s || 1;
-  const d = 11*s, r = 9.5*s;
+  const d = 12*s, r = 8.8*s;
   const dx = Math.cos(rot)*d, dy = Math.sin(rot)*d;
-  const nx = -Math.sin(rot)*3.1*s, ny = Math.cos(rot)*3.1*s;
-  kr_streg(ctx, x-dx+nx, y-dy+ny, x+dx+nx, y+dy+ny, Math.max(1.2, 2.6*s), 'rgba(216,236,235,.8)');
-  kr_streg(ctx, x-dx-nx, y-dy-ny, x+dx-nx, y+dy-ny, Math.max(1.2, 2.6*s), 'rgba(216,236,235,.8)');
-  kr_kugle(ctx, x-dx, y-dy, r, kr_C.ilt, null);
-  kr_kugle(ctx, x+dx, y+dy, r, kr_C.ilt, null);
+  const nx = -Math.sin(rot)*3.0*s, ny = Math.cos(rot)*3.0*s;
+  korrBinding(ctx, x-dx+nx, y-dy+ny, x+dx+nx, y+dy+ny, Math.max(1.4, 3.2*s));
+  korrBinding(ctx, x-dx-nx, y-dy-ny, x+dx-nx, y+dy-ny, Math.max(1.4, 3.2*s));
+  korrKugle(ctx, x-dx, y-dy, r, kr_C.ilt);
+  korrKugle(ctx, x+dx, y+dy, r, kr_C.ilt);
 }
 /* hydroxid: ét oxygen, ét brint, minus ved siden af */
 function kr_hydroxid(ctx, x, y, rot, s, visMaerke){
   s = s || 1;
-  const BL = 13*s, rO = 9*s, rH = 5.2*s;
+  const BL = 13*s, rO = 9*s, rH = 5.4*s;
   const hx = x + Math.cos(rot)*BL, hy = y + Math.sin(rot)*BL;
-  kr_streg(ctx, x, y, hx, hy, Math.max(1.2, 3.5*s), 'rgba(216,236,235,.85)');
-  kr_kugle(ctx, hx, hy, rH, kr_C.brint, null);
-  kr_kugle(ctx, x, y, rO, kr_C.ilt, null);
+  korrBinding(ctx, x, y, hx, hy, Math.max(1.4, 4*s));
+  korrKugle(ctx, hx, hy, rH, kr_C.brint);
+  korrKugle(ctx, x, y, rO, kr_C.ilt);
   if (visMaerke !== false) kr_maerke(ctx, x - Math.cos(rot)*BL*0.95, y - Math.sin(rot)*BL*0.95, 5.6*s, '−', kr_C.oh);
 }
-/* en metal-ion: farvet kugle med symbol og ladning */
+/* en metal-ion: farvet kugle med symbol og ladning. Ligger der mange tæt,
+   tegnes ladningerne for sig bagefter, så naboen ikke dækker dem. */
 function kr_metalion(ctx, x, y, s, sym, lad){
+  kr_kugle(ctx, x, y, 13*s, kr_C.ion, sym, '#3a1206', 0.78);
+  if (lad) kr_ladning(ctx, x, y, s, lad);
+}
+function kr_ladning(ctx, x, y, s, lad){
   const r = 13*s;
-  kr_kugle(ctx, x, y, r, kr_C.ion, sym, '#3a1206', 0.74);
-  kr_txt(ctx, x + r*0.86, y - r*0.86, lad, {size: Math.max(9, 10*s), weight:800, col:'#ffd9c9'});
+  kr_txt(ctx, x + r*0.92, y - r*0.92, lad, {size: Math.max(10, 11*s), weight:800, col:'#ffe0d3', kant:true});
+}
+/* Tæringsproduktet er korn på korn, ikke en ensfarvet flade. Kornene ligger
+   fast (samme tal hver gang), så det ikke flimrer. Farven og kanten kommer
+   fra KORR_ART, og derfra regnes en mørk tone til skyggerne. */
+const kr_KORN = (function(){ const r = kr_rng(5123), L = [];
+  for (let i = 0; i < 170; i++) L.push({u: r(), v: r(), r: r(), t: r()}); return L; })();
+const kr_moerk = farve => farve.split(',').map(v => Math.round(v*0.60)).join(',');
+/* sted(k) giver [x, y, største radius] for et korn — eller null, hvis der ikke er plads */
+function kr_korn(ctx, antal, farve, kant, sted){
+  const toner = ['rgba(' + kr_moerk(farve) + ',.75)', 'rgba(' + farve + ',.95)', 'rgba(' + kant + ',.60)'];
+  toner.forEach((tone, n) => {
+    ctx.beginPath();
+    for (let i = 0; i < antal; i++){
+      const k = kr_KORN[i];
+      if ((k.t < 0.36 ? 0 : k.t < 0.78 ? 1 : 2) !== n) continue;
+      const s = sted(k);
+      if (!s || s[2] < 0.6) continue;
+      const r = Math.min(s[2], 1.3 + k.r*3.0)*(n === 2 ? 0.7 : 1);
+      ctx.moveTo(s[0] + r, s[1]); ctx.arc(s[0], s[1], r, 0, kr_TAU);
+    }
+    ctx.fillStyle = tone; ctx.fill();
+  });
+}
+/* en klat produkt: takket omrids, skygge i bunden og korn i fladen */
+function kr_klat(ctx, x, y, R, farve, kant, froe, antal){
+  const rad = a => R*(0.86 + 0.09*Math.sin(a*3 + froe) + 0.07*Math.sin(a*7 + froe*2.3) + 0.04*Math.sin(a*13 + froe));
+  ctx.beginPath();
+  for (let k = 0; k < 36; k++){
+    const a = k/36*kr_TAU, q = rad(a);
+    if (k === 0) ctx.moveTo(x + Math.cos(a)*q, y + Math.sin(a)*q*0.86);
+    else ctx.lineTo(x + Math.cos(a)*q, y + Math.sin(a)*q*0.86);
+  }
+  ctx.closePath();
+  const g = ctx.createRadialGradient(x - R*0.3, y - R*0.35, R*0.1, x, y, R);
+  g.addColorStop(0, 'rgba(' + farve + ',1)'); g.addColorStop(1, 'rgba(' + kr_moerk(farve) + ',1)');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(' + kant + ',.55)'; ctx.lineWidth = Math.max(0.8, R*0.03); ctx.stroke();
+  kr_korn(ctx, antal, farve, kant, k => {
+    const a = k.u*kr_TAU + froe, q = Math.sqrt(k.v)*rad(a)*0.84;
+    return [x + Math.cos(a)*q, y + Math.sin(a)*q*0.86, R*0.16];
+  });
 }
 
 /* ============================================================
@@ -23802,7 +23933,7 @@ function kr_fart(p){ return p.fugt === 2 ? 1.7 : 1; }
 /* ============================================================
    Model — faste pladser, så billedet er ens hver gang
    ============================================================ */
-const kr_OW = 720, kr_OH = 450;
+const kr_OW = 720, kr_OH = 466;   /* plads til to linjer under karret */
 const KAR  = {x: 52, y: 128, w: 616, h: 282};
 const yVand = KAR.y + 20;                        // væskeoverflade
 const yBund = KAR.y + KAR.h;
@@ -23874,19 +24005,21 @@ function kr_fnugT0(p, i){
   const sidste = Math.min(N_OH - 1, i * p.n + p.n - 1);
   return Math.max(kr_ionT0(p, i) + 3.1, OH[sidste].t0 + 1.2);
 }
-/* baggrundsvand i karret */
+/* baggrundsvand i karret — uden for de to metalstykker og uden klumper */
 const rV = kr_rng(2255);
-const VAND = [];
-for (let i = 0; i < 46; i++){
-  VAND.push({x: KAR.x + 16 + rV()*(KAR.w - 32), y: yVand + 14 + rV()*(yBund - yVand - 28), a: rV()*kr_TAU});
-}
-/* salt-ionerne, kun i saltvand */
+const kr_frit = (kant) => (r) => {
+  const B = BLOK.w/2 + kant;
+  /* tre felter: til venstre for, mellem og til højre for de to stykker */
+  const F = [[KAR.x + kant, xV - B], [xV + B, xH - B], [xH + B, KAR.x + KAR.w - kant]];
+  const bred = F.map(f => f[1] - f[0]), i = bred.reduce((a, b) => a + b, 0);
+  let q = r()*i, n = 0;
+  while (n < 2 && q > bred[n]){ q -= bred[n]; n++; }
+  return {x: F[n][0] + q, y: yVand + 24 + r()*(yBund - yVand - 48)};
+};
+const VAND = korrSpred(rV, 25, kr_frit(16)).map(q => Object.assign(q, {a: rV()*kr_TAU}));
+/* salt-ionerne, kun i saltvand — lige mange Na⁺ og Cl⁻, og ikke oven i vandet */
 const rS = kr_rng(6033);
-const SALT = [];
-for (let i = 0; i < 14; i++){
-  SALT.push({x: KAR.x + 24 + rS()*(KAR.w - 48), y: yVand + 22 + rS()*(yBund - yVand - 44),
-             plus: i % 2 === 0, sp: rS()});
-}
+const SALT = korrSpred(rS, 12, kr_frit(20), VAND).map((q, i) => Object.assign(q, {plus: i % 2 === 0, sp: rS()}));
 
 /* ============================================================
    Tilstand
@@ -23914,6 +24047,7 @@ function kr_fit(cv, LW, LH){
   const ctx = cv.getContext('2d');
   const k = cssW / LW * dpr;
   ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.korrK = k;                                   // så kuglerne tegnes i den rigtige opløsning
   return ctx;
 }
 function kr_fitAll(){ kr_ctxO = kr_fit(kr_cvO, kr_OW, kr_OH); kr_ctxZ = kr_fit(kr_cvZ, kr_ZW, kr_ZH); }
@@ -23924,54 +24058,93 @@ window.addEventListener('resize', kr_fitAll);
    OVERBLIK
    ============================================================ */
 function kr_tegnKar(ctx, p, fyld){
-  const rr = 12;
-  /* selve karret */
-  ctx.beginPath();
-  ctx.moveTo(KAR.x, KAR.y);
-  ctx.lineTo(KAR.x, yBund - rr);
-  ctx.quadraticCurveTo(KAR.x, yBund, KAR.x + rr, yBund);
-  ctx.lineTo(KAR.x + KAR.w - rr, yBund);
-  ctx.quadraticCurveTo(KAR.x + KAR.w, yBund, KAR.x + KAR.w, yBund - rr);
-  ctx.lineTo(KAR.x + KAR.w, KAR.y);
+  const rr = 16, x0 = KAR.x, x1 = KAR.x + KAR.w;
+  /* skyggen under karret */
+  const sk = ctx.createRadialGradient(kr_OW/2, 0, 20, kr_OW/2, 0, KAR.w*0.56);
+  sk.addColorStop(0, 'rgba(0,10,14,.55)'); sk.addColorStop(1, 'rgba(0,10,14,0)');
+  ctx.save(); ctx.translate(0, yBund + 4); ctx.scale(1, 0.035);
+  ctx.fillStyle = sk; ctx.fillRect(0, -kr_OW, kr_OW, 2*kr_OW); ctx.restore();
+  const sti = () => {
+    ctx.beginPath();
+    ctx.moveTo(x0, KAR.y); ctx.lineTo(x0, yBund - rr);
+    ctx.quadraticCurveTo(x0, yBund, x0 + rr, yBund);
+    ctx.lineTo(x1 - rr, yBund);
+    ctx.quadraticCurveTo(x1, yBund, x1, yBund - rr);
+    ctx.lineTo(x1, KAR.y);
+  };
+  sti();
+  ctx.fillStyle = 'rgba(190,228,236,.05)'; ctx.fill();
   if (fyld > 0.02){
     ctx.save(); ctx.clip();
+    const salt = p.fugt === 2;
     const g = ctx.createLinearGradient(0, yVand, 0, yBund);
-    const s = p.fugt === 2 ? 1 : 0;
-    g.addColorStop(0, s ? 'rgba(140,205,235,.26)' : 'rgba(120,200,235,.17)');
-    g.addColorStop(1, s ? 'rgba(60,130,170,.44)'  : 'rgba(50,120,160,.34)');
-    ctx.fillStyle = g;
-    ctx.fillRect(KAR.x, yVand, KAR.w, yBund - yVand);
+    g.addColorStop(0,   salt ? 'rgba(120,205,235,.42)' : 'rgba(110,200,235,.32)');
+    g.addColorStop(0.2, salt ? 'rgba(70,160,205,.40)'  : 'rgba(70,160,205,.30)');
+    g.addColorStop(1,   salt ? 'rgba(24,84,134,.62)'   : 'rgba(26,88,136,.50)');
+    ctx.fillStyle = g; ctx.fillRect(x0, yVand, KAR.w, yBund - yVand);
+    /* overfladen set lidt fra oven: en lys stribe med en skarp forkant */
+    const o = ctx.createLinearGradient(0, yVand, 0, yVand + 9);
+    o.addColorStop(0, 'rgba(214,244,252,.55)'); o.addColorStop(1, 'rgba(214,244,252,0)');
+    ctx.fillStyle = o; ctx.fillRect(x0, yVand, KAR.w, 9);
     ctx.restore();
-    kr_streg(ctx, KAR.x + 2, yVand, KAR.x + KAR.w - 2, yVand, 2, 'rgba(198,238,232,.5)');
+    kr_streg(ctx, x0 + 3, yVand, x1 - 3, yVand, 1.6, 'rgba(222,248,252,.75)');
   }
-  ctx.strokeStyle = kr_C.glas; ctx.lineWidth = 2.4; ctx.stroke();
+  /* glasset: en bred, svag væg med en tynd, lys kant */
+  sti(); ctx.strokeStyle = 'rgba(196,232,238,.20)'; ctx.lineWidth = 7; ctx.lineJoin = 'round'; ctx.stroke();
+  sti(); ctx.strokeStyle = 'rgba(222,246,248,.62)'; ctx.lineWidth = 1.6; ctx.stroke();
+  /* genskin i glasset */
+  const gl = ctx.createLinearGradient(0, KAR.y + 14, 0, yBund - 40);
+  gl.addColorStop(0, 'rgba(255,255,255,.30)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = gl; korrRund(ctx, x0 + 7, KAR.y + 14, 3.4, yBund - KAR.y - 54, 1.7); ctx.fill();
   /* kanten */
-  kr_streg(ctx, KAR.x - 7, KAR.y, KAR.x + KAR.w + 7, KAR.y, 4, 'rgba(226,246,244,.7)');
+  const kg = ctx.createLinearGradient(0, KAR.y - 4, 0, KAR.y + 4);
+  kg.addColorStop(0, '#e9f8f9'); kg.addColorStop(1, '#8fb4ba');
+  korrRund(ctx, x0 - 9, KAR.y - 4, KAR.w + 18, 7, 3.5);
+  ctx.fillStyle = kg; ctx.fill();
 }
 /* baggrundsvandet — det er der hele tiden, det er jo en opløsning */
 function kr_tegnVand(ctx, p, time, alfa){
   if (alfa <= 0.02) return;
   ctx.save(); ctx.globalAlpha = alfa * 0.5;
   VAND.forEach((w, i) => {
-    const x = w.x + Math.sin(time*0.5 + i*1.7)*3.4;
-    const y = w.y + Math.cos(time*0.43 + i*2.3)*2.8;
-    if (x > xV - BLOK.w/2 - 8 && x < xV + BLOK.w/2 + 8) return;   // ikke inde i metallet
-    if (x > xH - BLOK.w/2 - 8 && x < xH + BLOK.w/2 + 8) return;
-    kr_vand(ctx, x, y, w.a + Math.sin(time*0.3 + i)*0.4, 0.62);
+    kr_vand(ctx, w.x + Math.sin(time*0.5 + i*1.7)*3.4, w.y + Math.cos(time*0.43 + i*2.3)*2.8,
+            w.a + Math.sin(time*0.3 + i)*0.4, 0.62);
   });
   if (p.fugt === 2){
+    ctx.globalAlpha = alfa * 0.62;
     SALT.forEach((s, i) => {
-      const x = s.x + Math.sin(time*0.42 + i*2.1)*5;
-      const y = s.y + Math.cos(time*0.36 + i*1.3)*4;
-      if (x > xV - BLOK.w/2 - 8 && x < xV + BLOK.w/2 + 8) return;
-      if (x > xH - BLOK.w/2 - 8 && x < xH + BLOK.w/2 + 8) return;
-      ctx.save(); ctx.globalAlpha *= 0.85;
-      kr_kugle(ctx, x, y, 9, s.plus ? kr_C.salt : '#4cc38a', s.plus ? 'Na⁺' : 'Cl⁻', '#12232a', 0.62);
-      ctx.restore();
+      kr_kugle(ctx, s.x + Math.sin(time*0.42 + i*2.1)*4, s.y + Math.cos(time*0.36 + i*1.3)*3.4, 10,
+               s.plus ? kr_C.salt : '#4cc38a', s.plus ? 'Na⁺' : 'Cl⁻', '#0c1a20', 0.66);
     });
   }
   ctx.restore();
 }
+/* Hvor dybt der er tæret i højden u (0 øverst, 1 nederst). Bryder klorid en
+   film, graver angrebet huller ét sted ad gangen; ellers æder det sig ind
+   over hele fladen. */
+const kr_tyA = yVand + 26, kr_tyB = BLOK.bund - 12;
+const kr_hul = (u, m, b) => Math.exp(-((u - m)/b)*((u - m)/b));
+function kr_dybde(ind, huller){
+  if (huller) return u => 1.5*ind * Math.max(0.72*kr_hul(u, 0.22, 0.045), kr_hul(u, 0.52, 0.055), 0.60*kr_hul(u, 0.80, 0.04));
+  return u => ind * Math.sin(u*Math.PI) * (0.74 + 0.16*Math.sin(u*9.1) + 0.06*Math.sin(u*27) + 0.04*Math.sin(u*47 + 1));
+}
+const kr_BN = 44;
+/* omridset af et metalstykke, med den ædte flade i siden mod det andet metal */
+function kr_blokSti(ctx, x, side, dyb, dybBag){
+  const h = BLOK.w/2, y0 = BLOK.top, y1 = BLOK.bund, r = 7, k = x + side*h, b = x - side*h;
+  ctx.beginPath();
+  ctx.moveTo(x, y0);
+  ctx.arcTo(k, y0, k, y0 + r, r);
+  if (dyb) for (let i = 0; i <= kr_BN; i++) ctx.lineTo(k - side*dyb(i/kr_BN), kr_lerp(kr_tyA, kr_tyB, i/kr_BN));
+  ctx.arcTo(k, y1, k - side*r, y1, r);
+  ctx.arcTo(b, y1, b, y1 - r, r);
+  if (dybBag) for (let i = kr_BN; i >= 0; i--) ctx.lineTo(b + side*dybBag(i/kr_BN), kr_lerp(kr_tyA, kr_tyB, i/kr_BN));
+  ctx.arcTo(b, y0, b + side*r, y0, r);
+  ctx.closePath();
+}
+/* slibestriber i godset */
+const kr_STRIBER = (function(){ const r = kr_rng(77), L = [];
+  for (let i = 0; i < 26; i++) L.push({x: r(), a: r(), l: r() > 0.5}); return L; })();
 /* et metalstykke. taer = hvor meget der er ædt af anoden (0-1). */
 /* side = +1 for det venstre stykke, -1 for det højre. Tæringen skal bide
    sig ind fra den flade, der vender MOD det andet metal — det er dér,
@@ -23981,87 +24154,126 @@ function kr_tegnBlok(ctx, x, m, rolle, vis, taer, side, pd){
   side = side || 1;
   const w = BLOK.w, x0 = x - w/2, y0 = BLOK.top, y1 = BLOK.bund;
   const kl = rolle === 'anode' ? kr_C.anode : rolle === 'katode' ? kr_C.katode : kr_C.metal;
+  const f = KORR_METFARVE[m.s] || kr_C.metal;
+  const film = !!pd && pd.form === 'film', huller = film && !!pd.linjeSalt && korrFugt === 2;
+  const kant = x + side*w/2;
+  const ind = taer > 0.01 ? 4 + taer * (w * 0.40) : 0;
+  const dyb = ind ? kr_dybde(ind, huller) : null;
+  /* De metaller, der reagerer med selve vandet, tærer på hele den våde
+     flade — også på bagsiden, hvor brinten også bobler. */
+  const bag = ind && kr_vandart(m.s) ? kr_dybde(ind*0.6, false) : null;
   ctx.save();
-  /* selve godset, med en bid ædt ud af den nedsænkede side, når det tærer */
-  ctx.beginPath();
-  ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0);
-  ctx.lineTo(x0 + w, y1); ctx.lineTo(x0, y1);
-  ctx.closePath();
+  /* selve godset */
+  kr_blokSti(ctx, x, side, dyb, bag);
   const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
-  g.addColorStop(0, '#5b6d84'); g.addColorStop(0.42, '#93a6bd'); g.addColorStop(1, '#4e5f75');
+  g.addColorStop(0,    korrBland(f, 0, 0.50)); g.addColorStop(0.14, korrBland(f, 0, 0.16));
+  g.addColorStop(0.31, korrBland(f, 255, 0.42)); g.addColorStop(0.46, f);
+  g.addColorStop(0.82, korrBland(f, 0, 0.26)); g.addColorStop(1, korrBland(f, 0, 0.54));
   ctx.fillStyle = g; ctx.fill();
-  if (taer > 0.01){
-    /* tæringen bider sig ind fra den side, der vender mod det andet metal */
-    const ind = 4 + taer * (w * 0.40);
-    const yA = yVand + 16, yB = y1 - 12;
-    const kant = side < 0 ? x0 : x0 + w;
-    ctx.beginPath();
-    ctx.moveTo(kant, yA);
-    for (let k = 0; k <= 10; k++){
-      const u = k/10, yy = kr_lerp(yA, yB, u);
-      const dyb = ind * Math.sin(u * Math.PI) * (0.72 + 0.28*Math.sin(u*9.1));
-      ctx.lineTo(kant - side*dyb, yy);
-    }
-    ctx.lineTo(kant, yB); ctx.closePath();
-    /* Passiverende metaller og patina fælder ikke ud i væsken — produktet
-       bliver siddende som en film i netop det hul, det kom fra, og det er
-       dét, der lukker af. Derfor fyldes biddet her, mens det står tomt,
-       når produktet falder til bunden som fnug. */
-    const film = pd && pd.form === 'film';
-    ctx.fillStyle = film ? 'rgba(' + pd.farve + ',.62)' : 'rgba(11,50,54,.92)';
-    ctx.fill();
-    ctx.strokeStyle = pd ? 'rgba(' + pd.kant + ',' + (film ? '.9' : '.6') + ')'
-                         : 'rgba(255,138,92,.55)';
-    ctx.lineWidth = film ? 3 : 1.4; ctx.stroke();
-    /* Det løse lag bliver liggende UDEN PÅ fladen. Før faldt alt ned på
-       bunden af karret, og så så det ud, som om godset bare forsvandt
-       ned i mudderet — men det er netop laget på metallet, der afgør,
-       om processen standser eller fortsætter. */
-    if (pd && pd.form === 'fnug'){
-      ctx.beginPath();
-      ctx.moveTo(kant, yA);
-      for (let k = 0; k <= 14; k++){
-        const u = k/14, yy = kr_lerp(yA, yB, u);
-        const tyk = ind * 0.6 * Math.sin(u * Math.PI) * (0.75 + 0.55*Math.sin(u*8.3 + 1.7));
-        ctx.lineTo(kant + side*tyk, yy);
-      }
-      ctx.lineTo(kant, yB); ctx.closePath();
-      ctx.fillStyle = 'rgba(' + pd.farve + ',.55)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(' + pd.kant + ',.55)'; ctx.lineWidth = 1.2; ctx.stroke();
-    }
-  }
-  ctx.strokeStyle = vis > 0.02 ? kl : 'rgba(180,200,215,.5)';
-  ctx.lineWidth = vis > 0.02 ? 2.6 : 1.6;
-  ctx.beginPath(); ctx.rect(x0, y0, w, y1 - y0); ctx.stroke();
-  ctx.restore();
-  /* navnet på metallet */
-  kr_txt(ctx, x, y0 + 30, m.s, {size: 26, weight: 800, col: '#eaf2ff'});
-  kr_txt(ctx, x, y0 + 52, m.navn, {size: 12, col: '#c3d3e6'});
-  ctx.save(); ctx.globalAlpha = vis;
-  if (vis > 0.02){
-    kr_txt(ctx, x, y0 + 74, rolle === 'anode' ? 'ANODE −' : 'KATODE +',
-           {size: 12, weight: 800, col: kl});
-    kr_txt(ctx, x, y0 + 92, rolle === 'anode' ? 'afgiver elektroner' : 'modtager elektroner',
-           {size: 11, col: kr_C.ink2});
+  ctx.save(); ctx.clip();
+  kr_STRIBER.forEach(s => {
+    ctx.fillStyle = s.l ? 'rgba(255,255,255,' + (0.05 + s.a*0.07) + ')' : 'rgba(0,0,0,' + (0.05 + s.a*0.08) + ')';
+    ctx.fillRect(x0 + s.x*w, y0, 0.8, y1 - y0);
+  });
+  ctx.fillStyle = 'rgba(255,255,255,.30)'; ctx.fillRect(x0, y0, w, 2.4);          // den slebne overkant
+  if (korrFugt > 0){                                                               // under vand ses metallet gennem vandet
+    ctx.fillStyle = 'rgba(28,104,150,.13)'; ctx.fillRect(x0, yVand, w, y1 - yVand);
+    ctx.fillStyle = 'rgba(222,248,252,.38)'; ctx.fillRect(x0, yVand - 0.8, w, 1.6);
   }
   ctx.restore();
-  ctx.save(); ctx.globalAlpha = 1 - vis;
-  kr_txt(ctx, x, y0 + 76, 'E° = ' + (m.E > 0 ? '+' : '') + mbNum(m.E, 2) + ' V', {size: 12, col: kr_C.ink2});
+  ctx.strokeStyle = vis > 0.02 ? kl : 'rgba(200,220,232,.55)';
+  ctx.lineWidth = vis > 0.02 ? 2.6 : 1.6; ctx.lineJoin = 'round';
+  kr_blokSti(ctx, x, side, dyb, bag); ctx.stroke();
+  const yAf = u => kr_lerp(kr_tyA, kr_tyB, u);
+  /* Passiverende metaller og patina fælder ikke ud i væsken — produktet
+     bliver siddende som en film i netop det hul, det kom fra, og det er
+     dét, der lukker af. */
+  if (ind && film && !huller){
+    ctx.beginPath(); ctx.moveTo(kant, kr_tyA);
+    for (let i = 0; i <= kr_BN; i++) ctx.lineTo(kant - side*dyb(i/kr_BN), yAf(i/kr_BN));
+    ctx.lineTo(kant, kr_tyB); ctx.closePath();
+    ctx.fillStyle = 'rgba(' + pd.farve + ',.88)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(' + pd.kant + ',.95)'; ctx.lineWidth = 3; ctx.stroke();
+  }
+  /* I saltvand er filmen brudt: den sidder der stadig, bare ikke ud for hullerne. */
+  if (ind && huller){
+    ctx.beginPath(); let ude = false;
+    for (let i = 0; i <= 90; i++){
+      const u = i/90;
+      if (dyb(u) > 3){ ude = false; continue; }
+      if (ude) ctx.lineTo(kant, yAf(u)); else ctx.moveTo(kant, yAf(u));
+      ude = true;
+    }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(' + pd.farve + ',.95)'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.strokeStyle = 'rgba(' + pd.kant + ',.95)'; ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  /* Det løse lag sidder PÅ den ædte flade og bugner ud over den: produktet
+     fylder mere end det metal, det kom fra. Før faldt alt ned på bunden af
+     karret, og så så det ud, som om godset bare forsvandt ned i mudderet —
+     men det er netop laget på metallet, der afgør, om processen standser
+     eller fortsætter. */
+  if (ind && pd && pd.form === 'fnug'){
+    const tyk = u => ind * Math.sin(u*Math.PI) * (0.48 + 0.24*Math.sin(u*8.3 + 1.7) + 0.07*Math.sin(u*33));
+    ctx.beginPath(); ctx.moveTo(kant, kr_tyA);
+    for (let i = 0; i <= kr_BN; i++) ctx.lineTo(kant - side*dyb(i/kr_BN), yAf(i/kr_BN));
+    for (let i = kr_BN; i >= 0; i--) ctx.lineTo(kant + side*tyk(i/kr_BN), yAf(i/kr_BN));
+    ctx.closePath();
+    const lg = ctx.createLinearGradient(kant - side*ind, 0, kant + side*ind*0.7, 0);
+    lg.addColorStop(0, 'rgba(' + kr_moerk(pd.farve) + ',.97)'); lg.addColorStop(1, 'rgba(' + pd.farve + ',.90)');
+    ctx.fillStyle = lg; ctx.fill();
+    kr_korn(ctx, 170, pd.farve, pd.kant, k => {
+      const a = dyb(k.u), b = tyk(k.u);
+      return [kant + side*kr_lerp(-a*0.94, b*0.96, k.v), yAf(k.u), (a + b)*0.2];
+    });
+  }
   ctx.restore();
+
+  /* Navnet og potentialet står på et mørkt skilt. Før stod E° i grågrønt
+     direkte på det grå metal og var næsten ikke til at læse — og på
+     forskellige metaller kan én skriftfarve slet ikke passe. */
+  const hoej = kr_lerp(74, 106, vis);
+  korrRund(ctx, x0 + 4, y0 + 8, w - 8, hoej, 8);
+  ctx.fillStyle = 'rgba(5,24,31,.88)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(220,240,246,.22)'; ctx.lineWidth = 1; ctx.stroke();
+  kr_txt(ctx, x, y0 + 27, m.s, {size: 26, weight: 800, col: korrBland(f, 255, 0.30)});
+  kr_txt(ctx, x, y0 + 48, m.navn, {size: 13, col: '#dbe8f0'});
+  kr_txtPlads(ctx, x, y0 + 67, 'E° = ' + korrE(m.E) + ' V', {size: 15, weight: 800, col: '#ffffff'}, w - 14);
+  if (vis > 0.4){
+    ctx.save(); ctx.globalAlpha = (vis - 0.4)/0.6;
+    kr_txt(ctx, x, y0 + 88, rolle === 'anode' ? 'ANODE −' : 'KATODE +', {size: 13, weight: 800, col: kl});
+    kr_txtPlads(ctx, x, y0 + 104, rolle === 'anode' ? 'afgiver elektroner' : 'modtager elektroner',
+                {size: 11, col: '#bcd6d6'}, w - 13);
+    ctx.restore();
+  }
 }
 /* ledningen over toppen. luk = 0 er afbrudt, 1 er sluttet. */
 function kr_tegnLedning(ctx, luk){
-  const kl = luk > 0.99 ? '#c6d8ea' : '#5a7086';
-  ctx.strokeStyle = kl; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   const g = (1 - luk) * 54;                      // halv luft i midten
-  ctx.beginPath();
-  ctx.moveTo(xV, yKlem); ctx.lineTo(xV, yLed); ctx.lineTo(kr_OW/2 - g, yLed); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(kr_OW/2 + g, yLed); ctx.lineTo(xH, yLed); ctx.lineTo(xH, yKlem); ctx.stroke();
-  if (g > 1.5){
-    kr_kugle(ctx, kr_OW/2 - g, yLed, 4, '#5a7086', null);
-    kr_kugle(ctx, kr_OW/2 + g, yLed, 4, '#5a7086', null);
-  }
+  const del = side => {                          // -1 er venstre halvdel, +1 er højre
+    const xB = side < 0 ? xV : xH;
+    ctx.beginPath(); ctx.moveTo(xB, yKlem - 3);
+    ctx.arcTo(xB, yLed, kr_OW/2, yLed, 9);
+    ctx.lineTo(kr_OW/2 + side*g, yLed);
+  };
+  ctx.save(); ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+  [-1, 1].forEach(side => {
+    [['#12242c', 11], [luk > 0.99 ? '#3f5f70' : '#33505f', 9], [luk > 0.99 ? '#6b8b9c' : '#547280', 3]].forEach((s, n) => {
+      del(side); ctx.strokeStyle = s[0]; ctx.lineWidth = s[1];
+      if (n === 2) ctx.globalAlpha = 0.6;
+      ctx.stroke(); ctx.globalAlpha = 1;
+    });
+    if (g > 1.5){                                // den afisolerede ende
+      const xE = kr_OW/2 + side*g;
+      kr_streg(ctx, xE, yLed, xE - side*11, yLed, 4.4, '#cf7a45');
+      kr_streg(ctx, xE, yLed - 1, xE - side*11, yLed - 1, 1.4, '#ffd2ac');
+    }
+    /* klemmen på metalstykket */
+    const xB = side < 0 ? xV : xH, k = ctx.createLinearGradient(xB - 11, 0, xB + 11, 0);
+    k.addColorStop(0, '#7d6a2f'); k.addColorStop(0.35, '#f0d98c'); k.addColorStop(1, '#6f5c24');
+    korrRund(ctx, xB - 11, yKlem - 9, 22, 12, 3); ctx.fillStyle = k; ctx.fill();
+  });
+  ctx.restore();
 }
 /* hvor en ion er henne på sin vej ud fra anoden */
 function kr_ionPos(p, e, u, time, i){
@@ -24134,13 +24346,11 @@ function kr_drawOverview(ctx, time){
       else { x = xKa; y = yLed + (d - L1 - L2); }
       kr_elektron(ctx, x, y, 1);
     }
-    kr_txt(ctx, (xAn + xKa)/2, yLed - 15, (xKa > xAn ? 'elektroner →' : '← elektroner'),
-           {size: 12, weight: 700, col: kr_C.elek});
+    kr_txt(ctx, (xAn + xKa)/2, yLed - 18, (xKa > xAn ? 'elektroner →' : '← elektroner'),
+           {size: 13, weight: 700, col: kr_C.elek});
     ctx.restore();
   } else if (luk > 0.5 && p.fugt === 0){
-    kr_txt(ctx, kr_OW/2, yLed - 15, 'forbundet — men ingen strøm', {size: 12, weight: 700, col: kr_C.ink2});
-  } else if (luk < 0.5){
-    kr_txt(ctx, kr_OW/2, yLed - 15, 'ikke forbundet', {size: 12, weight: 700, col: kr_C.ink2});
+    kr_txt(ctx, kr_OW/2, yLed - 18, 'forbundet — men ingen strøm', {size: 13, weight: 700, col: '#a9d4d0'});
   }
 
   /* ---- iltmolekylerne på vej ned mod katoden ---- */
@@ -24148,13 +24358,15 @@ function kr_drawOverview(ctx, time){
     const t0 = o.t0 / F;
     const u = kr_seg(tt, t0, t0 + 1.15);
     if (u <= 0) return;
-    const x = kr_lerp(xKa - ud*230 - ud*o.x0*60, xKa - ud*(BLOK.w/2 + 24), kr_smooth(u));
-    const y = kr_lerp(46, yVand + 34 + o.fx*90, kr_smooth(u));
-    const ap = u < 1 ? 1 : 1 - kr_seg(tt, t0 + 1.15, t0 + 1.5);
+    /* Ilten går ned i vandet fra luften tæt ved katoden. Før kom den på
+       skrå ind over overskriften midt i billedet. */
+    const x = xKa - ud*(BLOK.w/2 + 26 + (o.x0 - 0.5)*10*(1 - u)) + Math.sin(u*5 + k)*2;
+    const y = kr_lerp(66, yVand + 34 + o.fx*90, kr_smooth(u));
+    const ap = u < 1 ? Math.min(1, u*7) : 1 - kr_seg(tt, t0 + 1.15, t0 + 1.5);
     if (ap <= 0.02) return;
     ctx.save(); ctx.globalAlpha = ap;
     kr_ilt(ctx, x, y, 0, 1);
-    if (u < 0.9) kr_txt(ctx, x, y - 22, 'O₂', {size: 11, weight: 800, col: '#ffb0a4'});
+    if (u < 0.9) kr_txt(ctx, x, y + 21, 'O₂', {size: 13, weight: 800, col: '#ffc4bb', kant: true});
     ctx.restore();
   });
 
@@ -24219,6 +24431,7 @@ function kr_drawOverview(ctx, time){
      ionerne i væsken — også når fasen er slut. Før blev de tonet ud og
      forsvandt ud i ingenting. */
   const opl = pd.form === 'ingen' || pd.fnug === false;
+  const ladn = [];
   if (p.fugt > 0 && tt > 0 && !aedelAn) ION.forEach((e, i) => {
     if (i >= kr_nIon(p)) return;
     const t0 = kr_ionT0(p, i) / F;
@@ -24229,8 +24442,12 @@ function kr_drawOverview(ctx, time){
     if (slut >= 1) return;                        // er blevet til tæringsprodukt
     const pos = kr_ionPos(p, e, u, time, i);
     ctx.save(); ctx.globalAlpha = Math.min(1, u*7) * (1 - slut);
-    kr_metalion(ctx, pos.x, pos.y, 1, p.an.s, p.lad);
+    kr_metalion(ctx, pos.x, pos.y, 1, p.an.s);
+    ladn.push([pos, ctx.globalAlpha]);
     ctx.restore();
+  });
+  ladn.forEach(q => {
+    ctx.save(); ctx.globalAlpha = q[1]; kr_ladning(ctx, q[0].x, q[0].y, 1, p.lad); ctx.restore();
   });
 
   /* ---- tæringsproduktet ----
@@ -24278,17 +24495,7 @@ function kr_drawOverview(ctx, time){
       g.addColorStop(1, 'rgba(' + pd.kant + ',0)');
       ctx.beginPath(); ctx.arc(start.x, start.y, r, 0, kr_TAU); ctx.fillStyle = g; ctx.fill();
     }
-    const rr = (film ? 6 : 9) + (i % 3)*1.6;
-    ctx.beginPath();
-    for (let k = 0; k < 7; k++){
-      const a = k/7*kr_TAU + f.sp*6.3;
-      const rad = rr * (0.72 + 0.34*Math.sin(a*2.7 + i));
-      const px = x + Math.cos(a)*rad, py = y + Math.sin(a)*rad*0.8;
-      if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(' + pd.farve + ',.85)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(' + pd.kant + ',.6)'; ctx.lineWidth = 1; ctx.stroke();
+    kr_klat(ctx, x, y, (film ? 6 : 10) + (i % 3)*1.6, pd.farve, pd.kant, f.sp*6.3 + i, 16);
     ctx.restore();
   });
 
@@ -24311,11 +24518,11 @@ function kr_drawOverview(ctx, time){
       const bx = xAn + sd * (BLOK.w/2 + 7 + (k % 3) * 6) + Math.sin(u*6.2 + k)*3.5;
       const r = 2.4 + (k % 3)*0.9 + u*1.8;
       ctx.globalAlpha = 1 - kr_seg(u, 0.86, 1);
-      kr_kugle(ctx, bx, by, r, 'rgba(238,244,244,.92)', null);
+      kr_boble(ctx, bx, by, r + 1);
     }
     ctx.restore();
-    kr_txt(ctx, xAn + ud * (BLOK.w/2 + 30), yVand - 10, 'H₂',
-           {size: 13, weight: 800, col: kr_C.brint});
+    kr_txt(ctx, xAn - ud * (BLOK.w/2 + 26), KAR.y - 16, 'H₂',
+           {size: 15, weight: 800, col: kr_C.brint});
   }
 
   /* ---- overskrifter ----
@@ -24326,33 +24533,33 @@ function kr_drawOverview(ctx, time){
   const GAB = 190, BRED = kr_OW - 48;
   if (kr_stage === 'foer'){
     ctx.save(); ctx.globalAlpha = kr_eseg(kr_t, 0.1, 1.0);
-    kr_txtPlads(ctx, kr_OW/2, 90, 'IKKE FORBUNDET', {size: 14, weight: 800, col: kr_C.ink}, GAB);
-    kr_txtPlads(ctx, kr_OW/2, 110, 'to metaller i samme væske', {size: 12, col: kr_C.ink2}, GAB);
+    kr_txtPlads(ctx, kr_OW/2, 90, 'IKKE FORBUNDET', {size: 15, weight: 800, col: kr_C.ink}, GAB);
+    kr_txtPlads(ctx, kr_OW/2, 110, 'to metaller i samme væske', {size: 13, col: '#a9d4d0'}, GAB);
     ctx.restore();
     ctx.save(); ctx.globalAlpha = kr_eseg(kr_t, 2.2, 3.4);
-    kr_txtPlads(ctx, kr_OW/2, kr_OH - 26, kr_vandart(p.an.s)
+    kr_txtPlads(ctx, kr_OW/2, kr_OH - 25, kr_vandart(p.an.s)
                 ? 'Elektronerne kan ikke komme over endnu — men ' + p.an.navn.toLowerCase() + ' afgiver dem allerede til vandet'
                 : 'Begge vil gerne afgive elektroner — men elektronerne har ingen steder at gå hen',
-                {size: 13, weight: 700, col: kr_C.gold}, BRED);
+                {size: 14, weight: 700, col: kr_C.gold}, BRED);
     ctx.restore();
   } else if (isU){
     ctx.save(); ctx.globalAlpha = kr_eseg(tt, 0.05, 0.9);
-    kr_txtPlads(ctx, kr_OW/2, 90, 'FORBUNDET', {size: 14, weight: 800, col: kr_C.ink}, GAB);
-    kr_txtPlads(ctx, kr_OW/2, 110, 'U = ' + mbNum(p.U, 2) + ' V', {size: 15, weight: 800, col: kr_C.gold}, GAB);
+    kr_txtPlads(ctx, kr_OW/2, 90, 'FORBUNDET', {size: 15, weight: 800, col: kr_C.ink}, GAB);
+    kr_txtPlads(ctx, kr_OW/2, 110, 'U = ' + mbNum(p.U, 2) + ' V', {size: 17, weight: 800, col: kr_C.gold}, GAB);
     ctx.restore();
     if (p.fugt === 0){
       ctx.save(); ctx.globalAlpha = kr_eseg(tt, 1.6, 2.6);
-      kr_txtPlads(ctx, kr_OW/2, kr_OH/2 + 4, 'TØRT', {size: 20, weight: 800, col: kr_C.ink2}, GAB);
-      kr_txtPlads(ctx, kr_OW/2, kr_OH/2 + 28, 'ingen elektrolyt', {size: 13, col: kr_C.ink2}, GAB);
-      kr_txtPlads(ctx, kr_OW/2, kr_OH - 26, 'Ringen kan ikke sluttes — og så står alting stille, uanset hvor stor spændingsforskellen er',
-                  {size: 13, weight: 700, col: kr_C.gold}, BRED);
+      kr_txtPlads(ctx, kr_OW/2, kr_OH/2 + 4, 'TØRT', {size: 20, weight: 800, col: '#a9d4d0'}, GAB);
+      kr_txtPlads(ctx, kr_OW/2, kr_OH/2 + 28, 'ingen elektrolyt', {size: 14, col: '#a9d4d0'}, GAB);
+      kr_txtPlads(ctx, kr_OW/2, kr_OH - 25, 'Ringen kan ikke sluttes — og så står alting stille, uanset hvor stor spændingsforskellen er',
+                  {size: 14, weight: 700, col: kr_C.gold}, BRED);
       ctx.restore();
     } else {
       ctx.save(); ctx.globalAlpha = kr_eseg(tt, 4.4, 5.6);
-      kr_txtPlads(ctx, kr_OW/2, kr_OH - 26, aedelAn
+      kr_txtPlads(ctx, kr_OW/2, kr_OH - 25, aedelAn
                   ? p.an.s + ' er for ædelt — der løber næsten ingen strøm'
                   : p.ka.s + ' rører ikke sig selv — det er ' + p.an.s + ', der forsvinder',
-                  {size: 13, weight: 700, col: kr_C.gold}, BRED);
+                  {size: 14, weight: 700, col: kr_C.gold}, BRED);
       ctx.restore();
     }
   } else {
@@ -24361,25 +24568,32 @@ function kr_drawOverview(ctx, time){
        "Pt er tæret" med en pil ned til bunden. */
     const intet = p.fugt === 0 || pd.art === 'aedel' || pd.art === 'anloeb';
     kr_txtPlads(ctx, kr_OW/2, 90, intet ? 'INTET ER SKET' : 'EFTER LANG TID',
-                {size: 14, weight: 800, col: kr_C.ink}, GAB);
+                {size: 15, weight: 800, col: kr_C.ink}, GAB);
     kr_txtPlads(ctx, kr_OW/2, 110, p.fugt === 0 ? 'ingen af dem tærer'
                 : intet ? p.an.s + ' er for ædelt til at tære' : p.an.s + ' er tæret',
-                {size: 12, col: kr_C.ink2}, GAB);
+                {size: 13, col: '#a9d4d0'}, GAB);
     ctx.restore();
     ctx.save(); ctx.globalAlpha = kr_eseg(kr_t, 0.6, 1.6);
-    kr_txtPlads(ctx, kr_OW/2, kr_OH - 44, p.fugt === 0
+    kr_txtPlads(ctx, kr_OW/2, kr_OH - 35, p.fugt === 0
       ? 'Uden elektrolyt tærer ingen af dem — heller ikke med ' + mbNum(p.U, 2) + ' V imellem sig'
       : intet ? p.an.navn + ' står stadig helt. ' + p.ka.navn + ' gør også.'
               : p.an.navn + ' er tæret. ' + p.ka.navn + ' står, som det gjorde.',
-      {size: 13, col: kr_C.ink2}, BRED);
+      {size: 13.5, col: '#b9d8d6'}, BRED);
     ctx.restore();
     if (p.fugt > 0){
       ctx.save(); ctx.globalAlpha = kr_eseg(kr_t, 1.8, 3.0);
       if (!intet){
-        kr_stiplet(ctx, xAn - ud*0, BLOK.bund + 14, xAn + ud*(BLOK.w/2 + 40), BLOK.bund + 14,
-                   1.4, 'rgba(255,170,110,.7)', [4,4]);
-        kr_txt(ctx, xAn + ud*(BLOK.w/2 + 46), BLOK.bund + 14, 'her forsvandt godset',
-               {size: 12, weight: 700, col: '#ffb08a', align: ud > 0 ? 'left' : 'right'});
+        /* Mærkaten står under anoden, og linjen går op til selve hullet.
+           Før stod den nede i bundfaldet, oven i sætningen under karret. */
+        const xT = xAn, yT = BLOK.bund + 15;
+        const xM = xAn + ud*(BLOK.w/2 - (4 + taer*BLOK.w*0.40)*0.45), yM = kr_lerp(kr_tyA, kr_tyB, 0.52);
+        kr_streg(ctx, xAn, yT - 9, xM, yM, 3.4, 'rgba(6,24,30,.62)');
+        kr_stiplet(ctx, xAn, yT - 9, xM, yM, 1.8, '#ffb08a', [5,4]);
+        ctx.beginPath(); ctx.arc(xM, yM, 3.6, 0, kr_TAU); ctx.fillStyle = '#ffb08a'; ctx.fill();
+        ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(6,24,30,.8)'; ctx.stroke();
+        kr_txt(ctx, xT, yT, pd.form !== 'film' ? 'her forsvandt godset'
+                         : pd.linjeSalt && p.fugt === 2 ? 'her er filmen brudt' : 'her sidder laget',
+               {size: 12.5, weight: 700, col: '#ffc2a2', kant: true});
       }
       /* Hvad der står her, afhænger af metallet: rust forstærker sig selv,
          en passivfilm lukker af, hvidrust ofrer zinken med vilje, patina
@@ -24387,8 +24601,8 @@ function kr_drawOverview(ctx, time){
       /* I saltvand må der ikke stå "standser af sig selv": over
          kloridtærsklen bryder filmen sammen, og angrebet bliver lokalt. */
       const saltBryder = pd.linjeSalt && p.fugt === 2;
-      kr_txtPlads(ctx, kr_OW/2, kr_OH - 26, kr_navn(saltBryder ? pd.linjeSalt : pd.linje, p.an),
-        {size: 13, weight: 700, col: (pd.taet && !saltBryder) ? kr_C.katode : kr_C.gold}, BRED);
+      kr_txtPlads(ctx, kr_OW/2, kr_OH - 14, kr_navn(saltBryder ? pd.linjeSalt : pd.linje, p.an),
+        {size: 14, weight: 700, col: (pd.taet && !saltBryder) ? kr_C.katode : kr_C.gold}, BRED);
       ctx.restore();
     }
   }
@@ -24410,35 +24624,54 @@ function kr_taeller(tt){
 /* ============================================================
    ZOOM-SCENER
    ============================================================ */
-function kr_zbg(ctx){
+function kr_zbg(ctx, toert){
   ctx.clearRect(0, 0, kr_ZW, kr_ZH);
   const g = ctx.createRadialGradient(kr_ZW/2, kr_ZH*0.45, 40, kr_ZW/2, kr_ZH*0.45, kr_ZW*0.72);
-  g.addColorStop(0, '#0e3b40'); g.addColorStop(1, '#061e21');
+  g.addColorStop(0, toert ? '#23343a' : '#0f4554'); g.addColorStop(1, toert ? '#0b161a' : '#061e27');
   ctx.fillStyle = g; ctx.fillRect(0, 0, kr_ZW, kr_ZH);
 }
-function kr_zhead(ctx, s){ kr_txt(ctx, kr_ZW/2, 26, s, {size: 15, weight: 800, col: '#9fe0d6'}); }
+function kr_zhead(ctx, s){ kr_txt(ctx, kr_ZW/2, 24, s, {size: 15, weight: 800, col: '#9fe0d6'}); }
 function kr_zeq(ctx, s, extra){
   /* Rustens to trin fylder næsten hele bredden — med en bredere skrift end
      Segoe UI løb de ud over kanten. Nu skrumper linjen, hvis der ikke er plads. */
   kr_txtPlads(ctx, kr_ZW/2, kr_ZH - 30, s, {size: 19, weight: 800, col: kr_C.ink}, kr_ZW - 24);
-  if (extra) kr_txt(ctx, kr_ZW/2, kr_ZH - 9, extra, {size: 12.5, col: '#7fb0ab'});
+  if (extra) kr_txtPlads(ctx, kr_ZW/2, kr_ZH - 9, extra, {size: 12.5, col: '#7fb0ab'}, kr_ZW - 24);
 }
-/* et stykke metalgitter: rækker af atomer. hul = indeks der mangler. */
+/* et stykke metalgitter: rækker af atomer. hul = indeks der mangler.
+   Bag atomerne ligger selve godset i metallets egen farve. */
 function kr_gitter(ctx, x0, y0, kol, raek, dx, dy, r, sym, hul){
+  const f = KORR_METFARVE[sym] || kr_C.metal;
+  const xa = x0 - r - 7, xb = x0 + (kol - 0.5)*dx + r + 7, ya = y0 - r*0.30, yb = y0 + (raek - 1)*dy + r + 8;
+  const g = ctx.createLinearGradient(0, ya, 0, yb);
+  g.addColorStop(0, korrBland(f, 0, 0.62, 0.85)); g.addColorStop(1, korrBland(f, 0, 0.80, 0.95));
+  korrRund(ctx, xa, ya, xb - xa, yb - ya, 11); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = korrBland(f, 255, 0.10, 0.45); ctx.lineWidth = 1.2; ctx.stroke();
+  const lag = [f, korrBland(f, 0, 0.14)];
   for (let ry = 0; ry < raek; ry++) for (let cx = 0; cx < kol; cx++){
     const i = ry*kol + cx;
     if (hul != null && i === hul) continue;
-    const x = x0 + cx*dx + (ry % 2 ? dx*0.5 : 0), y = y0 + ry*dy;
-    kr_kugle(ctx, x, y, r, ry === 0 ? kr_C.metal : kr_C.metalM, sym, '#12232a', 0.62);
+    const fv = lag[ry ? 1 : 0];
+    kr_kugle(ctx, x0 + cx*dx + (ry % 2 ? dx*0.5 : 0), y0 + ry*dy, r, fv, sym, korrPaa(f), 0.70);
   }
 }
+/* Elektronernes vej gennem gitteret: i mellemrummene mellem øverste og
+   næste række, aldrig hen over et atom og dets bogstaver. Fra atomet i
+   kolonne kol0 mod venstre og ud af billedet. */
+function kr_gitterVej(x0, y0, dx, dy, kol0, u){
+  const P = [[x0 + kol0*dx, y0 + 3]];
+  for (let j = kol0*2 - 1; j >= -1; j--) P.push([x0 + j*dx/2, y0 + dy*(j % 2 ? 0.35 : 0.65)]);
+  const s = kr_clamp(u, 0, 1)*(P.length - 1), n = Math.min(P.length - 2, Math.floor(s)), q = s - n;
+  return [kr_lerp(P[n][0], P[n+1][0], q), kr_lerp(P[n][1], P[n+1][1], q)];
+}
+/* n elektroner side om side i det hul, atomet efterlod */
+const kr_IHUL = {1: [[0, 0]], 2: [[-7, 0], [7, 0]], 3: [[-7, 4], [7, 4], [0, -7]]};
 
 /* --- A1: metallet vil af med elektroner, men kan ikke --- */
 function kr_sceneA1(ctx, tt){
   const p = kr_par();
-  kr_zbg(ctx); kr_zhead(ctx, 'Hvert metal har sin egen trang til at afgive elektroner');
+  kr_zbg(ctx, p.fugt === 0); kr_zhead(ctx, 'Hvert metal har sin egen trang til at afgive elektroner');
   const P = 6.6, f = (tt % P) / P;
-  const y0 = 196, r = 21;
+  const x0 = 62, dx = 45, y0 = 200, r = 19.5;
   /* Løftet skal følge E°, ellers står overskriften "hver sin trang" til
      et billede, der er ens for alle seksten. Lithium river sig næsten
      fri; guld rører sig ikke. */
@@ -24450,29 +24683,36 @@ function kr_sceneA1(ctx, tt){
      billedet, ikke ned i gitteret igen. */
   const ned  = vandartA1 ? 0 : kr_seg(f, 0.55, 0.85);
   const vaekA1 = vandartA1 ? kr_seg(f, 0.45, 0.95) : 0;
-  const h = kr_smooth(op) * (10 + 42*traeng) * (1 - kr_smooth(ned)) + kr_smooth(vaekA1)*96;
+  const h = kr_smooth(op) * (10 + 42*traeng) * (1 - kr_smooth(ned)) + kr_smooth(vaekA1)*52;
   /* gitteret mister den kugle, der er løftet ud — ellers kommer ionen
      ud af ingenting, og "godset forsvinder" bliver utydeligt */
-  kr_gitter(ctx, 130, y0, 5, 3, 46, 42, r, p.an.s, h > 1 ? 2 : null);
-  const ax = 130 + 2*46, ay = y0 - h - 4;
+  kr_gitter(ctx, x0, y0, 6, 3, dx, 41, r, p.an.s, h > 1 ? 2 : null);
+  const ax = x0 + 2*dx, ay = y0 - h;
   if (h > 1){
-    kr_kugle(ctx, ax, ay, r, kr_C.ion, p.an.s, '#3a1206', 0.62);
-    if (h > 14){
-      kr_txt(ctx, ax + 26, ay - 22, p.an.s + p.lad, {size: 13, weight: 800, col: '#ffc9b3'});
-      for (let k = 0; k < p.n; k++)
-        kr_elektron(ctx, ax - 30 - k*17, y0 + 4, 1.15);
-      kr_txt(ctx, ax - 30 - (p.n-1)*8.5, y0 + 26, p.n + ' e⁻ bliver tilbage i metallet',
-             {size: 11.5, col: kr_C.elek});
+    /* Elektronerne bliver i det hul, atomet efterlod — det er dét, der
+       menes med, at de "bliver tilbage i metallet". Før lå de sammen med
+       teksten hen over de andre atomer. Teksten står nu under metallet. */
+    const frem = kr_seg(h, 11, 17);
+    if (frem > 0.02){
+      ctx.save(); ctx.globalAlpha = frem;
+      kr_IHUL[p.n].forEach((q, k) => kr_elektron(ctx, ax + q[0] + Math.sin(tt*3 + k*2)*1.1,
+                                                 y0 + 5 + q[1] + Math.cos(tt*2.6 + k*2)*1.1, 1.12));
+      kr_txt(ctx, x0 + 2.75*dx, 326, p.n + ' e⁻ bliver tilbage i metallet', {size: 13, weight: 700, col: kr_C.elek});
+      ctx.restore();
     }
+    ctx.save(); ctx.globalAlpha = 1 - kr_seg(vaekA1, 0.55, 1);
+    if (h > 14) kr_metalion(ctx, ax, ay, r/13, p.an.s, p.lad);
+    else kr_kugle(ctx, ax, ay, r, kr_C.ion, p.an.s, '#3a1206', 0.70);
+    ctx.restore();
   }
-  ctx.save(); ctx.globalAlpha = 0.55 + 0.45*Math.sin(tt*2.2);
+  ctx.save(); ctx.globalAlpha = 0.70 + 0.30*Math.sin(tt*2.2);
   if (vandartA1 ? (vaekA1 > 0.05 && vaekA1 < 1) : (ned > 0.05 && ned < 1)){
     /* Billedet af et atom, der falder tilbage, fordi ingen vil have
        elektronerne, passer på jern og zink. Det passer ikke på de
        metaller, hvor vandet selv står klar — og heller ikke på de
        ædle, hvor atomet knap nok løfter sig. */
     const pdA = kr_prod(p.an.s);
-    kr_txt(ctx, kr_ZW/2, 62, kr_vandart(p.an.s)
+    kr_txt(ctx, kr_ZW/2, 52, vandartA1
              ? 'her står vandet selv klar til at tage imod — ' + p.an.navn.toLowerCase() + ' venter ikke'
              : (pdA.art === 'aedel' || pdA.art === 'anloeb')
                ? 'og trangen er i forvejen forsvindende — ' + p.an.navn.toLowerCase() + ' bliver, hvor det er'
@@ -24480,11 +24720,16 @@ function kr_sceneA1(ctx, tt){
            {size: 13, weight: 700, col: kr_C.gold});
   }
   ctx.restore();
-  kr_txt(ctx, 470, 150, 'E°(' + p.an.s + ') = ' + (p.an.E > 0 ? '+' : '') + mbNum(p.an.E, 2) + ' V',
-         {size: 13, weight: 700, col: kr_C.anode});
-  kr_txt(ctx, 470, 174, 'E°(' + p.ka.s + ') = ' + (p.ka.E > 0 ? '+' : '') + mbNum(p.ka.E, 2) + ' V',
-         {size: 13, weight: 700, col: kr_C.katode});
-  kr_txt(ctx, 470, 204, 'Forskel: ' + mbNum(p.U, 2) + ' V', {size: 13, weight: 800, col: kr_C.gold});
+  /* de to potentialer og forskellen, hver med sit metals egen farve */
+  korrRund(ctx, 392, 116, 198, 122, 10);
+  ctx.fillStyle = 'rgba(4,22,29,.62)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(200,232,240,.20)'; ctx.lineWidth = 1; ctx.stroke();
+  [[p.an, 142, kr_C.anode], [p.ka, 172, kr_C.katode]].forEach(q => {
+    korrKugle(ctx, 414, q[1], 9, KORR_METFARVE[q[0].s]);
+    kr_txt(ctx, 432, q[1], 'E°(' + q[0].s + ') = ' + korrE(q[0].E) + ' V', {size: 15, weight: 700, col: q[2], align: 'left'});
+  });
+  kr_streg(ctx, 408, 193, 574, 193, 1, 'rgba(200,232,240,.28)');
+  kr_txt(ctx, 432, 214, 'Forskel: ' + mbNum(p.U, 2) + ' V', {size: 15, weight: 800, col: kr_C.gold, align: 'left'});
   kr_zeq(ctx, p.an.s + ' ⇌ ' + p.an.s + p.lad + ' + ' + (p.n === 1 ? '' : p.n) + 'e⁻',
          kr_vandart(p.an.s)
            ? 'ligevægten ligger langt til højre — og vandet trækker den videre'
@@ -24494,51 +24739,53 @@ function kr_sceneA1(ctx, tt){
 }
 
 /* --- A2: væsken skal kunne lede --- */
+/* pladserne ligger fast og spredt; ionerne tager de første, vandet resten */
+const kr_A2PKT = korrSpred(kr_rng(31), 21, r => ({x: 84 + r()*452, y: 78 + r()*206}));
 function kr_sceneA2(ctx, tt){
   const p = kr_par();
-  kr_zbg(ctx);
+  kr_zbg(ctx, p.fugt === 0);
   kr_zhead(ctx, p.fugt === 0 ? 'Tørt: der er ingen til at bære ladningen'
          : p.fugt === 2 ? 'Saltvand: mange ioner, høj ledningsevne'
                         : 'Fugtfilm: vandet kan lige akkurat lede');
-  const cy = 190;
-  const rW = kr_rng(31);
-  const n = p.fugt === 0 ? 0 : p.fugt === 2 ? 13 : 9;
-  for (let i = 0; i < 15; i++){
-    const x = 70 + rW()*480, y = 110 + rW()*150, a = rW()*kr_TAU;
-    if (i >= n) continue;
-    kr_vand(ctx, x + Math.sin(tt*0.6 + i)*7, y + Math.cos(tt*0.5 + i*2)*6, a + tt*0.2, 1.0, 0.9);
-  }
+  /* de to metaller i hver sin side — det er mellem dem, væsken skal lede */
+  [[p.mA, 0, 1], [p.mB, kr_ZW - 38, -1]].forEach(q => {
+    const f = KORR_METFARVE[q[0].s], g = ctx.createLinearGradient(q[1], 0, q[1] + 38, 0);
+    g.addColorStop(0, korrBland(f, 0, 0.35)); g.addColorStop(q[2] > 0 ? 0.72 : 0.28, korrBland(f, 255, 0.22));
+    g.addColorStop(1, korrBland(f, 0, 0.35));
+    ctx.fillStyle = g; ctx.fillRect(q[1], 52, 38, 262);
+    kr_txt(ctx, q[1] + 19, 183, q[0].s, {size: 17, weight: 800, col: korrPaa(f)});
+  });
+  const cy = 176;
   /* I fugtigt miljoe blev der kun tegnet neutrale vandmolekyler, mens
      teksten sagde, at det er IONERNE, der flytter ladningen. Et par
-     stykker skal med, ellers er billedet uden det, saetningen handler om. */
-  if (p.fugt === 1){
-    const rI1 = kr_rng(57);
-    for (let i = 0; i < 3; i++){
-      const x = 150 + rI1()*330, y = 130 + rI1()*120;
-      kr_kugle(ctx, x + Math.sin(tt*0.4 + i*2)*6, y + Math.cos(tt*0.35 + i)*5, 14,
-               i % 2 ? kr_C.ion : kr_C.oh, i % 2 ? p.an.s + p.lad : 'OH⁻', '#12232a', 0.6);
+     stykker skal med, ellers er billedet uden det, saetningen handler om.
+     Plus og minus skal gå lige op: én M²⁺ til to OH⁻, én M³⁺ til tre og to
+     M⁺ til to. Før var der altid én metalion og to OH⁻. */
+  const erMetal = i => i === 1 || (p.n === 1 && i === 3);
+  const nIon = p.fugt === 0 ? 0 : p.fugt === 2 ? 8 : p.n === 1 ? 4 : p.n + 1, nVand = p.fugt === 0 ? 0 : p.fugt === 2 ? 13 : 9;
+  kr_A2PKT.forEach((q, i) => {
+    if (i >= nIon + nVand) return;
+    if (i >= nIon){
+      kr_vand(ctx, q.x + Math.sin(tt*0.6 + i)*6, q.y + Math.cos(tt*0.5 + i*2)*5, i*2.4 + tt*0.2, 1.0, 0.9);
+      return;
     }
-    kr_txt(ctx, kr_ZW/2, 318, 'få ioner — men nok til at ringen kan sluttes',
-           {size: 12, weight: 700, col: kr_C.ink2});
-  }
-  if (p.fugt === 2){
-    const rI2 = kr_rng(88);
-    for (let i = 0; i < 8; i++){
-      const x = 90 + rI2()*450, y = 118 + rI2()*140;
-      kr_kugle(ctx, x + Math.sin(tt*0.5 + i*1.7)*9, y + Math.cos(tt*0.42 + i)*7, 15,
-               i % 2 ? kr_C.salt : '#4cc38a', i % 2 ? 'Na⁺' : 'Cl⁻', '#12232a', 0.64);
-    }
-  }
+    const x = q.x + Math.sin(tt*0.5 + i*1.7)*7, y = q.y + Math.cos(tt*0.42 + i)*6;
+    if (p.fugt === 1) kr_kugle(ctx, x, y, 16, erMetal(i) ? kr_C.ion : kr_C.oh, erMetal(i) ? p.an.s + p.lad : 'OH⁻', '#0c1a20', 0.66);
+    else kr_kugle(ctx, x, y, 16, i % 2 ? kr_C.salt : '#4cc38a', i % 2 ? 'Na⁺' : 'Cl⁻', '#0c1a20', 0.68);
+  });
+  if (p.fugt === 1)
+    kr_txt(ctx, kr_ZW/2, 322, 'få ioner — men nok til at ringen kan sluttes',
+           {size: 13, weight: 700, col: '#a9d4d0'});
   if (p.fugt === 0){
-    kr_txt(ctx, kr_ZW/2, cy - 10, 'ingen væske', {size: 22, weight: 800, col: '#5c7f7b'});
+    kr_txt(ctx, kr_ZW/2, cy - 10, 'ingen væske', {size: 22, weight: 800, col: '#8fb0ad'});
     kr_txt(ctx, kr_ZW/2, cy + 22, 'Ionerne kan ikke vandre, og så kan ringen ikke sluttes.',
-           {size: 13, col: kr_C.ink2});
+           {size: 13, col: '#a9c8c6'});
     kr_txt(ctx, kr_ZW/2, cy + 44, 'Uanset hvor stor spændingsforskellen er.',
            {size: 13, weight: 700, col: kr_C.gold});
     /* "Tørt" er ikke en garanti for de uædleste: luftens fugt er nok */
     if (kr_vandart(p.an.s))
-      kr_txt(ctx, kr_ZW/2, cy + 76, 'Men ' + p.an.navn.toLowerCase() + ' er ikke sikkert, fordi der er tørt — ' +
-             'luftens fugt er nok til, at det matter til.', {size: 12, weight: 700, col: '#ffd9a0'});
+      kr_txtPlads(ctx, kr_ZW/2, cy + 76, 'Men ' + p.an.navn.toLowerCase() + ' er ikke sikkert, fordi der er tørt — ' +
+             'luftens fugt er nok til, at det matter til.', {size: 12, weight: 700, col: '#ffd9a0'}, kr_ZW - 100);
   }
   kr_zeq(ctx, p.fugt === 0 ? 'ingen elektrolyt — ingen strøm'
        : p.fugt === 2 ? 'Na⁺ og Cl⁻ bærer ladningen gennem væsken'
@@ -24559,79 +24806,97 @@ function kr_sceneB1(ctx, tt){
   const pd = kr_prod(p.an.s);
   const film = pd.form === 'film';                       // bindes igen i laget
   const aedelArt = pd.art === 'aedel' || pd.art === 'anloeb';
+  const y0 = 208, r = 18, kolX = 80, dx = 45, dy = 41, xH3 = kolX + 3*dx;
+  /* Uden elektrolyt går intet i opløsning. Scenen spillede før hele
+     opløsningen, mens resten af skærmen sagde, at intet skete. */
+  if (p.fugt === 0){
+    kr_zbg(ctx, true); kr_zhead(ctx, 'Tørt: atomerne bliver siddende');
+    kr_gitter(ctx, kolX, y0, 4, 3, dx, dy, r, p.an.s, null);
+    kr_txt(ctx, 440, 150, 'Ingen væske at gå ud i', {size: 17, weight: 800, col: '#8fb0ad'});
+    kr_txt(ctx, 440, 178, 'Ringen er ikke sluttet,', {size: 13, col: '#a9c8c6'});
+    kr_txt(ctx, 440, 197, 'og så river ingen atomer sig løs.', {size: 13, col: '#a9c8c6'});
+    kr_zeq(ctx, 'ingen elektrolyt — ingen oxidation', 'metallet står, som det stod');
+    return;
+  }
   kr_zbg(ctx); kr_zhead(ctx, film ? 'Ved anoden: ionen bindes igen i laget'
                       : aedelArt ? 'Ved anoden: her river der sig næsten intet løs'
                                  : 'Ved anoden: metallet går i opløsning');
   const P = 7.2, f = (tt % P) / P;
-  const y0 = 210, r = 20, kolX = 92;
   const ude = kr_seg(f, 0.14, 0.52);
-  /* Et ædelt metal efterlader ikke et hul i gitteret. */
-  kr_gitter(ctx, kolX, y0, 4, 3, 44, 40, r, p.an.s, (ude > 0.04 && !aedelArt) ? 3 : null);
-  /* atomet river sig løs og bliver til en ion med vandkappe */
-  if (ude > 0.02){
+  /* laget, ionen bindes i, ligger uden på hele fladen */
+  const xF = xH3 + dx*0.5 + r + 8;
+  if (film){
+    const lag = kr_seg(f, 0.42, 0.78);
+    if (lag > 0.02){
+      ctx.save(); ctx.globalAlpha = lag;
+      korrRund(ctx, xF, y0 - 24, 15, 2*dy + 52, 5);
+      ctx.fillStyle = 'rgba(' + pd.farve + ',.90)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(' + pd.kant + ',.95)'; ctx.lineWidth = 1.8; ctx.stroke();
+      kr_txt(ctx, xF + 26, y0 + dy + 18, pd.prod, {size: 15, weight: 800, col: '#dcedf8', align: 'left'});
+      ctx.restore();
+    }
+  }
+  /* Et ædelt metal efterlader ikke et hul i gitteret: atomet rykker i sin
+     plads, men det bliver siddende. */
+  const hul = ude > 0.04;
+  kr_gitter(ctx, kolX, y0, 4, 3, dx, dy, r, p.an.s, hul ? 3 : null);
+  if (hul){
     const q = kr_smooth(ude);
-    /* Hvor langt ionen når: helt ud i væsken hos jern og zink, kun lige
-       uden for fladen hos dem, der binder den igen, og næsten ingen
-       vegne hos de ædle. */
-    const raek = film ? 54 : aedelArt ? 18 : 150;
-    const x = kolX + 3*44 + q*raek, y = y0 - q*(film ? 12 : aedelArt ? 5 : 34);
-    /* laget, ionen bindes i — tegnes før ionen, så den forsvinder ind i det */
-    if (film){
-      const lag = kr_seg(f, 0.42, 0.78);
-      if (lag > 0.02){
-        ctx.save(); ctx.globalAlpha = lag;
-        ctx.beginPath();
-        ctx.moveTo(kolX + 3*44 + 26, y0 - 78);
-        ctx.lineTo(kolX + 3*44 + 26, y0 + 78);
-        ctx.lineWidth = 13; ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(' + pd.farve + ',.8)'; ctx.stroke();
-        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(' + pd.kant + ',.9)'; ctx.stroke();
-        kr_txt(ctx, kolX + 3*44 + 26, y0 + 104, pd.prod, {size: 12.5, weight: 800, col: '#cfe7f5'});
+    if (aedelArt){
+      const tilbage = 1 - kr_smooth(kr_seg(f, 0.60, 0.80)), fv = KORR_METFARVE[p.an.s];
+      kr_kugle(ctx, xH3 + q*tilbage*9, y0 - q*tilbage*4, r, fv, p.an.s, korrPaa(fv), 0.70);
+      kr_txt(ctx, kolX + 1.75*dx, 326, 'elektronerne bliver hos atomerne', {size: 13, weight: 700, col: kr_C.elek});
+    } else {
+      /* elektronerne bliver tilbage og løber ind i metallet — mellem atomerne */
+      const el = kr_seg(f, 0.24, 0.80);
+      for (let k = 0; k < p.n; k++){
+        const u = kr_clamp(el*(1 + 0.14*(p.n - 1)) - k*0.14, 0, 1), v = kr_gitterVej(kolX, y0, dx, dy, 3, u);
+        const s0 = kr_IHUL[p.n][k], sp = 1 - kr_seg(u, 0, 0.12);
+        ctx.save(); ctx.globalAlpha = kr_seg(ude, 0.10, 0.34) * (1 - kr_seg(u, 0.92, 1));
+        kr_elektron(ctx, v[0] + s0[0]*sp, v[1] + s0[1]*sp, 1.0);
+        ctx.restore();
+      }
+      if (el > 0.02){
+        ctx.save(); ctx.globalAlpha = kr_seg(el, 0.02, 0.2);
+        kr_txt(ctx, kolX + 1.75*dx, 326, p.n + ' e⁻ → gennem metallet til katoden', {size: 13, weight: 700, col: kr_C.elek});
+        ctx.restore();
+      }
+      /* Hvor langt ionen når: helt ud i væsken hos jern og zink, kun lige
+         uden for fladen hos dem, der binder den igen. */
+      const x = xH3 + q*(film ? xF + 8 - xH3 : 178), y = y0 - q*(film ? 6 : 34);
+      ctx.save();
+      /* ionen tones ud, når den bliver en del af laget */
+      if (film) ctx.globalAlpha = 1 - kr_seg(f, 0.50, 0.66);
+      kr_metalion(ctx, x, y, 1.38, p.an.s, p.lad);
+      ctx.restore();
+      /* Vandkappen lægger sig kun om en ion, der faktisk kommer ud i væsken.
+         Oxygenet vender ind mod den positive ion. */
+      const kap = film ? 0 : kr_seg(f, 0.44, 0.72);
+      if (kap > 0.02){
+        ctx.save(); ctx.globalAlpha = kap;
+        for (let k = 0; k < 4; k++){
+          const a = tt*0.5 + k*kr_TAU/4, d = kr_lerp(64, 45, kr_smooth(kap));
+          kr_vand(ctx, x + Math.cos(a)*d, y + Math.sin(a)*d, a, 0.95);
+        }
         ctx.restore();
       }
     }
-    ctx.save();
-    /* ionen tones ud, når den bliver en del af laget */
-    if (film) ctx.globalAlpha = 1 - kr_seg(f, 0.46, 0.66);
-    if (aedelArt) ctx.globalAlpha = 0.55;
-    kr_metalion(ctx, x, y, 1.35, p.an.s, p.lad);
-    ctx.restore();
-    /* vandkappen lægger sig kun om en ion, der faktisk kommer ud i væsken */
-    const kap = (film || aedelArt) ? 0 : kr_seg(f, 0.44, 0.72);
-    if (kap > 0.02){
-      ctx.save(); ctx.globalAlpha = kap;
-      for (let k = 0; k < 4; k++){
-        const a = tt*0.5 + k*kr_TAU/4;
-        kr_vand(ctx, x + Math.cos(a)*44, y + Math.sin(a)*44, a, 0.95);
-      }
-      ctx.restore();
-    }
-    /* elektronerne bliver tilbage og løber ind i metallet */
-    const el = kr_seg(f, 0.24, 0.78);
-    for (let k = 0; k < p.n; k++){
-      const u = kr_clamp(el*1.15 - k*0.12, 0, 1);
-      kr_elektron(ctx, kr_lerp(kolX + 3*44, kolX - 22, kr_smooth(u)), y0 + 44 - k*15, 1.2);
-    }
-    if (el > 0.3)
-      kr_txt(ctx, kolX + 26, y0 + 92, p.n + ' e⁻ → gennem metallet til katoden',
-             {size: 12, weight: 700, col: kr_C.elek, align: 'left'});
   }
   /* brinten, for de metaller der river den ud af vandet */
   if (pd.form === 'bobler'){
     ctx.save();
     for (let k = 0; k < 7; k++){
       const per = 2.2 + (k % 3)*0.4, u = ((tt / per) + k/7) % 1;
-      const bx = kolX + 3*44 + 18 + (k % 3)*13, by = kr_lerp(y0 + 66, 78, u);
-      ctx.globalAlpha = (1 - kr_seg(u, 0.85, 1)) * 0.9;
-      kr_kugle(ctx, bx + Math.sin(u*6 + k)*4, by, 5.5 + (k % 3), 'rgba(238,244,244,.92)', null);
+      const bx = kolX + (0.2 + (k*3 % 7)*0.40)*dx, by = kr_lerp(y0 - r - 8, 84, u);
+      ctx.globalAlpha = Math.min(1, u*6) * (1 - kr_seg(u, 0.82, 1)) * 0.95;
+      kr_boble(ctx, bx + Math.sin(u*6 + k)*4, by, 4 + (k % 3) + u*4);
     }
-    ctx.globalAlpha = 1;
-    kr_txt(ctx, kolX + 3*44 + 40, 64, 'H₂ — vandet reduceres på metallet selv',
-           {size: 12, weight: 700, col: kr_C.brint});
     ctx.restore();
+    kr_txt(ctx, kolX - 28, 58, 'H₂ — vandet reduceres på metallet selv',
+           {size: 13, weight: 700, col: kr_C.brint, align: 'left'});
   }
   ctx.save(); ctx.globalAlpha = kr_seg(f, 0.55, 0.72) * (1 - kr_seg(f, 0.88, 1));
-  kr_txt(ctx, 400, 96, film ? 'Godset bliver — men det er ikke metal længere'
+  kr_txt(ctx, 456, 84, film ? 'Godset bliver — men det er ikke metal længere'
         : aedelArt ? 'Her forsvinder der praktisk talt intet'
                    : 'Her forsvinder godset',
         {size: 14, weight: 800, col: aedelArt ? kr_C.katode : kr_C.gold});
@@ -24642,6 +24907,21 @@ function kr_sceneB1(ctx, tt){
                   : 'oxidation — metallet afgiver elektroner og bliver til ioner i væsken');
 }
 
+/* metallets flade i venstre side af de to scener ved katoden */
+function kr_vaeg(ctx, sym, tekst, farve){
+  kr_gitter(ctx, 28, 84, 2, 5, 39, 41, 18.5, sym, null);
+  kr_txt(ctx, 66, 304, tekst, {size: 13, weight: 700, col: farve});
+}
+/* glimtet, hvor stofferne mødes */
+function kr_glimt(ctx, x, y, u, r0, r1, inde, ude){
+  if (u <= 0.02 || u >= 1) return;
+  const rr = kr_lerp(r0, r1, u), g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+  g.addColorStop(0, 'rgba(' + inde + ',' + ((1-u)*0.9) + ')');
+  g.addColorStop(0.45, 'rgba(' + ude + ',' + ((1-u)*0.35) + ')');
+  g.addColorStop(1, 'rgba(' + ude + ',0)');
+  ctx.beginPath(); ctx.arc(x, y, rr, 0, kr_TAU); ctx.fillStyle = g; ctx.fill();
+}
+
 /* --- B2: ved katoden --- */
 /* De uædleste metaller reducerer vandet på deres egen flade. Den scene
    er en anden end iltens ved katoden, så den har sin egen tegning. */
@@ -24650,43 +24930,43 @@ function kr_sceneB2vand(ctx, tt, p){
   const P = 8.0, f = (tt % P) / P;
   const cy = 176;
   const ind = kr_seg(f, 0.06, 0.40);
+  const reag = kr_seg(f, 0.42, 0.58);
   const vaek = kr_seg(f, 0.48, 0.60);
   const ud = kr_seg(f, 0.50, 0.80);
   /* metaloverfladen — her er det anoden, reduktionen sker på */
-  for (let ry = 0; ry < 4; ry++) for (let cx = 0; cx < 2; cx++)
-    kr_kugle(ctx, 44 + cx*38 + (ry%2?19:0), 96 + ry*40, 19, cx ? kr_C.metalM : kr_C.metal, null);
-  kr_txt(ctx, 74, 300, p.an.s + ' — anoden selv', {size: 12, weight: 700, col: kr_C.anode});
+  kr_vaeg(ctx, p.an.s, p.an.s + ' — anoden selv', kr_C.anode);
   if (vaek < 1){
     ctx.save(); ctx.globalAlpha = 1 - kr_smooth(vaek);
     const q = kr_smooth(ind);
     /* to vandmolekyler kommer til metallet */
-    [0, 1].forEach(k => kr_vand(ctx, kr_lerp(540 + k*40, 300, q), kr_lerp(96 + k*180, cy - 30 + k*60, q),
+    [0, 1].forEach(k => kr_vand(ctx, kr_lerp(540 + k*30, 300, q), kr_lerp(96 + k*160, cy - 34 + k*68, q),
                                 -0.5 + k*1.0, 1.45));
-    kr_txt(ctx, 410, cy + 104, '2 H₂O', {size: 13, weight: 800, col: '#9fd6cf'});
+    kr_txt(ctx, 392, cy, '2 H₂O', {size: 15, weight: 800, col: '#9fd6cf'});
     /* to elektroner ud af metallet */
     for (let k = 0; k < 2; k++){
       const u = kr_clamp(q*1.2 - k*0.1, 0, 1);
-      kr_elektron(ctx, kr_lerp(104, 250, u), 140 + k*70, 1.3);
+      kr_elektron(ctx, kr_lerp(126, 250, u), cy - 34 + k*68, 1.3);
     }
-    kr_txt(ctx, 150, 330, '2 e⁻', {size: 13, weight: 800, col: kr_C.elek});
+    kr_txt(ctx, 196, cy, '2 e⁻', {size: 15, weight: 800, col: kr_C.elek});
     ctx.restore();
   }
+  kr_glimt(ctx, 300, cy, reag, 10, 80, '255,240,205', '255,190,90');
   if (ud > 0.02){
     ctx.save(); ctx.globalAlpha = Math.min(1, ud*3.4);
     const q = kr_smooth(ud);
     /* brinten stiger op, luden bliver tilbage. Ét H₂-molekyle — to bundne
        H-atomer, som ligningen siger. Tre løse kugler kunne læses som 3 H
        eller 3 H₂. */
-    const by = kr_lerp(cy, 58, q), hx = 312, dH = 9;
-    kr_streg(ctx, hx - dH, by, hx + dH, by, 3.9*1.45, 'rgba(216,236,235,.85)');
-    kr_kugle(ctx, hx - dH, by, 5.6*1.45, kr_C.brint, null);
-    kr_kugle(ctx, hx + dH, by, 5.6*1.45, kr_C.brint, null);
-    kr_txt(ctx, 312, 36, 'H₂', {size: 15, weight: 800, col: kr_C.brint});
+    const by = kr_lerp(cy, 78, q), hx = 300, dH = 10;
+    korrBinding(ctx, hx - dH, by, hx + dH, by, 6);
+    korrKugle(ctx, hx - dH, by, 8.4, kr_C.brint);
+    korrKugle(ctx, hx + dH, by, 8.4, kr_C.brint);
+    kr_txt(ctx, hx + 28, by, 'H₂', {size: 16, weight: 800, col: kr_C.brint, align: 'left'});
     for (let k = 0; k < 2; k++){
-      const a = 0.35 + k*0.85;
-      kr_hydroxid(ctx, 300 + Math.cos(a)*q*170, cy + 30 + Math.sin(a)*q*86, a + Math.PI, 1.2);
+      const a = 0.10 + k*0.62;
+      kr_hydroxid(ctx, 300 + Math.cos(a)*q*150, cy + 10 + Math.sin(a)*q*86, a + Math.PI, 1.25);
     }
-    kr_txt(ctx, 470, cy + 120, '2 OH⁻ — luden bliver tilbage', {size: 12.5, weight: 700, col: kr_C.oh});
+    kr_txt(ctx, 460, cy + 112, '2 OH⁻ — luden bliver tilbage', {size: 13, weight: 700, col: kr_C.oh});
     ctx.restore();
   }
   kr_zeq(ctx, '2 H₂O + 2 e⁻ → H₂ + 2 OH⁻',
@@ -24698,17 +24978,17 @@ function kr_sceneB2(ctx, tt){
   /* Uden elektrolyt sker der ingen reduktion. Scenen spillede foer hele
      iltreaktionen, mens resten af skaermen sagde, at intet skete. */
   if (pB2.fugt === 0){
-    kr_zbg(ctx); kr_zhead(ctx, 'Tørt: ilten kommer ikke til at tage imod noget');
-    kr_txt(ctx, kr_ZW/2, 160, 'Der løber ingen elektroner', {size: 19, weight: 800, col: '#5c7f7b'});
-    kr_txt(ctx, kr_ZW/2, 194, 'Uden væske kan ionerne ikke lukke ringen, og så står begge halvreaktioner stille.',
-           {size: 12.5, col: kr_C.ink2});
+    kr_zbg(ctx, true); kr_zhead(ctx, 'Tørt: ilten kommer ikke til at tage imod noget');
+    kr_txt(ctx, kr_ZW/2, 160, 'Der løber ingen elektroner', {size: 19, weight: 800, col: '#8fb0ad'});
+    kr_txtPlads(ctx, kr_ZW/2, 194, 'Uden væske kan ionerne ikke lukke ringen, og så står begge halvreaktioner stille.',
+           {size: 13, col: '#a9c8c6'}, kr_ZW - 40);
     kr_zeq(ctx, 'ingen elektrolyt — ingen reduktion', 'ilten er der, men den kan ikke komme af med noget');
     return;
   }
   if (kr_vandart(pB2.an.s)) return kr_sceneB2vand(ctx, tt, pB2);
   kr_zbg(ctx); kr_zhead(ctx, 'Ved katoden: ilten tager imod elektronerne');
   const P = 8.0, f = (tt % P) / P;
-  const cy = 176;
+  const cy = 166;
   const ind = kr_seg(f, 0.06, 0.40);
   const reag = kr_seg(f, 0.42, 0.58);
   const ud = kr_seg(f, 0.50, 0.80);
@@ -24717,46 +24997,40 @@ function kr_sceneB2(ctx, tt){
      12 % — og så stod lærredet næsten tomt et øjeblik midt i reaktionen.
      Det er præcis den fejl, neutralisations-animationen lige er renset for. */
   const vaek = kr_seg(f, 0.48, 0.60);
-  /* metaloverfladen i venstre side */
-  for (let ry = 0; ry < 4; ry++) for (let cx = 0; cx < 2; cx++)
-    kr_kugle(ctx, 44 + cx*38 + (ry%2?19:0), 96 + ry*40, 19, cx ? kr_C.metalM : kr_C.metal, null);
-  kr_txt(ctx, 62, 300, 'katoden', {size: 12, weight: 700, col: kr_C.katode});
+  /* metaloverfladen i venstre side — i katodemetallets egen farve */
+  kr_vaeg(ctx, pB2.ka.s, pB2.ka.s + ' — katoden', kr_C.katode);
   if (vaek < 1){
     ctx.save(); ctx.globalAlpha = 1 - kr_smooth(vaek);
     /* ilt + vand kommer til */
     const q = kr_smooth(ind);
-    kr_ilt(ctx, kr_lerp(560, 300, q), kr_lerp(60, cy, q), 0.25, 1.5);
-    kr_txt(ctx, kr_lerp(560, 300, q), kr_lerp(60, cy, q) - 34, 'O₂', {size: 13, weight: 800, col: '#ffb0a4'});
+    const ox = kr_lerp(560, 300, q), oy = kr_lerp(84, cy, q);
+    kr_ilt(ctx, ox, oy, 0.25, 1.5);
+    kr_txt(ctx, ox, oy - 32, 'O₂', {size: 15, weight: 800, col: '#ffb0a4', kant: true});
     [0, 1].forEach(k => {
-      kr_vand(ctx, kr_lerp(520 + k*60, 376 + k*64, q), kr_lerp(322 - k*40, cy + 52 - k*8, q),
+      kr_vand(ctx, kr_lerp(500 + k*70, 366 + k*74, q), kr_lerp(292 - k*34, cy + 56 - k*8, q),
               -0.6 + k*1.1, 1.35);
     });
-    kr_txt(ctx, 420, cy + 96, '2 H₂O', {size: 13, weight: 800, col: '#9fd6cf'});
+    ctx.save(); ctx.globalAlpha *= kr_seg(ind, 0.70, 0.95);   // når molekylerne er på plads
+    kr_txt(ctx, 408, cy + 110, '2 H₂O', {size: 15, weight: 800, col: '#9fd6cf'}); ctx.restore();
     /* fire elektroner ud fra metallet */
     for (let k = 0; k < 4; k++){
       const u = kr_clamp(kr_smooth(ind)*1.2 - k*0.07, 0, 1);
-      kr_elektron(ctx, kr_lerp(104, 250, u), 104 + k*44, 1.3);
+      kr_elektron(ctx, kr_lerp(126, 250, u), cy - 63 + k*42, 1.3);
     }
-    kr_txt(ctx, 150, 330, '4 e⁻', {size: 13, weight: 800, col: kr_C.elek});
-    if (reag > 0.05 && reag < 1){
-      const rr = kr_lerp(10, 74, reag);
-      const g = ctx.createRadialGradient(300, cy, 0, 300, cy, rr);
-      g.addColorStop(0, 'rgba(255,232,180,' + ((1-reag)*0.85) + ')');
-      g.addColorStop(1, 'rgba(255,182,72,0)');
-      ctx.beginPath(); ctx.arc(300, cy, rr, 0, kr_TAU); ctx.fillStyle = g; ctx.fill();
-    }
+    kr_txt(ctx, 190, cy + 92, '4 e⁻', {size: 15, weight: 800, col: kr_C.elek});
     ctx.restore();
   }
+  kr_glimt(ctx, 300, cy, reag, 10, 86, '255,240,205', '255,190,90');
   if (ud > 0.02){
     /* fire hydroxid-ioner spreder sig */
     ctx.save(); ctx.globalAlpha = Math.min(1, ud*3.4);
     const q = kr_smooth(ud);
     for (let k = 0; k < 4; k++){
-      const a = -0.9 + k*0.62;
-      const x = 300 + Math.cos(a)*q*160, y = cy + Math.sin(a)*q*104;
-      kr_hydroxid(ctx, x, y, a + Math.PI, 1.2);
+      const a = -0.72 + k*0.56;
+      const x = 300 + Math.cos(a)*q*160, y = cy + 10 + Math.sin(a)*q*110;
+      kr_hydroxid(ctx, x, y, a + Math.PI, 1.25);
     }
-    kr_txt(ctx, 300, 92, '4 OH⁻', {size: 15, weight: 800, col: kr_C.oh});
+    kr_txt(ctx, 266, 78, '4 OH⁻', {size: 17, weight: 800, col: kr_C.oh});
     ctx.restore();
   }
   kr_zeq(ctx, 'O₂ + 2 H₂O + 4 e⁻ → 4 OH⁻',
@@ -24804,22 +25078,32 @@ function kr_sceneC1(ctx, tt){
   const p = kr_par();
   const pd = kr_prod(p.an.s);
   const vandart = kr_vandart(p.an.s);
+  const fMet = KORR_METFARVE[p.an.s] || kr_C.metal;
+  /* metalstykket, som produktet tegnes op ad */
+  const yT = 108, yU = 290;
+  const tegnMetal = (x0, w) => {
+    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
+    g.addColorStop(0, korrBland(fMet, 0, 0.45)); g.addColorStop(0.34, korrBland(fMet, 255, 0.36));
+    g.addColorStop(0.55, fMet); g.addColorStop(1, korrBland(fMet, 0, 0.38));
+    korrRund(ctx, x0, yT, w, yU - yT, 5); ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = korrBland(fMet, 255, 0.35, 0.55); ctx.lineWidth = 1.4; ctx.stroke();
+    kr_txt(ctx, x0 + w/2, 308, p.an.s, {size: 17, weight: 800, col: '#dfeaf6'});
+  };
 
   /* Uden elektrolyt er der aldrig dannet noget. Resten af skærmen siger
      det; nærbilledet spillede før produktdannelsen alligevel. */
   if (p.fugt === 0){
-    kr_zbg(ctx); kr_zhead(ctx, 'Tørt: der blev aldrig dannet noget produkt');
-    kr_txt(ctx, kr_ZW/2, 150, 'Ringen blev aldrig sluttet', {size: 20, weight: 800, col: '#5c7f7b'});
+    kr_zbg(ctx, true); kr_zhead(ctx, 'Tørt: der blev aldrig dannet noget produkt');
+    kr_txt(ctx, kr_ZW/2, 150, 'Ringen blev aldrig sluttet', {size: 20, weight: 800, col: '#8fb0ad'});
     kr_txt(ctx, kr_ZW/2, 184, 'Begge metaller står, som de stod.', {size: 13.5, weight: 700, col: kr_C.gold});
     kr_txt(ctx, kr_ZW/2, 208, 'Ionerne kan ikke vandre, og så kan intet af det her ske.',
-           {size: 12.5, col: kr_C.ink2});
+           {size: 13, col: '#a9c8c6'});
     kr_zeq(ctx, 'ingen elektrolyt — intet tæringsprodukt', 'hold fladerne tørre, så er resten ligegyldigt');
     return;
   }
 
   /* Overskriften følger arten, ikke kun formen: nikkel og tin bremser,
      de lukker ikke af som aluminium. */
-  kr_zhead(ctx, '');
   const overskrift = vandart          ? 'Metallet river hydrogen ud af vandet'
     : pd.art === 'passiv'     ? 'Oxidlaget lukker hullet i overfladen'
     : pd.art === 'halvpassiv' ? 'Filmen bremser — men lukker ikke helt af'
@@ -24831,21 +25115,12 @@ function kr_sceneC1(ctx, tt){
   kr_zbg(ctx); kr_zhead(ctx, overskrift);
 
   const P = 8.4, f = (tt % P) / P;
-  const cy = 178;
+  const cy = 200;
   const moed = kr_seg(f, 0.10, 0.46);
   const dan  = kr_seg(f, 0.46, 0.62);
   const efter= kr_seg(f, 0.60, 0.80);
   const q = kr_smooth(moed);
   const s = kr_lerp(0.4, 1, kr_smooth(kr_seg(f, 0.46, 0.66)));
-
-  /* metalstykket, de tre stillestående arter tegnes op ad */
-  const tegnMetal = (x0, w) => {
-    const g = ctx.createLinearGradient(x0, 0, x0 + w, 0);
-    g.addColorStop(0, '#5b6d84'); g.addColorStop(0.45, '#93a6bd'); g.addColorStop(1, '#6b7d94');
-    ctx.fillStyle = g; ctx.fillRect(x0, 84, w, 214);
-    ctx.strokeStyle = 'rgba(8,28,34,.55)'; ctx.lineWidth = 1.4; ctx.strokeRect(x0, 84, w, 214);
-    kr_txt(ctx, x0 + w/2, 314, p.an.s, {size: 17, weight: 800, col: '#dfeaf6'});
-  };
 
   if (pd.form === 'bobler'){
     /* Her dannes der ikke et lag: brinten bobler op, og luden bliver
@@ -24853,134 +25128,135 @@ function kr_sceneC1(ctx, tt){
     tegnMetal(96, 74);
     for (let k = 0; k < 6; k++){
       const per = 2.1 + (k % 3)*0.45, u = ((tt / per) + k/6) % 1;
-      const bx = 182 + (k % 3)*22, by = kr_lerp(292, 74, u);
-      ctx.save(); ctx.globalAlpha = (1 - kr_seg(u, 0.86, 1)) * 0.92;
-      kr_kugle(ctx, bx + Math.sin(u*6.2 + k)*5, by, 11 + (k % 3)*2, 'rgba(238,244,244,.95)', null);
+      const bx = 186 + (k % 3)*22, by = kr_lerp(280, 122, u);
+      ctx.save(); ctx.globalAlpha = Math.min(1, u*6) * (1 - kr_seg(u, 0.82, 1));
+      kr_boble(ctx, bx + Math.sin(u*6.2 + k)*4, by, 7 + (k % 3)*2 + u*3);
       ctx.restore();
     }
-    kr_txt(ctx, 214, 52, 'H₂', {size: 16, weight: 800, col: kr_C.brint});
+    kr_txt(ctx, 208, 106, 'H₂', {size: 16, weight: 800, col: kr_C.brint, kant: true});
     /* Lud er metalioner OG hydroxid-ioner — tre OH⁻ alene gik ikke op i
        ladning. Nu står de i ligningens forhold: to M⁺ med hver sin OH⁻,
        eller én M²⁺ med to. */
     const ionX = p.n === 1 ? [318, 458] : [388];
-    const ohX  = p.n === 1 ? [350, 490] : [330, 446];
-    for (let k = 0; k < ionX.length; k++) kr_metalion(ctx, ionX[k], cy - 12, 1.1, p.an.s, p.lad);
+    const ohX  = p.n === 1 ? [354, 494] : [334, 442];
+    for (let k = 0; k < ionX.length; k++) kr_metalion(ctx, ionX[k], cy - 26, 1.3, p.an.s, p.lad);
     for (let k = 0; k < 2; k++)
-      kr_hydroxid(ctx, ohX[k], cy + 48 + k*8, Math.PI*0.5 + (k ? 0.5 : -0.5), 1.15);
-    kr_txt(ctx, 395, 304, p.an.s + p.lad + ' og OH⁻ — luden bliver tilbage i vandet',
-           {size: 12.5, weight: 700, col: kr_C.oh});
+      kr_hydroxid(ctx, ohX[k], cy + 34 + k*8, Math.PI*0.5 + (k ? 0.5 : -0.5), 1.25);
+    kr_txt(ctx, 408, 296, p.an.s + p.lad + ' og OH⁻ — luden bliver tilbage i vandet',
+           {size: 13, weight: 700, col: kr_C.oh});
     if (pd.art === 'vandbremset'){
       ctx.save(); ctx.globalAlpha = efter;
       ctx.beginPath();
-      for (let k = 0; k <= 12; k++){
-        const x = 174 + k*7, y = 298 - 16*Math.sin(k/12*Math.PI)*(0.7 + 0.4*Math.sin(k*2.1));
-        k === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.lineTo(258, 300); ctx.lineTo(174, 300); ctx.closePath();
-      ctx.fillStyle = 'rgba(226,232,238,.85)'; ctx.fill();
-      kr_txt(ctx, 216, 330, p.an.s + '(OH)₂ — slam, der bremser', {size: 11.5, weight: 700, col: '#dce6ee'});
+      const slam = x => yU - 20*Math.sin(kr_seg(x, 172, 256)*Math.PI)*(0.75 + 0.2*Math.sin(x*0.17));
+      ctx.moveTo(172, yU);
+      for (let x = 172; x <= 256; x += 4) ctx.lineTo(x, slam(x));
+      ctx.lineTo(256, yU); ctx.closePath();
+      ctx.fillStyle = 'rgba(' + pd.farve + ',.92)'; ctx.fill();
+      kr_korn(ctx, 60, pd.farve, pd.kant, k => {
+        const x = 176 + k.u*76; return [x, kr_lerp(yU - 2, slam(x) + 2, k.v), (yU - slam(x))*0.24]; });
+      kr_txt(ctx, 196, 328, p.an.s + '(OH)₂ — slam, der bremser', {size: 12, weight: 700, col: '#dce6ee'});
       ctx.restore();
     }
   } else if (pd.art === 'aedel'){
     /* Der går ingen atomer ud i vandet. Så skal der heller ikke tegnes
        ioner — kun metallet, der bliver, hvor det er. */
-    tegnMetal(232, 150);
+    tegnMetal(235, 150);
     ctx.save(); ctx.globalAlpha = efter;
-    kr_txt(ctx, 307, 332, 'atomerne bliver, hvor de er', {size: 12.5, weight: 700, col: kr_C.katode});
+    kr_txt(ctx, 310, 328, 'atomerne bliver, hvor de er', {size: 13, weight: 700, col: kr_C.katode});
     ctx.restore();
   } else if (pd.art === 'anloeb'){
     /* Sølvet står. Det sorte lag kommer fra svovl i luften — ikke fra
        ilt og vand, og ikke fra det, der sker i karret. */
-    tegnMetal(232, 150);
+    tegnMetal(235, 150);
     ctx.save(); ctx.globalAlpha = efter;
-    ctx.fillStyle = 'rgba(58,62,70,.92)'; ctx.fillRect(232, 84, 150, 16);
-    ctx.strokeStyle = 'rgba(150,158,170,.8)'; ctx.lineWidth = 1.2; ctx.strokeRect(232, 84, 150, 16);
-    kr_txt(ctx, 307, 62, 'Ag₂S — anløb', {size: 13, weight: 800, col: '#c8ccd4'});
-    kr_txt(ctx, 307, 332, 'fra svovlbrinte i luften, ikke fra vandet', {size: 12, col: kr_C.ink2});
+    korrRund(ctx, 235, yT - 3, 150, 17, 5);
+    const ag = ctx.createLinearGradient(0, yT - 3, 0, yT + 14);
+    ag.addColorStop(0, '#5a5f69'); ag.addColorStop(1, '#23262c');
+    ctx.fillStyle = ag; ctx.fill();
+    ctx.strokeStyle = 'rgba(170,178,190,.8)'; ctx.lineWidth = 1.2; ctx.stroke();
+    kr_txt(ctx, 400, yT + 6, 'Ag₂S — anløb', {size: 14, weight: 800, col: '#d5d9e0', align: 'left'});
+    kr_txt(ctx, 310, 328, 'fra svovlbrinte i luften, ikke fra vandet', {size: 13, col: '#a9c8c6'});
     ctx.restore();
   } else if (pd.art === 'oploest'){
     /* Kobber er den ene, hvor svævende ioner er det rigtige billede. */
+    tegnMetal(56, 70);
     if (dan < 0.5){
-      kr_metalion(ctx, kr_lerp(120, 268, q), cy, 1.5, p.an.s, p.lad);
+      ctx.save(); ctx.globalAlpha = kr_seg(f, 0.02, 0.12);
+      kr_metalion(ctx, kr_lerp(150, 268, q), cy, 1.5, p.an.s, p.lad);
+      ctx.restore();
     } else {
       for (let k = 0; k < 3; k++){
         const a = k * 2.1 + 0.4;
-        kr_metalion(ctx, 292 + Math.cos(a)*54*s, cy + Math.sin(a)*34*s, 1.15, p.an.s, p.lad);
+        kr_metalion(ctx, 330 + Math.cos(a)*84*s, cy - 6 + Math.sin(a)*44*s, 1.3, p.an.s, p.lad);
       }
-      kr_txt(ctx, 292, cy + 84, 'ionerne går ud i væsken — det tynde oxidlag bærer ikke',
-             {size: 12.5, col: kr_C.ink2});
+      kr_txt(ctx, 356, 300, 'ionerne går ud i væsken — det tynde oxidlag bærer ikke',
+             {size: 13, col: '#a9c8c6'});
     }
   } else if (pd.form === 'film'){
     /* Filmen sidder PÅ metallet. Før svævede den midt i vandet som en
        plade, og så var hele pointen væk. */
     tegnMetal(150, 96);
-    ctx.save(); ctx.globalAlpha = Math.min(1, s);
-    ctx.fillStyle = 'rgba(' + pd.farve + ',.92)';
-    ctx.fillRect(246, 84, 15*s, 214);
-    ctx.strokeStyle = 'rgba(' + pd.kant + ',.95)'; ctx.lineWidth = 2;
-    ctx.strokeRect(246, 84, 15*s, 214);
-    ctx.restore();
     if (dan < 0.5){
       /* ionen når kun lige ud, før den bindes i laget */
-      kr_metalion(ctx, kr_lerp(262, 288, q), cy, 1.25, p.an.s, p.lad);
-    } else {
+      kr_metalion(ctx, kr_lerp(262, 290, q), cy, 1.25, p.an.s, p.lad);
+    }
+    if (dan > 0.02){
+      ctx.save(); ctx.globalAlpha = Math.min(1, dan*2);
+      korrRund(ctx, 245, yT, 6 + 10*s, yU - yT, 4);
+      const fg = ctx.createLinearGradient(245, 0, 261, 0);
+      fg.addColorStop(0, 'rgba(' + kr_moerk(pd.farve) + ',.95)'); fg.addColorStop(0.5, 'rgba(' + pd.farve + ',.96)');
+      fg.addColorStop(1, 'rgba(' + pd.kant + ',.96)');
+      ctx.fillStyle = fg; ctx.fill();
+      ctx.strokeStyle = 'rgba(' + pd.kant + ',.95)'; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.restore();
+    }
+    if (dan >= 0.5){
       ctx.save(); ctx.globalAlpha = efter;
-      kr_stiplet(ctx, 268, cy, 344, cy, 1.4, 'rgba(' + pd.kant + ',.65)', [4,4]);
-      kr_txt(ctx, 430, cy, pd.prod, {size: 15, weight: 800, col: '#dff0fa'});
-      kr_txt(ctx, 430, cy + 26, 'bliver siddende på metallet', {size: 12, col: kr_C.ink2});
+      kr_stiplet(ctx, 268, cy, 336, cy, 1.4, 'rgba(' + pd.kant + ',.65)', [4,4]);
+      kr_txt(ctx, 346, cy - 10, pd.prod, {size: 17, weight: 800, col: '#dff0fa', align: 'left'});
+      kr_txt(ctx, 346, cy + 13, 'bliver siddende på metallet', {size: 13, col: '#a9c8c6', align: 'left'});
       ctx.restore();
     }
   } else {
     /* rust, hvidrust og de porøse hydroxider: ionen møder hydroxid ude
        i væsken, og produktet falder som et fnug */
+    tegnMetal(56, 70);
     if (dan < 0.5){
-      kr_metalion(ctx, kr_lerp(120, 268, q), cy, 1.5, p.an.s, p.lad);
-      for (let k = 0; k < Math.min(p.n, 3); k++){
-        const a = -0.5 + k*0.5;
-        kr_hydroxid(ctx, kr_lerp(520 + k*16, 336 + Math.cos(a)*26, q),
-                    kr_lerp(cy - 60 + k*60, cy + Math.sin(a)*40, q), Math.PI + a, 1.25);
-      }
-      if (moed > 0.7 && dan > 0.02){
-        const rr = kr_lerp(10, 80, dan*2);
-        const g = ctx.createRadialGradient(300, cy, 0, 300, cy, rr);
-        g.addColorStop(0, 'rgba(' + pd.kant + ',' + ((1-dan*2)*0.8) + ')');
-        g.addColorStop(1, 'rgba(' + pd.kant + ',0)');
-        ctx.beginPath(); ctx.arc(300, cy, rr, 0, kr_TAU); ctx.fillStyle = g; ctx.fill();
+      ctx.save(); ctx.globalAlpha = kr_seg(f, 0.02, 0.12);
+      kr_metalion(ctx, kr_lerp(150, 300, q), cy, 1.5, p.an.s, p.lad);
+      ctx.restore();
+      for (let k = 0; k < p.n; k++){
+        const a = p.n === 1 ? 0 : -0.75 + k*1.5/(p.n - 1);
+        kr_hydroxid(ctx, kr_lerp(520 + k*16, 300 + Math.cos(a)*48, q),
+                    kr_lerp(cy - 60 + k*110/Math.max(1, p.n - 1), cy + Math.sin(a)*48, q), a, 1.25);
       }
     } else {
-      ctx.save(); ctx.translate(292, cy);
-      ctx.beginPath();
-      for (let k = 0; k < 11; k++){
-        const a = k/11*kr_TAU;
-        const rad = 52*s * (0.68 + 0.36*Math.sin(a*3.1));
-        const px = Math.cos(a)*rad, py = Math.sin(a)*rad*0.86;
-        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(' + pd.farve + ',.9)'; ctx.fill();
-      ctx.strokeStyle = 'rgba(' + pd.kant + ',.65)'; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.restore();
+      kr_klat(ctx, 312, cy, 66*s, pd.farve, pd.kant, 1.7, 110);
       const rgb = pd.farve.split(',').map(Number);
       const lysBund = (rgb[0]*0.299 + rgb[1]*0.587 + rgb[2]*0.114) > 150;
-      kr_txt(ctx, 292, cy, pd.prod, {size: 14, weight: 800, col: lysBund ? '#0e2429' : '#ffe0cc'});
+      korrRund(ctx, 312 - 58*s, cy - 15, 116*s, 30, 9);
+      ctx.fillStyle = lysBund ? 'rgba(244,248,251,.88)' : 'rgba(44,16,8,.78)'; ctx.fill();
+      kr_txtPlads(ctx, 312, cy, pd.prod, {size: 16, weight: 800, col: lysBund ? '#0e2429' : '#ffe6d6'}, 108*s);
       ctx.save(); ctx.globalAlpha = efter;
-      kr_kugle(ctx, 470, cy, 15, kr_C.metal, p.an.s, '#12232a', 0.62);
-      kr_txt(ctx, 470, cy + 34, 'metallet det kom fra', {size: 11.5, col: kr_C.ink2});
-      kr_stiplet(ctx, 356, cy, 452, cy, 1.4, 'rgba(' + pd.kant + ',.6)', [4,4]);
+      kr_stiplet(ctx, 134, cy, 236, cy, 1.4, 'rgba(' + pd.kant + ',.7)', [4,4]);
+      kr_txt(ctx, 91, 328, 'metallet det kom fra', {size: 13, col: '#a9c8c6'});
       ctx.restore();
     }
+    if (moed > 0.7) kr_glimt(ctx, 306, cy, dan*1.6, 10, 96, pd.kant, pd.kant);
   }
 
+  /* Forklaringen står nu samlet lige under overskriften. Før stod den midt
+     i tegningen, hen over metalstykket og boblerne. */
   ctx.save(); ctx.globalAlpha = efter;
-  kr_txt(ctx, kr_ZW/2, 92, kr_navn(pd.zoom[0], p.an),
-         {size: 13.5, weight: 800, col: pd.taet ? kr_C.katode : kr_C.gold});
-  kr_txt(ctx, kr_ZW/2, 112, kr_navn(pd.zoom[1], p.an), {size: 11.5, col: kr_C.ink2});
+  kr_txtPlads(ctx, kr_ZW/2, 47, kr_navn(pd.zoom[0], p.an),
+         {size: 14, weight: 800, col: pd.taet ? kr_C.katode : kr_C.gold}, kr_ZW - 24);
+  kr_txtPlads(ctx, kr_ZW/2, 66, kr_navn(pd.zoom[1], p.an), {size: 12.5, col: '#a9c8c6'}, kr_ZW - 24);
   if (pd.salt && p.fugt === 2)
-    kr_txt(ctx, kr_ZW/2, 132, pd.art === 'passiv' ? 'Men her er det saltvand: klorid bryder filmen og graver huller'
+    kr_txtPlads(ctx, kr_ZW/2, 85, pd.art === 'passiv' ? 'Men her er det saltvand: klorid bryder filmen og graver huller'
            : pd.art === 'halvpassiv' ? 'I saltvand bryder klorid den tynde film — angrebet bliver lokalt'
            : pd.art === 'vandbremset' ? 'I saltvand skylles slammet væk, og så går det stærkt'
                                       : 'I saltvand går det hurtigere',
-           {size: 11.5, weight: 700, col: kr_C.gold});
+           {size: 12.5, weight: 700, col: kr_C.gold}, kr_ZW - 24);
   ctx.restore();
   kr_zeq(ctx, kr_eqProd(p, pd), vandart
         ? 'metallet river hydrogen ud af vandet — tilbage bliver der lud'
@@ -25002,8 +25278,8 @@ function kr_EQ(){
   const oks = p.an.s + ' → ' + p.an.s + p.lad + ' + ' + ne + 'e⁻';
   if (kr_stage === 'foer')
     return '<p class="nb-eqline">Begge metaller har hver sin ligevægt</p>' +
-      '<div class="nb-eqbox nb-small">' + p.mA.rx + '&nbsp;&nbsp;E° = ' + (p.mA.E>0?'+':'') + mbNum(p.mA.E,2) + ' V</div>' +
-      '<div class="nb-eqbox nb-small">' + p.mB.rx + '&nbsp;&nbsp;E° = ' + (p.mB.E>0?'+':'') + mbNum(p.mB.E,2) + ' V</div>' +
+      '<div class="nb-eqbox nb-small">' + p.mA.rx + '&nbsp;&nbsp;E° = ' + korrE(p.mA.E) + ' V</div>' +
+      '<div class="nb-eqbox nb-small">' + p.mB.rx + '&nbsp;&nbsp;E° = ' + korrE(p.mB.E) + ' V</div>' +
       '<p class="nb-eqnote">' +
       (kr_vandart(p.an.s)
         ? 'Pilene går ikke lige stærkt begge veje her. ' + p.an.navn + ' afgiver elektroner til <b>vandet ' +
@@ -25125,7 +25401,7 @@ function kr_EXP(){
           'allerede til vandet, og der bobler brint op.</li>'
         : '<li><b>Der sker ingenting.</b> Begge har lyst til at afgive elektroner, men elektronerne har ingen steder at gå hen.</li>') +
       '<li><b>Spændingsrækken</b> siger allerede nu, hvem der kommer til at tabe: ' +
-        p.an.navn + ' står lavest med E° = ' + (p.an.E>0?'+':'') + mbNum(p.an.E,2) + ' V.</li>' +
+        p.an.navn + ' står lavest med E° = ' + korrE(p.an.E) + ' V.</li>' +
       '<li><b>Miljøet er ' + miljo + '.</b> ' + (p.fugt===0
         ? 'Uden elektrolyt kommer der aldrig gang i noget — uanset hvad du forbinder.'
         : 'Væsken kan lede, så snart der bliver sluttet en ring.') + '</li></ul>'};
@@ -25236,7 +25512,7 @@ const kr_SCENER = {
                 ' <b>Godset bliver siddende — men det er ikke længere metal.</b>';
        if (pd.art === 'aedel' || pd.art === 'anloeb')
          return 'Her river der sig praktisk talt <b>ingen</b> atomer løs. ' + p.an.navn + ' er for ædelt, ' +
-                'og der løber kun en forsvindende strøm.' + el + ' Der forsvinder ikke gods, du kan måle.';
+                'og der løber kun en forsvindende strøm. Der forsvinder ikke gods, du kan måle.';
        if (kr_vandart(p.an.s))
          return 'Et metalatom river sig løs og går ud i væsken som <b>ion</b>.' + el +
                 ' Og ved siden af går det sin egen gang: ' + m + ' river brint ud af vandet, uanset ledningen.';
@@ -25309,8 +25585,15 @@ function kr_byggTabs(){
     b.addEventListener('click', () => { kr_zi = i; kr_tz = 0; kr_byggTabs(); });
     kre.tabs.appendChild(b);
   });
+  kr_billedtekst();
+}
+/* I tørt viser nærbilledet, at intet sker. Så skal teksten under det sige,
+   at den fortæller, hvad der ville ske, hvis der var fugt. */
+function kr_billedtekst(){
   const cap = kr_SCENER[kr_stage][kr_zi].cap;
-  kre.cap.innerHTML = typeof cap === 'function' ? cap() : cap;
+  kre.cap.innerHTML = (kr_stage !== 'foer' && korrFugt === 0
+    ? '<b>Her er der tørt, så intet af dette sker.</b> Med fugt ville det gå sådan: ' : '') +
+    (typeof cap === 'function' ? cap() : cap);
 }
 function kr_setStage(s, beholdZoom){
   kr_stage = s; kr_t = 0;
@@ -25377,6 +25660,13 @@ window.krOpdater = function(){
     const b = document.getElementById('kr_m' + i);
     if (b) b.setAttribute('aria-pressed', String(korrFugt === i));
   });
+  /* hvert metal har sin egen farve i tegningen, så prikkerne skal følge med */
+  const lm = document.getElementById('kr_legMet');
+  if (lm){
+    const pm = kr_par();
+    lm.innerHTML = [pm.mA, pm.mB].map(m => '<i class="nb-dot" style="background:' + KORR_METFARVE[m.s] + '"></i> ' +
+      m.navn.toLowerCase()).join(' ');
+  }
   /* Signaturen viste en fast rustbrun prik og ordet "tæringsprodukt",
      uanset om produktet var hvidt, blåligt eller slet ikke fandtes. */
   const lp = document.getElementById('kr_legProd');
@@ -25393,8 +25683,7 @@ window.krOpdater = function(){
   /* Billedteksten under nærbilledet afhænger nu af metallet, så den skal
      skrives om her og ikke kun ved faseskift — ellers står der stadig
      noget om platin, efter at man har valgt aluminium. */
-  const cap = kr_SCENER[kr_stage][kr_zi].cap;
-  if (kre.cap) kre.cap.innerHTML = typeof cap === 'function' ? cap() : cap;
+  if (kre.cap) kr_billedtekst();
   kr_paneler(); kr_aflaes();
 };
 
@@ -25402,9 +25691,16 @@ window.krOpdater = function(){
    Hovedløkke
    ============================================================ */
 let kr_sidst = performance.now();
+let kr_maalt = kr_cvO.parentElement.clientWidth;
 function kr_loop(now){
+  requestAnimationFrame(kr_loop);
   const dt = Math.min(0.05, (now - kr_sidst) / 1000);
   kr_sidst = now;
+  /* Er fanen skjult, står forløbet stille. Blev skærmen drejet imens, har
+     lærredet målt sig efter et element uden bredde og skal måles om. */
+  const bredde = kr_cvO.parentElement.clientWidth;
+  if (!bredde) return;
+  if (bredde !== kr_maalt){ kr_maalt = bredde; kr_fitAll(); }
   const time = now / 1000;
   if (kr_playing){
     kr_t += dt * kr_speed;
@@ -25436,7 +25732,6 @@ function kr_loop(now){
       }
     }
   }
-  requestAnimationFrame(kr_loop);
 }
 requestAnimationFrame(kr_loop);
 
@@ -25462,6 +25757,7 @@ kre.speed.addEventListener('change', () => { kr_speed = Number(kre.speed.value);
 
 kr_setStage('foer');
 kr_setPlaying(true);
+window.krOpdater();
 
   })();
 }
@@ -25496,7 +25792,7 @@ function initGalv(){
   (function(){
 
 'use strict';
-const GV_W = 720, GV_H = 412;   /* plads til ANODE/KATODE over de to bundlinjer */
+const GV_W = 720, GV_H = 418;   /* plads til ANODE/KATODE over de to bundlinjer */
 const GV_FONT = 'ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 const GV_TAU = Math.PI * 2;
 const GV_DUR = 26;                 // sekunder for ti år
@@ -25520,12 +25816,24 @@ function gv_txt(ctx, x, y, s, o){
   ctx.fillText(s, x, y);
   ctx.restore();
 }
-function gv_kugle(ctx, x, y, r, fill, label, lblCol){
-  ctx.beginPath(); ctx.arc(x, y, r, 0, GV_TAU);
-  ctx.fillStyle = fill; ctx.fill();
-  ctx.lineWidth = Math.max(0.6, r * 0.09);
-  ctx.strokeStyle = 'rgba(4,26,28,0.38)'; ctx.stroke();
-  if (label && r >= 6) gv_txt(ctx, x, y + 0.5, label, {size: Math.round(r * 1.05), weight: 800, col: lblCol || '#0b2224'});
+/* en elektron med sit minus */
+function gv_elektron(ctx, x, y){
+  korrKugle(ctx, x, y, 6.4, '#7be0c4');
+  ctx.fillStyle = '#0b2f2a'; ctx.fillRect(x - 3, y - 0.9, 6, 1.8);
+}
+/* et iltmolekyle: to kugler med dobbeltbinding */
+function gv_ilt(ctx, x, y, rot){
+  const dx = Math.cos(rot)*8.6, dy = Math.sin(rot)*8.6, nx = -Math.sin(rot)*2.2, ny = Math.cos(rot)*2.2;
+  korrBinding(ctx, x-dx+nx, y-dy+ny, x+dx+nx, y+dy+ny, 2.4);
+  korrBinding(ctx, x-dx-nx, y-dy-ny, x+dx-nx, y+dy-ny, 2.4);
+  korrKugle(ctx, x-dx, y-dy, 6.4, '#e0574a');
+  korrKugle(ctx, x+dx, y+dy, 6.4, '#e0574a');
+}
+/* et korn tæringsprodukt: mat, med lys fra oven og skygge forneden */
+function gv_korn(ctx, x, y, r, farve){
+  ctx.beginPath(); ctx.arc(x, y, r, 0, GV_TAU); ctx.fillStyle = korrBland(farve, 0, 0.34); ctx.fill();
+  ctx.beginPath(); ctx.arc(x - r*0.10, y - r*0.14, r*0.84, 0, GV_TAU); ctx.fillStyle = farve; ctx.fill();
+  ctx.beginPath(); ctx.arc(x - r*0.28, y - r*0.34, r*0.36, 0, GV_TAU); ctx.fillStyle = korrBland(farve, 255, 0.42); ctx.fill();
 }
 function gv_pil(ctx, x0, y0, x1, y1, col, bred){
   ctx.save();
@@ -25660,6 +25968,7 @@ function gv_fit(){
   gv_ctx = gv_cv.getContext('2d');
   const k = cssW / GV_W * dpr;
   gv_ctx.setTransform(k, 0, 0, k, 0, 0);
+  gv_ctx.korrK = k;
 }
 gv_fit();
 window.addEventListener('resize', gv_fit);
@@ -25667,17 +25976,27 @@ window.addEventListener('resize', gv_fit);
 /* ============================================================
    Geometri — tværsnittet
    ============================================================ */
-const PLADE = {x0: 56, x1: 664, yBel: 232, yStaal: 256, yBund: 332};
-const RIDSE = {x: 360, halv: 23, dyb: 14};        // kilen ned gennem belægningen
+const PLADE = {x0: 56, x1: 664, yBel: 232, yStaal: 256, yBund: 340};
+const RIDSE = {x: 360, halv: 24, dyb: 15};        // kilen ned gennem belægningen
 const rV = gv_rng(4242);
 const VANDPRIK = [];
 for (let i = 0; i < 34; i++)
   VANDPRIK.push({x: PLADE.x0 + 10 + rV()*(PLADE.x1 - PLADE.x0 - 20), y: 104 + rV()*116, sp: rV()});
-const ILT = [];
-for (let i = 0; i < 6; i++) ILT.push({x: 0.08 + 0.84*rV(), y: rV(), sp: rV()});
+/* Iltmolekylerne har hver sit felt, skiftevis højt og lavt og uden for
+   midten, hvor linjen ned til ridsen går. Før var pladserne tilfældige, og
+   to af dem lå oven i hinanden. */
+const ILT = [[0.075, 0.74], [0.21, 0.22], [0.355, 0.66], [0.645, 0.30], [0.79, 0.78], [0.925, 0.26]]
+  .map(q => ({x: q[0], y: q[1], sp: rV()}));
 const rP = gv_rng(881);
 const PROD = [];
-for (let i = 0; i < 26; i++) PROD.push({v: rP(), r: rP(), s: rP(), t: rP()});
+for (let i = 0; i < 44; i++) PROD.push({v: rP(), r: rP(), s: rP(), t: rP()});
+/* korn i rusten og i proppen, og belægningens og stålets struktur */
+const KORNET = [];
+for (let i = 0; i < 190; i++) KORNET.push({x: rP()*2 - 1, y: rP(), r: rP(), t: rP()});
+const FACET = [];
+for (let i = 0; i < 46; i++) FACET.push({x: (i + rP())/46, b: 10 + rP()*20, h: rP()*18 - 9, l: rP()});
+const VALS = [];
+for (let i = 0; i < 40; i++) VALS.push({x: rP(), y: rP(), b: 0.05 + rP()*0.22, l: rP() > 0.5});
 
 /* hvor tykt belægningen er i punktet x, når der er gået u (0-1) */
 function gv_tyndet(x, u, B){
@@ -25688,46 +26007,109 @@ function gv_tyndet(x, u, B){
   const form = Math.cos(d / raek * Math.PI / 2);    // mest lige ved ridsen
   return u * 15 * form * form;
 }
+/* hvor langt rusten er nået ud til siden */
+function gv_naa(u){ return gv_seg(u, 0.25, 1) * 116; }
+/* belægningens overside i afstanden d fra ridsens midte */
+function gv_overside(x, u, B){
+  const d = Math.abs(x - RIDSE.x);
+  let y = PLADE.yBel + gv_tyndet(x, u, B);
+  /* rusten under en ædel belægning løfter den op */
+  if (B.anode === 'stal'){
+    const naa = gv_naa(u);
+    if (d < naa) y -= 9 * gv_smooth(1 - d / Math.max(naa, 1)) * gv_seg(u, 0.3, 1);
+  }
+  return y;
+}
+function gv_belSti(ctx, u, B){
+  ctx.beginPath();
+  [-1, 1].forEach(side => {
+    const xy = side < 0 ? PLADE.x0 : PLADE.x1, xi = RIDSE.x + side*RIDSE.halv;
+    ctx.moveTo(xy, PLADE.yStaal);
+    for (let k = 0; k <= 70; k++){ const x = gv_lerp(xy, xi, k/70); ctx.lineTo(x, gv_overside(x, u, B)); }
+    ctx.lineTo(xi - side*4, PLADE.yStaal);          // brudfladen står lidt skråt
+    ctx.closePath();
+  });
+}
+/* hullet i belægningen og kilen ned i stålet */
+function gv_ridseSti(ctx, u, B){
+  const yT = gv_overside(RIDSE.x + RIDSE.halv, u, B);
+  ctx.beginPath();
+  ctx.moveTo(RIDSE.x - RIDSE.halv, yT);
+  ctx.lineTo(RIDSE.x - RIDSE.halv + 4, PLADE.yStaal); ctx.lineTo(RIDSE.x, PLADE.yStaal + RIDSE.dyb);
+  ctx.lineTo(RIDSE.x + RIDSE.halv - 4, PLADE.yStaal); ctx.lineTo(RIDSE.x + RIDSE.halv, yT);
+  ctx.closePath();
+}
 
 function gv_tegnPlade(ctx, u, B){
+  const bred = PLADE.x1 - PLADE.x0;
+  /* stålet, med svage valsestriber på langs */
   const g = ctx.createLinearGradient(0, PLADE.yStaal, 0, PLADE.yBund);
-  g.addColorStop(0, '#9fb0c4'); g.addColorStop(1, '#5b6d84');
+  g.addColorStop(0, '#a7b6c8'); g.addColorStop(0.5, '#8496ad'); g.addColorStop(1, '#4b5b71');
   ctx.fillStyle = g;
-  ctx.fillRect(PLADE.x0, PLADE.yStaal, PLADE.x1 - PLADE.x0, PLADE.yBund - PLADE.yStaal);
-  gv_txt(ctx, PLADE.x0 + 60, PLADE.yBund - 22, 'STÅL', {size: 13, weight: 800, col: '#0e2430'});
+  ctx.fillRect(PLADE.x0, PLADE.yStaal, bred, PLADE.yBund - PLADE.yStaal);
+  VALS.forEach(v => {
+    ctx.fillStyle = v.l ? 'rgba(255,255,255,.10)' : 'rgba(10,24,38,.12)';
+    ctx.fillRect(PLADE.x0 + v.x*(1 - v.b)*bred, PLADE.yStaal + 4 + v.y*(PLADE.yBund - PLADE.yStaal - 8), v.b*bred, 1);
+  });
+  ctx.fillStyle = 'rgba(6,18,28,.45)'; ctx.fillRect(PLADE.x0, PLADE.yBund - 2, bred, 2);
+  gv_txt(ctx, PLADE.x0 + 16, PLADE.yBund - 18, 'STÅL', {size: 14, weight: 800, col: '#0a1c28', align: 'left'});
+  /* kilen ned i stålet er tom: fugten står helt ned til det blottede stål */
   /* fugten går helt ned til belægningen og ned i hullet i den */
   ctx.fillStyle = 'rgba(111,201,240,.26)';
-  ctx.fillRect(PLADE.x0, PLADE.yBel - 2, PLADE.x1 - PLADE.x0, PLADE.yStaal - PLADE.yBel + 2);
+  ctx.fillRect(PLADE.x0, PLADE.yBel - 2, bred, PLADE.yStaal - PLADE.yBel + 2);
+  gv_ridseSti(ctx, u, B); ctx.fillStyle = '#205569'; ctx.fill();
 
-  /* belægningen — tegnet punkt for punkt, så den kan tyndes og brydes */
-  ctx.beginPath();
-  ctx.moveTo(PLADE.x0, PLADE.yStaal);
-  for (let x = PLADE.x0; x <= PLADE.x1; x += 4){
-    const d = Math.abs(x - RIDSE.x);
-    let y = PLADE.yBel + gv_tyndet(x, u, B);
-    if (d < RIDSE.halv) y = PLADE.yStaal;          // ingen belægning i ridsen
-    /* rusten under en ædel belægning løfter den op */
-    if (B.anode === 'stal' && d >= RIDSE.halv){
-      const naa = gv_seg(u, 0.25, 1) * 116;
-      if (d < naa) y -= 9 * gv_smooth(1 - d / Math.max(naa, 1)) * gv_seg(u, 0.3, 1);
-    }
-    ctx.lineTo(x, y);
-  }
-  ctx.lineTo(PLADE.x1, PLADE.yStaal);
-  ctx.closePath();
+  /* belægningen, så den kan tyndes og brydes */
+  gv_belSti(ctx, u, B);
   const gb = ctx.createLinearGradient(0, PLADE.yBel - 8, 0, PLADE.yStaal);
-  gb.addColorStop(0, B.farve); gb.addColorStop(1, B.mork);
+  gb.addColorStop(0, korrBland(B.farve, 255, 0.28)); gb.addColorStop(0.35, B.farve); gb.addColorStop(1, B.mork);
   ctx.fillStyle = gb; ctx.fill();
-  ctx.strokeStyle = 'rgba(8,28,34,.5)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.save(); ctx.clip();
+  if (B.stof === 'Zn')                             // varmforzinket: krystaller i laget
+    FACET.forEach(q => {
+      const x = PLADE.x0 + q.x*bred;
+      ctx.beginPath(); ctx.moveTo(x, PLADE.yBel - 4); ctx.lineTo(x + q.b, PLADE.yBel - 4);
+      ctx.lineTo(x + q.b + q.h, PLADE.yStaal); ctx.lineTo(x + q.h*0.4, PLADE.yStaal); ctx.closePath();
+      ctx.fillStyle = q.l > 0.5 ? 'rgba(255,255,255,' + (0.10 + 0.18*q.l) + ')' : 'rgba(50,84,116,' + (0.10 + 0.24*q.l) + ')';
+      ctx.fill();
+    });
+  ctx.restore();
+  gv_belSti(ctx, u, B);
+  ctx.strokeStyle = 'rgba(8,28,34,.55)'; ctx.lineWidth = 1; ctx.stroke();
+  /* genskin langs oversiden */
+  ctx.strokeStyle = B.E === null ? 'rgba(190,240,214,.55)' : 'rgba(255,255,255,.75)'; ctx.lineWidth = 1.3;
+  [-1, 1].forEach(side => {
+    ctx.beginPath();
+    for (let k = 0; k <= 60; k++){
+      const x = gv_lerp(side < 0 ? PLADE.x0 : PLADE.x1, RIDSE.x + side*(RIDSE.halv + 1), k/60);
+      ctx.lineTo(x, gv_overside(x, u, B) + 1.2);
+    }
+    ctx.stroke();
+  });
+  gv_tegnRoller(ctx, u, B);
+}
 
-  /* kilen ned i stålet: blankt stål i bunden, og fugten står helt ned */
-  ctx.beginPath();
-  ctx.moveTo(RIDSE.x - RIDSE.halv, PLADE.yStaal - 0.5);
-  ctx.lineTo(RIDSE.x, PLADE.yStaal + RIDSE.dyb);
-  ctx.lineTo(RIDSE.x + RIDSE.halv, PLADE.yStaal - 0.5);
-  ctx.closePath();
-  ctx.fillStyle = '#08282b'; ctx.fill();                 // baggrunden i den højde
-  ctx.fillStyle = 'rgba(111,201,240,.26)'; ctx.fill();
+/* Hvor er anoden, og hvor er katoden? En orange og en grøn streg på netop
+   de flader, som de to mærkater under pladen taler om. */
+function gv_tegnRoller(ctx, u, B){
+  const A = '#ff8a5c', K = '#5ad19a';
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+  const bel = (farve, langt) => [-1, 1].forEach(side => {
+    const g = ctx.createLinearGradient(RIDSE.x + side*RIDSE.halv, 0, RIDSE.x + side*langt, 0);
+    g.addColorStop(0, farve); g.addColorStop(0.7, farve); g.addColorStop(1, korrBland(farve, 0, 0, 0));
+    ctx.strokeStyle = g; ctx.beginPath();
+    for (let k = 0; k <= 40; k++){ const x = RIDSE.x + side*gv_lerp(RIDSE.halv, langt, k/40); ctx.lineTo(x, gv_overside(x, u, B) - 0.6); }
+    ctx.stroke();
+  });
+  const kile = (farve, fra, til) => [-1, 1].forEach(side => {   // 0 = bunden af kilen, 1 = kanten
+    ctx.strokeStyle = farve; ctx.beginPath();
+    ctx.moveTo(RIDSE.x + side*(RIDSE.halv - 4)*fra, PLADE.yStaal + RIDSE.dyb*(1 - fra));
+    ctx.lineTo(RIDSE.x + side*(RIDSE.halv - 4)*til, PLADE.yStaal + RIDSE.dyb*(1 - til)); ctx.stroke();
+  });
+  if (B.anode === 'bel'){ bel(A, 150); kile(K, 0, 1); }
+  else if (B.E !== null){ bel(K, 296); kile(A, 0, 1); }
+  else { kile(A, 0, 0.45); kile(K, 0.72, 1); }
+  ctx.restore();
 }
 
 /* tæringsproduktet: hvidrust oven på zinken, eller rust der kryber ind under */
@@ -25736,55 +26118,56 @@ function gv_tegnProdukt(ctx, u, B, time){
   if (v <= 0) return;
   ctx.save();
   if (B.anode === 'bel'){
-    /* hvidt, løst produkt i og omkring ridsen */
-    PROD.forEach((p, i) => {
-      const spred = 18 + p.v * 96;
-      const side = i % 2 ? 1 : -1;
-      const x = RIDSE.x + side * spred * gv_smooth(gv_seg(u, 0.1 + p.r*0.5, 1));
-      const yTop = PLADE.yBel + gv_tyndet(x, u, B);
-      const r = (3.4 + p.s * 4.6) * gv_seg(u, 0.1 + p.r*0.45, 0.8 + p.r*0.2);
-      if (r <= 0.4) return;
-      ctx.globalAlpha = 0.9;
-      ctx.beginPath(); ctx.arc(x, yTop - r*0.55 + Math.sin(time*0.4 + p.t*6)*0.6, r, 0, GV_TAU);
-      ctx.fillStyle = B.prod; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 0.8; ctx.stroke();
+    /* en prop af produkt nede i selve ridsen — den lukker kun delvist */
+    const yT = gv_overside(RIDSE.x + RIDSE.halv, u, B), yN = PLADE.yStaal + RIDSE.dyb;
+    const yF = gv_lerp(yN - 3, yT + 5, gv_smooth(v));
+    ctx.save(); gv_ridseSti(ctx, u, B); ctx.clip();
+    ctx.fillStyle = korrBland(B.prod, 0, 0.26);
+    ctx.beginPath(); ctx.moveTo(RIDSE.x - 30, yN + 2);
+    for (let k = 0; k <= 12; k++) ctx.lineTo(RIDSE.x - 30 + k*5, yF + 2 + 2.2*Math.sin(k*1.9));
+    ctx.lineTo(RIDSE.x + 30, yN + 2); ctx.closePath(); ctx.fill();
+    KORNET.slice(0, 90).forEach(k => {
+      const y = gv_lerp(yT + 2, yN, k.y); if (y < yF) return;
+      gv_korn(ctx, RIDSE.x + k.x*RIDSE.halv, y, 1.8 + k.r*2.4, B.prod);
     });
-    /* og en prop af produkt nede i selve ridsen */
-    ctx.globalAlpha = 0.92;
-    ctx.beginPath();
-    ctx.moveTo(RIDSE.x - RIDSE.halv + 3, PLADE.yBel + 2);
-    ctx.lineTo(RIDSE.x, PLADE.yStaal + RIDSE.dyb - 1);
-    ctx.lineTo(RIDSE.x + RIDSE.halv - 3, PLADE.yBel + 2);
-    ctx.closePath();
-    ctx.fillStyle = B.prod; ctx.globalAlpha = 0.55 + 0.4 * v; ctx.fill();
+    ctx.restore();
+    /* hvidt, løst produkt omkring ridsen: tættest ved kanten */
+    PROD.forEach((p, i) => {
+      const x = RIDSE.x + (i % 2 ? 1 : -1) * (RIDSE.halv + 1 + p.v*p.v*104);
+      const r = (2.2 + p.s * 4.4) * gv_seg(u, 0.1 + p.r*0.45, 0.8 + p.r*0.2);
+      if (r > 0.6) gv_korn(ctx, x, gv_overside(x, u, B) - r*0.45, r, B.prod);
+    });
   } else {
     /* rust: fra ridsens bund, op og ind under belægningen */
-    const naa = gv_seg(u, 0.25, 1) * 116;
-    ctx.globalAlpha = 0.95;
-    ctx.beginPath();
-    ctx.moveTo(RIDSE.x - naa, PLADE.yStaal);
-    for (let x = -naa; x <= naa; x += 6){
-      const t = 1 - Math.abs(x) / Math.max(naa, 1);
-      ctx.lineTo(RIDSE.x + x, PLADE.yStaal - 9 * gv_smooth(t) * gv_seg(u, 0.3, 1)
-                 - (Math.abs(x) < RIDSE.halv ? RIDSE.dyb * 0.5 : 0));
-    }
-    ctx.lineTo(RIDSE.x + naa, PLADE.yStaal);
-    ctx.lineTo(RIDSE.x + naa, PLADE.yStaal + 5 + 10 * v);
-    for (let x = naa; x >= -naa; x -= 6){
-      const t = 1 - Math.abs(x) / Math.max(naa, 1);
-      ctx.lineTo(RIDSE.x + x, PLADE.yStaal + 4 + 16 * gv_smooth(t) * v);
-    }
+    /* først fyldes kilen fra bunden, og siden kryber rusten ud til siderne */
+    const fod = RIDSE.halv - 4, naa = Math.max(gv_naa(u), fod), loeft = 9*gv_seg(u, 0.3, 1);
+    const kile = x => PLADE.yStaal + RIDSE.dyb*Math.max(0, 1 - Math.abs(x)/fod);
+    const over = x => { const t = gv_smooth(1 - Math.abs(x)/naa), top = PLADE.yStaal - loeft*t;
+      return Math.abs(x) > fod ? top
+           : Math.min(kile(x), gv_lerp(PLADE.yStaal + RIDSE.dyb, top - RIDSE.dyb*0.5, gv_smooth(gv_seg(u, 0.12, 0.55)))); };
+    const under = x => { const t = gv_smooth(1 - Math.abs(x)/naa), spids = Math.min(1, (naa - Math.abs(x))/16);
+      return Math.max(kile(x) + 1, PLADE.yStaal + ((6 + 16*t)*v + 1.6*v*Math.sin(x*0.23))*spids); };
+    ctx.beginPath(); ctx.moveTo(RIDSE.x - naa, PLADE.yStaal);
+    for (let k = 0; k <= 60; k++){ const x = gv_lerp(-naa, naa, k/60); ctx.lineTo(RIDSE.x + x, over(x)); }
+    for (let k = 60; k >= 0; k--){ const x = gv_lerp(-naa, naa, k/60); ctx.lineTo(RIDSE.x + x, under(x)); }
     ctx.closePath();
-    ctx.fillStyle = B.prod; ctx.fill();
-    ctx.strokeStyle = B.prodKant; ctx.lineWidth = 1.2; ctx.stroke();
+    const g = ctx.createLinearGradient(0, PLADE.yStaal - 12, 0, PLADE.yStaal + 22);
+    g.addColorStop(0, '#c96a34'); g.addColorStop(0.5, B.prod); g.addColorStop(1, '#6e3014');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.save(); ctx.clip();
+    KORNET.forEach(k => {
+      const x = k.x*naa;
+      ctx.beginPath(); ctx.arc(RIDSE.x + x, gv_lerp(over(x), under(x), k.y), 0.8 + k.r*1.8, 0, GV_TAU);
+      ctx.fillStyle = k.t < 0.42 ? 'rgba(78,32,12,.70)' : k.t < 0.75 ? 'rgba(214,120,62,.75)' : 'rgba(255,176,118,.65)';
+      ctx.fill();
+    });
+    ctx.restore();
     /* og en knold, der vælder op af ridsen */
-    PROD.slice(0, 12).forEach((p, i) => {
-      const r = (3 + p.s * 5) * gv_seg(u, 0.2 + p.r*0.4, 0.9);
-      if (r <= 0.4) return;
-      const x = RIDSE.x + (i % 2 ? 1 : -1) * p.v * 26;
-      ctx.beginPath(); ctx.arc(x, PLADE.yBel - r*0.4 + Math.sin(time*0.35 + p.t*6)*0.8, r, 0, GV_TAU);
-      ctx.fillStyle = B.prod; ctx.fill();
-      ctx.strokeStyle = B.prodKant; ctx.lineWidth = 0.8; ctx.stroke();
+    const hoej = Math.max(0, over(0) - (PLADE.yBel - 3)) * gv_smooth(gv_seg(u, 0.44, 0.94));
+    PROD.slice(0, 34).forEach((p, i) => {
+      const r = (2.2 + p.s * 3.8) * gv_seg(u, 0.38 + p.r*0.2, 0.92), x = (i % 2 ? 1 : -1) * p.v * (fod + 5*v);
+      /* kornene ligger oven på hinanden fra rustens overflade og op */
+      if (r > 0.6) gv_korn(ctx, RIDSE.x + x, over(0) - p.t*hoej, r, i % 3 ? B.prod : '#d0763f');
     });
   }
   ctx.restore();
@@ -25796,55 +26179,56 @@ function gv_tegnElektroner(ctx, u, B, time){
      ved kanten sidder på det samme stykke stål, så elektronerne løber en
      kort vej inde i metallet. */
   const kort = B.E === null;
-  const yE = PLADE.yStaal + 16;
+  const yE = PLADE.yStaal + 37;                    // under både kilen og rusten
   const N = kort ? 2 : 6, per = 2.6;
   for (let k = 0; k < N; k++){
     const q = ((time / per) + k / N) % 1;
     for (const side of [-1, 1]){
       let x0, x1;
-      if (B.anode === 'bel'){ x0 = RIDSE.x + side * 150; x1 = RIDSE.x + side * 8; }
-      else { x0 = RIDSE.x + side * 8; x1 = RIDSE.x + side * (kort ? 45 : 150); }
-      const x = gv_lerp(x0, x1, q);
-      gv_kugle(ctx, x, yE, 5.6, '#7be0c4', '–', '#0b2224');
+      if (B.anode === 'bel'){ x0 = RIDSE.x + side * 150; x1 = RIDSE.x + side * 9; }
+      else { x0 = RIDSE.x + side * 9; x1 = RIDSE.x + side * (kort ? 56 : 150); }
+      ctx.globalAlpha = Math.min(1, q*8, (1 - q)*8);
+      gv_elektron(ctx, gv_lerp(x0, x1, q), yE);
     }
   }
-  const pilY = PLADE.yBund - 14;
+  ctx.globalAlpha = 1;
+  /* Teksten står i midten og pilene på hver sin side af den. Før gik de
+     tværs igennem den. */
+  const pilY = PLADE.yBund - 20;
   for (const side of [-1, 1]){
-    const a = RIDSE.x + side * 150, b = RIDSE.x + side * 40;
-    if (kort) gv_pil(ctx, RIDSE.x + side * 12, yE + 20, RIDSE.x + side * 45, yE + 20, 'rgba(123,224,196,.85)', 2);
-    else if (B.anode === 'bel') gv_pil(ctx, a, pilY, b, pilY, 'rgba(123,224,196,.85)', 2);
-    else                   gv_pil(ctx, b, pilY, a, pilY, 'rgba(123,224,196,.85)', 2);
+    const a = RIDSE.x + side * 150, b = RIDSE.x + side * 78;
+    if (B.anode === 'bel') gv_pil(ctx, a, pilY, b, pilY, '#8ff0d4', 2.4);
+    else                   gv_pil(ctx, b, pilY, kort ? RIDSE.x + side*106 : a, pilY, '#8ff0d4', 2.4);
   }
-  gv_txt(ctx, RIDSE.x, pilY, 'elektroner i metallet', {size: 11, col: '#8fbdb9'});
+  gv_txt(ctx, RIDSE.x, pilY, 'elektroner i metallet', {size: 13, weight: 700, col: '#eafff8'});
 }
 
 function gv_tegnVand(ctx, time, B, u){
   const yTop = 96, yBund = PLADE.yBel - 2;
+  const flade = x => yTop + Math.sin(x * 0.03 + time * 0.8) * 3;
   ctx.save();
   const g = ctx.createLinearGradient(0, yTop, 0, yBund);
-  g.addColorStop(0, 'rgba(111,201,240,.10)'); g.addColorStop(1, 'rgba(111,201,240,.26)');
-  ctx.fillStyle = g;
-  ctx.fillRect(PLADE.x0, yTop, PLADE.x1 - PLADE.x0, yBund - yTop);
-  ctx.strokeStyle = 'rgba(160,220,250,.45)'; ctx.lineWidth = 1.4;
+  g.addColorStop(0, 'rgba(130,212,244,.30)'); g.addColorStop(0.12, 'rgba(111,201,240,.15)'); g.addColorStop(1, 'rgba(80,170,222,.32)');
+  ctx.beginPath(); ctx.moveTo(PLADE.x0, yBund);
+  for (let x = PLADE.x0; x <= PLADE.x1; x += 8) ctx.lineTo(x, flade(x));
+  ctx.lineTo(PLADE.x1, yBund); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = 'rgba(206,240,252,.75)'; ctx.lineWidth = 1.8;
   ctx.beginPath();
-  for (let x = PLADE.x0; x <= PLADE.x1; x += 6)
-    ctx.lineTo(x, yTop + Math.sin(x * 0.03 + time * 0.8) * 3);
+  for (let x = PLADE.x0; x <= PLADE.x1; x += 8) ctx.lineTo(x, flade(x));
   ctx.stroke();
-  ctx.globalAlpha = 0.5;
+  ctx.fillStyle = 'rgba(200,236,250,.30)';
   VANDPRIK.forEach(p => {
-    const y = p.y + Math.sin(time * 0.5 + p.sp * 6.3) * 3;
-    gv_kugle(ctx, p.x, y, 2.2, 'rgba(190,232,250,.8)', null);
+    ctx.beginPath(); ctx.arc(p.x, p.y + Math.sin(time * 0.5 + p.sp * 6.3) * 3, 1.7, 0, GV_TAU); ctx.fill();
   });
-  ctx.globalAlpha = 1;
   /* ilten, der skal bruges ved katoden */
-  ILT.forEach(o => {
-    const x = PLADE.x0 + 12 + o.x * (PLADE.x1 - PLADE.x0 - 24);
-    const y = 112 + o.y * 92 + Math.sin(time * 0.45 + o.sp * 6.3) * 5;
-    gv_kugle(ctx, x - 6, y, 6.4, '#e0574a', null);
-    gv_kugle(ctx, x + 6, y, 6.4, '#e0574a', null);
-    gv_txt(ctx, x, y - 14, 'O₂', {size: 10, col: '#ffb7ad'});
+  ILT.forEach((o, i) => {
+    const x = PLADE.x0 + o.x * (PLADE.x1 - PLADE.x0) + Math.sin(time*0.31 + i*2.1)*5;
+    const y = 124 + o.y * 84 + Math.sin(time * 0.45 + o.sp * 6.3) * 4;
+    gv_ilt(ctx, x, y, Math.sin(time*0.27 + i*1.9)*0.45);
+    gv_txt(ctx, x, y - 19, 'O₂', {size: 12, weight: 700, col: '#ffc4bb'});
   });
-  gv_txt(ctx, PLADE.x0 + 54, yTop + 16, 'FUGT', {size: 11, weight: 800, col: '#9fd8f2'});
+  gv_txt(ctx, PLADE.x0 + 14, yTop + 18, 'FUGT', {size: 12, weight: 800, col: '#a8def6', align: 'left'});
   ctx.restore();
 }
 
@@ -25862,41 +26246,44 @@ function gv_tegn(ctx, time){
   gv_tegnProdukt(ctx, u, B, time);
   gv_tegnElektroner(ctx, u, B, time);
 
-  /* ridsen får en mærkat, så man kan se hvad man kigger på */
+  /* ridsen får en mærkat, så man kan se hvad man kigger på. Linjen
+     begynder under teksten — før gik den igennem den. */
+  gv_txt(ctx, RIDSE.x, 40, 'RIDSEN', {size: 14, weight: 800, col: '#ffb648'});
+  gv_txt(ctx, RIDSE.x, 60, 'helt ned til stålet', {size: 12.5, col: '#a9d4d0'});
   ctx.save();
-  ctx.strokeStyle = 'rgba(255,182,72,.85)'; ctx.lineWidth = 1.3;
-  ctx.setLineDash([4, 4]);
-  ctx.beginPath(); ctx.moveTo(RIDSE.x, 60); ctx.lineTo(RIDSE.x, PLADE.yBel - 10); ctx.stroke();
-  ctx.setLineDash([]);
-  gv_txt(ctx, RIDSE.x, 48, 'RIDSEN', {size: 13, weight: 800, col: '#ffb648'});
-  gv_txt(ctx, RIDSE.x, 66, 'helt ned til stålet', {size: 11, col: '#8fbdb9'});
+  ctx.strokeStyle = 'rgba(255,182,72,.9)'; ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath(); ctx.moveTo(RIDSE.x, 74); ctx.lineTo(RIDSE.x, PLADE.yBel - 24); ctx.stroke();
+  ctx.setLineDash([]); ctx.fillStyle = 'rgba(255,182,72,.95)';
+  ctx.beginPath(); ctx.moveTo(RIDSE.x, PLADE.yBel - 13); ctx.lineTo(RIDSE.x - 5, PLADE.yBel - 24); ctx.lineTo(RIDSE.x + 5, PLADE.yBel - 24);
+  ctx.closePath(); ctx.fill();
   ctx.restore();
 
   /* hvem er anode, og hvem er katode */
-  const aX = RIDSE.x + (B.anode === 'bel' ? -170 : 0);
   /* zinkens ANODE-mærkat slutter et stykke før KATODE-mærkaten under ridsen */
-  gv_txt(ctx, B.anode === 'bel' ? RIDSE.x - 128 : RIDSE.x, PLADE.yBund + 26,
+  const yM = PLADE.yBund + 21;
+  gv_txt(ctx, B.anode === 'bel' ? RIDSE.x - 134 : RIDSE.x - 24, yM,
          B.anode === 'bel' ? 'ANODE — ' + B.kort + ' tærer' : 'ANODE — stålet i ridsen tærer',
-         {size: 12.5, weight: 800, col: '#ff8a5c', align: B.anode === 'bel' ? 'right' : 'center'});
+         {size: 13.5, weight: 800, col: '#ff8a5c', align: B.anode === 'bel' ? 'right' : 'center'});
   if (B.E !== null)
-    gv_txt(ctx, B.anode === 'bel' ? RIDSE.x : RIDSE.x + 190, PLADE.yBund + 26,
+    gv_txt(ctx, B.anode === 'bel' ? RIDSE.x + 8 : RIDSE.x + 196, yM,
            B.anode === 'bel' ? 'KATODE — stålet i ridsen beskyttes' : 'KATODE — ' + B.kort,
-           {size: 12.5, weight: 800, col: '#5ad19a'});
+           {size: 13.5, weight: 800, col: '#5ad19a'});
   else {
     /* katoden er stålet selv ved ridsens kant — malingen er ikke med */
-    gv_txt(ctx, RIDSE.x + 200, PLADE.yBund + 26, 'KATODE — stålet ved kanten',
-           {size: 12.5, weight: 800, col: '#5ad19a'});
-    gv_txt(ctx, PLADE.x0 + 60, (PLADE.yBel + PLADE.yStaal) / 2, 'malingen leder ikke',
-           {size: 11, col: '#dff3f0'});
+    gv_txt(ctx, RIDSE.x + 204, yM, 'KATODE — stålet ved kanten',
+           {size: 13.5, weight: 800, col: '#5ad19a'});
+    gv_txt(ctx, PLADE.x0 + 16, (PLADE.yBel + PLADE.yStaal) / 2 + 1, 'malingen leder ikke',
+           {size: 12.5, weight: 700, col: '#f0fbf6', align: 'left'});
   }
 
   /* årstallet og den bærende sætning */
-  gv_txt(ctx, PLADE.x1 - 10, 48, 'efter ' + (aar < 1 ? aar.toFixed(1).replace('.', ',') : Math.round(aar)) + ' år',
-         {size: 14, weight: 800, col: '#dff3f0', align: 'right'});
+  gv_txt(ctx, PLADE.x1 - 10, 40, 'efter ' + (aar < 1 ? aar.toFixed(1).replace('.', ',') : Math.round(aar)) + ' år',
+         {size: 15, weight: 800, col: '#dff3f0', align: 'right'});
   ctx.save();
   ctx.globalAlpha = gv_seg(u, 0.28, 0.45);
-  gv_txt(ctx, GV_W/2, GV_H - 30, B.linje[0], {size: 13.5, weight: 700, col: B.anode === 'bel' ? '#5ad19a' : '#ffb648'});
-  gv_txt(ctx, GV_W/2, GV_H - 12, B.linje[1], {size: 11.5, col: '#8fbdb9'});
+  gv_txt(ctx, GV_W/2, GV_H - 32, B.linje[0], {size: 14, weight: 700, col: B.anode === 'bel' ? '#5ad19a' : '#ffb648'});
+  gv_txt(ctx, GV_W/2, GV_H - 12, B.linje[1], {size: 12.5, col: '#a9d4d0'});
   ctx.restore();
 }
 
@@ -25991,9 +26378,15 @@ if (gvScrub) gvScrub.addEventListener('input', e => {
    ============================================================ */
 let gv_sidst = performance.now();
 let gv_vist = -1;
+let gv_maalt = gv_cv.parentElement.clientWidth;
 function gv_loop(now){
+  requestAnimationFrame(gv_loop);
   const dt = Math.min(0.05, (now - gv_sidst) / 1000);
   gv_sidst = now;
+  /* står stille, når fanen er skjult — og måles om, hvis bredden er en anden bagefter */
+  const bredde = gv_cv.parentElement.clientWidth;
+  if (!bredde) return;
+  if (bredde !== gv_maalt){ gv_maalt = bredde; gv_fit(); }
   if (gv_play){
     gv_t += dt;
     if (gv_t >= GV_DUR) gv_t = GV_DUR;
@@ -26003,7 +26396,6 @@ function gv_loop(now){
     if (aar !== gv_vist){ gv_vist = aar; gv_paneler(); }
   }
   if (gv_ctx) gv_tegn(gv_ctx, now / 1000);
-  requestAnimationFrame(gv_loop);
 }
 gv_paneler();
 requestAnimationFrame(gv_loop);
