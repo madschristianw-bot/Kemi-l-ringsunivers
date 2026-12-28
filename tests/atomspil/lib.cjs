@@ -1,13 +1,12 @@
-/* Fælles hjælpere til Atomspillets tests (Playwright, ingen package.json).
-   Kør fx:  NODE_PATH=/opt/node22/lib/node_modules PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers \
-            /opt/node22/bin/node tests/atomspil/alle.cjs
-   Hvert script fejler på enhver pageerror og console-fejl. Skærmbilleder lægges i
-   ASP_SKAERM (standard: operativsystemets midlertidige mappe). */
+/* Fælles hjælpere til alle testene (Playwright). Se tests/README.md.
+   KEMI_FIL kan pege på en anden udgave af siden end index.html.
+   Hvert script fejler på enhver pageerror og console-fejl. */
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 
 const ROD = path.resolve(__dirname, '..', '..');
-const SIDE = 'file://' + path.join(ROD, 'index.html');
+const FIL = process.env.KEMI_FIL ? path.resolve(process.env.KEMI_FIL) : path.join(ROD, 'index.html');
+const SIDE = 'file://' + FIL;
 const TMP = process.env.ASP_TMP || os.tmpdir();
 const SKAERM = process.env.ASP_SKAERM || path.join(TMP, 'atomspil-skaerm');
 const BASIS = '71bfea7';                 // commit'en før Atomspillet — byggerens facit
@@ -27,6 +26,13 @@ function test(navn){
     if(t.fejl.length) process.exitCode = 1;
     return t;
   };
+  /* går testen i stå, vises det, den nåede at finde, og hvor den stoppede */
+  process.on('uncaughtException', e => {
+    const hvor = (String(e.stack).match(/tests[\\/][^)\n]*\.cjs:\d+/) || [''])[0];
+    t.fejl.push('testen gik i stå: ' + String(e.message || e).split('\n')[0] + (hvor ? ' (' + hvor + ')' : ''));
+    t.slut();
+    process.exit(1);
+  });
   return t;
 }
 
@@ -101,5 +107,5 @@ async function aspUdfyld(page, svar){
 async function aspFacit(page){ return page.evaluate(() => aspFacit()); }
 async function aspTjekKlik(page){ await page.click('#aspTjek'); }
 
-module.exports = {ROD, SIDE, TMP, SKAERM, test, browser, aaben, ingenFejl, basisSide, snapshot, skaermbillede,
+module.exports = {ROD, FIL, SIDE, TMP, SKAERM, test, browser, aaben, ingenFejl, basisSide, snapshot, skaermbillede,
                   aspSpring, aspUdfyld, aspFacit, aspTjekKlik};

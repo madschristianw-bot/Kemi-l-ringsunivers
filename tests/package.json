@@ -1,0 +1,7 @@
+{
+  "name": "kemi-koel-test",
+  "private": true,
+  "description": "Test af læringsuniverset, før det udgives",
+  "scripts": { "test": "node alle.cjs" },
+  "devDependencies": { "playwright": "1.63.0" }
+}

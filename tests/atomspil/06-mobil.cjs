@@ -2,7 +2,7 @@
    står i sit kort, knaplinjen er altid fremme og dækker ikke feedbacken, og trykflader er mindst 32 px.
    Ved 1280 × 900 er både feedbacken og knappen med fokus fremme efter Tjek og Vis svaret. Ved 360, 375
    og 901–980 px står tællerne og svarfelterne i deres kort.
-   Tager samtidig skærmbilleder af alle skærme i begge bredder (ASP_SKAERM) til gennemsyn. */
+   Er ASP_SKAERM sat til en mappe, lægges der skærmbilleder af alle skærme i begge bredder til gennemsyn. */
 const L = require('./lib.cjs');
 
 /* én opgave af hver slags (og hver visning) */
@@ -39,7 +39,8 @@ const forkerte = page => page.evaluate(() => {
 (async () => {
   const t = L.test('06 mobil 390 px og skærmbilleder');
   const b = await L.browser();
-  for(const W of [390, 1280]){
+  /* de tre dele har hver sin side og kører samtidig */
+  const brede = [390, 1280].map(async W => {
     const mobil = W === 390;
     const {page, fejl} = await L.aaben(b, {ctx:{viewport:{width:W, height:mobil ? 844 : 900}}});
     const maal = async (hvor) => {
@@ -63,11 +64,13 @@ const forkerte = page => page.evaluate(() => {
     };
     /* feedbacken ligger over knaplinjen, når den er rullet frem — på bred skærm er knappen med fokus også fremme */
     const fbFri = async (hvor) => {
-      // vent, til den bløde rulning er færdig: scrollY står stille i to målinger i træk
-      for(let i = 0, y = -1; i < 30; i++){ await page.waitForTimeout(100); const ny = await page.evaluate(() => scrollY); if(ny === y) break; y = ny; }
-      const r = await page.evaluate(() => { const fb = document.getElementById('aspFb').getBoundingClientRect(), a = document.activeElement;
-        return {top:fb.top, fb:fb.bottom, bar:document.getElementById('aspHandling').getBoundingClientRect().top, h:innerHeight,
+      const se = () => page.evaluate(() => { const fb = document.getElementById('aspFb').getBoundingClientRect(), a = document.activeElement;
+        return {y:scrollY, top:fb.top, fb:fb.bottom, bar:document.getElementById('aspHandling').getBoundingClientRect().top, h:innerHeight,
                 fokus:a.id || a.tagName, fokusBund:a.getBoundingClientRect().bottom}; });
+      const paaPlads = r => mobil ? r.fb <= r.bar + 0.5 : r.top >= 0 && r.fb <= r.h + 0.5 && r.fokusBund <= r.h + 0.5;
+      // vent, til den bløde rulning er færdig: alt er på plads og står stille — eller giv op efter 5 sekunder og vis, hvad der står
+      let r = await se();
+      for(let i = 0; i < 50; i++){ await page.waitForTimeout(100); const ny = await se(); const stille = ny.y === r.y; r = ny; if(stille && paaPlads(r)) break; }
       if(mobil) t.sand(r.fb <= r.bar + 0.5, `feedbacken dækkes ikke af knaplinjen (${hvor}): ${Math.round(r.fb)} ≤ ${Math.round(r.bar)}`);
       else {
         t.sand(r.top >= 0 && r.fb <= r.h + 0.5, `feedbacken er fremme ved 1280 (${hvor}): ${Math.round(r.top)}–${Math.round(r.fb)} af ${r.h}`);
@@ -75,6 +78,7 @@ const forkerte = page => page.evaluate(() => {
       }
     };
     const billede = async navn => {
+      if(!process.env.ASP_SKAERM) return;                  // kun til gennemsyn, når der bedes om dem
       await page.locator('#atomSpil').screenshot({path:L.skaermbillede(`${navn}_${W}`)});
     };
 
@@ -125,10 +129,10 @@ const forkerte = page => page.evaluate(() => {
     }
     L.ingenFejl(t, fejl, W + ' px');
     await page.context().close();
-  }
+  });
   /* smalle telefoner og smalle vinduer med to kolonner: tællerne står på én linje med mærkaten (kun under 560 px,
      hvor de lægges ned), svarfelterne står inde i kortet, intet kort flyder over, og et tocifret tal kan stå i tælleren */
-  for(const [W, H] of [[360, 740], [375, 667], [901, 1000], [920, 1000], [980, 1000]]){
+  const smalle = (async () => { for(const [W, H] of [[360, 740], [375, 667], [901, 1000], [920, 1000], [980, 1000]]){
     const {page, fejl} = await L.aaben(b, {ctx:{viewport:{width:W, height:H}}});
     const smal = async (hvor) => {
       const r = await page.evaluate(() => {
@@ -169,8 +173,9 @@ const forkerte = page => page.evaluate(() => {
     }
     L.ingenFejl(t, fejl, W + ' px');
     await page.context().close();
-  }
-  console.log('   skærmbilleder i ' + L.SKAERM);
+  } })();
+  await Promise.all([...brede, smalle]);
+  if(process.env.ASP_SKAERM) console.log('   skærmbilleder i ' + L.SKAERM);
   await b.close();
   t.slut();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,60 @@
+/* Fælles hjælpere til test af hele appen — bygger på Atomspillets lib.cjs */
+const L = require('../atomspil/lib.cjs');
+const fs = require('fs');
+
+/* Tekst, som en elev aldrig må se: regnefejl og skabeloner, der ikke er fyldt ud */
+const DAARLIG = /undefined|\bNaN\b|\bInfinity\b|\[object |\$\{/;
+
+/* Samme tilfældige tal hver gang, så en fejl kan genskabes */
+const FAST = () => { let x = 20270101; Math.random = () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
+
+/* åbner appen med faste tilfældige tal; netkald samles, for appen skal virke uden internet */
+async function aaben(b, bredde, hoejde, ekstra){
+  const net = [];
+  const r = await L.aaben(b, Object.assign({ctx:{viewport:{width:bredde, height:hoejde}}, init:FAST}, ekstra || {}));
+  r.page.on('request', q => { if(!/^(file|data|blob|about):/.test(q.url())) net.push(q.url()); });
+  return Object.assign(r, {net});
+}
+
+/* alle faner og deres afsnit som [fane, afsnit]. »cycle« er skjult med vilje. */
+const faner = page => page.evaluate(() => {
+  const ud = [];
+  document.querySelectorAll('[id^="view-"]').forEach(v => {
+    const f = v.id.slice(5);
+    if(f === 'cycle') return;
+    const k = [...v.querySelectorAll('[id^="ufp-' + f + '-"]')].map(e => e.id.slice(5 + f.length));
+    (k.length ? k : [null]).forEach(x => ud.push([f, x]));
+  });
+  return ud;
+});
+const vis = (page, [f, k]) => page.evaluate(([f, k]) => { showTab(f); if(k) visUnderfane(f, k); window.scrollTo(0, 0); }, [f, k]);
+const navn = ([f, k]) => k ? f + '/' + k : f;
+
+/* h log p er en side for sig i en ramme */
+async function hlogp(page){
+  await page.evaluate(() => showTab('phlogp'));
+  const el = await page.waitForSelector('#phlogpHost iframe');
+  const f = await el.contentFrame();
+  await f.waitForSelector('#cmpBody tr');
+  return f;
+}
+
+/* scripts i index.html med linjenummer: {navn, linje, kode} */
+function scripts(){
+  const s = fs.readFileSync(L.FIL, 'utf8'), ud = [], linje = i => s.slice(0, i).split('\n').length;
+  const ph = s.indexOf('id="phlogpSrc"'), re = /<script>/g;
+  let m;
+  while((m = re.exec(s)) && (ph < 0 || m.index < ph)){
+    const e = s.indexOf('</script>', re.lastIndex);
+    if(e < 0) break;
+    ud.push({navn:'script ' + (ud.length + 1), linje:linje(re.lastIndex), kode:s.slice(re.lastIndex, e)});
+    re.lastIndex = e;
+  }
+  if(ph > 0){
+    const a = s.indexOf('<script>', ph) + 8, e = s.indexOf('<\\/script', a);
+    ud.push({navn:'h log p', linje:linje(a), kode:s.slice(a, e)});
+  }
+  return {html:s, liste:ud, linje};
+}
+
+module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts});

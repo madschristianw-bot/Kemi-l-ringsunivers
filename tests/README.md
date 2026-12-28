@@ -1,0 +1,36 @@
+# Test af læringsuniverset
+
+Testene kører automatisk på GitHub, hver gang der pushes. Siden bliver kun
+udgivet, hvis de alle består. Fejler en af dem, står der under fanen
+**Actions**, hvad der er galt, og den gamle udgave bliver liggende.
+
+| Fil | Prøver |
+|---|---|
+| `app/01-kode` | at filen er hel, at koden kan læses, at ingen funktion findes i to udgaver, og at intet hentes fra nettet |
+| `app/02-faner` | alle faner og afsnit på to computerskærme og en telefon, og at menuen virker |
+| `app/03-betjening` | at alle skydere kan trækkes fra ende til ende, og at alle lister, felter og knapper virker |
+| `app/04-quiz` | alle spørgsmål: facit godkendes, og et forkert svar afvises |
+| `app/05-forloeb` | alle missioner, og at elevens progression bliver gemt |
+| `app/06-tal` | GWP mod lovteksten, F-gasberegneren og TEWI |
+| `app/07-dellink` | »Del link« i h log p |
+| `atomspil/01`–`07` | Atomspillet |
+
+## Kør dem selv
+
+Kræver [Node.js](https://nodejs.org):
+
+```
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+`node alle.cjs quiz` kører kun filer med »quiz« i navnet.
+
+## Når noget ændres med vilje
+
+- **Nyt kølemiddel:** skriv dets GWP — og blandingens dele — ind øverst i
+  `app/06-tal.cjs`. Tag tallet fra forordningen, ikke fra appen.
+- **Nye tekster i Atomspillet:** kør `ASP_NYE_SNAPSHOTS=1 node alle.cjs atomspil`,
+  og se ændringerne i `atomspil/tekster.json` igennem, før de gemmes.

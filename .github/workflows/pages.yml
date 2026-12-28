@@ -1,4 +1,4 @@
-# Udgiver læringsuniverset på GitHub Pages, hver gang der pushes.
+# Tester læringsuniverset, hver gang der pushes, og udgiver det på GitHub Pages, hvis testen er bestået.
 name: Udgiv på GitHub Pages
 
 on:
@@ -8,16 +8,38 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  test:
+    name: Test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0          # Atomspillets test sammenligner med en gammel udgave
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: node alle.cjs
+
+  deploy:
+    name: Udgiv
+    needs: test                   # en fejlet test stopper udgivelsen
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
