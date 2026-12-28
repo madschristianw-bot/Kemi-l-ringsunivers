@@ -19921,38 +19921,46 @@ function ellTid(s){
   return ellTal(m, m < 10 ? 1 : 0) + ' min';
 }
 
+/* Skyderne bygges kun, når der vælges en ny størrelse at finde. Mens der trækkes,
+   skrives kun tallene — bygges en skyder om af sit eget træk, slipper den fingeren. */
+const ELL_SKYD = {
+  I:{navn:'Strøm I',   min:0.1, max:20,   trin:0.1, saet:'ellSaetI', v:() => ellI, vis:() => ellTal(ellI,1) + ' A'},
+  t:{navn:'Tid t',     min:1,   max:600,  trin:1,   saet:'ellSaetT', v:() => ellT, vis:() => ellTid(ellT)},
+  Q:{navn:'Ladning Q', min:1,   max:2000, trin:1,   saet:'ellSaetQ', v:() => ellQ, vis:() => ellTal(ellQ,0) + ' C'}
+};
+/* de to, der er kendt, står som skydere; den tredje er svaret */
+const ELL_KENDT = {Q:['I','t'], I:['Q','t'], t:['Q','I']};
+const ELL_ENHED = {Q:'C', I:'A', t:'s'};
+
+function ellBygStroem(ud, rk){
+  if(rk && !rk.children.length) rk.innerHTML = [['Q','Find ladningen Q'],['I','Find strømmen I'],['t','Find tiden t']]
+    .map(([k,n]) => '<button class="mb-task" data-finder="' + k + '" onclick="ellSaetFinder(\'' + k + '\')">' + n + '</button>').join('');
+  if(rk) [...rk.children].forEach(b => b.classList.toggle('on', b.dataset.finder === ellFinder));
+  ud.dataset.finder = ellFinder;
+  ud.innerHTML =
+    '<div class="ell-skydere">' + ELL_KENDT[ellFinder].map(k => { const o = ELL_SKYD[k];
+      return '<label class="ell-skyd"><span>' + o.navn + ' <b data-tal="' + k + '"></b></span>' +
+        '<input type="range" min="' + o.min + '" max="' + o.max + '" step="' + o.trin + '" value="' + o.v() +
+        '" oninput="' + o.saet + '(this.value)"></label>'; }).join('') + '</div>' +
+    '<div class="ell-resultat"><span>' + ellFinder + ' =</span><b></b><i>' + ELL_ENHED[ellFinder] + '</i></div>' +
+    '<p class="ell-regne"></p><p class="ell-note"></p>';
+}
+
 function ellTegnStroem(){
   const ud = document.getElementById('ellStroemUd');
   if(!ud) return;
-  const rk = document.getElementById('ellFinderRk');
-  if(rk) rk.innerHTML = [['Q','Find ladningen Q'],['I','Find strømmen I'],['t','Find tiden t']]
-    .map(([k,n]) => '<button class="mb-task' + (k === ellFinder ? ' on' : '') +
-      '" onclick="ellSaetFinder(\'' + k + '\')">' + n + '</button>').join('');
+  if(ud.dataset.finder !== ellFinder) ellBygStroem(ud, document.getElementById('ellFinderRk'));
 
-  /* de to, der er kendt, står som skydere; den tredje er svaret */
-  let skydere = '', svar, formel, enhed, vaerdi;
-  const sI = '<label class="ell-skyd"><span>Strøm I <b>' + ellTal(ellI,1) + ' A</b></span>' +
-    '<input type="range" min="0.1" max="20" step="0.1" value="' + ellI + '" oninput="ellSaetI(this.value)"></label>';
-  const sT = '<label class="ell-skyd"><span>Tid t <b>' + ellTid(ellT) + '</b></span>' +
-    '<input type="range" min="1" max="600" step="1" value="' + ellT + '" oninput="ellSaetT(this.value)"></label>';
-  const sQ = '<label class="ell-skyd"><span>Ladning Q <b>' + ellTal(ellQ,0) + ' C</b></span>' +
-    '<input type="range" min="1" max="2000" step="1" value="' + ellQ + '" oninput="ellSaetQ(this.value)"></label>';
-
+  let svar, formel;
   if(ellFinder === 'Q'){
-    skydere = sI + sT;
-    vaerdi = ellI*ellT; enhed = 'C';
-    formel = 'Q = I · t = ' + ellTal(ellI,1) + ' A · ' + ellTal(ellT,0) + ' s = ' + ellTal(vaerdi,0) + ' C';
-    svar = ellTal(vaerdi,0);
+    svar = ellTal(ellI*ellT,0);
+    formel = 'Q = I · t = ' + ellTal(ellI,1) + ' A · ' + ellTal(ellT,0) + ' s = ' + svar + ' C';
   } else if(ellFinder === 'I'){
-    skydere = sQ + sT;
-    vaerdi = ellQ/ellT; enhed = 'A';
-    formel = 'I = Q / t = ' + ellTal(ellQ,0) + ' C / ' + ellTal(ellT,0) + ' s = ' + ellTal(vaerdi,2) + ' A';
-    svar = ellTal(vaerdi,2);
+    svar = ellTal(ellQ/ellT,2);
+    formel = 'I = Q / t = ' + ellTal(ellQ,0) + ' C / ' + ellTal(ellT,0) + ' s = ' + svar + ' A';
   } else {
-    skydere = sQ + sI;
-    vaerdi = ellQ/ellI; enhed = 's';
-    formel = 't = Q / I = ' + ellTal(ellQ,0) + ' C / ' + ellTal(ellI,1) + ' A = ' + ellTal(vaerdi,1) + ' s';
-    svar = ellTal(vaerdi,1);
+    svar = ellTal(ellQ/ellI,1);
+    formel = 't = Q / I = ' + ellTal(ellQ,0) + ' C / ' + ellTal(ellI,1) + ' A = ' + svar + ' s';
   }
 
   /* Ladningen omregnet til partikler. Det er dét tal, der gør indtryk:
@@ -19960,12 +19968,12 @@ function ellTegnStroem(){
   const Q = ellFinder === 'Q' ? ellI*ellT : ellQ;
   const N = Q/ELL_E;
 
-  ud.innerHTML =
-    '<div class="ell-skydere">' + skydere + '</div>' +
-    '<div class="ell-resultat"><span>' + ellFinder + ' =</span><b>' + svar + '</b><i>' + enhed + '</i></div>' +
-    '<p class="ell-regne">' + formel + '</p>' +
-    '<p class="ell-note">De ' + ellTal(Q,0) + ' C svarer til <b>' + ellPot(N) + ' elektroner</b> ' +
-      'forbi det samme punkt. Hver af dem bærer 1,602·10⁻¹⁹ C.</p>';
+  ud.querySelectorAll('[data-tal]').forEach(b => { b.textContent = ELL_SKYD[b.dataset.tal].vis(); });
+  ud.querySelector('.ell-resultat b').textContent = svar;
+  ud.querySelector('.ell-regne').textContent = formel;
+  ud.querySelector('.ell-note').innerHTML =
+    'De ' + ellTal(Q,0) + ' C svarer til <b>' + ellPot(N) + ' elektroner</b> ' +
+      'forbi det samme punkt. Hver af dem bærer 1,602·10⁻¹⁹ C.';
 
   const c = document.getElementById('ellLedning');
   if(c) ellTegnLedning(c, ellFinder === 'I' ? ellQ/ellT : ellI);
@@ -37156,7 +37164,39 @@ tegnSpor();
   .ts-crow{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:12.5px;line-height:1.7}
   @media(max-width:1040px){.ts-top{grid-template-columns:minmax(0,1fr)}.ts-fig{max-width:680px}}
   @media(max-width:760px){.ts-crow{grid-template-columns:minmax(0,1fr)}}
-  @media(max-width:420px){table.ts-pts{font-size:10.5px}table.ts-pts th,table.ts-pts td{padding:4px 3px}}
+  .smal-tekst{font-size:11.5px;color:var(--mut2);line-height:1.6;margin-top:8px}
+  .smal-tekst b{font-weight:600}
+  .smal-tekst .sm-navne{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:4px}
+  .ts-navne{display:none}
+  @media(max-width:640px){
+    body{padding:12px 8px !important}
+    header{flex-direction:column;align-items:flex-start;gap:12px}
+    .title{font-size:16px;letter-spacing:1px}
+    .panel{padding:12px 10px}
+    .cyctoggle{flex-wrap:wrap}
+    .cyctoggle>.switch+span{flex:1 1 0;min-width:0}
+    .ihxrow>div:last-child{flex:1 1 100% !important}
+    .borow,.borow .bohint{font-size:12.5px;line-height:1.5;color:var(--mut2)}
+    .borow input{display:block;width:100%;margin:8px 0;accent-color:var(--a)}
+    .scenbtn,.actbtn,.phchip,.segbtns .seg,#bEnhed button{min-height:36px}
+    .scenbtn.share{margin-left:0}
+    .comp-ab-row{flex-wrap:wrap;gap:10px}
+    .comp-ab-label{flex:0 0 100%;padding-bottom:0}
+    .comp-ab-row .field{flex:1 1 40%}
+    table.cmp{font-size:12.5px;table-layout:fixed}
+    table.cmp th,table.cmp td{padding:8px 3px}
+    table.cmp thead th{letter-spacing:0;width:22%}
+    table.cmp thead th:first-child{width:38%} table.cmp thead th:last-child{width:18%}
+    table.cmp tr.sec td{font-size:11px;padding:6px 4px}
+    table.cmp td.v{font-size:12px}
+    table.cmp td.v.ord{font-family:var(--sans);font-size:11.5px}
+    .chip,.badge,.bo-mod,.ts-fig figcaption,#calcContent .lbl{font-size:11px}
+    [style*="font-size:10px"]{font-size:11.5px !important}
+    #boosterCalc .crow{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+    .ts-navne{display:inline}
+  }
+  @media(max-width:300px){table.cmp td.v{font-size:11px}table.cmp td.unitcol{font-size:10px}}
+  @media(max-width:420px){table.ts-pts{font-size:11px}table.ts-pts th,table.ts-pts td{padding:4px 3px}}
 </style>
 <script>
 (function(){
@@ -37167,7 +37207,8 @@ tegnSpor();
     return org(id);
   };
   function send(){
-    try{ parent.postMessage({phHeight:document.documentElement.scrollHeight},'*'); }catch(e){}
+    /* body's egen højde: scrollHeight er aldrig mindre end rammen selv, så rammen kunne kun vokse */
+    try{ parent.postMessage({phHeight:Math.ceil(document.body.getBoundingClientRect().height)},'*'); }catch(e){}
   }
   window.addEventListener('load',send);
   window.addEventListener('resize',send);
@@ -37318,7 +37359,7 @@ tegnSpor();
       <div class="ts-top">
         <figure class="ts-fig">
           <svg id="twoStageSysSvg" viewBox="0 0 620 356" role="img" aria-label="Anlægsdiagram for 2-trins NH₃-anlægget"></svg>
-          <figcaption>Anlægsdiagram med samme punktnumre som log p,h-diagrammet. Blå: LT-trinnet · orange: HT-trinnet · lilla: mellemkøleren og dens væske. (4) og (6) er væsken, der står i mellemkøleren B og i udskilleren.</figcaption>
+          <figcaption><span class="ts-navne">A: kondensator · B: mellemkøler · C: fordamper. </span>Anlægsdiagram med samme punktnumre som log p,h-diagrammet. Blå: LT-trinnet · orange: HT-trinnet · lilla: mellemkøleren og dens væske. (4) og (6) er væsken, der står i mellemkøleren B og i udskilleren.</figcaption>
         </figure>
         <div id="twoStagePts"></div>
       </div>
@@ -37611,12 +37652,12 @@ function buildRows(A,B,mA,mB,nA,nB,transA,transB){
      Begge vises, så tallet kan sammenlignes direkte med det, man aflæser. */
   r("Fordampertryk p<sub>0</sub>",A?.pe,B?.pe,2,"bar(a)",null);
   r("&nbsp;&nbsp;— som på manometeret",A?.pe!=null?A.pe-1.013:null,B?.pe!=null?B.pe-1.013:null,2,"bar(g)",null);
-  r(anyTrans?"Kondens./gaskøler-tryk p<sub>c</sub>":"Kondensatortryk p<sub>c</sub>",A?.pc,B?.pc,2,"bar(a)",null);
+  r(anyTrans?"Kondens./gaskøler-tryk p<sub>c</sub>":"Kondensator&shy;tryk p<sub>c</sub>",A?.pc,B?.pc,2,"bar(a)",null);
   r("&nbsp;&nbsp;— som på manometeret",A?.pc!=null?A.pc-1.013:null,B?.pc!=null?B.pc-1.013:null,2,"bar(g)",null);
   r("Trykforhold π<sub>p</sub> = p<sub>c</sub>/p<sub>0</sub>",A?.pr,B?.pr,2,"–",false);
   r(comp?"Hotgas temp. (virkelig) t<sub>2</sub>":"Hotgas temp. (isentr.) t<sub>2</sub>",A?.t2,B?.t2,1,"°C",false);
-  r(comp?"Kompressorarbejde Δh<sub>komp</sub> (virkelig)":"Kompressorarbejde Δh<sub>komp</sub>",A?.w,B?.w,1,"kJ/kg",false);
-  r(anyTrans?"Varmeafgivelse Δh<sub>c</sub>":"Kondensatorbelastning Δh<sub>c</sub>",A?.qc,B?.qc,1,"kJ/kg",null);
+  r(comp?"Kompressor&shy;arbejde Δh<sub>komp</sub> (virkelig)":"Kompressor&shy;arbejde Δh<sub>komp</sub>",A?.w,B?.w,1,"kJ/kg",false);
+  r(anyTrans?"Varmeafgivelse Δh<sub>c</sub>":"Kondensator&shy;belastning Δh<sub>c</sub>",A?.qc,B?.qc,1,"kJ/kg",null);
   const ihx = (A&&A.ihxOn)||(B&&B.ihxOn);
   if(ihx){
     sec("SUGEGASVEKSLER (IHX)");
@@ -37636,13 +37677,13 @@ function buildRows(A,B,mA,mB,nA,nB,transA,transB){
     if(hasFlow){
       r("Masseflow q<sub>m</sub>",A?.mdot,B?.mdot,4,"kg/s",null);
       r("Køleeffekt Φ<sub>0</sub>",A?.Qo_kW,B?.Qo_kW,2,"kW",true);
-      r("Kompressoreffekt P<sub>komp</sub>",A?.Pcomp_kW,B?.Pcomp_kW,2,"kW",false);
-      r(anyTrans?"Gaskøler-effekt Φ<sub>c</sub>":"Kondensatoreffekt Φ<sub>c</sub>",A?.Qc_kW,B?.Qc_kW,2,"kW",null);
+      r("Kompressor&shy;effekt P<sub>komp</sub>",A?.Pcomp_kW,B?.Pcomp_kW,2,"kW",false);
+      r(anyTrans?"Gaskøler-effekt Φ<sub>c</sub>":"Kondensator&shy;effekt Φ<sub>c</sub>",A?.Qc_kW,B?.Qc_kW,2,"kW",null);
     }
   }
   sec("EGENSKABER");
   r("Type",null,null,0,"",null,mA.type,mB.type);
-  r("Normalkogepunkt"+([document.getElementById("refA").value,document.getElementById("refB").value].includes("R744")?" (CO₂: sublimationspunkt – ingen væske ved 1 atm)":""),nA,nB,1,"°C",null);
+  r("Normal&shy;kogepunkt"+([document.getElementById("refA").value,document.getElementById("refB").value].includes("R744")?" (CO₂: sublimations&shy;punkt – ingen væske ved 1 atm)":""),nA,nB,1,"°C",null);
   r("Kritisk temperatur",REF.refs[document.getElementById("refA").value].tcrit,REF.refs[document.getElementById("refB").value].tcrit,1,"°C",null);
   r("Temperaturglid",mA.glide,mB.glide,1,"K",false);
   sec("MILJØ & SIKKERHED");
@@ -37698,8 +37739,8 @@ function renderTable(){
     let sa,sb;
     if(row.fa!=null){sa=row.fa;sb=row.fb;}
     else{sa=(A?fmt(row.va,row.d):"—");sb=(B?fmt(row.vb,row.d):"—");}
-    const tdA=document.createElement("td");tdA.className="v";tdA.innerHTML=sa;
-    const tdB=document.createElement("td");tdB.className="v";tdB.innerHTML=sb;
+    const tdA=document.createElement("td");tdA.className=row.lab==="Type"?"v ord":"v";tdA.innerHTML=sa;
+    const tdB=document.createElement("td");tdB.className=row.lab==="Type"?"v ord":"v";tdB.innerHTML=sb;
     // winner highlight (kun numeriske med hb defineret og begge gyldige)
     if(row.hb!=null && A && B && row.fa==null && isFinite(row.va) && isFinite(row.vb) && row.va!==row.vb){
       const aWin = row.hb ? row.va>row.vb : row.va<row.vb;
@@ -37759,9 +37800,60 @@ function buildPhChips(){
   });
 }
 
-function drawBigPh(){
-  const svg=document.getElementById("bigPhSvg");svg.innerHTML="";
-  const W=1140,H=620,PL=64,PB=48,PT=20,PR=120,pw=W-PL-PR,ph=H-PT-PB;
+/* ── smalle skærme ──
+   Diagrammerne er tegnet til 1140 px. På en telefon blev de skrumpet til en fjerdedel, og så kan
+   ingen læse tallene. Under 900 px tegnes de derfor i skærmens egne pixels, og de lange
+   forklaringer skrives som tekst nedenunder. Fra 900 px og op er alt som før. */
+let phBred=0;
+function phSmal(){
+  const b=document.getElementById("bigPhSvg").getBoundingClientRect().width;
+  if(b>0) phBred=b;                       // 0 = fanen er skjult: behold det sidste mål
+  return phBred>0&&phBred<900 ? Math.max(240,Math.round(phBred)) : 0;
+}
+const phHoej=b=>Math.round(Math.max(400,Math.min(560,b*0.62)));
+function underTekst(svg,html){            // forklaringen under et smalt diagram; tom = væk
+  let d=svg.nextElementSibling;
+  if(!d||!d.classList.contains("smal-tekst")){
+    if(!html) return;
+    d=document.createElement("div"); d.className="smal-tekst"; svg.after(d);
+  }
+  d.innerHTML=html; d.style.display=html?"":"none";
+}
+/* Punktnumre og Δh-tal på et smalt diagram: hvert mærke får den første ledige plads omkring sit
+   punkt, så to numre aldrig dækker hinanden. m: {t,x,y,c,dx,dy,p:er det et punktnummer, op} */
+function smalPlads(svg,W,H,maerker){
+  const halo=(t,x)=>{ const a={"paint-order":"stroke",stroke:"#0b1220","stroke-width":3,"stroke-linejoin":"round"}; for(const k in a) if(!t.hasAttribute(k)) t.setAttribute(k,a[k]); };
+  svg.querySelectorAll("text").forEach(t=>{ halo(t); const b=t.getBBox(), o=b.x+b.width-W+1; if(o>0) t.setAttribute("x",+t.getAttribute("x")-o); });
+  const boks=e=>{const b=e.getBBox(); return [b.x-1,b.y+1,b.x+b.width+1,b.y+b.height-1];};
+  const optaget=[...svg.querySelectorAll("text")].map(boks);
+  const prikker=maerker.filter(m=>m.p).map(m=>[m.x-5,m.y-5,m.x+5,m.y+5]);
+  const faelles=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+  const omkring=[[7,-6],[-7,-6],[7,14],[-7,14],[0,-9],[0,18],[9,4],[-9,4],[8,-18],[-8,-18],[8,26],[-8,26],[0,-22],[0,30],[20,-6],[-20,-6],[20,14],[-20,14],[0,-35],[0,43]];
+  const langs=[[0,-7],[0,14],[0,-20],[0,27],[8,4],[-8,4],[0,-33],[0,40],[30,-7],[-30,-7],[30,14],[-30,14],[34,4],[-34,4],[38,-20],[-38,-20],[38,27],[-38,27],[46,-33],[-46,-33],[0,53],[46,40],[-46,40]];
+  [...maerker.filter(m=>m.p),...maerker.filter(m=>!m.p)].forEach(m=>{
+    const t=el("text",{fill:m.c,"font-size":11,"font-weight":m.p?700:600},m.t); halo(t); svg.appendChild(t);
+    let bedst=null;
+    [[m.dx,m.dy],...(m.p?omkring:langs)].some(([dx,dy],nr)=>{
+      t.setAttribute("text-anchor",dx<0?"end":dx>0?"start":"middle");
+      t.setAttribute("x",m.x+dx); t.setAttribute("y",m.y+dy);
+      let b=boks(t); const ud=b[0]<1?1-b[0]:b[2]>W-1?W-1-b[2]:0;
+      if(ud){ t.setAttribute("x",m.x+dx+ud); b=boks(t); }
+      const s=optaget.reduce((a,o)=>a+faelles(b,o),0)*3+prikker.reduce((a,o)=>a+faelles(b,o),0)*2+(b[1]<14||b[3]>H-34?500:0)+nr*0.01;
+      if(!bedst||s<bedst.s) bedst={s,x:t.getAttribute("x"),y:t.getAttribute("y"),a:t.getAttribute("text-anchor"),b};
+      return s<1;
+    });
+    t.setAttribute("x",bedst.x); t.setAttribute("y",bedst.y); t.setAttribute("text-anchor",bedst.a); optaget.push(bedst.b);
+  });
+}
+const smGrad=v=>v==null||!isFinite(v)?"":": "+(Math.round(v)||0).toString().replace("-","−")+"°C";
+const smFarve=(c,t)=>`<b style="color:${c}">${t}</b>`;
+
+function drawBigPh(til){                  // til: et løst svg til PNG-filen — altid i fuld bredde
+  const svg=til||document.getElementById("bigPhSvg");svg.innerHTML="";
+  const smal=til?0:phSmal(), F=n=>smal?Math.max(11,n):n;
+  const W=smal||1140,H=smal?phHoej(smal):620,PL=smal?32:64,PB=smal?40:48,PT=smal?22:20,PR=smal?8:120,pw=W-PL-PR,ph=H-PT-PB;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const under=[], maerker=[];
   // Dynamisk skala — h-akse og tryk-akse skaleres UAFHÆNGIGT:
   //  • NH3 (R717) har meget høj entalpi (hotgas op mod ~1930 kJ/kg) OG højt tryk -> begge akser bredes ud.
   //  • CO2 (R744) har LAV entalpi (~80–440 kJ/kg) men HØJT tryk -> kun tryk-aksen bredes ud,
@@ -37775,7 +37867,7 @@ function drawBigPh(){
   const hMin=0, hMax = wideH ? 2200 : 750;
   const pMin=0.5, pMax = wideP ? 150 : 60;
   const hStep = wideH ? 100 : 50;          // entalpi-gridafstand
-  const hLabelStep = wideH ? 200 : 100;
+  const hLabelStep = wideH ? (smal&&smal<560?500:200) : 100;
   const X=hh=>PL+((hh-hMin)/(hMax-hMin))*pw;
   const lp=v=>Math.log10(v);
   const Y=p=>PT+(1-(lp(p)-lp(pMin))/(lp(pMax)-lp(pMin)))*ph;
@@ -37785,19 +37877,20 @@ function drawBigPh(){
   pticks.forEach(p=>{
     if(p<pMin||p>pMax)return;
     svg.appendChild(el("line",{x1:PL,y1:Y(p),x2:PL+pw,y2:Y(p),stroke:"#16203a","stroke-width":1}));
-    svg.appendChild(el("text",{x:PL-8,y:Y(p)+3,fill:"#64748b","font-size":11,"text-anchor":"end"},p));
+    svg.appendChild(el("text",{x:PL-(smal?5:8),y:Y(p)+3,fill:"#64748b","font-size":11,"text-anchor":"end"},smal?String(p).replace(".",","):p));
   });
   // entalpi-grid
   for(let hh=0;hh<=hMax;hh+=hStep){
     svg.appendChild(el("line",{x1:X(hh),y1:PT,x2:X(hh),y2:PT+ph,stroke:"#16203a","stroke-width":hh%(hLabelStep*2.5)===0?1.3:0.6}));
-    if(hh%hLabelStep===0)svg.appendChild(el("text",{x:X(hh),y:H-28,fill:"#64748b","font-size":10,"text-anchor":"middle"},hh));
+    if(hh%hLabelStep===0)svg.appendChild(el("text",{x:X(hh),y:H-(smal?25:28),fill:"#64748b","font-size":F(10),"text-anchor":"middle"},hh));
   }
   // 1 atm referencelinje
   svg.appendChild(el("line",{x1:PL,y1:Y(1.013),x2:PL+pw,y2:Y(1.013),stroke:"#475569","stroke-dasharray":"2 3","stroke-width":1}));
-  svg.appendChild(el("text",{x:PL+pw-6,y:Y(1.013)-4,fill:"#64748b","font-size":9,"text-anchor":"end"},"1 atm"));
+  svg.appendChild(el("text",{x:PL+pw-6,y:Y(1.013)-4,fill:"#64748b","font-size":F(9),"text-anchor":"end"},"1 atm"));
   // akse-titler
-  svg.appendChild(el("text",{x:PL+pw/2,y:H-8,fill:"#94a3b8","font-size":12,"text-anchor":"middle"},"Specifik entalpi h [kJ/kg]  (ref: mættet væske 200 kJ/kg ved 0 °C)"));
-  svg.appendChild(el("text",{x:18,y:PT+ph/2,fill:"#94a3b8","font-size":12,transform:`rotate(-90 18 ${PT+ph/2})`,"text-anchor":"middle"},"Tryk log p [bar a]"));
+  svg.appendChild(el("text",{x:PL+pw/2,y:H-8,fill:"#94a3b8","font-size":12,"text-anchor":"middle"},smal?"Specifik entalpi h [kJ/kg]":"Specifik entalpi h [kJ/kg]  (ref: mættet væske 200 kJ/kg ved 0 °C)"));
+  if(smal) svg.appendChild(el("text",{x:4,y:13,fill:"#94a3b8","font-size":12},"Tryk log p [bar a]"));
+  else svg.appendChild(el("text",{x:18,y:PT+ph/2,fill:"#94a3b8","font-size":12,transform:`rotate(-90 18 ${PT+ph/2})`,"text-anchor":"middle"},"Tryk log p [bar a]"));
 
   // tegn mætningsklokker
   let legendY=PT+8; const navne=[];
@@ -37819,22 +37912,34 @@ function drawBigPh(){
     if(d.pcrit<=pMax){
       svg.appendChild(el("circle",{cx:X(d.hcrit),cy:Y(d.pcrit),r:3,fill:col}));
       // ligger to toppe tæt, rykkes navnet op, så de kan læses hver for sig
+      if(smal) maerker.push({t:n,x:X(d.hcrit),y:Y(d.pcrit),c:col,dx:0,dy:-7});
       const nx=X(d.hcrit); let ny=Y(d.pcrit)-7;
       while(navne.some(q=>Math.abs(q[0]-nx)<36&&Math.abs(q[1]-ny)<10)&&ny>12) ny-=2;
       navne.push([nx,ny]);
-      svg.appendChild(el("text",{x:nx,y:ny,fill:col,"font-size":9,"text-anchor":"middle","paint-order":"stroke",stroke:"#0b1220","stroke-width":3,"stroke-linejoin":"round"},n));
+      if(!smal) svg.appendChild(el("text",{x:nx,y:ny,fill:col,"font-size":9,"text-anchor":"middle","paint-order":"stroke",stroke:"#0b1220","stroke-width":3,"stroke-linejoin":"round"},n));
     }
-    // legende til højre
+    // legende til højre (smal: under diagrammet)
+    if(smal){ under.push(smFarve(col,n)+` ${d.tcrit.toLocaleString("da-DK")} °C`); return; }
     svg.appendChild(el("line",{x1:PL+pw+16,y1:legendY,x2:PL+pw+34,y2:legendY,stroke:col,"stroke-width":3}));
     svg.appendChild(el("text",{x:PL+pw+40,y:legendY+4,fill:"#cbd5e1","font-size":11},`${n}  (${d.tcrit}°C)`));
     legendY+=20;
   });
-  if(legendY===PT+8 && cycMode==="none"){
-    svg.appendChild(el("text",{x:PL+pw/2,y:PT+ph/2,fill:"#475569","font-size":13,"text-anchor":"middle"},"Klik på kølemidlerne ovenfor for at vise deres 2-faseområde"));
+  const slut=()=>{ if(til) return;       // smal: ryk skriften på plads, og skriv forklaringen nedenunder
+    if(!smal){ underTekst(svg,""); return; }
+    smalPlads(svg,W,H,maerker);
+    const gr=id=>document.getElementById(id).value.replace("-","−");
+    underTekst(svg,(under.length?`<div>Kølemidler og deres kritiske temperatur:</div><div class="sm-navne">${under.map(u=>`<span>${u}</span>`).join("")}</div>`:"")+
+      (cycMode==="none"?"":`<div>Kredsproces ved t<sub>0</sub> = ${gr("te")} °C og t<sub>c</sub> = ${gr("tc")} °C: `+
+        [cycMode!=="B"?smFarve("#38bdf8",nA):"",cycMode!=="A"?smFarve("#f59e0b",nB):""].filter(Boolean).join(" og ")+`</div>`)+
+      ((cycMode!=="B"&&document.getElementById("ihxA").checked)||(cycMode!=="A"&&document.getElementById("ihxB").checked)
+        ?(cycMode==="none"?"":`<div>${smFarve("#a78bfa","Sugegasveksler")} (intern): 6→1 sug · 3→4 væske</div>`):""));
+  };
+  if(!under.length && legendY===PT+8 && cycMode==="none"){
+    svg.appendChild(el("text",{x:PL+pw/2,y:PT+ph/2,fill:"#475569","font-size":13,"text-anchor":"middle"},smal&&smal<560?"Klik på et kølemiddel ovenfor":"Klik på kølemidlerne ovenfor for at vise deres 2-faseområde"));
   }
 
   // ── tegn kredsprocessen ("båden") for A og B ved aktivt temperatursæt ──
-  if(cycMode==="none") return;
+  if(cycMode==="none"){ slut(); return; }
   const te=+document.getElementById("te").value, tc=+document.getElementById("tc").value;
   function drawCycle(name,col,ihxOn,side){
     const R=lookup(name,te,tc,ihxOn,side); if(!R) return;
@@ -37848,11 +37953,13 @@ function drawBigPh(){
     const dhLabel=(a,b,txt,c,below)=>{
       if(!showDh)return;
       const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2;
+      if(smal){ maerker.push({t:txt,x:mx,y:my,c:c||"#cbd5e1",dx:0,dy:below?14:-7}); return; }
       svg.appendChild(el("text",{x:mx,y:my+(below?14:-7),fill:c||"#cbd5e1","font-size":9,"font-weight":600,"text-anchor":"middle"},txt));
     };
     const seg=(a,b,c,w,dash)=>svg.appendChild(el("line",Object.assign({x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c||col,"stroke-width":w||2.6,"stroke-linecap":"round"},dash?{"stroke-dasharray":dash}:{})));
     const dot=(p,lbl,c,dx,dy,temp)=>{
       svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:4,fill:"#0b1220",stroke:c||col,"stroke-width":2}));
+      if(smal){ maerker.push({t:lbl.replace("`","'")+(showT?smGrad(temp):""),x:p[0],y:p[1],c:c||col,dx:dx||7,dy:dy||-6,p:1}); return; }
       const anchor = dx<0?"end":"start";
       svg.appendChild(el("text",{x:p[0]+(dx||7),y:p[1]+(dy||-6),fill:c||col,"font-size":10,"font-weight":700,"text-anchor":anchor},lbl));
       if(showT && temp!=null && isFinite(temp)){
@@ -37931,7 +38038,8 @@ function drawBigPh(){
   });
   if(showA) drawCycle(nA,"#38bdf8",document.getElementById("ihxA")?.checked,"A");
   if(showB) drawCycle(nB,"#f59e0b",document.getElementById("ihxB")?.checked,"B");
-  // proces-legende
+  // proces-legende (smal: under diagrammet)
+  if(smal){ slut(); return; }
   const ihxActive=(showA&&document.getElementById("ihxA")?.checked)||(showB&&document.getElementById("ihxB")?.checked);
   const cycWho = cycMode==="both" ? `blå: ${nA}, orange: ${nB}` : cycMode==="A" ? `blå: ${nA}` : `orange: ${nB}`;
   svg.appendChild(el("text",{x:PL+8,y:PT+ph-10,fill:"#94a3b8","font-size":10},
@@ -37940,6 +38048,7 @@ function drawBigPh(){
     svg.appendChild(el("line",{x1:PL+8,y1:PT+ph-26,x2:PL+26,y2:PT+ph-26,stroke:"#a78bfa","stroke-width":3.2}));
     svg.appendChild(el("text",{x:PL+32,y:PT+ph-23,fill:"#a78bfa","font-size":10},"sugegasveksler (intern): 6→1 sug · 3→4 væske"));
   }
+  slut();
 }
 
 // ── 2-TRINS NH3 ──────────────────────────────────────────────────────────
@@ -38001,17 +38110,19 @@ function drawTwoStageSys(closed){
   const svg=document.getElementById("twoStageSysSvg"); if(!svg)return; svg.innerHTML="";
   const el=(t,a,txt)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;};
   const add=e=>svg.appendChild(e);
+  const kvot=(svg.getBoundingClientRect().width||620)/620, lille=kvot<0.8;      // smal skærm: større numre, navnene står i billedteksten
+  const FN=lille?Math.min(25,Math.max(14,12/kvot)):14, FO=lille?Math.min(22,Math.max(12,11/kvot)):12;
   const cLT="#38bdf8", cHT="#f59e0b", cIC="#a78bfa", cMut="#94a3b8", bg="#0b1220";
   const pts=a=>a.map(p=>p.join(",")).join(" ");
   const pipe=(a,c)=>add(el("polyline",{points:pts(a),fill:"none",stroke:c,"stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round"}));
   const pil=(x,y,d,c)=>{const s=4.5,m={r:[[x+s,y],[x-s,y-s],[x-s,y+s]],l:[[x-s,y],[x+s,y-s],[x+s,y+s]],
       u:[[x,y-s],[x-s,y+s],[x+s,y+s]],d:[[x,y+s],[x-s,y-s],[x+s,y-s]]}[d]; add(el("polygon",{points:pts(m),fill:c}));};
-  const nr=(x,y,s,c,anc)=>add(el("text",{x,y,fill:c,"font-size":14,"font-weight":700,"text-anchor":anc||"middle",
+  const nr=(x,y,s,c,anc)=>add(el("text",{x,y,fill:c,"font-size":FN,"font-weight":700,"text-anchor":anc||"middle",
       "paint-order":"stroke",stroke:bg,"stroke-width":3,"stroke-linejoin":"round"},s));
-  const ord=(x,y,s,c,anc)=>add(el("text",{x,y,fill:c,"font-size":11,"text-anchor":anc||"middle",opacity:.9},s));
+  const ord=(x,y,s,c,anc)=>lille||add(el("text",{x,y,fill:c,"font-size":11,"text-anchor":anc||"middle",opacity:.9},s));
   const komp=(cx,cy,c,navn)=>{ add(el("circle",{cx,cy,r:18,fill:bg,stroke:c,"stroke-width":2}));
     add(el("polyline",{points:pts([[cx-12.7,cy-12.7],[cx+18,cy],[cx-12.7,cy+12.7]]),fill:"none",stroke:c,"stroke-width":1.5}));
-    add(el("text",{x:cx,y:cy+34,fill:c,"font-size":12,"font-weight":700,"text-anchor":"middle"},navn)); };
+    add(el("text",{x:cx,y:cy+(lille?40:34),fill:c,"font-size":FO,"font-weight":700,"text-anchor":"middle"},navn)); };
   const beholder=(x,y,w,h,c,lvl,id)=>{   // lodret beholder; væskespejl ved y = lvl
     add(el("rect",{x,y,width:w,height:h,rx:w/2,ry:12,fill:bg}));
     const k=add(el("clipPath",{id})); k.appendChild(el("rect",{x,y,width:w,height:h,rx:w/2,ry:12}));
@@ -38068,7 +38179,7 @@ function drawTwoStageSys(closed){
   nr(402,42,"1",cHT); nr(352,163,"1",cHT); nr(464,42,"2",cHT);
   nr(closed?518:530,192,"3",cHT); if(closed) nr(382,322,"3",cHT,"start");
   nr(414,193,"4",cIC); nr(328,250,"(4)",cIC);
-  nr(x5-8,311,"5",cIC,"end"); nr(226,210,"5",cIC);
+  lille ? nr(296,340,"5",cIC) : nr(x5-8,311,"5",cIC,"end"); nr(226,210,"5",cIC);
   nr(176,210,"6",cLT); nr(136,272,"(6)",cLT);
 }
 
@@ -38086,7 +38197,9 @@ function drawTwoStage(){
   const R=compute2stage(t0,tc,tsType,tsDT);
   const calc=document.getElementById("twoStageCalc"), tab=document.getElementById("twoStagePts");
   if(!R){ calc.innerHTML='<div class="step" style="color:var(--mut)">Kan ikke beregne 2-trins ved dette temperatursæt.</div>'; if(tab) tab.innerHTML=""; return; }
-  const W=1140,H=560,PL=64,PB=48,PT=20,PR=40,pw=W-PL-PR,ph=H-PT-PB;
+  const smal=phSmal(), F=n=>smal?Math.max(11,n):n, maerker=[];
+  const W=smal||1140,H=smal?phHoej(smal):560,PL=smal?32:64,PB=smal?40:48,PT=smal?22:20,PR=smal?8:40,pw=W-PL-PR,ph=H-PT-PB;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const hMin=-100,hMax=2200,pMin=0.3,pMax=150;
   const X=hh=>PL+((hh-hMin)/(hMax-hMin))*pw;
   const lp=v=>Math.log10(v), Y=p=>PT+(1-(lp(p)-lp(pMin))/(lp(pMax)-lp(pMin)))*ph;
@@ -38094,9 +38207,11 @@ function drawTwoStage(){
   svg.appendChild(el("rect",{x:PL,y:PT,width:pw,height:ph,fill:"#0b1220",rx:6}));
   [0.3,0.5,1,2,3,5,10,20,30,50,100,150].forEach(p=>{ if(p<pMin||p>pMax)return;
     svg.appendChild(el("line",{x1:PL,y1:Y(p),x2:PL+pw,y2:Y(p),stroke:"#16203a","stroke-width":1}));
-    svg.appendChild(el("text",{x:PL-8,y:Y(p)+3,fill:"#64748b","font-size":11,"text-anchor":"end"},p));});
-  for(let hh=0;hh<=hMax;hh+=200){ svg.appendChild(el("line",{x1:X(hh),y1:PT,x2:X(hh),y2:PT+ph,stroke:"#16203a","stroke-width":0.6}));
-    svg.appendChild(el("text",{x:X(hh),y:H-28,fill:"#64748b","font-size":10,"text-anchor":"middle"},hh));}
+    svg.appendChild(el("text",{x:PL-(smal?5:8),y:Y(p)+3,fill:"#64748b","font-size":11,"text-anchor":"end"},smal?String(p).replace(".",","):p));});
+  if(smal){ svg.appendChild(el("text",{x:4,y:13,fill:"#94a3b8","font-size":12},"Tryk log p [bar a]"));
+    svg.appendChild(el("text",{x:PL+pw/2,y:H-8,fill:"#94a3b8","font-size":12,"text-anchor":"middle"},"Specifik entalpi h [kJ/kg]")); }
+  for(let hh=0;hh<=hMax;hh+=(smal&&smal<560?500:200)){ svg.appendChild(el("line",{x1:X(hh),y1:PT,x2:X(hh),y2:PT+ph,stroke:"#16203a","stroke-width":0.6}));
+    svg.appendChild(el("text",{x:X(hh),y:H-(smal?25:28),fill:"#64748b","font-size":F(10),"text-anchor":"middle"},hh));}
   // NH3-klokke (forlænget ned til aksens bund ved 0,3 bar og med de præcise mætningspunkter ved p0, hvis p0 ligger under tabellens laveste tryk)
   const d=PHBELLS.R717, bell=[[0.3,-47.5,1383.5]].concat(R.p0<d.bell[0][0]?[[R.p0,R.h6f,R.hg0]]:[]).concat(d.bell); let dPath="";
   bell.forEach((row)=>{const[p,hf]=row;if(p<pMin||p>pMax)return;dPath+=(dPath===""?"M":"L")+X(hf).toFixed(1)+","+Y(p).toFixed(1);});
@@ -38107,10 +38222,10 @@ function drawTwoStage(){
   // de tre trykniveauer A (p_c), B (p_MT) og C (p0) som i undervisningsmaterialet
   const tf=(v,dgt)=>{const t=v.toFixed(dgt); return /^-0(\.0+)?$/.test(t)?t.slice(1):t;};   // ingen "-0"
   const hMid=(R.h3+R.h1)/2;
-  [["A","p_c",R.pc,colHT,`t_c = ${tf(R.tc,1)}°C`],["B","p_MT",R.pMT,colIC,`t_MT ≈ ${tf(R.tMT,1)}°C`],["C","p₀",R.p0,colLT,`t₀ = ${tf(R.t0,1)}°C`]]
-    .forEach(([L,nm,p,c,tt])=>{
+  const niveauer=[["A","p_c",R.pc,colHT,`t_c = ${tf(R.tc,1)}°C`],["B","p_MT",R.pMT,colIC,`t_MT ≈ ${tf(R.tMT,1)}°C`],["C","p₀",R.p0,colLT,`t₀ = ${tf(R.t0,1)}°C`]];
+  niveauer.forEach(([L,nm,p,c,tt])=>{
       svg.appendChild(el("line",{x1:PL,y1:Y(p),x2:PL+pw,y2:Y(p),stroke:c,"stroke-dasharray":"6 4","stroke-width":1.1,opacity:.6}));
-      svg.appendChild(el("text",{x:PL+pw-6,y:Y(p)+13,fill:c,"font-size":10,"text-anchor":"end"},`${L}: ${nm} = ${p.toFixed(2)} bar  (${tt})`));
+      if(!smal) svg.appendChild(el("text",{x:PL+pw-6,y:Y(p)+13,fill:c,"font-size":10,"text-anchor":"end"},`${L}: ${nm} = ${p.toFixed(2)} bar  (${tt})`));
       svg.appendChild(el("text",{x:X(hMid),y:Y(p)-7,fill:c,"font-size":13,"font-weight":700,"text-anchor":"middle"},L));
     });
   // proces-punkter
@@ -38119,10 +38234,12 @@ function drawTwoStage(){
   const P=(h,p)=>[X(h),Y(p)];
   const seg=(a,b,col,w,dash)=>{const o={x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,"stroke-width":w||2.4,"stroke-linecap":"round"};if(dash)o["stroke-dasharray"]=dash;svg.appendChild(el("line",o));};
   const dot=(p,lbl,col,dx,dy,temp,r)=>{svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:r||4,fill:"#0b1220",stroke:col,"stroke-width":2}));
+    if(smal){ maerker.push({t:lbl+(showT?smGrad(temp):""),x:p[0],y:p[1],c:col,dx:dx||7,dy:dy||-6,p:1}); return; }
     const anc=dx<0?"end":"start";
     svg.appendChild(el("text",{x:p[0]+(dx||7),y:p[1]+(dy||-6),fill:col,"font-size":10,"font-weight":700,"text-anchor":anc,"paint-order":"stroke",stroke:"#0b1220","stroke-width":3,"stroke-linejoin":"round"},lbl));
     if(showT&&temp!=null&&isFinite(temp)) svg.appendChild(el("text",{x:p[0]+(dx||7),y:p[1]+(dy||-6)+(dy<0?-11:11),fill:col,"font-size":9,"text-anchor":anc,opacity:.85,"paint-order":"stroke",stroke:"#0b1220","stroke-width":3,"stroke-linejoin":"round"},tf(temp,0)+"°C"));};
   const dhLab=(a,b,txt,col,below,side)=>{ if(!showDh)return; const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    if(smal){ maerker.push({t:txt.replace("w_LT","w LT").replace("w_HT","w HT").replace("w_MT","w MT"),x:mx,y:my,c:col||"#cbd5e1",dx:side?9:0,dy:side?3:below?14:-7}); return; }
     svg.appendChild(el("text",{x:mx+(side?9:0),y:my+(side?3:below?14:-7),fill:col||"#cbd5e1","font-size":9,"font-weight":600,"text-anchor":side?"start":"middle"},txt));};
   // nummerering som jeres anlæg: 1 HT-sug, 2 HT-trykgas, 3 kondensatorudgang, 4 drøvlet ind i mellemkøleren,
   // 5 væsken til fordamperen (lukket: underkølet i spiralen ved p_c; åben: mættet væske ved p_MT),
@@ -38155,8 +38272,17 @@ function drawTwoStage(){
   if(closed) dot(p5,"5",colIC,-8,-7,R.t5); else dot(p5,"5 = (4)",colIC,-8,4,R.t5);
   dot(p6,"6",colLT,7,14,R.t6); dot(p7,"7",colLT,7,14,R.t7); dot(p8,"8",colLT,8,4,R.t8);
   const hvem = closed ? `lukket mellemkøler, ΔT = ${R.dT} K` : "åben mellemkøler";
+  if(smal){
+    smalPlads(svg,W,H,maerker);
+    const pt=v=>v.replace(/([pt])_(c|MT)/g,"$1<sub>$2</sub>").replace(/(\d)\.(\d)/g,"$1,$2").replace(/-(\d)/g,"−$1").replace(/°C/g," °C");
+    underTekst(svg,`<div>2-trins NH₃ (${hvem}): ${smFarve(colLT,"LT-trin")} · ${smFarve(colHT,"HT-trin")} · ${smFarve(colIC,"mellemkøler")}</div>`+
+      niveauer.map(([L,nm,p,c,tt])=>`<div>${smFarve(c,L)}: ${pt(`${nm} = ${p.toFixed(2)} bar (${tt})`)}</div>`).join("")+
+      `<div>(4) = mættet væske i mellemkøleren · (6) = mættet væske i udskilleren</div>`);
+  } else {
+  underTekst(svg,"");
   svg.appendChild(el("text",{x:PL+8,y:PT+14,fill:"#94a3b8","font-size":10},`2-trins NH₃ ved t₀=${R.t0}°C, t_c=${R.tc}°C (${hvem}) — blå: LT-trin, orange: HT-trin, lilla: mellemkøler`));
   svg.appendChild(el("text",{x:PL+8,y:PT+27,fill:colG,"font-size":10},`(4) = mættet væske i mellemkøleren (p_MT) · (6) = mættet væske i udskilleren (p₀)`));
+  }
   // punktliste
   const f=(v,dgt=1)=>v==null||!isFinite(v)?"–":(Math.abs(v)<0.5*Math.pow(10,-dgt)?0:v).toLocaleString("da-DK",{minimumFractionDigits:dgt,maximumFractionDigits:dgt});
   const rows=[
@@ -38384,7 +38510,9 @@ function drawBooster(){
   const R=computeBooster(tLT,tMT,tGC);
   const calc=document.getElementById("boosterCalc");
   if(!R){ calc.innerHTML='<div class="step" style="color:var(--mut)">Kan ikke beregne booster ved dette temperatursæt.</div>'; return; }
-  const W=1140,H=580,PL=64,PB=48,PT=20,PR=40,pw=W-PL-PR,ph=H-PT-PB;
+  const smal=phSmal(), F=n=>smal?Math.max(11,n):n, maerker=[];
+  const W=smal||1140,H=smal?phHoej(smal):580,PL=smal?32:64,PB=smal?40:48,PT=smal?22:20,PR=smal?8:40,pw=W-PL-PR,ph=H-PT-PB;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   const hMin=100,hMax=560,pMin=5,pMax=150;
   const X=hh=>PL+((hh-hMin)/(hMax-hMin))*pw;
   const lp=v=>Math.log10(v), Y=p=>PT+(1-(lp(p)-lp(pMin))/(lp(pMax)-lp(pMin)))*ph;
@@ -38393,29 +38521,35 @@ function drawBooster(){
   [5,10,20,30,50,73.8,100,150].forEach(p=>{ if(p<pMin||p>pMax)return;
     const crit=Math.abs(p-73.8)<0.1;
     svg.appendChild(el("line",{x1:PL,y1:Y(p),x2:PL+pw,y2:Y(p),stroke:crit?"#f43f5e":"#16203a","stroke-width":crit?1.2:1,"stroke-dasharray":crit?"4 3":""}));
-    svg.appendChild(el("text",{x:PL-8,y:Y(p)+3,fill:crit?"#fb7185":"#64748b","font-size":crit?9:11,"text-anchor":"end"},crit?"p_krit 73,8":p));});
-  for(let hh=100;hh<=hMax;hh+=50){ svg.appendChild(el("line",{x1:X(hh),y1:PT,x2:X(hh),y2:PT+ph,stroke:"#16203a","stroke-width":0.6}));
-    svg.appendChild(el("text",{x:X(hh),y:H-28,fill:"#64748b","font-size":10,"text-anchor":"middle"},hh));}
+    svg.appendChild(el("text",{x:PL-(smal?5:8),y:Y(p)+3,fill:crit?"#fb7185":"#64748b","font-size":crit?F(9):11,"text-anchor":"end"},crit?(smal?"73,8":"p_krit 73,8"):p));});
+  if(smal){ svg.appendChild(el("text",{x:4,y:13,fill:"#94a3b8","font-size":12},"Tryk log p [bar a]"));
+    svg.appendChild(el("text",{x:PL+pw/2,y:H-8,fill:"#94a3b8","font-size":12,"text-anchor":"middle"},"Specifik entalpi h [kJ/kg]")); }
+  for(let hh=100;hh<=hMax;hh+=(smal&&smal<560?100:50)){ svg.appendChild(el("line",{x1:X(hh),y1:PT,x2:X(hh),y2:PT+ph,stroke:"#16203a","stroke-width":0.6}));
+    svg.appendChild(el("text",{x:X(hh),y:H-(smal?25:28),fill:"#64748b","font-size":F(10),"text-anchor":"middle"},hh));}
   // CO2-klokke
   const d=PHBELLS.R744, bell=d.bell; let dPath="";
   bell.forEach((row)=>{const[p,hf]=row;if(p<pMin||p>pMax)return;dPath+=(dPath===""?"M":"L")+X(hf).toFixed(1)+","+Y(p).toFixed(1);});
   if(d.pcrit<=pMax)dPath+="L"+X(d.hcrit).toFixed(1)+","+Y(d.pcrit).toFixed(1);
   for(let k=bell.length-1;k>=0;k--){const[p,hf,hg]=bell[k];if(p<pMin||p>pMax)continue;dPath+="L"+X(hg).toFixed(1)+","+Y(p).toFixed(1);}
-  svg.appendChild(el("path",{d:dPath,fill:"#f59e0b","fill-opacity":0.05,stroke:"#f59e0b","stroke-width":1.5}));
+  const klokke=el("path",{d:dPath,fill:"#f59e0b","fill-opacity":0.05,stroke:"#f59e0b","stroke-width":1.5});
+  if(smal){ const k=el("clipPath",{id:"boKlip"}); k.appendChild(el("rect",{x:PL,y:PT,width:pw,height:ph})); svg.appendChild(k); klokke.setAttribute("clip-path","url(#boKlip)"); }
+  svg.appendChild(klokke);
   // tryk-niveau-linjer (LT, MT, GC)
   [["p_LT",R.pLT,"#38bdf8"],["p_MT (fordampning)",R.pMT,"#a78bfa"],["p_GC",R.pGC,"#f43f5e"]].forEach(([lbl,p,c])=>{
     svg.appendChild(el("line",{x1:PL,y1:Y(p),x2:PL+pw,y2:Y(p),stroke:c,"stroke-dasharray":"5 4","stroke-width":1}));
-    svg.appendChild(el("text",{x:PL+pw-4,y:Y(p)-4,fill:c,"font-size":9,"text-anchor":"end"},`${lbl} = ${p.toFixed(1)} bar`));
+    svg.appendChild(el("text",{x:PL+pw-4,y:Y(p)-4,fill:c,"font-size":F(9),"text-anchor":"end"},smal?lbl.slice(2,4):`${lbl} = ${p.toFixed(1)} bar`));
   });
   const P=(h,p)=>[X(h),Y(p)];
   const seg=(a,b,col,w,dash)=>{const o={x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:col,"stroke-width":w||2.4,"stroke-linecap":"round"};if(dash)o["stroke-dasharray"]=dash;svg.appendChild(el("line",o));};
   const showT=document.getElementById("bo_temp")?.checked;
   const showDh=document.getElementById("bo_dh")?.checked;
   const dot=(p,lbl,col,dx,dy,temp)=>{svg.appendChild(el("circle",{cx:p[0],cy:p[1],r:4,fill:"#0b1220",stroke:col,"stroke-width":2}));
+    if(smal){ maerker.push({t:lbl+(showT?smGrad(temp):""),x:p[0],y:p[1],c:col,dx:dx||7,dy:dy||-6,p:1}); return; }
     const anc=dx<0?"end":"start";
     svg.appendChild(el("text",{x:p[0]+(dx||7),y:p[1]+(dy||-6),fill:col,"font-size":10,"font-weight":700,"text-anchor":anc},lbl));
     if(showT&&temp!=null&&isFinite(temp)) svg.appendChild(el("text",{x:p[0]+(dx||7),y:p[1]+(dy||-6)+(dy<0?-11:11),fill:col,"font-size":9,"text-anchor":anc,opacity:.85},temp.toFixed(0)+"°C"));};
   const dhLab=(a,b,txt,col,below)=>{ if(!showDh)return; const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+    if(smal){ maerker.push({t:txt.replace("w_LT","w LT").replace("w_HT","w HT").replace("w_MT","w MT"),x:mx,y:my,c:col||"#cbd5e1",dx:false?9:0,dy:false?3:below?14:-7}); return; }
     svg.appendChild(el("text",{x:mx,y:my+(below?14:-7),fill:col||"#cbd5e1","font-size":9,"font-weight":600,"text-anchor":"middle"},txt));};
   const colLT="#38bdf8", colMT="#f59e0b", colF="#a78bfa", colBP="#5ad19a";
 
@@ -38473,10 +38607,19 @@ function drawBooster(){
   if(bypass) dot(P14,"14",colBP, 8,-20,R.t7);
 
   const mode=R.trans?"TRANSKRITISK":"subkritisk";
+  if(smal){
+    smalPlads(svg,W,H,maerker);
+    const bar=v=>v.toFixed(1).replace(".",",")+" bar";
+    underTekst(svg,`<div>CO₂-booster (${mode}): ${smFarve(colLT,"LT-trin")} · ${smFarve(colMT,"MT-trin")} · ${smFarve(colF,"receiver")} · ${smFarve(colBP,"gas-bypass")}</div>`+
+      `<div>${smFarve("#38bdf8","LT")}: ${bar(R.pLT)} · ${smFarve("#a78bfa","MT")}: ${bar(R.pMT)} · ${smFarve("#f43f5e","GC (gaskøler)")}: ${bar(R.pGC)} · kritisk tryk: 73,8 bar</div>`+
+      `<div>1 = MT-sug efter blanding af 7, 12 og 14 · 5/13 = receiverens væske og damp · 6/14 = efter MT- og gas-bypass-ventilen</div>`);
+  } else {
+  underTekst(svg,"");
   svg.appendChild(el("text",{x:PL+8,y:PT+14,fill:"#94a3b8","font-size":10},
     `CO₂ booster (${mode}) — blå: LT-trin · orange: MT-trin · lilla: receiver · grøn: gas-bypass`));
   svg.appendChild(el("text",{x:PL+8,y:PT+27,fill:"#94a3b8","font-size":10},
     `1 = MT-sug efter blanding af 7, 12 og 14 · 5/13 = receiverens væske og damp · 6/14 = efter MT- og gas-bypass-ventilen`));
+  }
   // udregning
   const f=(v,dgt=1)=>v==null?"–":v.toLocaleString("da-DK",{minimumFractionDigits:dgt,maximumFractionDigits:dgt});
   calc.innerHTML=`<div class="crow" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:12.5px;line-height:1.7">
@@ -38688,7 +38831,8 @@ function exportSvgPng(svgEl,filename,bg="#0b1220"){
 }
 document.getElementById("exportPng").addEventListener("click",()=>{
   const nA=document.getElementById("refA").value, nB=document.getElementById("refB").value;
-  exportSvgPng(document.getElementById("bigPhSvg"),`logph_${nA}_${nB}.png`);
+  const fuld=document.createElementNS(NS,"svg"); drawBigPh(fuld);   // også fra en telefon: det brede diagram
+  exportSvgPng(fuld,`logph_${nA}_${nB}.png`);
 });
 document.getElementById("exportTable").addEventListener("click",()=>{
   exportTablePng();
@@ -38723,7 +38867,7 @@ function exportTablePng(){
       const cells=tr.querySelectorAll("td");
       if(cells.length>=3){
         ctx.fillStyle="#cbd5e1"; ctx.font="11px 'IBM Plex Sans',sans-serif";
-        ctx.fillText(cells[0].textContent,cLab,y);
+        ctx.fillText(cells[0].textContent.replace(/\u00ad/g,""),cLab,y);
         ctx.textAlign="right";
         ctx.fillStyle="#e2e8f0"; ctx.fillText(cells[1].textContent,cB-10,y);
         ctx.fillStyle="#e2e8f0"; ctx.fillText(cells[2].textContent,cU-6,y);
@@ -38824,6 +38968,11 @@ buildPhChips();
 if(!initFromHash()){
   drawBigPh();updateTwoStageVisibility();updateBoosterVisibility();
 }
+let phTegnet=phSmal();
+if(window.ResizeObserver) new ResizeObserver(()=>{
+  const b=phSmal(); if(b===phTegnet) return;
+  phTegnet=b; drawBigPh(); updateTwoStageVisibility(); updateBoosterVisibility();
+}).observe(document.getElementById("bigPhSvg").parentElement);
 <\/script>
 </body>
 </html><\/script>
