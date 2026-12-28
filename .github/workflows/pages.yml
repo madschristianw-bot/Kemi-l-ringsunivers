@@ -16,7 +16,7 @@ concurrency:
 jobs:
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04         # fast udgave, så testen ikke ændrer sig af sig selv
     timeout-minutes: 15
     defaults:
       run:
@@ -30,6 +30,8 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx playwright install --with-deps --only-shell chromium
+      # Appens skrift. Uden den måler testen med en meget bredere skrift, end eleverne har.
+      - run: sudo apt-get install -y --no-install-recommends fonts-inter fonts-dejavu-core
       - run: node alle.cjs
 
   deploy:
