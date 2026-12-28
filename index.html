@@ -1417,6 +1417,7 @@
   #view-gw .gwp-mid{color:var(--fluor);font-weight:650}
   #view-gw .gwp-lav{color:var(--groen);font-weight:650}
   #view-gw .nul{color:var(--groen)}
+  #view-gw .k-nye td{vertical-align:top} #view-gw .k-nye .chip{margin-left:6px;white-space:nowrap} #view-gw .k-nye-n{margin-top:14px}
   #view-gw .mrk{color:var(--daemp);font-size:.88rem}
 
   /* ---- regner ---- */
@@ -4718,8 +4719,10 @@
       </table>
       </div>
       <p class="note" style="margin-top:12px">Farverne følger de grænser, F-gasforordningen selv arbejder med:
-      under 150 · 150–2.500 · over 2.500. GWP-tallene er AR4 over 100 år — det er dem, der regnes med
-      i F-gassammenhæng. Andre kilder bruger AR5 eller AR6 og giver lidt andre tal for de samme gasser.
+      under 150 · 150–2.500 · over 2.500. GWP-tallene er AR4 over 100 år. For
+      HFC'erne er det også dem, den gældende F-gasforordning (2024/573) regner med. For HFO'er og naturlige
+      kølemidler bruger forordningen nu nyere og lavere tal: R290 0,02 · R1234yf 0,501 · R1234ze(E) 1,37. Derfor
+      kan en blanding med HFO stå lidt lavere i nye papirer, fx R449A med 1.396 i stedet for 1.397.
       Brug altid det sæt, opgaven eller lovgivningen peger på.</p>
     </section>
 
@@ -4757,6 +4760,41 @@
         </div>
         <div class="krav" id="k-krav"></div>
       </div>
+
+      <h3>Hvad må der fyldes på et nyt anlæg?</h3>
+      <p>EU sætter en øvre grænse for GWP, når F-gas skal bruges i <b>nye</b> anlæg. Den 1. januar 2027 bliver
+      den strammere for chillere, varmepumper og aircondition. Et anlæg, der allerede er i drift, må køre videre.</p>
+      <div class="tabelboks">
+      <table class="k-nye">
+        <thead><tr><th>Nyt anlæg</th><th>F-gassens GWP fra 1. januar 2027</th><th>Senere</th></tr></thead>
+        <tbody>
+          <tr><td>Køleskab og fryser til husholdning</td><td>ingen F-gas</td><td>—</td></tr>
+          <tr><td>Køleanlæg samlet fra fabrik, fx plug-in-kølemøbler</td><td>under 150</td><td>—</td></tr>
+          <tr><td>Centralanlæg i butikker, 40 kW og op</td><td>under 150 <span class="mrk">(HFC i kaskadens primærkreds: under 1.500)</span></td><td>—</td></tr>
+          <tr><td>Andre køleanlæg</td><td>under 2.500</td><td>2030: under 150</td></tr>
+          <tr><td>Chiller, op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
+          <tr><td>Chiller, over 12 kW</td><td><b>under 750</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
+          <tr><td>Varmepumpe og aircondition i ét stykke (monoblok), op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
+          <tr><td>Monoblok, 12–50 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
+          <tr><td>Monoblok, over 50 kW</td><td>ingen grænse endnu</td><td>2030: under 150</td></tr>
+          <tr><td>Split, luft til vand, op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2035: ingen F-gas</td></tr>
+          <tr><td>Split, luft til luft, op til 12 kW</td><td>under 750 <span class="mrk">(én inde- og én udedel med under 3 kg HFC)</span></td><td>2029: under 150 · 2035: ingen F-gas</td></tr>
+          <tr><td>Split, over 12 kW</td><td>ingen grænse endnu <span class="mrk">(med under 3 kg HFC: under 750)</span></td><td>2029: under 750 · 2033: under 150</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note k-nye-n">Flere af grænserne kan fraviges, hvis sikkerheden på stedet kræver det, og nogle gælder ikke anlæg,
+      der køler produkter til under −50 °C. Enkelte varmepumper til indendørs opstilling har fået et års udsættelse
+      til udgangen af 2027. Naturlige kølemidler er ikke F-gasser og har ingen GWP-grænse her.</p>
+
+      <div class="pointe">
+        <p><b>Danmark er strengere end EU.</b> Siden 1. januar 2026 må nye køleanlæg, airconditionanlæg og varmepumper
+        højst være fyldt med HFC svarende til <b>5 tons CO₂</b>. Det er ca. 7,4 kg R32, 3,6 kg R449A eller 3,5 kg R134a.
+        Er anlægget samlet færdigt fra fabrik i et kompakt kabinet, er grænsen i stedet 10 kg for køleanlæg og 50 kg for
+        varmepumper. Blandinger med HFC tæller med, rene HFO'er gør ikke. Både EU's og Danmarks grænse skal være overholdt.</p>
+      </div>
+      <p class="note k-nye-n">Kilder: Forordning (EU) 2024/573, art. 5, 6, 7 og 13 og bilag IV · Gennemførelsesforordning (EU) 2026/2486 ·
+      Bekendtgørelse nr. 1511 af 1. december 2025, bilag 1. Status december 2026 — reglerne ændrer sig, så tjek den nyeste udgave.</p>
 
       <h3>De naturlige vinder frem — men de koster noget hver især</h3>
       <ul>
@@ -14362,7 +14400,8 @@ Object.assign(PH, {"R1234yf":{"Tc":94.7,"dome":[[0.4844,144.2,333.1],[0.531,146.
 
 /* ============================================================
    NYE KØLEMIDLER — HFO'er og lav-GWP-blandinger
-   GWP-værdier er AR4, som i EU's F-gasforordning.
+   GWP-værdier er AR4. HFC-tallene er de samme i F-gasforordningen 2024/573 (bilag I); for HFO'er og
+   naturlige bruger den nyere tal (bilag II og VI): R1234yf 0,501 · R1234ze(E) 1,37 · R290 0,02.
 ============================================================ */
 
 /* R1234yf er en propen med dobbeltbinding — den kan ikke tegnes
@@ -16637,7 +16676,7 @@ const NYE_REFR3 = [
      Object.assign({pct:"31,1 %"}, R1234yf_KOMP)
    ],
    tags:[["HFO/HFC-blanding",""],["Svagt brandbart","danger"],["Lavere GWP","safe"]],
-   desc:"En afløser for R410A i <b>nye</b> varmepumper, chillere og aircondition — den sælges bl.a. som Opteon XL41. I R410A dæmper R125 brandbarheden hos R32, men R125 har selv et GWP på 3.500. I R454B er R125 skiftet ud med HFO'en R1234yf: tryk og kogepunkt ligger stadig tæt på R410A's, og GWP falder fra 2.088 til 466. Men R1234yf er selv svagt brandbar, så blandingen bliver <b>A2L</b> og er ikke et drop-in i et R410A-anlæg, der er bygget til et A1-kølemiddel. Glidet er kun ca. 1,4 K, fordi 83 % af molekylerne er R32 — men blandingen er zeotrop og skal fyldes på som væske. Med GWP 466 går den fri af servicestoppet, men den ligger over 150 — den grænse, F-gasforordningen sætter for mange typer nye anlæg."},
+   desc:"En afløser for R410A i <b>nye</b> varmepumper, chillere og aircondition — den sælges bl.a. som Opteon XL41. I R410A dæmper R125 brandbarheden hos R32, men R125 har selv et GWP på 3.500. I R454B er R125 skiftet ud med HFO'en R1234yf: tryk og kogepunkt ligger stadig tæt på R410A's, og GWP falder fra 2.088 til 466. Men R1234yf er selv svagt brandbar, så blandingen bliver <b>A2L</b> og er ikke et drop-in i et R410A-anlæg, der er bygget til et A1-kølemiddel. Glidet er kun ca. 1,4 K, fordi 83 % af molekylerne er R32 — men blandingen er zeotrop og skal fyldes på som væske. Med GWP 466 går den fri af servicestoppet, men den ligger over 150. Derfor må den fra 2027 ikke bruges i nye chillere, monoblok-varmepumper og luft til vand-split op til 12 kW."},
   {r:"R455A", name:"HFO/HFC-blanding med CO₂", formula:"blanding", type:"hfo",
    atoms:{C:3,H:2,F:4}, gwp:148, odp:0, bp:-52, safety:"A2L", ped:1,
    blend:[
@@ -33044,16 +33083,22 @@ function fgas(){
     : t >= 5
     ? 'Logbog med fyldning, påfyldning, aftapning og lækagekontrol.'
     : 'Ingen logbogspligt ved denne fyldning — men tæthedskravet gælder stadig.';
-  const ekstra = (!naturlig && t >= 500) ? ' Fast lækagealarm er et krav i denne størrelse.' : '';
-  /* servicestoppet: ny gas med GWP ≥ 2500 må ikke bruges til service (siden 2025, i store anlæg
-     siden 2020); fra 2032 gælder det GWP ≥ 750 i stationære køleanlæg. Genvundet og regenereret
-     gas er undtaget til 2030. HCFC og CFC er forbudt i forvejen og får ingen linje. */
   const hfc = /HFC/.test(k.gruppe);
+  /* hermetisk lukkede og mærkede anlæg: først fra 10 t CO₂e (2024/573, art. 5, stk. 1) */
+  const ekstra = (!naturlig && t >= 500) ? ' Fast lækagealarm er et krav i denne størrelse.'
+    : (hfc && t >= 5 && t < 10) ? ' Er anlægget hermetisk lukket og mærket sådan, begynder begge krav først ved 10 t CO₂e.' : '';
+  /* servicestoppet (2024/573, art. 13): ny gas med GWP ≥ 2500 må ikke bruges til service af køleanlæg
+     (siden 2025, i store anlæg siden 2020) og af aircondition og varmepumper (siden 2026). Genanvendt og
+     regenereret gas er undtaget til 2030 og 2032. Fra 2032 gælder stoppet GWP ≥ 750 i stationære
+     køleanlæg, dog ikke chillere. HCFC og CFC er forbudt i forvejen og får ingen linje. */
   const stop = !hfc ? '' : k.gwp >= 2500
-    ? ' <span class="mrk">Servicestop: ny '+k.id+' må ikke fyldes på ved service (GWP ≥ 2500) — kun genvundet eller regenereret, og kun til 2030.</span>'
-    : k.gwp >= 750 ? ' <span class="mrk">Fra 2032 må ny '+k.id+' ikke bruges til service af stationære køleanlæg (GWP ≥ 750).</span>' : '';
+    ? ' <span class="mrk">Servicestop: ny '+k.id+' må ikke fyldes på ved service (GWP ≥ 2500) — kun genanvendt eller regenereret, og i køleanlæg kun til 2030.</span>'
+    : k.gwp >= 750 ? ' <span class="mrk">Fra 2032 må ny '+k.id+' ikke bruges til service af stationære køleanlæg (GWP ≥ 750). Chillere er undtaget.</span>' : '';
+  /* nyt anlæg: EU's forbud ved GWP ≥ 2500 (bilag IV, nr. 5) og Danmarks grænse på 5 t CO₂e (bek. 1511/2025, bilag 1) */
+  const nyt = !hfc ? '' : k.gwp >= 2500 ? ' <span class="mrk">Nyt køleanlæg: '+k.id+' er forbudt (GWP ≥ 2500).</span>'
+    : ' <span class="mrk">Nyt anlæg i Danmark, der samles på stedet: højst ca. '+tal(5000/k.gwp,1)+' kg '+k.id+' (5 t CO₂e). EU-grænserne herunder gælder også.</span>';
   document.getElementById('k-krav').innerHTML =
-    '<span class="chip '+chip+'">'+interval+'</span> '+logbog+ekstra+stop+
+    '<span class="chip '+chip+'">'+interval+'</span> '+logbog+ekstra+stop+nyt+
     (naturlig ? ' <span class="mrk">'+k.id+' er ikke en F-gas — der er ingen fluor i molekylet. Men den er omfattet af arbejdsmiljø- og trykreglerne.</span>' : '');
 }
 [kMid, document.getElementById('k-mas'), document.getElementById('k-alarm')]
@@ -33883,7 +33928,7 @@ QZ.push(
  e:"5.000 / 1.430 = 3,5 kg. Et R134a-anlæg med mere end 3,5 kg er omfattet af lækagekontrol og logbog. Med R404A går grænsen allerede ved 1,3 kg."},
 {t:'koel',d:3,k:'koel-miljoe',type:'tal',q:"Hvor mange kg R404A (GWP 3.922) svarer til grænsen på 50 tons CO₂e, hvor kontrolintervallet bliver 6 måneder?",
  svar:12.75, enhed:"kg", tol:0.3, hint:"50.000 kg CO₂e delt med GWP.",
- e:"50.000 / 3.922 = 12,75 kg. Et R404A-anlæg på bare 13 kg skal lækagekontrolleres hvert halve år — og ny R404A må slet ikke fyldes på ved service, kun genvundet eller regenereret, og kun til 2030."},
+ e:"50.000 / 3.922 = 12,75 kg. Et R404A-anlæg på bare 13 kg skal lækagekontrolleres hvert halve år — og ny R404A må slet ikke fyldes på ved service, kun genanvendt eller regenereret, og kun til 2030."},
 {t:'koel',d:3,k:'koel-egenskaber',type:'tal',q:"Et anlæg yder 25 kW, og kølemidlets fordampningsvarme er 250 kJ/kg. Hvor stor er massestrømmen i kg/h?",
  svar:360, enhed:"kg/h", tol:5, hint:"25 kJ/s delt med 250 kJ/kg — og så om til timer.",
  e:"25 / 250 = 0,1 kg/s, og 0,1 × 3.600 = 360 kg/h. Jo højere fordampningsvarme, jo mindre kølemiddel skal der cirkulere for den samme ydelse."},
@@ -33925,7 +33970,7 @@ QZ.push(
  e:"Første ciffer fortæller, hvilken slags stof det er. Kan du serierne, kan du læse en flaske uden mærkat: 7 er naturligt og uorganisk, 4 har glid, 5 har ikke, og 12 er den nye generation."},
 {t:'koel',d:3,k:'koel-miljoe',type:'orden',q:"Sæt de fem kølemidler i rækkefølge efter GWP — det laveste først.",
  o:["R717 ammoniak","R1234yf","R513A","R410A","R507A"],
- e:"GWP: R717 0 · R1234yf 4 · R513A 631 · R410A 2.088 · R507A 3.985. Ammoniak og HFO'erne ligger i bund. R513A er R1234yf blandet med R134a. R507A ligger over 2.500 og rammes af servicestoppet allerede nu. Fra 2032 rammes også GWP over 750 i stationære køleanlæg — så et R410A-køleanlæg ville også blive ramt, mens AC og varmepumper foreløbig går fri."},
+ e:"GWP: R717 0 · R1234yf 4 · R513A 631 · R410A 2.088 · R507A 3.985. Ammoniak og HFO'erne ligger i bund. R513A er R1234yf blandet med R134a. R507A ligger over 2.500 og rammes af servicestoppet allerede nu. Fra 2032 rammes også GWP over 750 i stationære køleanlæg — så et R410A-køleanlæg ville også blive ramt, mens chillere, AC og varmepumper går fri af 750-grænsen."},
 
 /* ---------- FLASKER OG FYLDNING ---------- */
 {t:'flaske',d:2,k:'fla-fyldning',type:'tal',q:"En returflaske på 40 liter. Efter AT-vejledning B.4.4 må flasker på 30 L og derover fyldes med højst 0,75 kg pr. liter. Hvor mange kg må der højst i?",
@@ -34427,7 +34472,7 @@ const MISSIONER = [
   {q:'Slå formlen op i fanen Kølemidler. Hvilket R-nummer har stoffet?',
    type:'tekst', svar:['r32','32','r-32'], facit:'R32', k:'koel-identitet', fane:'fridge',
    spor:'Brug R-nummer-reglen fra fanen Kølemidler: cifrene er (C − 1)(H + 1)(F). Eller kig efter CH₂F₂ i tabellen.',
-   e:'<b>R32.</b> Cifrene siger det selv: 1 carbon giver 0, 2 hydrogen giver 3, 2 fluor giver 2 — og det foranstillede nul skrives ikke. Den bruges i dag i de fleste nye split-anlæg og har afløst R410A, fordi dens GWP er under en tredjedel. Men heller ikke R32 er endestationen: F-gasreglerne presser allerede de små split-anlæg videre ned mod GWP under 150 — næste skridt er propan.'},
+   e:'<b>R32.</b> Cifrene siger det selv: 1 carbon giver 0, 2 hydrogen giver 3, 2 fluor giver 2 — og det foranstillede nul skrives ikke. Den bruges i dag i de fleste nye split-anlæg og har afløst R410A, fordi dens GWP er under en tredjedel. Men heller ikke R32 er endestationen: EU kræver GWP under 150 i nye split-anlæg op til 12 kW — fra 2027 for luft til vand og fra 2029 for luft til luft. Næste skridt er propan.'},
 
   {q:'Hvilken sikkerhedsgruppe har R32? Slå den op i fanen Kølemidler.',
    type:'tekst', svar:['a2l','a2 l','a-2l'], facit:'A2L', k:'koel-sikkerhed', fane:'fridge',
@@ -34491,7 +34536,7 @@ const MISSIONER = [
   {q:'Butikkens gamle anlæg kører på R404A (GWP 3922) med samme fyldning, 12 kg. Hvor mange tons CO₂e er det?',
    type:'tal', svar:47.1, tol:1, enhed:'t CO₂e', k:'gw-co2e', fane:'gw',
    spor:'Først kg gange GWP som før — og så divideret med 1.000, fordi der spørges i tons.',
-   e:'12 · 3922 = 47.064 kg, altså <b>47,1 t CO₂e</b> — over tusind gange mere end propanens 36 kg. Over 5 tons betyder logbog og lækagekontrol hver 12. måned. Og fordi anlægget er over 40 tons, må der ikke længere fyldes ny R404A på ved service — kun genvundet. Et <b>nyt</b> anlæg med R404A har været forbudt siden 2020, og i Danmark har HFC over 10 kg i nye anlæg været forbudt siden 2007. Det er derfor, kæden står med et nyt anlæg.'},
+   e:'12 · 3922 = 47.064 kg, altså <b>47,1 t CO₂e</b> — over tusind gange mere end propanens 36 kg. Over 5 tons betyder logbog og lækagekontrol hver 12. måned. Og siden 2025 må der ikke fyldes ny R404A på almindelige køleanlæg ved service — kun genanvendt eller regenereret. Et <b>nyt</b> anlæg med R404A har været forbudt siden 2020, og i Danmark må et nyt anlæg, der samles på stedet, højst have HFC svarende til 5 tons CO₂. Det er derfor, kæden står med et nyt anlæg.'},
 
   {q:'Hvad er den rigtige indvending mod R290 i denne butik?',
    type:'valg', valg:['Brandbarheden — der er fyldningsgrænser og krav til maskinrummet',
@@ -34530,7 +34575,7 @@ const MISSIONER = [
   {q:'Hvad er GWP for R404A? Slå det op.',
    type:'tal', svar:3922, tol:2, k:'koel-miljoe', fane:'gw',
    spor:'Tabellen i fanen Stråling & drivhus har både ODP og GWP. R404A er en af de værste HFC-blandinger.',
-   e:'<b>3922</b> (AR4, 100 år). Ét kilo R404A på afveje svarer til næsten fire tons CO₂. Sikkerhedsgruppen er A1 — lav giftighed, ikke brandbar — så her er det klimaet, ikke branden, der er problemet. Og med GWP over 2500 er R404A ramt af <b>servicestoppet</b>: ny gas må ikke længere bruges til service, kun genvundet eller regenereret, og kun til 2030.'},
+   e:'<b>3922</b> (AR4, 100 år). Ét kilo R404A på afveje svarer til næsten fire tons CO₂. Sikkerhedsgruppen er A1 — lav giftighed, ikke brandbar — så her er det klimaet, ikke branden, der er problemet. Og med GWP over 2500 er R404A ramt af <b>servicestoppet</b>: ny gas må ikke længere bruges til service, kun genanvendt eller regenereret, og kun til 2030.'},
 
   {q:'De 5 kg, der er sluppet ud — hvor mange tons CO₂-ækvivalent svarer det til?',
    type:'tal', svar:19.6, tol:0.3, enhed:'t CO₂e', k:'gw-co2e', fane:'gw',
@@ -34554,7 +34599,7 @@ const MISSIONER = [
                       'Kun hvis der har været en lækage','Kun hvis anlægget er nyere end 2020'],
    svar:0, k:'koel-miljoe', fane:'gw',
    spor:'Den første grænse i F-gasforordningen er 5 tons CO₂e. Hvad udløser den?',
-   e:'<b>Ja.</b> Over 5 tons CO₂-ækvivalent skal der føres logbog med fyldning, påfyldning (og om det er genvundet gas), aftapning, lækagekontrol og reparationer. Med 156,9 tons er anlægget langt over grænsen.'},
+   e:'<b>Ja.</b> Over 5 tons CO₂-ækvivalent skal der føres logbog med fyldning, påfyldning (og om gassen er genanvendt eller regenereret), aftapning, lækagekontrol og reparationer. Med 156,9 tons er anlægget langt over grænsen.'},
 
   {q:'Kunden overvejer at skifte til R449A (GWP 1397) ved samme fyldning. Hvor mange tons CO₂e bliver anlægget så?',
    type:'tal', svar:55.9, tol:0.8, enhed:'t CO₂e', k:'gw-co2e', fane:'gw',
@@ -34568,12 +34613,12 @@ const MISSIONER = [
                       'At lækagen er under grænsen og kan ignoreres'],
    svar:0, k:'koel-miljoe', fane:'gw',
    spor:'Et anlæg, der taber 12,5 % af sin fyldning om året, er ikke bare et miljøtal. Hvad betyder det for driften?',
-   e:'<b>Find lækagen.</b> 5 af 40 kg er 12,5 % om året — det er langt over, hvad et tæt anlæg taber, og det koster både kølemiddel, ydelse og strøm undervejs, længe før nogen taler om klima. Påfyldning uden at finde årsagen er ikke en løsning, og det er heller ikke lovligt: lækagen skal repareres uden unødig forsinkelse, anlægget skal lækagekontrolleres igen inden en måned efter reparationen, og det hele skal i logbogen. Og ny R404A må slet ikke fyldes på — kun genvundet eller regenereret, og kun til 2030.'}],
+   e:'<b>Find lækagen.</b> 5 af 40 kg er 12,5 % om året — det er langt over, hvad et tæt anlæg taber, og det koster både kølemiddel, ydelse og strøm undervejs, længe før nogen taler om klima. Påfyldning uden at finde årsagen er ikke en løsning, og det er heller ikke lovligt: lækagen skal repareres uden unødig forsinkelse, anlægget skal lækagekontrolleres igen inden en måned efter reparationen, og det hele skal i logbogen. Og ny R404A må slet ikke fyldes på — kun genanvendt eller regenereret, og kun til 2030.'}],
 
   slut:`Du er gået fra <b>5 manglende kilo</b> til et svar, kunden kan handle på: <b>19,6 tons
     CO₂-ækvivalent sluppet ud</b>, et anlæg på <b>156,9 tons</b> med logbogspligt og kontrol hver
-    sjette måned — og en lækage på 12,5 % om året, der skal findes og repareres, med genvundet gas
-    til påfyldning, for ny R404A er forbudt til service. Regnestykket var ét: kg gange GWP. Resten
+    sjette måned — og en lækage på 12,5 % om året, der skal findes og repareres, med genanvendt eller
+    regenereret gas til påfyldning, for ny R404A er forbudt til service. Regnestykket var ét: kg gange GWP. Resten
     er regler, og dem skal du kunne.`
 },
 {
