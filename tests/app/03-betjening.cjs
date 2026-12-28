@@ -100,6 +100,30 @@ const SKAEVE = ['', '0', '-5', '1000000000', '2,5', '0.0001', 'abc'];
     await page.context().close();
   }));
 
+  /* molekylevælgeren under Stråling & drivhus: træk drejer og stopper, et klik starter igen */
+  {
+    const {page, fejl} = await A.aaben(b, 1366, 768);
+    await A.vis(page, ['gw', 'mol']);
+    const m = () => page.evaluate(() => ({auto:__GW.MOL3D.auto, drej:__GW.MOL3D.drej, knap:document.getElementById('mol-drej').textContent}));
+    for(const id of ['N2', 'O2', 'CO2', 'H2O', 'R134a', 'R12']){
+      await page.click(`#view-gw [data-mol="${id}"]`);
+      const cv = page.locator('#mol3d'); await cv.scrollIntoViewIfNeeded();
+      const r = await cv.boundingBox(), x = r.x + r.width/2, y = r.y + r.height/2;
+      if(!(await m()).auto) await page.mouse.click(x, y);
+      const foer = await m();
+      await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 60, y, {steps:4}); await page.mouse.up();
+      const trukket = await m(); await page.waitForTimeout(80); const staar = await m();
+      t.sand(foer.auto && !trukket.auto && trukket.drej - foer.drej > 0.5 && staar.drej === trukket.drej && staar.knap === 'Står stille', `gw/mol, ${id}: et træk skal dreje og stoppe molekylet — ${JSON.stringify([foer, trukket, staar])}`);
+      await page.mouse.click(x, y);
+      t.sand((await m()).auto, `gw/mol, ${id}: et klik skal starte det igen`);
+      /* intet må nå ud til kanten: den yderste ramme på 3 punkter er kun baggrund */
+      const kant = await page.evaluate(() => { const c = document.getElementById('mol3d'), g = c.getContext('2d'); let maks = 0;
+        for(let i = 0; i < 24; i++){ __GW.MOL3D.drej = i*0.262; __GW.tegn(5 + i*0.11); const d = g.getImageData(0, 0, c.width, 3).data; for(let k = 0; k < d.length; k += 4) maks = Math.max(maks, d[k], d[k + 1]); } return maks; });
+      t.sand(kant < 90, `gw/mol, ${id}: molekylet når op over billedets kant (${kant})`);
+    }
+    A.ingenFejl(t, fejl, 'gw/mol'); await page.context().close();
+  }
+
   /* h log p */
   const {page, fejl} = await A.aaben(b, 1366, 768);
   const f = await A.hlogp(page);

@@ -8116,10 +8116,10 @@ function kmFarve(nx, ny, nz, c, d, glans){
 }
 /* kuglen som færdigt billede — ét pr. farve og dis-trin, regnet første gang den skal bruges */
 const kmKugler = {};
-function kmKugle(hex, trin){
-  const k = hex + trin;
+function kmKugle(hex, trin, lille){                /* lille: til kugler på under 30 px, så de også står skarpt */
+  const k = hex + trin + (lille ? 'l' : '');
   if(kmKugler[k]) return kmKugler[k];
-  const N = 176, cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const N = lille ? 60 : 176, cv = document.createElement('canvas'); cv.width = cv.height = N;
   const g = cv.getContext('2d'), im = g.createImageData(N, N), c = kmHex(hex), R = N / 2 - 1;
   for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
     const x = (i + 0.5 - N / 2) / R, y = -(j + 0.5 - N / 2) / R, r = Math.hypot(x, y);
@@ -8170,6 +8170,39 @@ function kmPasser(m, W, H, rx){
   return Math.min(H * 0.32, (W / 2 - 14) / m.ud * p, H * 0.415 / m.lod(rx) * p, (W / 2 - 4) / frit[0], (H * 0.455 - 4) / frit[1]);
 }
 
+/* et rør fra a til b (kamera-koordinater, radius w) i farven hex. S lægger et punkt ud på skærmen: {x, y, k: px pr. enhed}.
+   Enderne er runde, som et rør set skråt. snit: vis snitfladen i den forreste ende — til stumperne af en brudt binding */
+function kmRoer(ctx, a, b, w, hex, S, dis, snit){
+  if(a[2] > b[2]){ const t = a; a = b; b = t; }                         /* a er bagerst */
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d); if(L < 1e-4) return;
+  /* retningen, som den ses herfra: tæt på siden af billedet ser man et rør lidt fra siden */
+  const A = S(a), B = S(b), km = (A.k + B.k) / 2 * L || 1, sx = (B.x - A.x) / km, sy = (A.y - B.y) / km, sf = Math.max(1, Math.hypot(sx, sy));
+  const u = [sx / sf, sy / sf, Math.sqrt(Math.max(0, 1 - (sx * sx + sy * sy) / (sf * sf)))], f = Math.hypot(u[0], u[1]);
+  if(f < 0.02) return;                                                 /* ses lige fra enden: kuglen dækker */
+  const e1 = [-u[1] / f, u[0] / f, 0];                                 /* på tværs, i skærmens plan */
+  const e2 = [e1[1] * u[2] - e1[2] * u[1], e1[2] * u[0] - e1[0] * u[2], e1[0] * u[1] - e1[1] * u[0]];
+  const s2 = e2[2] < 0 ? -1 : 1;
+  const wa = w * A.k, wb = w * B.k, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, wm = Math.max(wa, wb);
+  const G = ctx.createLinearGradient(mx - e1[0] * wm, my + e1[1] * wm, mx + e1[0] * wm, my - e1[1] * wm);
+  const c = kmHex(hex);
+  const trin = wm < 3 ? 4 : 10;                                        /* tynde rør behøver færre farvetrin */
+  for(let i = 0; i <= trin; i++){
+    const q = -1 + 2 * i / trin, k = Math.sqrt(Math.max(0, 1 - q * q)) * s2;
+    const n = kmFarve(e1[0] * q + e2[0] * k, e1[1] * q + e2[1] * k, e2[2] * k, c, dis, 0.55);
+    G.addColorStop(i / trin, 'rgb(' + n.join(',') + ')');
+  }
+  /* e1 på skærmen er (e1x, −e1y); røret peger ad vinklen v */
+  const vk = Math.atan2(-u[1], u[0]);
+  ctx.fillStyle = G; ctx.beginPath();
+  ctx.ellipse(A.x, A.y, Math.max(0.01, wa * Math.abs(u[2])), wa, vk, Math.PI / 2, Math.PI * 1.5);
+  ctx.lineTo(B.x + e1[0] * wb, B.y - e1[1] * wb); ctx.lineTo(B.x - e1[0] * wb, B.y + e1[1] * wb);
+  ctx.closePath(); ctx.fill();
+  if(snit && u[2] > 0.03){
+    ctx.fillStyle = 'rgb(' + kmFarve(u[0], u[1], u[2], c, dis, 0).join(',') + ')';
+    ctx.beginPath(); ctx.ellipse(B.x, B.y, wb * u[2], wb, vk, 0, 6.2832); ctx.fill();
+  }
+}
+
 /* opts: hoejde, skala (fælles for komponenterne i en blanding), rx, navn, kalot, bogstaver:false, roer (rørenes radius) */
 function kmViewer(vaert, g, opts){
   opts = opts || {};
@@ -8185,31 +8218,6 @@ function kmViewer(vaert, g, opts){
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     v.W = W; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cv.style.width = W + 'px'; cv.style.height = H + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  /* et rør fra a til b (kamera-koordinater) i farven c. Enderne er runde, som et rør set skråt */
-  function roer(a, b, w, hex, S){
-    if(a[2] > b[2]){ const t = a; a = b; b = t; }                       /* a er bagerst */
-    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(...d); if(L < 1e-4) return;
-    const u = d.map(t => t / L), f = Math.hypot(u[0], u[1]);
-    if(f < 0.02) return;                                               /* ses lige fra enden: kuglen dækker */
-    const e1 = [-u[1] / f, u[0] / f, 0];                               /* på tværs, i skærmens plan */
-    const e2 = [e1[1] * u[2] - e1[2] * u[1], e1[2] * u[0] - e1[0] * u[2], e1[0] * u[1] - e1[1] * u[0]];
-    const s2 = e2[2] < 0 ? -1 : 1;
-    const A = S(a), B = S(b), wa = w * A.k, wb = w * B.k, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, wm = Math.max(wa, wb);
-    const G = ctx.createLinearGradient(mx - e1[0] * wm, my + e1[1] * wm, mx + e1[0] * wm, my - e1[1] * wm);
-    const c = kmHex(hex), dis = dybde((a[2] + b[2]) / 2) * KM_DISMAX;
-    const trin = wm < 3 ? 4 : 10;                                        /* tynde rør behøver færre farvetrin */
-    for(let i = 0; i <= trin; i++){
-      const q = -1 + 2 * i / trin, k = Math.sqrt(Math.max(0, 1 - q * q)) * s2;
-      const n = kmFarve(e1[0] * q + e2[0] * k, e1[1] * q + e2[1] * k, e2[2] * k, c, dis, 0.55);
-      G.addColorStop(i / trin, 'rgb(' + n.join(',') + ')');
-    }
-    /* e1 på skærmen er (e1x, −e1y); røret peger ad vinklen v */
-    const vk = Math.atan2(-u[1], u[0]);
-    ctx.fillStyle = G; ctx.beginPath();
-    ctx.ellipse(A.x, A.y, Math.max(0.01, wa * Math.abs(u[2])), wa, vk, Math.PI / 2, Math.PI * 1.5);
-    ctx.lineTo(B.x + e1[0] * wb, B.y - e1[1] * wb); ctx.lineTo(B.x - e1[0] * wb, B.y + e1[1] * wb);
-    ctx.closePath(); ctx.fill();
   }
   /* 0 forrest, 1 bagerst */
   const dybde = z => Math.max(0, Math.min(1, 0.5 - z / (2 * m.ud)));
@@ -8263,7 +8271,7 @@ function kmViewer(vaert, g, opts){
     ting.sort((a, b) => a.z - b.z);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ting.forEach(e => {
-      if(e.r){ roer(e.r[0], e.r[1], e.r[2], e.r[3], S); return; }
+      if(e.r){ kmRoer(ctx, e.r[0], e.r[1], e.r[2], e.r[3], S, dybde((e.r[0][2] + e.r[1][2]) / 2) * KM_DISMAX); return; }
       const a = e.a, s = S(a.q), R = a.r * s.k;
       ctx.drawImage(kmKugle(a.col, Math.round(dybde(a.q[2]) * KM_DISTRIN)), s.x - R, s.y - R, 2 * R, 2 * R);
       if(!a.el || opts.bogstaver === false || R < 5) return;
@@ -29753,53 +29761,9 @@ function gnister(g, x, y, u, r, farve, n){
   g.stroke(); g.globalAlpha = 1;
 }
 
-/* Kuglen: lys fra solen oppe til venstre, et køligt genskin fra den blå
-   atmosfære nedefra og et blankt punkt. Regnet i lineært lys, så de
-   mættede CPK-farver (O rød, Cl grøn) ikke bliver til flade skiver.
-   Tre størrelser, så den også er skarp, når den tegnes lille. */
-const KUGLE = {};
-const KUGLE_KANT = 0.97;                      /* kuglens andel af billedets halve side */
-function kugleBillede(farve){
-  if(KUGLE[farve]) return KUGLE[farve];
-  const N = 256, cv = laerredNy(N, N), g = cv.getContext('2d');
-  const img = g.createImageData(N, N), d = img.data;
-  const n0 = parseInt(farve.slice(1), 16);
-  const lin = v => Math.pow(v/255, 2.2);
-  const B = [lin((n0>>16)&255), lin((n0>>8)&255), lin(n0&255)];
-  const R = N/2*KUGLE_KANT;
-  const L1 = [-0.46, 0.62, 0.635], L2 = [0.45, -0.66, 0.30];
-  const H = (function(){ const v = [L1[0], L1[1], L1[2]+1], l = Math.hypot(v[0],v[1],v[2]); return v.map(q => q/l); })();
-  for(let y = 0; y < N; y++) for(let x = 0; x < N; x++){
-    const nx = (x + 0.5 - N/2)/R, ny = -(y + 0.5 - N/2)/R, q = nx*nx + ny*ny;
-    const kant = Math.max(0, Math.min(1, (1 - Math.sqrt(q))*R + 0.5));
-    if(kant <= 0) continue;
-    const nz = Math.sqrt(Math.max(0, 1 - q));
-    const nl = nx*L1[0] + ny*L1[1] + nz*L1[2];
-    const dif = Math.pow(Math.max(0, (nl + 0.30)/1.30), 1.5);
-    const fyld = Math.max(0, nx*L2[0] + ny*L2[1] + nz*L2[2]);
-    const nh = Math.max(0, nx*H[0] + ny*H[1] + nz*H[2]);
-    const blank = Math.pow(nh, 90)*0.95 + Math.pow(nh, 14)*0.13;
-    const rand = Math.pow(1 - nz, 3.2);
-    const sol = [1.0, 0.97, 0.90], himmel = [0.16, 0.30, 0.52];
-    const o = (y*N + x)*4;
-    for(let k = 0; k < 3; k++){
-      let v = B[k]*(0.045 + 1.02*dif*sol[k]) + (B[k]*0.5 + 0.10)*fyld*himmel[k]*0.75;
-      v = v*(1 - 0.55*rand) + rand*himmel[k]*(0.10 + 0.32*Math.max(0, fyld + 0.25));
-      v += blank*sol[k];
-      d[o+k] = 255*Math.pow(Math.min(1, v), 1/2.2);
-    }
-    d[o+3] = 255*kant;
-  }
-  g.putImageData(img, 0, 0);
-  const mindre = (fra, n) => { const c2 = laerredNy(n, n), g2 = c2.getContext('2d');
-    g2.imageSmoothingQuality = 'high'; g2.drawImage(fra, 0, 0, n, n); return c2; };
-  const m = mindre(cv, 128), l = mindre(m, 64);
-  return KUGLE[farve] = [l, m, cv];
-}
-function tegnKugle(g, x, y, R, farve){
-  const b = kugleBillede(farve), px = 2*R*Math.min(2, window.devicePixelRatio || 1);
-  const h = R/KUGLE_KANT;
-  g.drawImage(px <= 64 ? b[0] : px <= 128 ? b[1] : b[2], x-h, y-h, 2*h, 2*h);
+/* Kuglerne er de samme som kølemidlernes (kmKugle). d er disen: 0 forrest, 1 bagerst */
+function tegnKugle(g, x, y, R, farve, d){
+  g.drawImage(kmKugle(farve, Math.round(klem(d || 0, 0, 1)*KM_DISTRIN), R*Math.min(2, window.devicePixelRatio || 1) < 15), x-R, y-R, 2*R, 2*R);
 }
 function rgba(hex, a){
   const n = parseInt(hex.slice(1), 16);
@@ -30264,7 +30228,8 @@ function ozonLille(){
   /* samme form som den store model, 117° om det midterste atom, men med
      kuglerne en halv gang større — ellers forsvinder de i 15 pixels */
   const P = geoO3flad().map(a => [N/2 + a.p[0]*46, N/2 - a.p[1]*46]);
-  [1, 2].forEach(i => molPind(g, P[0][0], P[0][1], P[i][0], P[i][1], 9, a3('O').f, false, true, true));
+  const S = q => ({x:q[0], y:-q[1], k:1}), Q = P.map(q => [q[0], -q[1], 0]);
+  [1, 2].forEach(i => kmRoer(g, Q[0], Q[i], 4.5, a3('O').f, S, 0));
   [1, 2, 0].forEach(i => tegnKugle(g, P[i][0], P[i][1], 14.5, a3('O').f));
   return O3_LILLE.cv = cv;
 }
@@ -30896,7 +30861,7 @@ function udTegnMol(g, cv, m, puls, alfa, t){
   const c = {cx:x, cy:y, f:s*2.05*5, d:5, W:cv.w, H:cv.h};
   const sv = molSving(m.art, Math.asin(Math.sqrt(klem(puls, 0, 1))*Math.sin(t*15))/6.5);
   const drej = Math.sin(t*0.45 + m.x*20)*0.55, haeld = 0.16 + Math.sin(t*0.37 + m.x*9)*0.14;
-  molTegn(g, c, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind, {rolig:true, alfa:alfa});
+  molTegn(g, c, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind, {rolig:true, alfa:alfa, fyld:sv.fyld});
   g.globalAlpha = alfa == null ? 1 : Math.max(0.55, alfa);
   skriv(g, m.navn, x, y - s*1.95, {midt:true, str:12.5, farve:'#F4F8FB', bag:true});
   g.globalAlpha = 1;
@@ -31298,151 +31263,123 @@ function blaek(hex){
 
 /* tegner en samling atomer og bindinger med dybden i orden
 
-   Opbygningen er den samme som i kølemiddel-fanens 3D-modeller: hver pind
-   farves halvt af hvert af de to atomer, og bindingsordenen tegnes som
-   parallelle pinde. Farver og radier er appens egne. Kuglerne og pindene
-   er til gengæld belyst som rigtige legemer.
+   Kuglerne og rørene er de samme som i kølemiddel-fanens 3D-modeller
+   (kmKugle og kmRoer), med de samme farver, størrelser og lys. Hvert rør
+   farves halvt af hvert af de to atomer og begynder på kuglens overflade,
+   så det aldrig ligger hen over et bogstav. De to halvdele sorteres hver
+   for sig: den bageste ligger bag det forreste atom, den forreste foran
+   det bageste.
 
-   Pinden begynder på kuglens OVERFLADE og ikke i dens centrum. Før gik
-   den helt ind, og så lå den oven på bogstavet i det bageste atom, så
-   man ikke kunne læse, hvad det var. De to halvdele sorteres hver for
-   sig: den bageste halvdel ligger bag det forreste atom, den forreste
-   foran det bageste.
+   To ting er særlige her. Dobbeltbindingens rør ligger altid side om side
+   på skærmen, uanset hvordan molekylet er drejet, så de kan tælles — og
+   halvanden vises som ét helt og ét stiplet rør. Og bindinger kan brydes:
+   en binding er ikke et elastik, der strækkes. Stumperne trækker sig
+   tilbage i hvert sit atom og fader ud, mens atomerne skilles. En binding
+   er [atom1, atom2, brud, orden], hvor brud går fra 0 til 1.
 
-   Det eneste, der er lagt til her, er brud: en binding, der brydes, er
-   ikke et elastik, der strækkes. Stumperne trækker sig tilbage i hvert
-   sit atom og fader ud, mens atomerne skilles. Feltet b er
-   [atom1, atom2, brud, orden], hvor brud går fra 0 til 1. */
-const MOL_SKALA = 0.44;                       /* kugleradius = r · s · dette */
-
-/* én pind (eller et stykke af en) mellem to punkter på skærmen, belyst som
-   en cylinder: lys langs den side, der vender op mod solen, mørk i kanten */
-function molPind(g, x1, y1, x2, y2, bred, farve, stiplet, ende1, ende2){
-  const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy);
-  if(L < 0.4) return;
-  let nx = -dy/L, ny = dx/L;
-  if(nx*0.55 + ny*0.83 > 0){ nx = -nx; ny = -ny; }       /* n peger mod lyset */
-  const mx = (x1+x2)/2, my = (y1+y2)/2, w = bred/2;
-  const gr = g.createLinearGradient(mx + nx*w, my + ny*w, mx - nx*w, my - ny*w);
-  gr.addColorStop(0, toner(farve, -44)); gr.addColorStop(0.26, toner(farve, 78));
-  gr.addColorStop(0.50, toner(farve, -8)); gr.addColorStop(1, toner(farve, -118));
-  g.strokeStyle = gr; g.lineWidth = bred; g.lineCap = 'butt';
-  if(stiplet) g.setLineDash([bred*1.25, bred*1.05]);
-  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
-  if(stiplet){ g.setLineDash([]); return; }
-  g.fillStyle = gr;
-  if(ende1){ g.beginPath(); g.arc(x1, y1, w, 0, 6.2832); g.fill(); }
-  if(ende2){ g.beginPath(); g.arc(x2, y2, w, 0, 6.2832); g.fill(); }
-}
+   opt: fyld (kuglernes størrelse som i kmRadier), dyb (hvor langt molekylet
+   når ud fra midten — så toner det bageste), rolig (intet skær), alfa. */
+const AA = 0.62;                                   // 1 Å i modellens enheder
+const MOL_FYLD = 1.05;                             /* kuglens radius er ATOM_R3 · fyld i Å */
+function molRadius(el, fyld){ return a3(el).r*(fyld || MOL_FYLD)*AA; }
 
 function molTegn(g, c, atomer, bindinger, opt){
   opt = opt || {};
-  const liste = [], alfa0 = opt.alfa == null ? 1 : opt.alfa;
-  const mellem = (a, b, u) => [a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u];
+  const liste = [], alfa0 = opt.alfa == null ? 1 : opt.alfa, rad = el => molRadius(el, opt.fyld);
+  const S = q => { const p = proj(q, c) || {x:0, y:0, s:0}; return {x:p.x, y:p.y, k:p.s}; };
+  const dyb = z => opt.dyb ? klem(0.5 - z/(2*opt.dyb), 0, 1) : klem(-z/0.9, 0, 1);
+  const synlig = a => (a.fade == null ? 1 : a.fade)*alfa0;
 
+  const halv = {};                                  /* halvandenbindinger på hvert midteratom */
   bindinger.forEach(bd => {
     const a1 = atomer[bd[0]], a2 = atomer[bd[1]];
     if(!a1 || !a2 || a1.vaek || a2.vaek) return;
+    const orden = bd[3] || 1, stiplet = orden > 1 && orden < 2;
+    /* den stiplede ligger på samme side hele vejen gennem ozon */
+    const side = stiplet && (halv[bd[0]] = (halv[bd[0]] || 0) + 1) % 2 === 0 ? -1 : 1;
     const brud = bd[2] === true ? 1 : (+bd[2] || 0);
     if(brud >= 0.62) return;                   /* bindingen er væk */
-    const L3 = Math.hypot(a1.p[0]-a2.p[0], a1.p[1]-a2.p[1], a1.p[2]-a2.p[2]) || 1;
-    /* fra overflade til overflade, delt midt imellem */
-    const u1 = a3(a1.el).r*MOL_SKALA*0.86/L3, u2 = 1 - a3(a2.el).r*MOL_SKALA*0.86/L3;
-    if(u1 >= u2) return;
-    const um = (u1 + u2)/2;
+    const d = [0,1,2].map(i => a2.p[i] - a1.p[i]), L = Math.hypot(d[0], d[1], d[2]) || 1, u = d.map(v => v/L);
+    const f = Math.hypot(u[0], u[1]), paa = f > 0.02 ? [-u[1]/f, u[0]/f, 0] : [0, 1, 0];
+    const w = (orden > 1 ? KM_ROER2 : KM_ROER)*AA, af = KM_ROER2AF*AA;
+    const roer = orden >= 3 ? [-1.6, 0, 1.6] : orden > 1 ? [-1, 1] : [0];
     /* Stumperne trækker sig tilbage fra midten, mens bindingen brydes.
        ret er 0 for en hel binding og går mod 1, når den er væk. */
-    const ret = Math.min(0.95, brud*1.6);
-    const f = {brud:brud, orden:bd[3] || 1, a:a1, b:a2};
-    [[u1, um + (u1 - um)*ret, a1], [u2, um + (u2 - um)*ret, a2]].forEach(h => {
-      const p = mellem(a1.p, a2.p, h[0]), q = mellem(a1.p, a2.p, h[1]);
-      liste.push(Object.assign({z:(p[2]+q[2])/2 - 0.02, art:'b', p:p, q:q, el:h[2].el}, f));
+    const ret = Math.min(0.95, brud*1.6), alfa = Math.max(0, Math.min(synlig(a1), synlig(a2))*(1 - brud*1.5));
+    roer.forEach((q, nr) => {
+      const k = q*af*side, ind = r => Math.sqrt(Math.max(0, r*r - Math.pow(Math.abs(k) + w, 2))) - 0.007;
+      const s1 = ind(rad(a1.el)), s2 = L - ind(rad(a2.el)), m = (s1 + s2)/2;
+      if(s1 >= s2) return;
+      const pkt = v => [0,1,2].map(i => a1.p[i] + u[i]*v + paa[i]*k);
+      const stk = (v1, v2, el, snit) => { const p = pkt(v1), q2 = pkt(v2);
+        liste.push({z:(p[2] + q2[2])/2 - 0.02, art:'b', p:p, q:q2, w:w, f:a3(el).f, alfa:alfa, snit:snit}); };
+      if(stiplet && nr === 1){                      /* fem korte stykker, det midterste delt mellem de to farver */
+        const del = (s2 - s1)/9;
+        for(let i = 0; i < 5; i++){ const v = s1 + del*2*i;
+          if(i === 2){ stk(v, m, a1.el, false); stk(m, v + del, a2.el, true); } else stk(v, v + del, i < 2 ? a1.el : a2.el, true); }
+      } else {
+        stk(s1, m + (s1 - m)*ret, a1.el, brud > 0.02); stk(m + (s2 - m)*ret, s2, a2.el, brud > 0.02);
+      }
     });
   });
   atomer.forEach(a => { if(!a.vaek) liste.push({z:a.p[2], art:'a', a:a}); });
   liste.sort((x, y) => x.z - y.z);
 
-  /* et svagt skær bag hvert atom, så molekylet løfter sig fra baggrunden */
-  if(!opt.rolig && !opt.stum) atomer.forEach(a => {
+  /* et svagt skær bag hvert atom, så molekylet løfter sig fra det sorte rum */
+  if(!opt.rolig) atomer.forEach(a => {
     if(a.vaek) return;
     const p = proj(a.p, c); if(!p) return;
-    glimt(g, p.x, p.y, a3(a.el).r*p.s*MOL_SKALA*2.5, a3(a.el).f, 0.20*(a.fade == null ? 1 : a.fade)*alfa0);
+    glimt(g, p.x, p.y, rad(a.el)*p.s*2.0, a3(a.el).f, 0.16*synlig(a));
   });
 
   liste.forEach(o => {
     if(o.art === 'b'){
-      const p1 = proj(o.p, c), p2 = proj(o.q, c), pa = proj(o.a.p, c), pb = proj(o.b.p, c);
-      if(!p1 || !p2 || !pa || !pb) return;
-      const skala = (pa.s + pb.s)/2 * MOL_SKALA;
-      /* forskydningen står vinkelret på skærmen, så flere pinde altid
-         ligger side om side, uanset hvordan molekylet er drejet */
-      const dx = pb.y-pa.y, dy = pa.x-pb.x, L = Math.hypot(dx, dy) || 1;
-      const orden = o.orden;
-      const off = orden >= 3 ? [-0.150, 0, 0.150]
-                : orden >= 2 ? [-0.112, 0.112]
-                : orden >  1 ? [-0.112, 0.112]        /* halvanden: én hel, én stiplet */
-                : [0];
-      const bw  = Math.max(1.3, (orden >= 3 ? 0.100 : orden > 1 ? 0.125 : 0.175)*skala);
-      const fa = o.a.fade == null ? 1 : o.a.fade, fb = o.b.fade == null ? 1 : o.b.fade;
-      g.globalAlpha = Math.max(0, Math.min(fa, fb)*(1 - o.brud*1.5)*alfa0);
-      const farve = a3(o.el).f;
-      off.forEach((kk, i) => {
-        const ox = kk*skala*dx/L, oy = kk*skala*dy/L;
-        molPind(g, p1.x+ox, p1.y+oy, p2.x+ox, p2.y+oy, bw, farve,
-                orden > 1 && orden < 2 && i === 1, true, o.brud > 0.02);
-      });
+      if(o.alfa <= 0) return;
+      g.globalAlpha = o.alfa;
+      kmRoer(g, o.p, o.q, o.w, o.f, S, dyb((o.p[2] + o.q[2])/2)*KM_DISMAX, o.snit);
       g.globalAlpha = 1;
-
-    } else {
-      const a = o.a, d = a3(a.el), p = proj(a.p, c);
-      if(!p) return;
-      const R = d.r * p.s * MOL_SKALA;
-      if(R < 0.5) return;
-      const f = (a.fade == null ? 1 : a.fade)*alfa0;
-      g.globalAlpha = f;
-      /* et markeret atom og en fri radikal lyser — det er dem, der reagerer */
-      if(a.mrk) glimt(g, p.x, p.y, R*(2.5 + 0.25*Math.sin(uret.t*3.2)), a.mrk, 0.65);
-      else if(a.radikal) glimt(g, p.x, p.y, R*(2.3 + 0.25*Math.sin(uret.t*3.2)), '#FFECAA', 0.42);
-      tegnKugle(g, p.x, p.y, R, d.f);
-      /* det, der er længere væk, er en anelse mørkere */
-      const fjern = klem(-a.p[2]*0.30, 0, 0.34);
-      if(fjern > 0.02){
-        g.fillStyle = 'rgba(4,10,20,' + fjern + ')';
-        g.beginPath(); g.arc(p.x, p.y, R, 0, 6.2832); g.fill();
-      }
-      if(R > 7 && !opt.stum){
-        const lys = blaek(d.f);
-        g.font = '700 ' + Math.round(R*0.92) + 'px Georgia, serif';
-        g.textAlign = 'center'; g.textBaseline = 'middle';
-        if(R > 11){ g.fillStyle = lys === '#ffffff' ? 'rgba(40,0,0,.45)' : 'rgba(255,255,255,.30)';
-                    g.fillText(d.l, p.x + R*0.035, p.y + 0.5 + R*0.045); }
-        g.fillStyle = lys;
-        g.fillText(d.l, p.x, p.y + 0.5);
-      }
-      if(a.mrk){
-        g.globalAlpha = f*0.85;
-        g.strokeStyle = a.mrk; g.lineWidth = 1.6;
-        g.beginPath(); g.arc(p.x, p.y, R+4.5, 0, 6.2832); g.stroke();
-        g.globalAlpha = f;
-      }
-      /* en fri radikal får sin enlige elektron vist — det er dét, der gør
-         den så reaktiv, og det er hele forskellen på Cl og Cl•. rv er
-         retningen, hvis den skal sidde et bestemt sted (dér, hvor en
-         binding lige er røget). */
-      if(a.radikal){
-        const rv = a.rv || [0.80, -0.80], vip = 1 + 0.05*Math.sin(uret.t*4.1);
-        const ex = p.x + R*rv[0]*vip, ey = p.y + R*rv[1]*vip, er = Math.max(2.2, R*0.16);
-        glimt(g, ex, ey, er*3.4, '#FFECAA', 0.9);
-        g.fillStyle = '#FFF6D2';
-        g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill();
-      }
-      g.globalAlpha = 1;
+      return;
     }
+    const a = o.a, d = a3(a.el), p = proj(a.p, c);
+    if(!p) return;
+    const R = rad(a.el)*p.s;
+    if(R < 0.5) return;
+    const f = synlig(a);
+    g.globalAlpha = f;
+    /* et markeret atom og en fri radikal lyser — det er dem, der reagerer */
+    if(a.mrk) glimt(g, p.x, p.y, R*(2.1 + 0.2*Math.sin(uret.t*3.2)), a.mrk, 0.65);
+    else if(a.radikal) glimt(g, p.x, p.y, R*(2.0 + 0.2*Math.sin(uret.t*3.2)), '#FFECAA', 0.42);
+    tegnKugle(g, p.x, p.y, R, d.f, dyb(a.p[2]));
+    if(R > 5){
+      g.globalAlpha = f*(1 - 0.35*dyb(a.p[2]));
+      g.font = '700 ' + (R*(d.l.length > 1 ? 0.92 : 1.05)).toFixed(1) + 'px Georgia, serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = blaek(d.f);
+      g.fillText(d.l, p.x, p.y + R*0.05);
+      g.globalAlpha = f;
+    }
+    if(a.mrk){
+      g.globalAlpha = f*0.85;
+      g.strokeStyle = a.mrk; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(p.x, p.y, R+4.5, 0, 6.2832); g.stroke();
+      g.globalAlpha = f;
+    }
+    /* en fri radikal får sin enlige elektron vist — det er dét, der gør
+       den så reaktiv, og det er hele forskellen på Cl og Cl•. rv er
+       retningen, hvis den skal sidde et bestemt sted (dér, hvor en
+       binding lige er røget). */
+    if(a.radikal){
+      const rv = a.rv || [0.80, -0.80], vip = 1 + 0.05*Math.sin(uret.t*4.1);
+      const ex = p.x + R*rv[0]*vip, ey = p.y + R*rv[1]*vip, er = Math.max(2.2, R*0.13);
+      glimt(g, ex, ey, er*3.4, '#FFECAA', 0.9);
+      g.fillStyle = '#FFF6D2';
+      g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill();
+    }
+    g.globalAlpha = 1;
   });
 }
 
 /* geometrier — bindingslængder i ångström, skaleret til modellen */
-const AA = 0.62;                                   // 1 Å i modellens enheder
 function geoO3(){                                  // bøjet, 116,8°, 1,278 Å
   const L = 1.278*AA, h = 116.8/2*Math.PI/180;
   const p = [[0,0,0], [-Math.sin(h)*L, 0, -Math.cos(h)*L], [Math.sin(h)*L, 0, -Math.cos(h)*L]];
@@ -31567,7 +31504,7 @@ function zoomTekst(g, r, titel, ligning, under){
 
 /* pil i skærmplanet — bruges til dipolen */
 function pil2d(g, x1, y1, x2, y2, farve, bred){
-  const a = Math.atan2(y2-y1, x2-x1), L = 9;
+  const a = Math.atan2(y2-y1, x2-x1), L = Math.max(9, (bred || 0)*3.6);
   g.strokeStyle = farve; g.fillStyle = farve; g.lineWidth = bred || 2.2; g.lineCap='round';
   g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2 - Math.cos(a)*L*0.7, y2 - Math.sin(a)*L*0.7); g.stroke();
   g.beginPath();
@@ -31609,7 +31546,7 @@ function zoomChapman(g, c, cv, t){
   /* Samme forløb som i 'Zoom: ozon fanger UV' — bare set lige på og med
      kortere veje, så intet flyver ud over rammen. Det nye molekyle ender
      præcis, hvor det gamle stod, så løkken går op uden et spring. */
-  const sc = uvOzonAtomer(u, e, tRamt, W, {flugt:[0.34, 0.62, 0], ind:[1.55, -0.62, 0], vaek:[-0.75, -0.30]});
+  const sc = uvOzonAtomer(u, e, tRamt, W, {flugt:[0.22, 0.46, 0], ind:[0.10, -1.55, 0], vaek:[-0.75, -0.30]});
   const midt = proj(W(geoO3()[0].p), k);
 
   if(u < tRamt){
@@ -31617,12 +31554,12 @@ function zoomChapman(g, c, cv, t){
        ved siden af og sigtede oven i købet forbi, så det så ud som om
        ozonen spaltede af sig selv. Nu sigter den på det midterste
        iltatom — dér, hvor glimtet kommer — og hovedet ender på kuglens
-       kant. Kuglens radius er 0,40 · 0,44 = 0,176. */
+       kant (radius 0,26). */
     molTegn(g, k, sc.atomer, sc.bind);
     const maal = W(geoO3()[0].p), start = [maal[0] - 1.78, maal[1] + 0.98, 0];
     const vx = maal[0]-start[0], vy = maal[1]-start[1];
     const vL = Math.hypot(vx, vy), ex = vx/vL, ey = vy/vL;
-    const w = u/tRamt, naa = vL - 0.20;
+    const w = u/tRamt, naa = vL - 0.29;
     const hx = start[0] + ex*naa*w, hy = start[1] + ey*naa*w;
     const p1 = proj([hx, hy, 0], k);
     const p0 = proj([hx - ex*0.62, hy - ey*0.62, 0], k);
@@ -31670,7 +31607,7 @@ function molSving(id, faser){
   const s = Math.sin(faser*6.5), d = 0.62;
   if(id === 'N2' || id === 'O2'){
     const el = id === 'N2' ? 'N' : 'O', L = (id==='N2'?1.098:1.208)*AA*(1 + s*0.16);
-    return {atomer:[{el:el, p:[-L/2,0,0]}, {el:el, p:[L/2,0,0]}],
+    return {fyld:id === 'N2' ? 0.915 : 1.05, atomer:[{el:el, p:[-L/2,0,0]}, {el:el, p:[L/2,0,0]}],
             bind:[[0,1,false, id==='N2'?3:2]], dipol:null,
             note: id==='N2'
               ? 'tredobbelt binding — og to ens atomer får aldrig en dipol'
@@ -31678,7 +31615,7 @@ function molSving(id, faser){
   }
   if(id === 'CO2'){
     const L = 1.16*AA, b = s*0.42;               /* bøjningssvingningen */
-    return {atomer:[{el:'C', p:[0, b*0.55, 0]},
+    return {fyld:0.99, atomer:[{el:'C', p:[0, b*0.55, 0]},
                     {el:'O', p:[-L, -b*0.27, 0]}, {el:'O', p:[L, -b*0.27, 0]}],
             bind:[[0,1,false,2],[0,2,false,2]],
             dipol:{fra:[0, b*0.55, 0], mod:[0, -b*0.9 - 0.1*Math.sign(b), 0], styrke:Math.abs(b)/0.42},
@@ -31686,10 +31623,10 @@ function molSving(id, faser){
   }
   if(id === 'H2O'){
     const L = 0.958*AA, h = (104.5 + s*14)/2*Math.PI/180;   /* bøjningen ved 6,3 µm */
-    return {atomer:[{el:'O', p:[0, 0.20, 0]},
+    return {fyld:KM_FYLD, atomer:[{el:'O', p:[0, 0.20, 0]},
                     {el:'H', p:[-Math.sin(h)*L, 0.20-Math.cos(h)*L, 0]},
                     {el:'H', p:[ Math.sin(h)*L, 0.20-Math.cos(h)*L, 0]}],
-            bind:[[0,1],[0,2]], dipol:{fra:[0,-0.30,0], mod:[0,0.55,0], styrke:1},
+            bind:[[0,1],[0,2]], dipol:{fra:[0,-0.30,0], mod:[0,0.67,0], styrke:1},
             note:'bøjet fra starten — permanent dipol; bøjningen ved 6,3 µm ændrer den'};
   }
   if(id === 'CH4'){
@@ -31699,7 +31636,7 @@ function molSving(id, faser){
        de to par, og dét er det, varmestrålingen får fat i. */
     const L = 1.09*AA, b = s*0.34, k = 1/Math.sqrt(3);
     const H = (x, y, z, q) => [x*k*L, y*k*L*q, z*k*L*q];
-    return {atomer:[{el:'C', p:[0,0,0]},
+    return {fyld:KM_FYLD, atomer:[{el:'C', p:[0,0,0]},
                     {el:'H', p:H( 1,  1,  1, 1-b)}, {el:'H', p:H( 1, -1, -1, 1-b)},
                     {el:'H', p:H(-1,  1, -1, 1+b)}, {el:'H', p:H(-1, -1,  1, 1+b)}],
             bind:[[0,1],[0,2],[0,3],[0,4]],
@@ -31715,7 +31652,7 @@ function molSving(id, faser){
     const k = 1/Math.sqrt(3);
     const T = [[1,1,1], [1,-1,-1], [-1,1,-1], [-1,-1,1]];   /* tetraederets hjørner */
     const ud = (i, L) => [T[i][0]*k*L, T[i][1]*k*L, T[i][2]*k*L];
-    return {atomer:[{el:'C',  p:[0,0,0]},
+    return {fyld:KM_FYLD, atomer:[{el:'C',  p:[0,0,0]},
                     {el:'Cl', p:ud(0, dCCl)}, {el:'Cl', p:ud(1, dCCl)},
                     {el:'F',  p:ud(2, dCF)},  {el:'F',  p:ud(3, dCF)}],
             bind:[[0,1],[0,2],[0,3],[0,4]],
@@ -31738,7 +31675,7 @@ function molSving(id, faser){
     return [fra[0] + a*L, fra[1] + r*Math.cos(v)*L, fra[2] + r*Math.sin(v)*L];
   };
   const G = Math.PI/180;
-  return {atomer:[{el:'C', p:c1}, {el:'C', p:c2},
+  return {fyld:KM_FYLD, atomer:[{el:'C', p:c1}, {el:'C', p:c2},
                   {el:'F', p:gren(c1, -1,  90*G, cF1)},
                   {el:'H', p:gren(c1, -1, 210*G, dCH)},
                   {el:'H', p:gren(c1, -1, 330*G, dCH)},
@@ -31767,18 +31704,18 @@ function zoomDrivhus(g, c, cv, t){
     const mp = proj([0, 0, 0], k), v = klem((u - 1.8)/0.25, 0, 1)*klem((4.7 - u)/0.35, 0, 1);
     if(mp) glimt(g, mp.x, mp.y, r.w*0.46*(1 + 0.05*Math.sin(t*13)), '#FF8A3C', 0.62*v);
   }
-  molTegn(g, k, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind);
-
-  /* dipolpilen — kun når svingningen faktisk laver en */
+  /* dipolpilen — kun når svingningen faktisk laver en. Den ligger bag
+     molekylet, så den ikke går hen over bogstaverne */
   if(sv.dipol && aktiv && u > 1.8 && u < 4.4 && sv.dipol.styrke > 0.12){
     const p1 = proj(R3.spin(sv.dipol.fra, drej, haeld), k);
     const p2 = proj(R3.spin(sv.dipol.mod, drej, haeld), k);
     if(p1 && p2){
-      pil2d(g, p1.x, p1.y, p2.x, p2.y, 'rgba(92,201,127,.95)', 2.4);
+      pil2d(g, p1.x, p1.y, p2.x, p2.y, 'rgba(92,201,127,.95)', 2.8);
       /* kun når pilen er lang nok til at nå ud af atomet */
       if(Math.hypot(p2.x - p1.x, p2.y - p1.y) > r.w*0.20) skriv(g, 'dipol', p2.x + 8, p2.y, {str:10.5, farve:'rgba(92,201,127,.95)'});
     }
   }
+  molTegn(g, k, sv.atomer.map(a => ({el:a.el, p:R3.spin(a.p, drej, haeld)})), sv.bind, {fyld:sv.fyld});
 
   /* fotonen ind, og ud igen */
   const ir = '#FFA45C';
@@ -32149,7 +32086,7 @@ V3.klor = {
   frame(g, cv, t, dt, fr){
     /* er der ikke plads, zoomes der lidt ud, så hverken det frie klor
        eller ClO på ringen ryger ud over kanten */
-    const pxE = kam(cv.w, cv.h).cx/(S.trin === 5 ? 2.80 : 2.45);      /* højst så mange pixels pr. enhed */
+    const pxE = kam(cv.w, cv.h).cx/(S.trin === 5 ? 2.92 : 2.78);      /* højst så mange pixels pr. enhed */
     const c = kam(cv.w, cv.h, Math.min(S.trin !== 5 ? 0.90 : cv.w < 520 ? 0.72 : 0.81, pxE*4/Math.min(cv.w, cv.h)), 4.0), st = this.st;
     if(S.trin === 5) c.cy += cv.h*0.035;         /* iltatomet på ClO skal gå fri af overskriften */
     st.spin = t*0.26;
@@ -32191,7 +32128,7 @@ V3.klor = {
       if(trin === 2 && lokal > 0.9){
         const G = geoCFC(), k = c.f/4/126;
         etiketter = [[G[0].p, G[3].p, 'C–Cl · 330 kJ/mol', '#D3F06A', [-22 - 52*k, 34*k]],
-                     [G[0].p, G[4].p, 'C–F · 485 kJ/mol', 'rgba(214,228,238,.96)', [-46 - 24*k, 12*k]]];
+                     [G[0].p, G[4].p, 'C–F · 485 kJ/mol', 'rgba(214,228,238,.96)', [-66 - 26*k, 12*k]]];
       }
     }
     else if(trin === 3){
@@ -32439,13 +32376,13 @@ let molVis = null;
    molekylet drejer, så man kan se det fra flere sider. Man kan
    trække i det med musen.
 
-   Dipolen vises to steder: som en pil gennem molekylet, der drejer med,
-   og som en bjælke nederst. Pilen viser retningen, bjælken viser
-   størrelsen — og det er størrelsens ÆNDRING, der afgør, om molekylet
-   kan optage varmestråling. Foreshortening kan skjule en pil; en bjælke
-   kan ikke lyve. */
-const MOL3D = {el:null, g:null, w:0, h:0, drej:0.55, haeld:0.20,
-               traek:null, auto:true, id:'CO2', kam:null, muMaks:0.001, oprejs:0};
+   Dipolen vises to steder: som en pil ved siden af molekylet og som en
+   bjælke nederst. Pilen viser retning og størrelse, bjælken størrelsen
+   alene — og det er størrelsens ÆNDRING, der afgør, om molekylet kan
+   optage varmestråling. Pilen står ved siden af og ikke midt i, så den
+   hverken dækker bogstaver eller selv bliver dækket. */
+const MOL3D = {el:null, g:null, w:0, h:0, drej:0.55, haeld:0.26,
+               traek:null, auto:true, id:'CO2', kam:null, oprejs:0};
 
 function mol3dMaal(){
   const el = MOL3D.el || document.getElementById('mol3d');
@@ -32470,23 +32407,27 @@ function mol3dMaal(){
 }
 
 /* Kameraet sættes efter det, molekylet fylder MEST i løbet af en hel
-   svingning — ellers vokser det ud over kanten på halvdelen af billederne. */
+   svingning og en hel omgang — ellers vokser det ud over kanten. Det
+   regnes om, når molekylet vippes, og de små molekyler får et loft, så
+   N₂ ikke fylder hele billedet, bare fordi det kun er to kugler. */
 function mol3dKamera(id, w, h){
-  /* Gulvet holder de små molekyler nede i en størrelse, der kan sammenlignes
-     med de store — ellers fylder N₂ hele billedet, fordi det kun er to kugler. */
-  let maks = 0.86;
+  const punkter = []; let lav = 9, hoej = -9, ud = 0;
   for(let i = 0; i < 16; i++){
-    const sv = molSving(id, i*0.19);
-    sv.atomer.forEach(a =>
-      maks = Math.max(maks, Math.hypot(a.p[0], a.p[1], a.p[2]) + a3(a.el).r*MOL_SKALA));
-    /* pilen må gerne gå tættere på kanten end kuglerne — den er tynd,
-       og molekylet er det, man skal kunne se */
-    if(sv.dipol) maks = Math.max(maks,
-      (Math.hypot(sv.dipol.fra[0], sv.dipol.fra[1], sv.dipol.fra[2]) + 0.88)*0.74);
+    const sv = molSving(id, i*0.0605);
+    sv.atomer.forEach(a => {
+      const p = mol3dRejs(a.p, MOL3D.oprejs), r = molRadius(a.el, sv.fyld), q = Math.hypot(p[0], p[2]);
+      punkter.push([p[1], q, r]); lav = Math.min(lav, p[1] - r); hoej = Math.max(hoej, p[1] + r); ud = Math.max(ud, q + r);
+    });
   }
-  const d = 4.6;
-  /* molekylet skal fylde skærmen, ikke ligge som en prik i et bredt felt */
-  return {cx:w*0.5, cy:h*0.44, f:Math.min(h*0.43, w*0.42)*(d - maks)/maks, d:d, W:w, H:h};
+  const midt = (lav + hoej)/2, d = KM_AFST*AA, k = {cx:w*0.5, cy:h*0.45, d:d, W:w, H:h, midt:midt, ud:ud, f:1, lod:1};
+  k.vip = haeld => {
+    const c = Math.abs(Math.cos(haeld)), s = Math.abs(Math.sin(haeld));
+    k.lod = Math.max(...punkter.map(q => Math.abs(q[0] - midt)*c + q[1]*s + q[2]));
+    /* px pr. enhed: højden, bredden (med plads til pilen) og loftet */
+    k.f = d*(1 - 0.6*ud/d)*Math.min(h*0.52, h*0.405/k.lod, (w*0.5 - 62)/ud);
+  };
+  k.vip(MOL3D.haeld);
+  return k;
 }
 
 /* Dipolens størrelse. For CO₂ følger den bøjningen og går gennem nul —
@@ -32520,47 +32461,26 @@ function mol3dRejs(p, v){
   return [p[0]*c - p[1]*s, p[0]*s + p[1]*c, p[2]];
 }
 function mol3dVend(p){
-  return R3.spin(mol3dRejs(p, MOL3D.oprejs), MOL3D.drej, MOL3D.haeld);
+  const q = mol3dRejs(p, MOL3D.oprejs);
+  return R3.spin([q[0], q[1] - MOL3D.kam.midt, q[2]], MOL3D.drej, MOL3D.haeld);
 }
 
-/* Pilens to ender i rummet og på skærmen — og om den vender bort fra
-   beskueren, for så hører den hjemme bag molekylet. */
+/* Pilen ved siden af molekylet. Dipolen står lodret i alle molekylerne
+   (se mol3dOprejs), så den peger op eller ned og bliver kun kortere, når
+   man vipper molekylet. CO₂'s pil vokser ud fra midten og skifter side,
+   når bøjningen gør det; en permanent dipol står fast og ændrer længde. */
 function mol3dPil(sv, styrke){
   if(!sv || !sv.dipol) return null;          /* N₂ og O₂ har ingen */
-  const f = sv.dipol.fra, mo = sv.dipol.mod;
-  const v = [mo[0]-f[0], mo[1]-f[1], mo[2]-f[2]];
-  const L = Math.hypot(v[0], v[1], v[2]) || 1;
-  const laengde = 0.34 + 0.54*klem(styrke, 0, 1);
-  const a = mol3dVend(f);
-  const c = mol3dVend([f[0]+v[0]/L*laengde, f[1]+v[1]/L*laengde, f[2]+v[2]/L*laengde]);
-  const p1 = proj(a, MOL3D.kam), p2 = proj(c, MOL3D.kam);
-  if(!p1 || !p2) return null;
-  return {p1:p1, p2:p2, bagved:(c[2] < a[2]), mod:(c[2] - a[2]),
-          skaerm:Math.hypot(p2.x-p1.x, p2.y-p1.y)};
+  const k = MOL3D.kam, f = mol3dRejs(sv.dipol.fra, MOL3D.oprejs), mo = mol3dRejs(sv.dipol.mod, MOL3D.oprejs);
+  const op = mo[1] >= f[1] ? -1 : 1, maks = k.H*0.40*Math.cos(MOL3D.haeld), fast = sv.dipol.styrke === 1 && MOL3D.id !== 'CO2';
+  const x = Math.min(k.W - 26, k.cx + k.ud*k.f/k.d*1.12 + 26), L = maks*klem(styrke, 0, 1);
+  return {x:x, y1:fast ? k.cy - op*maks/2 : k.cy, y2:(fast ? k.cy - op*maks/2 : k.cy) + op*L*(fast ? 1 : 0.75), laengde:L};
 }
-
 function mol3dTegnPil(g, d){
   const farve = 'rgba(143,227,210,.95)';
-  /* Vender pilen næsten lige mod eller lige væk fra beskueren, bliver den
-     til en stump, der ligner en fejl. Så tegnes den med det tegn, man
-     bruger for en vektor vinkelret på papiret. */
-  if(d.skaerm < 26){
-    const x = d.p1.x, y = d.p1.y, R = 9;
-    g.strokeStyle = farve; g.lineWidth = 2; g.lineCap = 'round';
-    g.beginPath(); g.arc(x, y, R, 0, 6.2832); g.stroke();
-    if(d.mod > 0){ g.fillStyle = farve; g.beginPath(); g.arc(x, y, 3.2, 0, 6.2832); g.fill(); }
-    else { g.beginPath();
-           g.moveTo(x-R*0.66, y-R*0.66); g.lineTo(x+R*0.66, y+R*0.66);
-           g.moveTo(x+R*0.66, y-R*0.66); g.lineTo(x-R*0.66, y+R*0.66); g.stroke(); }
-    skriv(g, d.mod > 0 ? 'µ ud mod dig' : 'µ ind i skærmen',
-          x + R + 7, y, {str:11.5, farve:farve});
-    return;
-  }
-  pil2d(g, d.p1.x, d.p1.y, d.p2.x, d.p2.y, farve, 2.6);
-  /* mærkaten ved siden af spidsen, ikke oven i pilen */
-  const dx = d.p2.x-d.p1.x, dy = d.p2.y-d.p1.y, L = Math.hypot(dx, dy) || 1;
-  skriv(g, 'µ', d.p2.x + dx/L*10 - dy/L*10, d.p2.y + dy/L*10 + dx/L*10,
-        {str:13, farve:farve});
+  if(Math.abs(d.y2 - d.y1) > 9) pil2d(g, d.x, d.y1, d.x, d.y2, farve, 3.4);
+  g.fillStyle = farve; g.beginPath(); g.arc(d.x, d.y1, 3.4, 0, 6.2832); g.fill();
+  skriv(g, 'µ', d.x + 11, d.y1, {str:15, farve:farve});
 }
 
 function mol3dOpsaet(){
@@ -32568,30 +32488,39 @@ function mol3dOpsaet(){
   if(!cv || cv.dataset.klar) return;
   cv.dataset.klar = '1';
   cv.style.touchAction = 'pan-y';
+  /* Som kølemidlernes modeller: træk drejer, og molekylet bliver stående,
+     hvor man slipper det. Et klik stopper og starter. */
+  const saetAuto = v => {
+    const k = document.getElementById('mol-drej');
+    MOL3D.auto = v;
+    if(k){ k.setAttribute('aria-pressed', v ? 'true' : 'false'); k.textContent = v ? 'Drejer' : 'Står stille'; }
+  };
   cv.addEventListener('pointerdown', e => {
-    MOL3D.traek = {x:e.clientX, y:e.clientY};
+    if(e.button) return;
+    MOL3D.traek = {x:e.clientX, y:e.clientY, flyt:0};
     try{ cv.setPointerCapture(e.pointerId); }catch(err){}
   });
   cv.addEventListener('pointermove', e => {
-    if(!MOL3D.traek) return;
-    MOL3D.drej  += (e.clientX - MOL3D.traek.x)*0.010;
-    MOL3D.haeld  = klem(MOL3D.haeld + (e.clientY - MOL3D.traek.y)*0.008, -1.15, 1.15);
-    MOL3D.traek  = {x:e.clientX, y:e.clientY};
+    const tr = MOL3D.traek; if(!tr) return;
+    const dx = e.clientX - tr.x, dy = e.clientY - tr.y;
+    tr.flyt += Math.abs(dx) + Math.abs(dy); tr.x = e.clientX; tr.y = e.clientY;
+    if(tr.flyt < 4) return;
+    if(MOL3D.auto) saetAuto(false);
+    MOL3D.drej += dx*0.011;
+    MOL3D.haeld = klem(MOL3D.haeld + dy*0.011, -1.15, 1.15);
   });
-  ['pointerup','pointercancel','pointerleave'].forEach(n =>
-    cv.addEventListener(n, () => { MOL3D.traek = null; }));
+  cv.addEventListener('pointerup', () => {
+    if(MOL3D.traek && MOL3D.traek.flyt < 4) saetAuto(!MOL3D.auto);
+    MOL3D.traek = null;
+  });
+  cv.addEventListener('pointercancel', () => { MOL3D.traek = null; });
 
   const k = document.getElementById('mol-drej');
-  if(k) k.addEventListener('click', () => {
-    MOL3D.auto = !MOL3D.auto;
-    k.setAttribute('aria-pressed', MOL3D.auto ? 'true' : 'false');
-    k.textContent = MOL3D.auto ? 'Drejer' : 'Står stille';
-  });
+  if(k) k.addEventListener('click', () => saetAuto(!MOL3D.auto));
 }
 
 function bygMolekyle(id){
   MOL3D.id = id;
-  MOL3D.muMaks = 0.001;
   MOL3D.oprejs = mol3dOprejs(id);
   mol3dOpsaet();
   const c = mol3dMaal();
@@ -32615,19 +32544,23 @@ function bygMolekyle(id){
     const sv = molSving(id, S.pause ? 0.32 : t);
     const atomer = sv.atomer.map(a => ({el:a.el, p:mol3dVend(a.p)}));
 
-    /* dipolpilen drejer med molekylet, for den hører til det — og peger den
-       væk fra beskueren, ligger den bag molekylet og ikke oven på det */
-    const styrke = mol3dStyrke(id, sv, t);
-    const dip = (sv.dipol && styrke > 0.06) ? mol3dPil(sv, styrke) : null;
-    if(dip && dip.bagved) mol3dTegnPil(g, dip);
-    molTegn(g, k, atomer, sv.bind);
-    if(dip && !dip.bagved) mol3dTegnPil(g, dip);
+    k.vip(MOL3D.haeld);
+    /* skyggen på gulvet, som under kølemidlernes modeller */
+    const px = k.f/k.d, gulv = Math.min(h - 17, k.cy + k.lod*px + 20);
+    atomer.forEach(a => {
+      const hj = klem((a.p[1] + k.ud)/(2*k.ud), 0, 1), R = molRadius(a.el, sv.fyld)*px*(1.5 + 0.7*hj);
+      g.globalAlpha = (0.44 - 0.20*hj)*Math.min(1, Math.pow(18/atomer.length, 0.8));
+      g.drawImage(kmSkygge(), k.cx + a.p[0]*px*0.96 - R, gulv + a.p[2]*px*0.13 - R*0.24, 2*R, 2*R*0.24);
+    });
+    g.globalAlpha = 1;
+    molTegn(g, k, atomer, sv.bind, {rolig:true, fyld:sv.fyld, dyb:k.ud});
+    const styrke = mol3dStyrke(id, sv, t), dip = mol3dPil(sv, styrke);
+    if(dip) mol3dTegnPil(g, dip);
 
-    /* µ-bjælken: pilen kan blive forkortet af drejningen, bjælken kan ikke */
+    /* µ-bjælken: pilen bliver kortere, når molekylet vippes, bjælken gør ikke */
     const bx = 16, by = h - 26, bw = Math.min(210, w*0.42), bh = 7;
     g.fillStyle = 'rgba(140,160,178,.20)';
     g.beginPath(); g.roundRect(bx, by, bw, bh, 4); g.fill();
-    MOL3D.muMaks = Math.max(MOL3D.muMaks, styrke);
     if(styrke > 0){
       g.fillStyle = 'rgba(143,227,210,.92)';
       g.beginPath(); g.roundRect(bx, by, Math.max(3, bw*klem(styrke,0,1)), bh, 4); g.fill();
@@ -32636,8 +32569,9 @@ function bygMolekyle(id){
           bx, by - 11, {str:11, farve:sv.dipol ? 'rgba(143,227,210,.9)' : 'rgba(92,201,127,.95)'});
 
     /* hvad man ser på */
-    skriv(g, sv.note, w - 14, h - 22, {hoejre:true, str:11.5, farve:'rgba(163,181,194,.9)'});
-    skriv(g, 'træk for at dreje', w - 14, h - 8, {hoejre:true, str:10.5, farve:'rgba(163,185,200,.85)'});
+    /* på en smal skærm er der ikke plads ved siden af bjælken — dér står det i forklaringen nedenunder */
+    if(w >= 760) skriv(g, sv.note, w - 14, h - 22, {hoejre:true, str:11.5, farve:'rgba(163,181,194,.9)'});
+    skriv(g, 'træk for at dreje, klik for at stoppe og starte', w - 14, h - 8, {hoejre:true, str:10.5, farve:'rgba(163,185,200,.85)'});
   }
 
   return {frame:(t, dt, fr) => tegn(t, dt || 0.016)};
