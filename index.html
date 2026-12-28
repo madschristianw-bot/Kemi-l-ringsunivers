@@ -36389,7 +36389,8 @@ function hentFil(fil){
        S er allerede sat, så gem() ved genindlæsningen skriver det nye. */
     try{ sessionStorage.setItem(BESKED, txt); }catch(e){}
     /* siden åbner altid på Mit læringsunivers — start i toppen, hvor beskeden står */
-    try{ history.scrollRestoration = 'manual'; }catch(e){}
+    try{ history.scrollRestoration = 'manual';
+         if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}   // et delt link skal ikke tage over
     location.reload();
   }).catch(() => filBesked('Filen kunne ikke læses. Prøv igen.', 'bad'))
     .then(() => { filIGang = false; });
@@ -36974,10 +36975,25 @@ window.visUnderfane = visUnderfane;
 /* ---------- 3. uden om showTab ---------- */
 byggUnderfaner();
 
+/* ---------- delt link fra h log p: …#hlogp?refA=R717&… åbner fanen med de samme valg ---------- */
+const HLOGP_LINK = /^#hlogp\?/;
+function aabnDelt(){
+  if(!HLOGP_LINK.test(location.hash)) return;
+  window.showTab('phlogp');
+  /* er rammen bygget i forvejen, skal den have valgene; ellers læser den selv adressen ved start */
+  const f = document.querySelector('#phlogpHost iframe');
+  if(f && f.contentWindow && typeof f.contentWindow.visDelt === 'function') f.contentWindow.visDelt(location.hash.slice(7));
+}
+window.addEventListener('hashchange', aabnDelt);
+document.addEventListener('DOMContentLoaded', aabnDelt);   // først da er h log p-kilden længere nede læst
+
 if(typeof window.showTab === 'function'){
   const org = window.showTab;
   window.showTab = function(navn){
     const r = org.apply(this, arguments);
+    /* et delt h log p-link gælder kun, til man går videre — ellers sprang en genindlæsning tilbage */
+    if(navn !== 'phlogp' && HLOGP_LINK.test(location.hash))
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
     const s = SPOR_FOR[navn];
     if(s){ sporNu = s; sidsteFane[s] = navn; tegnSpor(); }
     /* fanen er lige blevet synlig — vis det afsnit, der stod åbent, og lad
@@ -38895,7 +38911,7 @@ const STATE_FIELDS=[
   ["compToggle","c"],["etaIs","v"],["etaV","v"],["vh","v"],["etaIsB","v"],["etaVB","v"],["vhB","v"],
   ["ihxA","c"],["ihxB","c"],["ihxSH","v"],
   ["tempToggle","c"],["dhToggle","c"],
-  ["bLT","v"],["bMT","v"],["bGC","v"],["bQLT","v"],["bQMT","v"],
+  ["bLT","v"],["bMT","v"],["bGC","v"],["bQLT","v"],["bQMT","v"],["bREC","v"],
   ["twoStageToggle","c"],["boosterToggle","c"]
 ];
 function applyScenario(key){
@@ -38909,45 +38925,67 @@ function applyScenario(key){
   renderTable(); updateReadout(); drawBigPh();
   updateTwoStageVisibility(); updateBoosterVisibility();
 }
+/* Et delt link åbner appen på h log p med de samme valg:
+     …/#hlogp?refA=R717&refB=R290&te=-40&tc=35
+   Kølemidler og temperaturer er altid med; resten kun, når det er ændret fra start. */
+const DEL_ADRESSE="https://madschristianw-bot.github.io/Kemi-l-ringsunivers/";   // når appen er åbnet som fil
 function serializeState(){
-  const o={};
+  const q=new URLSearchParams(), altid=["refA","refB","te","tc"];
   STATE_FIELDS.forEach(([id,t])=>{
-    const el=document.getElementById(id); if(!el)return;
-    o[id] = t==="c" ? (el.checked?1:0) : el.value;
+    const e=document.getElementById(id);
+    if(t==="c"){ if(e.checked!==e.defaultChecked) q.set(id,e.checked?1:0); }
+    else if(altid.includes(id)||e.value!==e.defaultValue) q.set(id,e.value);
   });
-  // cycMode (båd-vælger)
-  o.cyc=cycMode;
-  o.tsType=tsType; o.tsDT=tsDT;   // 2-trins: mellemkøler-type og spiralens ΔT
-  return btoa(encodeURIComponent(JSON.stringify(o)));
+  if(cycMode!=="both") q.set("cyc",cycMode);                 // båd-vælgeren
+  const kl=Object.keys(phOn).filter(n=>phOn[n]);
+  if(kl.length) q.set("klokker",kl.join("-"));               // de viste 2-faseområder
+  if(tsType==="open") q.set("mellem","open");                // 2-trins: mellemkøler og spiralens ΔT
+  if(tsDT!==5) q.set("dT",tsDT);
+  if(boEnhed==="p") q.set("enhed","p");                      // booster: LT/MT er skrevet som manometertryk
+  return q.toString();
 }
+/* Det, der ikke står i linket, sættes tilbage til start — så ser modtageren det samme som afsenderen. */
 function applyState(str){
-  try{
-    const o=JSON.parse(decodeURIComponent(atob(str)));
-    STATE_FIELDS.forEach(([id,t])=>{
-      if(!(id in o))return;
-      const el=document.getElementById(id); if(!el)return;
-      if(t==="c"){ el.checked=!!o[id]; } else { el.value=o[id]; }
-    });
-    if(o.cyc){ cycMode=o.cyc; [...document.querySelectorAll("#cycSeg .seg")].forEach(bn=>bn.classList.toggle("on",bn.dataset.v===o.cyc)); }
-    if(o.tsType) tsType = o.tsType==="open" ? "open" : "closed";
-    if(o.tsDT) tsDT = [3,5,10].includes(+o.tsDT) ? +o.tsDT : 5;
-    // synkronisér felter der har afhængig visning
-    document.getElementById("compFields").style.display = document.getElementById("compToggle").checked ? "" : "none";
-    document.getElementById("twoStageBody").style.display = document.getElementById("twoStageToggle").checked ? "block":"none";
-    document.getElementById("boosterBody").style.display = document.getElementById("boosterToggle").checked ? "block":"none";
-    return true;
-  }catch(e){ return false; }
+  const q=new URLSearchParams(str);
+  const findes=id=>[...document.getElementById(id).options].some(o=>o.value===q.get(id));
+  if(!findes("refA")||!findes("refB")) return false;
+  boSaetEnhed(q.get("enhed")==="p"?"p":"t");                 // før felterne: enheden regner dem om
+  STATE_FIELDS.forEach(([id,t])=>{
+    const e=document.getElementById(id), v=q.get(id);
+    if(t==="c") e.checked = v===null ? e.defaultChecked : v==="1";
+    else if(e.tagName==="SELECT") e.value=v;
+    else e.value = v!==null&&v!==""&&isFinite(v) ? v : e.defaultValue;
+  });
+  cycMode=["A","B","none"].includes(q.get("cyc")) ? q.get("cyc") : "both";
+  document.querySelectorAll("#cycSeg .seg").forEach(b=>b.classList.toggle("on",b.dataset.v===cycMode));
+  const kl=(q.get("klokker")||"").split("-");
+  Object.keys(phOn).forEach(n=>phOn[n]=kl.includes(n));
+  tsType = q.get("mellem")==="open" ? "open" : "closed";
+  tsDT = [3,10].includes(+q.get("dT")) ? +q.get("dT") : 5;
+  // felter, der kun vises, når noget er slået til
+  document.getElementById("compFields").style.display = document.getElementById("compToggle").checked ? "block" : "none";
+  document.getElementById("twoStageBody").style.display = document.getElementById("twoStageToggle").checked ? "block":"none";
+  document.getElementById("boosterBody").style.display = document.getElementById("boosterToggle").checked ? "block":"none";
+  document.getElementById("bRECv").textContent=document.getElementById("bREC").value;
+  return true;
+}
+function visDelt(str){                    // kaldes også af appen, når et link åbnes, mens fanen er bygget
+  if(!applyState(str)) return false;
+  buildPhChips(); renderTable(); updateReadout(); drawBigPh();
+  updateTwoStageVisibility(); updateBoosterVisibility();
+  return true;
 }
 function shareLink(){
-  const url=location.origin+location.pathname+"#s="+serializeState();
-  const done=()=>{ const btn=document.getElementById("shareBtn"); const o=btn.textContent;
-    btn.textContent="✓ Kopieret!"; btn.classList.add("copied");
-    setTimeout(()=>{btn.textContent=o;btn.classList.remove("copied");},1800); };
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(done).catch(()=>{ prompt("Kopiér linket:",url); });
-  } else { prompt("Kopiér linket:",url); }
-  // opdater også adresselinjen
-  try{ history.replaceState(null,"","#s="+serializeState()); }catch(e){}
+  /* værktøjet ligger i en ramme uden egen adresse — linket skal pege på appen udenom */
+  let l=null; try{ l=parent.location; }catch(e){}
+  const url=(l&&/^https?:$/.test(l.protocol) ? l.origin+l.pathname : DEL_ADRESSE)+"#hlogp?"+serializeState();
+  const btn=document.getElementById("shareBtn");
+  const done=()=>{ btn.textContent="✓ Kopieret!"; btn.classList.add("copied");
+    clearTimeout(shareLink.ur);
+    shareLink.ur=setTimeout(()=>{btn.textContent="🔗 Del link";btn.classList.remove("copied");},1800); };
+  const selv=()=>prompt("Kopiér linket:",url);
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(selv);
+  else selv();
 }
 document.querySelectorAll(".scenbtn[data-scen]").forEach(btn=>{
   btn.addEventListener("click",()=>applyScenario(btn.dataset.scen));
@@ -38956,13 +38994,9 @@ document.getElementById("shareBtn").addEventListener("click",shareLink);
 
 // ── INIT ──
 function initFromHash(){
-  const m=location.hash.match(/[#&]s=([^&]+)/);
-  if(m && applyState(m[1])){
-    renderTable(); updateReadout(); drawBigPh();
-    updateTwoStageVisibility(); updateBoosterVisibility();
-    return true;
-  }
-  return false;
+  let h=""; try{ h=parent.location.hash; }catch(e){}
+  const m=h.match(/^#hlogp\?(.+)$/);
+  return !!m && visDelt(m[1]);
 }
 buildPhChips();
 if(!initFromHash()){
