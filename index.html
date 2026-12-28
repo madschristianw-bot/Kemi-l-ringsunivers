@@ -6548,61 +6548,6 @@ function markActive(z){
   const pc=document.querySelector(`.pcell[data-z="${z}"]`); if(pc) pc.classList.add('active');
 }
 
-/* ---------- Stort periodisk system (kompendie-stil) ---------- */
-function pcellHTML(z){
-  const el=byZ(z);
-  const eneg=enegOf(z);
-  const ph=phaseOf(z);
-  return `<div class="pcell pg-${el[4]} ph-${ph}" data-z="${z}" onclick="setFromZ(${z})" title="${el[2]}">
-    <div class="pc-top"><span class="pc-z">${z}</span><span class="pc-mass">${el[3].toFixed(1)}</span></div>
-    <div>
-      <div class="pc-sym">${el[1]}</div>
-      <div class="pc-name">${el[2]}</div>
-    </div>
-    <div class="pc-bot">
-      <span class="pc-econf">${shellText(z)}</span>
-      ${eneg!==null?`<span class="pc-eneg">${eneg.toFixed(1)}</span>`:''}
-    </div>
-  </div>`;
-}
-let bigPTbuilt=false;
-function buildBigPT(){
-  if(bigPTbuilt) return; bigPTbuilt=true;
-  const pt=document.getElementById('ptbig');
-  let html='';
-  mainRows.forEach(row=>{
-    row.forEach(z=>{ html += z===null?`<div class="pcell empty"></div>`:pcellHTML(z); });
-  });
-  for(let i=0;i<18;i++) html+=`<div class="pcell empty"></div>`;
-  fBlock.forEach(row=>{
-    html+=`<div class="pcell empty"></div><div class="pcell empty"></div>`;
-    row.slice(2).forEach(z=> html += z===null?`<div class="pcell empty"></div>`:pcellHTML(z));
-  });
-  pt.innerHTML=html;
-
-  // legende
-  const legend=[
-    ['pg-alkali','Alkalimetaller (HG1)'],['pg-alkaline','Jordalkali (HG2)'],
-    ['pg-transition','Overgangsmetaller'],['pg-metal','Metaller'],
-    ['pg-metalloid','Halvmetaller'],['pg-nonmetal','Ikke-metaller'],
-    ['pg-lanth','Lanthanider/Actinider']
-  ];
-  document.getElementById('ptbigLegend').innerHTML =
-    legend.map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('')
-    + `<span><i style="background:#fff;border-color:#b91c1c"></i>rød symbol = gas</span>`
-    + `<span><i style="background:#fff;border-color:#1d4ed8"></i>blå symbol = væske</span>`;
-
-  // forklarings-felt (Calcium som i kompendiet)
-  document.getElementById('ptkeyDemo').innerHTML =
-    `<div style="width:120px">${pcellHTML(20)}</div>
-     <div style="font-size:13px;color:var(--muted);text-align:left;line-height:1.7">
-       <div><b style="color:var(--ink)">20</b> = atom-nummer · <b style="color:var(--ink)">40,1</b> = atom-masse (u)</div>
-       <div><b style="color:var(--ink)">Ca</b> = kemisk symbol · <b style="color:var(--ink)">Calcium</b> = navn</div>
-       <div><b style="color:var(--ink)">2-8-8-2</b> = elektron-fordeling på skaller</div>
-       <div><b style="color:var(--ink)">1,0</b> = elektronegativitet</div>
-     </div>`;
-}
-
 /* ============ ATOMSPILLET ============
    Byg et atom → Atomspillet: infoboksen "Hvad har du bygget?" vendt om. Boksen stiller
    spørgsmålene, og eleven svarer i den — fire niveauer à fem opgaver, med samme regler som
@@ -7805,11 +7750,6 @@ function showTab(name){
   requestAnimationFrame(() => window.scrollTo(0, 0));
   setTimeout(() => window.scrollTo(0, 0), 0);
 }
-function resetQuizScreens(){
-  document.getElementById('quizStart').style.display='block';
-  document.getElementById('quizPlay').style.display='none';
-  document.getElementById('quizResult').style.display='none';
-}
 
 /* --- Spørgsmåls-bank (fra kompendiet). correct = index i options --- */
 const QBANK = [
@@ -8892,34 +8832,11 @@ function renderMol(r){
 
 let fridgeFilter = "alle";
 let fridgeInit = false;
-
-function initFridge(){
-  if(fridgeInit) return;
-  fridgeInit = true;
-  const fwrap = document.getElementById('fridgeFilter');
-  const filters = [["alle","Alle"],["nat","Naturlige"],["hfc","HFC (nye)"],["cfc","CFC/HCFC (gamle)"]];
-  fwrap.innerHTML = filters.map(([k,l])=>
-    `<button class="${k==='alle'?'on':''}" data-f="${k}" onclick="setFridgeFilter('${k}')">${l}</button>`).join('');
-  renderFridgeList();
-  showRefr(REFR[0].r);
-}
 function setFridgeFilter(f){
   fridgeFilter=f;
   document.querySelectorAll('#fridgeFilter button').forEach(b=>b.classList.toggle('on', b.dataset.f===f));
   renderFridgeList();
 }
-function renderFridgeList(){
-  const list = document.getElementById('fridgeList');
-  const items = REFR.filter(r=> fridgeFilter==='alle' || r.type===fridgeFilter);
-  const chipClass = {nat:'chip-nat', hfc:'chip-hfc', cfc:'chip-cfc'};
-  const chipText  = {nat:'Naturligt', hfc:'HFC', cfc:'CFC/HCFC'};
-  list.innerHTML = items.map(r=>
-    `<button class="fr-item" data-r="${r.r}" onclick="showRefr('${r.r}')">
-       <span><span class="rname">${r.r}</span> <span class="rsub">· ${r.name}</span></span>
-       <span class="rchip ${chipClass[r.type]}">${chipText[r.type]}</span>
-     </button>`).join('');
-}
-
 function fmtFormula(f){
   if(f==='blanding') return '<span style="font-size:.6em;color:var(--muted);font-family:var(--sans)">zeotrop blanding</span>';
   return f.replace(/(\d+)/g,'<sub>$1</sub>');
@@ -12014,33 +11931,6 @@ const VAP = {
 const vapDom = f => f.includes('h') ? 'h' : f.includes('d') ? 'd' : 'l';
 
 /* --- blok i kølemiddel-detaljen --- */
-function renderVapor(rcode){
-  const host=document.getElementById('frVapor');
-  const vp=VAP[rcode];
-  if(!host) return;
-  if(!vp){ host.innerHTML=''; return; }
-  const molar=vp.h*vp.M/1000;
-  const flow=10/vp.h*3600;                     // kg/h ved 10 kW køleeffekt
-  const fTags=vp.f.map(k=>`<span class="vap-f ${k}">${IMF[k].navn}</span>`).join('')
-    + `<span class="vap-f pol">${POL_NAVN[vp.pol]} molekyle</span>`;
-  host.innerHTML = `
-    <div class="fr-meter" style="margin-bottom:18px">
-      <div class="vap-head">
-        <span class="vap-num">${mbNum(vp.h,0)}</span><span class="vap-unit">kJ/kg ved 0 °C</span>
-        <span class="vap-mol">molmasse <b>${mbNum(vp.M,1)} g/mol</b> · <b>${mbNum(molar,1)} kJ/mol</b></span>
-      </div>
-      <div class="vap-bar"><div class="vap-bar-fill" style="width:${Math.min(100,vp.h/2500*100)}%"></div></div>
-      <div class="fr-meter-note">Fordampningsvarme — energien der skal til for at rive molekylerne fri af hinanden.</div>
-      <div class="vap-forces">${fTags}</div>
-      <div class="vap-flow">Ved <b>10 kW</b> køleeffekt skal der cirkuleres ca. <b>${mbNum(flow,0)} kg/h</b>
-        ${rcode}. ${vp.h>800
-          ? 'Den meget høje fordampningsvarme er grunden til, at ammoniak-anlæg kan nøjes med små rør og små kompressorer.'
-          : vp.h>300
-            ? 'En pæn fordampningsvarme — derfor klarer de naturlige kulbrinter sig med en lille fyldning.'
-            : 'Den lave fordampningsvarme betyder stor massestrøm, større rør og større kompressor.'}
-        ${vp.note?'<br>'+vp.note:''}</div>
-    </div>`;
-}
 if(typeof showRefr==='function'){
   const _origShowRefr = showRefr;
   showRefr = function(rcode){ _origShowRefr(rcode); renderVapor(rcode); };
@@ -12048,35 +11938,6 @@ if(typeof showRefr==='function'){
 
 /* --- sammenlignings-diagram --- */
 let vapUnit='m3';
-function setVapUnit(u){
-  vapUnit=u;
-  document.querySelectorAll('#vcToggle button').forEach(b=>b.classList.toggle('on', b.dataset.u===u));
-  drawVapChart();
-}
-function drawVapChart(){
-  const rows=document.getElementById('vcRows');
-  if(!rows) return;
-  const navn={}; if(typeof REFR!=='undefined') REFR.forEach(r=>navn[r.r]=r.name);
-  const data=Object.keys(VAP).map(r=>{
-    const v=VAP[r];
-    return {r, navn:navn[r]||'', v: vapUnit==='kg' ? v.h : v.h*v.M/1000, dom:vapDom(v.f)};
-  }).sort((a,b)=>b.v-a.v);
-  const max=Math.max(...data.map(d=>d.v));
-  rows.innerHTML=data.map(d=>`
-    <div class="vc-row">
-      <span class="vc-name">${d.r} <span>${d.navn}</span></span>
-      <span class="vc-track"><span class="vc-fill ${d.dom}" style="width:${d.v/max*100}%"></span></span>
-      <span class="vc-val">${vapUnit==='kg'?mbNum(d.v,0)+' kJ/kg':mbNum(d.v,1)+' kJ/mol'}</span>
-    </div>`).join('');
-  document.getElementById('vcNote').innerHTML = vapUnit==='kg'
-    ? `Pr. <b>kilo</b> er forskellen enorm: 1 kg ammoniak optager over <b>otte gange</b> så meget varme som 1 kg R134a.
-       Det skyldes to ting på én gang — NH₃ danner <b>hydrogen-bindinger</b>, og molekylet er samtidig meget <b>let</b> (17 g/mol mod R134a's 102).
-       Skift til kJ pr. mol og se, hvad der sker.`
-    : `Pr. <b>mol</b> — altså pr. molekyle — ligner de fleste kølemidler pludselig hinanden: 16–26 kJ/mol.
-       Det er London-kræfterne, der vokser med molekylets størrelse, så de tunge molekyler henter ind.
-       Kun <b>vand og ammoniak</b> stikker af, og det er netop <b>hydrogen-bindingerne</b>.
-       Konklusionen: den høje fordampningsvarme pr. kg skyldes lige så meget den <b>lave molmasse</b> som de stærke kræfter.`;
-}
 
 /* Tegn sammenlignings-diagrammet når kølemiddel-fanen åbnes */
 if(typeof showTab==='function'){
@@ -16110,20 +15971,6 @@ function sbTjekOpg(){
     Lige nu giver ${SB_SYRER[sbSyre].navn.toLowerCase()} og ${SB_BASER[sbBase].navn.toLowerCase()}
     <b>${mbFmt(nu)}</b>. ${spor}`;
 }
-function neuNyScene(){
-  const h=document.getElementById('neuGlas');
-  if(!h) return;
-  h.innerHTML='';
-  neuMol=[]; neuFase=0;
-  neuByg();
-}
-function neuVaelgere(){
-  const a=document.getElementById('neuSyrer'), b=document.getElementById('neuBaser');
-  if(a) a.innerHTML=SB_SYRER.map((x,i)=>
-    `<button class="mb-task${i===sbSyre?' on':''}" onclick="sbVaelgSyre(${i})">${x.navn}</button>`).join('');
-  if(b) b.innerHTML=SB_BASER.map((x,i)=>
-    `<button class="mb-task${i===sbBase?' on':''}" onclick="sbVaelgBase(${i})">${x.navn}</button>`).join('');
-}
 
 function sbRenderNeu(){
   const s=SB_SYRER[sbSyre], b=SB_BASER[sbBase];
@@ -17344,31 +17191,7 @@ const DOM_TXT = {
   saerlig  :["KUN I SÆRLIGE ANLÆG","dom-mid"], uegnet:["UEGNET","dom-lav"], farlig:["MÅ IKKE BRUGES","dom-farlig"]
 };
 
-function olieSaet3D(v){ olie3D=v; renderOlie(); }
-
 /* ---------- 2D-tegning af olie- og kølemiddelmolekyler ---------- */
-/* Fyld de manglende brintatomer på, så carbon får sine fire bindinger.
-   Uden dem ser molekylerne ud, som om der mangler noget — og eleverne
-   har lige lært, at carbon altid har valens 4. */
-function fyldBrint(el, bonds, ring, aro){
-  const VAL={C:4,O:2,N:3,S:2,H:1,F:1,Cl:1};
-  const brugt=el.map(()=>0);
-  bonds.forEach(([i,j,o])=>{ const n=o||1; brugt[i]+=n; brugt[j]+=n; });
-  const iRing = new Set(aro && ring ? ring : []);
-  const nyEl=el.slice(), nyB=bonds.map(b=>b.slice());
-  el.forEach((e,i)=>{
-    // i en aromatisk ring indgår den fjerde binding i ringens fælles elektronsky,
-    // så et ring-carbon bærer kun ét brint — benzen er C₆H₆, ikke C₆H₁₂
-    const val = iRing.has(i) ? 3 : (VAL[e]||0);
-    const mangler=val-brugt[i];
-    for(let k=0;k<mangler;k++){
-      nyB.push([i, nyEl.length]);
-      nyEl.push('H');
-    }
-  });
-  return {el:nyEl, b:nyB, ring};
-}
-
 /* Ringe skal tegnes som ringe. Fjederafspændingen i 2D kan ikke holde en
    sekskant åben, så ringatomerne lægges ud på en cirkel, og resten hænges på. */
 /* Find den længste kæde gennem molekylet — den bliver hovedkæden */
@@ -18884,6 +18707,9 @@ function igMarkerVis(){
 
 /* Virkeligt tryk. Er der både væske og damp, er trykket lig mætningstrykket
    — det afhænger kun af temperaturen, ikke af hvor meget der er fyldt på. */
+/* Fyldes der langt mere på, end der kan være i flasken, løber trykket ud i det
+   uendelige. Loftet holder det til et tal, og renderIG viser ikke stigningen dér. */
+const IG_LOFT=1e6;
 function igTryk(k, rho, t){
   if(t>igDataTil(k)) return null;                // ingen stofdata her
   const rf=igSat(k,t,'rf'), rg=igSat(k,t,'rg'), ps=igSat(k,t,'sat');
@@ -18907,7 +18733,7 @@ function igTryk(k, rho, t){
   }
   const L=x=>Math.log(Math.max(x,1e-4));
   const a=L(p00)+(L(p01)-L(p00))*ft, b=L(p10)+(L(p11)-L(p10))*ft;
-  return Math.exp(a+(b-a)*fr);
+  return Math.min(Math.exp(a+(b-a)*fr), IG_LOFT);
 }
 /* Idealgasloven skrevet med massefylde: p = ρ·R·T / M. Den skal anvendes på
    DAMPEN — ikke på flaskens gennemsnitlige massefylde, for væsken er jo
@@ -19389,7 +19215,8 @@ function renderIG(){
   const tlf=igVaeskefyldt(k,rho);
   const ukendt = igTemp>igDataTil(k);            // ingen stofdata her (R448A over 60 °C)
   const afv = (p!=null && p>0 && pi!=null) ? (pi/p-1)*100 : null;
-  const stig = igStigning(k, rho, igTemp);
+  /* over den største massefylde i stofdataene er stigningen pr. grad kun gæt — den kan endda blive negativ */
+  const stig = !d.perm && rho>d.rho[d.rho.length-1] ? null : igStigning(k, rho, igTemp);
   const fl   = IG_FLASKE[k] || {sv:20, test:48};
 
   /* ADR P200 mod det danske krav — den strengeste af de to gælder */
@@ -19486,7 +19313,7 @@ function renderIG(){
     const naar = (p!=null && stig>0.01) ? (fl.test-p)/stig : null;
     b.innerHTML = `<b>Flasken er helt væskefyldt.</b> Nu er der ingen damppude tilbage, og
       <b>væske kan ikke komprimeres</b>. Væsken vil udvide sig, men har ingen steder at gøre af sig, så
-      trykket stiger med <b>${stig==null?'—':mbNum(stig,1)+' bar for hver eneste grad'}</b>.
+      trykket stiger <b>${stig==null?'voldsomt':'med '+mbNum(stig,1)+' bar'} for hver eneste grad</b>.
       ${naar!=null && naar>0 && naar<40
         ? ` Flaskens prøvetryk på ${fl.test} bar nås efter blot <b>${mbNum(naar,0)} graders</b> opvarmning mere.`
         : (p>fl.test ? ` Trykket er allerede <b>over</b> flaskens prøvetryk på ${fl.test} bar.` : '')}
@@ -23824,13 +23651,6 @@ function initRegne(){ tegnRegne(); }
    derfor taeller det foerst fra niveau 1. */
 function rgMaerkat(alleLoest){
   try{ opgMrk('regne', 4, rgNiv === 0 ? 0 : Math.min(4, rgNiv + (alleLoest ? 1 : 0))); }catch(e){}
-}
-
-
-/* SVG kan ikke gengive HTML-tags, så formlerne skrives med unicode-sænkning */
-function neuFmt(f){
-  const sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
-  return String(f).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.split('').map(c=>sub[c]).join(''));
 }
 
 
@@ -38170,7 +37990,7 @@ function smalPlads(svg,W,H,maerker){
   const faelles=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
   /* computer: læg heller ikke tallene oven på processens streger */
   const streger=k>1?[...svg.querySelectorAll("line")].filter(l=>+l.getAttribute("stroke-width")>=1.6).map(l=>["x1","y1","x2","y2"].map(a=>+l.getAttribute(a))):[];
-  const paaStreg=b=>streger.reduce((a,[x1,y1,x2,y2])=>{ const n=Math.ceil(Math.hypot(x2-x1,y2-y1)/3); let c=0;
+  const paaStreg=b=>streger.reduce((a,[x1,y1,x2,y2])=>{ const n=Math.min(1500,Math.ceil(Math.hypot(x2-x1,y2-y1)/3)); let c=0;   /* loft: et skævt tal i et felt giver en uendelig lang streg */
     for(let i=0;i<=n;i++){ const x=x1+(x2-x1)*i/n, y=y1+(y2-y1)*i/n; if(x>b[0]&&x<b[2]&&y>b[1]+1&&y<b[3]-1) c++; } return a+c; },0);
   const omkring=[[7,-6],[-7,-6],[7,14],[-7,14],[0,-9],[0,18],[9,4],[-9,4],[8,-18],[-8,-18],[8,26],[-8,26],[0,-22],[0,30],[20,-6],[-20,-6],[20,14],[-20,14],[0,-35],[0,43]];
   const langs=[[0,-7],[0,14],[0,-20],[0,27],[8,4],[-8,4],[0,-33],[0,40],[30,-7],[-30,-7],[30,14],[-30,14],[34,4],[-34,4],[38,-20],[-38,-20],[38,27],[-38,27],[46,-33],[-46,-33],[0,53],[46,40],[-46,40]];
