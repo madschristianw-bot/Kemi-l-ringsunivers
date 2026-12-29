@@ -3300,8 +3300,6 @@
     .nb .nb-grid.stor{grid-template-columns:minmax(0,1fr)}
     .nb .nb-grid.stor .nb-canvas-shell{max-width:calc((100vh - 120px)*1.55);margin:0 auto}
     .nb .nb-zoomtop .nb-stor-knap{align-self:center;margin-bottom:0}
-    .nb:has(.nb-grid.stor)>.nb-controls:first-child{position:sticky;top:0;z-index:6;box-shadow:0 8px 18px rgba(0,0,0,.35)}
-    .nb .nb-grid.stor .nb-card{scroll-margin-top:84px}
     /* pH-mærkerne stikker ud over skalaens ender — giv dem plads inde i kassen */
     .nb .nb-phbar{margin-left:22px;margin-right:22px} .nb .nb-phticks{margin:0 22px}
     /* galvanisering: den lange tekst i den brede spalte, de to korte over hinanden */
@@ -3355,9 +3353,36 @@
     #view-gw p,#view-gw .note,#view-gw ul,#view-gw .forklaring{max-width:112ch}
     #view-gw .manchet{max-width:none;margin-bottom:12px}
     #view-gw #spektrum{max-height:calc(100vh - 110px)}
+    /* Stråling & drivhus: skydere, tal og forklaring ved siden af billedet, så de kan ses, mens der trækkes og vælges */
+    #view-gw .kort:has(>.scene){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);column-gap:22px;align-items:start}
+    #view-gw #kort-scene{grid-template-rows:repeat(9,auto) 1fr} #ufp-gw-mol>.kort{grid-template-rows:repeat(10,auto) 1fr} #ufp-gw-spek>.kort{grid-template-rows:repeat(11,auto) 1fr}
+    #view-gw .kort:has(>.scene)>*{grid-column:1/-1}
+    #view-gw .kort>.scene{grid-column:1;grid-row:span 8;margin:0}
+    #view-gw .kort>.scene~*{grid-column:2;margin-top:0;margin-bottom:14px}
+    #view-gw .kort>.scene~.styring{gap:14px} #view-gw .kort>.scene~.udlaes:empty,#view-gw .kort>.scene~.styring:empty{display:none}
+    /* tallene før den lange note, og mærket på skyderen kort nok til den smalle spalte */
+    #view-gw .styring:has(.ud-zoomvalg){display:contents} #view-gw .styring:has(.ud-zoomvalg)>*{grid-column:2;min-width:0!important;margin-bottom:14px} #view-gw .styring>:has(>.note:only-child){order:1}
+    #view-gw .scene~.styring .kunbred{display:none}
+    #view-gw .kort>.scene~.udlaes{display:grid;grid-template-columns:1fr 1fr;gap:8px} #view-gw .kort>.scene~.udlaes .felt{min-width:0}
+    /* Flasken i praksis: valg og skydere til venstre, flaske, kurve og tal til højre */
+    #ufp-flaske-prak>.card{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr auto;gap:0 24px;align-items:start}
+    #ufp-flaske-prak>.card>:is(h2,.sub){grid-column:1/-1}
+    #igKM,#igStyr{grid-column:1} #gaet-flaske{grid-area:5/1/span 2}
+    #ufp-flaske-prak .ig-grid{grid-column:2;grid-row:3/span 3;margin:0!important;grid-template-columns:232px minmax(0,1fr);gap:14px;align-self:stretch;align-items:stretch}
+    #ufp-flaske-prak>.card>:has(>#igTal){grid-area:6/2}
+    #ufp-flaske-prak .ig-styr{display:grid;gap:9px} #ufp-flaske-prak .ig-styr label{flex-flow:row wrap;align-items:center;gap:1px 8px;min-width:0}
+    #ufp-flaske-prak .ig-styr label>.ig-lille{order:1} #ufp-flaske-prak .ig-styr label>.ig-felt{order:2;margin-left:auto} #ufp-flaske-prak .ig-styr label>input{order:3}
+    /* animationerne: knapperne følger med ned til forklaringen */
+    .nb:has(.nb-grid)>.nb-controls:first-child{position:sticky;top:0;z-index:6;box-shadow:0 8px 18px rgba(0,0,0,.28)}
+    .nb .nb-card{scroll-margin-top:84px}
+    /* Fasediagrammer: plads til det længste svar, så knapperne under det bliver stående */
+    .fase-side>.fase-ud{min-height:139px}
   }
   /* mindre bærbare (1280 px og derunder): hele topbjælken på én linje */
+  @media(min-width:1180px) and (max-width:1499px){ .fase-side>.fase-ud{min-height:162px} }
   @media(min-width:1180px) and (max-width:1349px){
+    .fase-side>.fase-ud{min-height:184px}
+    .uf-knap,#view-gw .uf-knap{padding:7px 8px;gap:6px;font-size:13.5px}
     .nv-top{gap:12px 14px}
     .nv-spor{display:flex;gap:6px}
     .nv-spor-knap{flex:1 1 auto;gap:6px;padding:8px 7px}
@@ -8462,8 +8487,8 @@ function kmRadier(g){
 const KM_DISTRIN = 5, KM_ROER = 0.088, KM_ROER2 = 0.058, KM_ROER2AF = 0.115;   /* rørenes radius og afstand i Å */
 const kmHex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 
-/* farven af et punkt på en flade med normalen n (peger ud), grundfarven c og disen d (0–1) */
-function kmFarve(nx, ny, nz, c, d, glans){
+/* lyset i et punkt på en flade med normalen n (peger ud): [styrke, modlys, blink]. Det er ens for alle farver */
+function kmLysI(nx, ny, nz, glans){
   const l = nx * KM_LYS[0] + ny * KM_LYS[1] + nz * KM_LYS[2];
   const h = Math.max(0, nx * KM_HALV[0] + ny * KM_HALV[1] + nz * KM_HALV[2]);
   const diff = Math.pow(Math.max(0, (l + 0.38) / 1.38), 1.15);
@@ -8471,13 +8496,32 @@ function kmFarve(nx, ny, nz, c, d, glans){
   const styrke = (0.34 + 0.07 * ny + 0.82 * diff) * kant;
   const blink = glans * (0.80 * Math.pow(h, 90) + 0.20 * Math.pow(h, 16));
   const bag = 0.30 * Math.pow(Math.max(0, 1 - Math.max(0, nz)), 2.5) * Math.max(0, 0.75 * nx - 0.55 * ny);   /* svagt modlys forneden til højre */
-  const ud = [0, 0, 0], koel = [120, 165, 225];
-  for(let i = 0; i < 3; i++){
-    let v = c[i] * 0.97 * styrke + koel[i] * bag;
-    v += (255 - v) * Math.min(1, blink);
-    ud[i] = Math.max(0, Math.min(255, Math.round(v + (KM_DIS[i] - v) * d)));
+  return [styrke, bag, Math.min(1, blink)];
+}
+/* kanal i (r, g, b) af grundfarven c i det lys, set gennem disen d (0–1) */
+const KM_KOEL = [120, 165, 225];
+function kmTone(c, i, styrke, bag, blink, d){
+  let v = c[i] * 0.97 * styrke + KM_KOEL[i] * bag;
+  v += (255 - v) * blink;
+  return Math.max(0, Math.min(255, Math.round(v + (KM_DIS[i] - v) * d)));
+}
+function kmFarve(nx, ny, nz, c, d, glans){
+  const l = kmLysI(nx, ny, nz, glans);
+  return [kmTone(c, 0, l[0], l[1], l[2], d), kmTone(c, 1, l[0], l[1], l[2], d), kmTone(c, 2, l[0], l[1], l[2], d)];
+}
+/* lyset og kanten i hvert punkt af en kugle på N px — regnet én gang og brugt til alle farver */
+const kmFelter = {};
+function kmFelt(N){
+  if(kmFelter[N]) return kmFelter[N];
+  const lys = new Float64Array(N * N * 3), kant = new Uint8Array(N * N), R = N / 2 - 1;
+  for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
+    const x = (i + 0.5 - N / 2) / R, y = -(j + 0.5 - N / 2) / R, r = Math.hypot(x, y);
+    if(r > 1 + 1 / R) continue;
+    const s = r > 0.999 ? 0.999 / r : 1, X = x * s, Y = y * s, o = j * N + i;
+    lys.set(kmLysI(X, Y, Math.sqrt(Math.max(0, 1 - X * X - Y * Y)), 1), o * 3);
+    kant[o] = Math.round(255 * Math.max(0, Math.min(1, (1 - r) * R + 0.5)));
   }
-  return ud;
+  return (kmFelter[N] = {lys:lys, kant:kant});
 }
 /* kuglen som færdigt billede — ét pr. farve og dis-trin, regnet første gang den skal bruges */
 const kmKugler = {};
@@ -8485,14 +8529,11 @@ function kmKugle(hex, trin, lille){                /* lille: til kugler på unde
   const k = hex + trin + (lille ? 'l' : '');
   if(kmKugler[k]) return kmKugler[k];
   const N = lille ? 60 : 176, cv = document.createElement('canvas'); cv.width = cv.height = N;
-  const g = cv.getContext('2d'), im = g.createImageData(N, N), c = kmHex(hex), R = N / 2 - 1;
-  for(let j = 0; j < N; j++) for(let i = 0; i < N; i++){
-    const x = (i + 0.5 - N / 2) / R, y = -(j + 0.5 - N / 2) / R, r = Math.hypot(x, y);
-    if(r > 1 + 1 / R) continue;
-    const s = r > 0.999 ? 0.999 / r : 1, X = x * s, Y = y * s, Z = Math.sqrt(Math.max(0, 1 - X * X - Y * Y));
-    const f = kmFarve(X, Y, Z, c, trin / KM_DISTRIN * KM_DISMAX, 1), o = (j * N + i) * 4;
-    im.data[o] = f[0]; im.data[o + 1] = f[1]; im.data[o + 2] = f[2];
-    im.data[o + 3] = Math.round(255 * Math.max(0, Math.min(1, (1 - r) * R + 0.5)));
+  const g = cv.getContext('2d'), im = g.createImageData(N, N), ud = im.data, c = kmHex(hex), f = kmFelt(N), L = f.lys, d = trin / KM_DISTRIN * KM_DISMAX;
+  for(let o = 0, p = 0, q = 0; o < N * N; o++, p += 3, q += 4){
+    if(!f.kant[o]) continue;
+    for(let i = 0; i < 3; i++) ud[q + i] = kmTone(c, i, L[p], L[p + 1], L[p + 2], d);
+    ud[q + 3] = f.kant[o];
   }
   g.putImageData(im, 0, 0);
   return (kmKugler[k] = cv);
@@ -23255,7 +23296,7 @@ function gaetTegn(id){
         </div>
         <p class="gaet-fb">${s.f}</p>
         ${!s.ok?`<p class="gaet-fb facit-txt"><b>Det rigtige svar:</b> ${g.svar[rigtig].t}. ${g.svar[rigtig].f}</p>`:''}
-        <p class="gaet-efter">${g.efter}
+        <p class="gaet-efter"><span>${g.efter}</span>
           <button class="gaet-igen" onclick="gaetNulstil('${id}')">Prøv igen</button></p>
       </div>`;
   }
@@ -33635,7 +33676,8 @@ function laerredMaal(){
   const el = LAERRED.el || document.getElementById('scene3d');
   if(!el) return LAERRED;
   const bred = Math.max(320, el.parentNode.clientWidth || 820);
-  const hoej = Math.round(Math.max(320, Math.min(560, bred*LAERRED.lav)));
+  /* på en computer står forklaringen ved siden af: lidt lavere, så hele scenen kan ses på en bærbar */
+  const hoej = Math.round(Math.max(320, Math.min(560, bred*(window.innerWidth >= 1180 ? 0.485 : LAERRED.lav))));
   const dpr  = Math.min(2, window.devicePixelRatio || 1);
   LAERRED.el = el; LAERRED.w = bred; LAERRED.h = hoej;
   el.style.height = hoej + 'px';
@@ -34075,17 +34117,18 @@ function tegnSpektrum(){
     el('path', {d:d + 'L'+SPEK.x1+' '+SPEK.bBund+' L'+SPEK.x0+' '+SPEK.bBund+' Z',
                 fill:'#58AEEF', 'fill-opacity':.55}, svg);
     el('path', {d:d, fill:'none', stroke:'#8FD4FF', 'stroke-width':1.6}, svg);
-    /* Står to bånd tæt, lægger mærkaterne sig oven i hinanden. Så løftes
-       hver anden op i en etage mere. */
-    let sidsteX = -1e9, etage = 0;
-    SPEK_KM[id].b.filter(b => b[2] >= 0.45).sort((a,b) => a[0]-b[0]).forEach(b => {
-      const x = spekX(b[0]), y = SPEK.bBund - b[2]*(SPEK.bBund-SPEK.bTop);
-      etage = (x - sidsteX < 40) ? (etage+1) % 3 : 0;
-      sidsteX = x;
-      tekst(x, y - 8 - etage*13, tal(b[0],1) + ' µm', {'text-anchor':'middle', 'font-size':10.5,
-            'font-weight':650, fill:'#8FD4FF'}, svg);
+    /* Båndenes tal står på en række under kurven, hver med en streg op til sit bånd.
+       Står to bånd tæt, skubbes tallene lige meget til hver sin side. */
+    const M = SPEK_KM[id].b.filter(b => b[2] >= 0.45).sort((a,b) => a[0]-b[0]).map(b => ({x:spekX(b[0]), l:spekX(b[0]), t:tal(b[0],1) + ' µm'}));
+    for(let n = 0; n < 40; n++) for(let i = 1; i < M.length; i++){
+      const o = 52 - (M[i].l - M[i-1].l);
+      if(o > 0){ M[i-1].l -= o/2; M[i].l += o/2; }
+    }
+    M.forEach(m => {
+      el('path', {d:'M' + m.x.toFixed(1) + ' ' + SPEK.bBund + 'v8L' + m.l.toFixed(1) + ' ' + (SPEK.bBund+22), fill:'none', stroke:'#8FD4FF', 'stroke-width':1.2}, svg);
+      tekst(m.l, SPEK.bBund+36, m.t, {'text-anchor':'middle', 'font-size':12, 'font-weight':650, fill:'#8FD4FF'}, svg);
     });
-    tekst(SPEK.x1-6, SPEK.bTop+16, KM[id].id + ' · ' + KM[id].formel,
+    tekst(SPEK.x1, SPEK.bBund+36, KM[id].id + ' · ' + KM[id].formel,
           {'text-anchor':'end', 'font-size':13, 'font-weight':650, fill:'#8FD4FF'}, svg);
   }
 }
@@ -37806,6 +37849,7 @@ function byggUnderfaner(){
     if(!sek) return;
     const grupper = UNDERFANER[fane];
     const born = Array.prototype.slice.call(sek.children);
+    const start = {p:born[0]};
 
     const rk = document.createElement('nav');
     rk.className = 'uf-raekke';
@@ -37843,7 +37887,23 @@ function byggUnderfaner(){
       rk.appendChild(knap);
     });
 
+    /* indledningen stod lige før det, der nu er dens nabo */
+    if(born[0].matches('p.sub,p.manchet')){ start.foer = born[0].nextElementSibling; INDLEDNING[fane] = start; }
+
     saetPanel(fane, grupper[0][0]);
+  });
+  STOR.addEventListener('change', saetIndledninger);
+  saetIndledninger();
+}
+
+/* På en computer står fanens indledning i det første afsnit: så ligger afsnitslinjen samme sted hele tiden,
+   og ingen skal rulle forbi den samme tekst i hvert afsnit. Under 1180 px står den øverst i fanen. */
+const STOR = window.matchMedia('(min-width:1180px)');
+const INDLEDNING = {};
+function saetIndledninger(){
+  Object.keys(INDLEDNING).forEach(f => {
+    const {p, foer} = INDLEDNING[f];
+    if(STOR.matches) document.getElementById('ufp-'+f+'-'+UNDERFANER[f][0][0]).prepend(p); else foer.before(p);
   });
 }
 

@@ -20,12 +20,14 @@ const L = require('./lib.cjs');
   const efter = await page.evaluate(() => {
     showTab('build');
     const k = [...document.getElementById('view-build').children].map(e => e.id || e.tagName.toLowerCase());
+    const intro = document.querySelector('#ufp-build-byg > p.sub');          /* på en computer: øverst i det første afsnit */
     const rk = document.getElementById('ufr-build').textContent;
-    return {k, rk, byg:document.getElementById('ufp-build-byg').style.display, spil:document.getElementById('ufp-build-spil').style.display,
+    return {k, rk, intro:!!intro && intro === intro.parentElement.firstElementChild && /Atomspillet/.test(intro.textContent), byg:document.getElementById('ufp-build-byg').style.display, spil:document.getElementById('ufp-build-spil').style.display,
       fod:[...document.querySelectorAll('#view-build .uf-fod button')].map(x => x.textContent),
       spilIPanel:document.getElementById('ufp-build-spil').contains(document.getElementById('atomSpil'))};
   });
-  t.lig(efter.k, ['p', 'ufr-build', 'ufp-build-byg', 'ufp-build-spil'], 'rækkefølgen efter indlæsning');
+  t.lig(efter.k, ['ufr-build', 'ufp-build-byg', 'ufp-build-spil'], 'rækkefølgen efter indlæsning');
+  t.sand(efter.intro, 'introteksten står øverst i det første afsnit');
   t.sand(/Byg selv/.test(efter.rk) && /Atomspillet/.test(efter.rk), 'rækken har "Byg selv" og "Atomspillet"');
   t.lig([efter.byg, efter.spil], ['', 'none'], 'Byg selv vises som standard');
   t.lig(efter.fod, ['Næste: Atomspillet →', '← Byg selv'], 'knapperne nederst');

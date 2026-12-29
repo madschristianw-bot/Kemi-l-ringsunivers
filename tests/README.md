@@ -19,6 +19,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/11-reaktioner` | modellerne i reaktions-skemaerne og »Syre eller base?«: rigtige atomer, bindinger, vinkler og ladninger, intet atom skjult, og at de 14 skemaer kan være på skærmen. Animationen i »Princippet«: hvert atom flytter ét sted hen, ladningerne går op hele vejen, og tallet bliver først vist, når eleven har haft chancen for at svare |
 | `app/12-komfort` | på en computer: tastaturet beholder sin plads, når en knap bygges om, quizzen kan tages med Enter, animationer uden for skærmen bliver ikke tegnet, Ellære har ingen huller, modellens forklaring står ved siden af, og tekst kan læses |
 | `app/13-plads` | på en computer: svaret står på samme skærm som det, man vælger (TEWI, PFAS, flasken, Regn med hjælp), og kloden i »Se det ske« bliver regnet i en baggrundstråd, uden at billedet ændrer sig |
+| `app/14-overblik` | på en computer: indledningen står kun i første afsnit, og afsnitslinjen ligger fast; skydere, billede, tal og forklaring er på skærmen samtidig (Stråling & drivhus, Flasken i praksis); knapperne følger med og hopper ikke; tallene i spektret dækker ikke hinanden; 3D-kuglernes lys |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv

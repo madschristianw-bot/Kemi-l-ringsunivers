@@ -30,13 +30,13 @@ const HER = () => {
     await page.click('#spor-kemi');
     await er(page, 'build', 'build-byg', '#build/byg', hvor + ': sporet Kemi');
     await page.click('#tab-sb'); await page.click('#ufk-sb-stof');
-    await page.evaluate(() => { scrollTo(0, 200); document.getElementById('spor-koel').click(); });
+    await page.evaluate(() => { scrollTo(0, 120); document.getElementById('spor-koel').click(); });
     await er(page, 'fridge', 'fridge-vaelg', '#fridge/vaelg', hvor + ': sporet Køleteknik');
     await page.click('#tab-fridge');                                   // samme sted igen er ikke et skridt
     t.lig(await page.evaluate(() => history.length) - start, 4, hvor + ': antal skridt i historikken');
     await page.goBack();
     const x = await er(page, 'sb', 'sb-stof', '#sb/stof', hvor + ': Tilbage');
-    t.lig(x.y, 200, hvor + ': Tilbage lander samme sted på siden');
+    t.lig(x.y, 120, hvor + ': Tilbage lander samme sted på siden');
     t.sand(await page.evaluate(() => document.getElementById('tab-sb').classList.contains('active') && document.getElementById('spor-kemi').classList.contains('on')), hvor + ': menuen følger med tilbage');
     await page.goBack(); await er(page, 'sb', 'sb-ph', '#sb/ph', hvor + ': Tilbage et afsnit');
     await page.goForward(); await er(page, 'sb', 'sb-stof', '#sb/stof', hvor + ': Frem');

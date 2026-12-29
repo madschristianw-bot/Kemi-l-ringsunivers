@@ -128,10 +128,10 @@ const TAELLER = () => {
   }));
 
   /* vinduet ændres, mens animationen ligger under skærmkanten: lærredet må ikke stå tomt */
-  const rs = await aabn(1280, 500);
+  const rs = await aabn(1280, 380);
   for(const [f, k, id] of [['korr', 'par', 'kr_cvOverview'], ['sb', 'moed', 'nb_cvOverview']]){
     await A.vis(rs.page, [f, k]); await rs.page.evaluate(() => scrollTo(0, 0)); await rs.page.waitForTimeout(150);
-    await rs.page.setViewportSize({width:f === 'korr' ? 1500 : 1280, height:500}); await rs.page.waitForTimeout(500);
+    await rs.page.setViewportSize({width:f === 'korr' ? 1500 : 1280, height:380}); await rs.page.waitForTimeout(500);
     const r = await rs.page.evaluate(id => { const c = document.getElementById(id), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for(let i = 3; i < d.length; i += 400) if(d[i]) n++; return [c.getBoundingClientRect().top > innerHeight, n > 50]; }, id);
     t.lig(r, [true, true], f + '/' + k + ': lærredet under skærmkanten er tegnet, efter vinduet har skiftet størrelse');
   }
