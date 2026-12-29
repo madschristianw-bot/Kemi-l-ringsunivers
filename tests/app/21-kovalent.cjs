@@ -48,7 +48,7 @@ const YDERST = {H:1, C:4, N:5, O:6, F:7, Cl:7};
     await A.vis(page, ['mol', 'kov']); await page.evaluate(() => { document.getElementById('kb_speed').value = '1.6'; document.getElementById('kb_speed').dispatchEvent(new Event('change')); });
     const tekst = () => page.evaluate(() => document.getElementById('kb_forkl').innerText);
     /* ruller scenen frem, som når man trykker på »Afspil« */
-    await page.click('#kb_btnAll'); await page.waitForFunction(() => { const y = scrollY; return new Promise(o => setTimeout(() => o(scrollY === y && y > 0), 180)); }, null, {timeout:6000});
+    await A.rulFrem(page, '#kb_btnAll', '#kbAfsnit .nb');
     const stop = async f => { await A.mus(page, '#kb_trin button[data-fase="' + f + '"]'); await page.waitForFunction(() => !kb.playing, null, {timeout:9000}); return page.evaluate(() => ({fase:kbFaseAf(kb.t / KB_T), nu:document.querySelector('#kb_trin [aria-current]').dataset.fase, t:kb.t / KB_T})); };
     if(w === 1366) for(const f of ['bundet', 'naer', 'taet', 'foer']){ const r = await stop(f); t.lig([r.fase, r.nu], [f, f], hvor + 'trinet »' + f + '« bliver stående'); if(f === 'bundet') t.lig(r.t, 1, hvor + 'og er slutningen'); }
     const p17 = /begge kerner trækker|trækker i det|det træk/i;

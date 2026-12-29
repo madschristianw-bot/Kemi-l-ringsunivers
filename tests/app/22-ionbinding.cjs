@@ -90,7 +90,7 @@ const ROEBER = /afgive|optage|giver slip|overfør|tager imod|flytte|mangler|\bio
     const {page, ctx, fejl} = await A.aaben(b, w, h), hvor = w + '×' + h + ', filmen: ';
     await A.vis(page, ['salt', 'ion']); await page.evaluate(() => { document.getElementById('ib_speed').value = '1.6'; document.getElementById('ib_speed').dispatchEvent(new Event('change')); });
     if(w === 1366){
-      await page.click('#ib_btnAll'); await page.waitForFunction(() => { const y = scrollY; return new Promise(o => setTimeout(() => o(scrollY === y && y > 0), 180)); }, null, {timeout:6000});
+      await A.rulFrem(page, '#ib_btnAll', '#ibAfsnit .nb');
       for(const f of ['gitter', 'flyt', 'traek', 'foer']){ await A.mus(page, '#ib_trin button[data-fase="' + f + '"]'); await page.waitForFunction(() => !ib.playing, null, {timeout:9000});
         t.lig(await page.evaluate(() => [ibFaseAf(ib.t / IB_T), document.querySelector('#ib_trin [aria-current]').dataset.fase]), [f, f], hvor + 'trinet »' + f + '« bliver stående'); }
     }

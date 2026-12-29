@@ -66,4 +66,14 @@ async function mus(page, sel){
   await page.mouse.click(r.x, r.y);
 }
 
-module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts, mus});
+/* Trykker på en knap, der ruller scenen frem, og venter, til den bløde rulning er slut med scenen øverst.
+   Det er browserens eget signal (scrollend), der tæller: på en langsom maskine kan rulningen stå stille
+   længe uden at være færdig, og så fortsætter den midt i det næste, testen gør. */
+async function rulFrem(page, knap, scene){
+  await page.evaluate(s => { window.__rulSlut = null; window.__rulLyt = () => { window.__rulSlut = document.querySelector(s).getBoundingClientRect().top; }; addEventListener('scrollend', window.__rulLyt); }, scene);
+  await page.click(knap);
+  await page.waitForFunction(() => window.__rulSlut !== null && Math.abs(window.__rulSlut) < 1, null, {timeout:20000});
+  await page.evaluate(() => removeEventListener('scrollend', window.__rulLyt));
+}
+
+module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts, mus, rulFrem});
