@@ -28,6 +28,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/20-spil-og-olie` | Computeren: Atomspillets atom, felter, periodiske system og »Tjek« er på skærmen samtidig i alle slags opgaver, og begrundelsen og »Næste« er på skærmen bagefter; Olie: skyder, billede, tal og dom på samme skærm. 3D-modellerne bliver tegnet, også når siden er den første, eleven åbner |
 | `app/21-kovalent` | Kovalent binding: elektronerne bliver talt i selve tegningerne (alle i yderste skal er med, og ringen om hvert atom rammer netop en fuld skal), energikurverne mod tabelværdier, trinene i filmen, at teksten ikke røber »Gæt først«, at det hele er på skærmen, og opgaverne: hjælpen røber ikke tallet, og i »Sæt elektronerne« bliver netop én tegning godkendt |
 | `app/22-ionbinding` | Ionbinding: elektroner og ladninger går op i alle tegninger, ionernes og atomernes størrelse mod tabelværdier, at filmen venter på »Gæt først« uden at røbe svaret og kan standses ved hvert trin, at det hele er på skærmen, at 3D-gitteret har formlens forhold, og opgaverne: hjælpen røber ikke tallet, og i »Flyt elektronerne« bliver netop formel-enheden godkendt |
+| `app/23-byg-et-salt` | Byg et salt: de 15 opgaver mod et facit skrevet uafhængigt af appen (ioner, antal, formel og formelmasse), at opgaven ikke røber formlen, at krydsreglen forklarer først og ikke løser opgaven for eleven, at 3D-gitteret har formlens forhold og viser begge ioner fra alle sider, og at opgave, ioner, bord, dom og krystal er på skærmen sammen |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv

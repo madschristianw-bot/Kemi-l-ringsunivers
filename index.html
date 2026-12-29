@@ -951,6 +951,9 @@
   .salt-tal .st-sum{background:var(--panel-2);border:1px solid var(--line);color:var(--muted);font-weight:700}
   .salt-tal .st-sum.ok{background:rgba(90,209,154,.16);color:var(--ok);border-color:rgba(90,209,154,.4)}
   #saltMsg{min-height:19px;margin:10px 0 -6px}
+  .salt-afgoer,.salt-ned{font:inherit;font-weight:700;color:var(--gold);background:none;border:0;padding:0 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  #ionSpg.afgjort :is(.ic-hint,.ic-valgene){display:none}
+  #saltFakta .salt-ud{margin:0;border:0;padding:0} #saltFakta .gm-sam{margin-top:10px}
   .salt-modelhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:10px}
   .sm-navn{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink)}
   .sm-tal,.sm-forhold{font-size:calc(11px + var(--lille));letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;
@@ -3360,12 +3363,18 @@
     .gv-maerke{font-size:11px}
     /* byggebordene: palet og opgave til venstre, bordet til højre — alt i samme skærmbillede.
        Skriften i paletten følger dens egen bredde (69 px pr. felt giver --u = 1). */
-    #ufp-mol-byg,#ufp-salt-byg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px;align-items:start}
+    #ufp-mol-byg,#ufp-salt-byg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px;align-items:start} #ufp-salt-byg{align-items:stretch;grid-template-rows:auto 1fr auto}
     #ufp-mol-byg>.grid,#ufp-salt-byg>.grid{display:contents}
     #ufp-mol-byg>.uf-fod,#ufp-salt-byg>.uf-fod{grid-column:1/-1;margin-top:0}
     #ufp-mol-byg>.card{grid-row:1/span 2}
-    #ufp-salt-byg>.grid>.card{grid-column:2;grid-row:1/span 2}
-    #ufp-salt-byg>.grid>:last-child{grid-column:1;grid-row:2}
+    /* krystallen står under det periodiske system, ved siden af bordet, og tallene nedenunder i hele bredden */
+    #ufp-salt-byg>.card{grid-column:1;grid-row:1} #ufp-salt-byg>.grid>.card{grid-column:2;grid-row:1/span 2} #ufp-salt-byg>.grid>:last-child{display:contents}
+    #saltKrystal{grid-column:1;grid-row:2} #saltFakta{grid-column:1/-1;grid-row:3;margin:0!important}
+    #saltKrystal:has(#gmHost){position:relative;padding-top:13px;padding-bottom:12px} #saltKrystal:has(#gmHost)>:is(.sub,.hint){display:none} #saltKrystal:has(#gmHost)>h2{margin-bottom:8px}
+    #saltKrystal .gm-stil{position:absolute;top:12px;right:16px;margin:0} #saltKrystal .salt-modelhead{margin-bottom:8px} #saltKrystal .gm-legend{margin:8px 0 0}
+    .salt-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;align-items:start} #saltUd{display:contents}
+    .salt-res .salt-ud,.salt-res .salt-fakta{margin:0;border:0;padding:0} .salt-res .salt-formel{line-height:1.1} .salt-res .gm-sam{margin:10px 0 0}
+    .ic-head{flex-wrap:nowrap}
     .mbpt-wrap{container-type:inline-size;overflow:visible;padding-bottom:0}
     .mbpt.taet{--u:clamp(.8px,calc((100cqw - 42px)/552),1.28px);min-width:0;
       grid-template-columns:repeat(2,minmax(0,1fr)) 18px repeat(6,minmax(0,1fr))}
@@ -3374,7 +3383,7 @@
     .mbcell{min-height:clamp(calc(66*var(--u)),9.4vh,calc(76*var(--u)))}
     .mb-opgplads{margin-top:14px}
     #ufp-mol-byg .mb-rules{grid-template-columns:1fr 1fr}
-    #saltOpgPlads{margin:0 0 14px}
+    #saltOpgPlads{margin:0 0 14px} #saltTaskBox{align-content:center} #saltOpgPlads .mb-taskbox{padding:6px 13px}
     .mbcell .mc-z{font-size:calc(11.5*var(--u))}
     .mbcell .mc-mass,.mbcell .mc-val,.mbcell .mc-eneg{font-size:calc(9.8*var(--u))}
     .mbcell .mc-sym{font-size:calc(21*var(--u))}
@@ -3592,11 +3601,19 @@
     @media(min-width:1280px){
       /* Byg et salt: ionerne til venstre i kortet, og bordet med dommen ved siden af */
       #ufp-salt-byg{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
-      #ufp-salt-byg>.grid>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:0 20px;align-items:start}
-      #ufp-salt-byg>.grid>.card>:is(h2,.sub,#saltUd){grid-column:1/-1}
+      #ufp-salt-byg>.grid>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:0 20px;align-items:start;align-content:start}
+      #ufp-salt-byg>.grid>.card>.sub{grid-column:1/-1}
+      /* opgaveknapperne i hele kortets bredde; opgaven selv står over ionerne, så bordet kommer højt op */
+      #ufp-salt-byg>.grid>.card{grid-template-rows:repeat(4,auto) 1fr} #saltOpgPlads,#saltOpgPlads .mb-opgind{display:contents} #saltOpgPlads h3{grid-area:1/2;justify-self:end;margin:0;font-size:0} #saltOpgPlads .opg-mrk{margin:0}
+      #ufp-salt-byg>.grid>.card:has(.opg-kort){border-left:3px solid var(--gold)} #ufp-salt-byg>.grid>.card:has(.opg-kort.klar){border-left-color:var(--ok)}
+      #saltTasks{grid-area:3/1/auto/-1;gap:5px 4px;margin-bottom:12px} #saltOpgPlads .mb-taskbox{grid-area:4/1;margin:0 0 12px;min-height:80px;line-height:1.45} .salt-valg{grid-area:5/1} .salt-bordspalte{grid-area:4/2/span 2/auto}
+      .ion-liste{gap:5px} .ion-chip{padding:4px 9px}
+      /* fluebenet står i knappens luft, så knapperne ikke skifter bredde — og bordet ikke hopper — når en opgave bliver løst */
+      #saltTasks .mb-task{position:relative;padding:3px 7px 3px 13px;font-weight:400} #saltTasks .flueben{position:absolute;left:3px}
+      #ufp-salt-byg .card{padding-top:13px} #ufp-salt-byg .card>h2{margin-bottom:7px} #ufp-salt-byg>.grid .sub{margin-bottom:9px!important}
       /* bordet bliver stående, mens man ruller i ionerne */
       .salt-bordspalte{position:sticky;top:10px} .salt-valg{display:flex;flex-direction:column} .salt-valg>.hint{order:1;margin:12px 0 0!important} 
-      .salt-bordspalte .salt-bord{margin-top:4px;height:clamp(184px,calc(100vh - 504px),250px)} #saltMsg{min-height:40px;margin-bottom:0;display:grid;align-content:end;line-height:1.45} #ionPalette .mc-name{font-size:calc(10*var(--u))}
+      .salt-bordspalte .salt-bord{margin-top:4px;height:clamp(184px,calc(100vh - 546px),250px)} #saltMsg{min-height:40px;margin-bottom:0;align-content:end;line-height:1.45} #ionPalette .mc-name{font-size:calc(10*var(--u))}
       /* Idealgasloven: skydere, cylinder og regnestykke ved siden af hinanden */
       .gv-top{grid-template-columns:minmax(0,1.35fr) minmax(280px,.72fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px} .gv-venstre{display:contents}
       #gvEnheder{grid-area:1/1} #gvRaekker{grid-area:2/1/span 2} .gv-hoejre{display:contents} #gvMol{grid-area:1/2/span 3} .gv-omregn{grid-area:3/3;margin-top:14px;align-self:start} .gv-regn{grid-area:1/3/span 2;display:flex;flex-direction:column}
@@ -4145,10 +4162,9 @@
     <div class="grid" style="margin-top:18px">
       <div class="card">
         <h2>Trin 2 — byg saltet af ioner</h2>
-        <p class="sub" style="margin:0 0 12px">Klik en ion i listen for at lægge den på bordet, og klik på den dér for
-          at fjerne den igen. Ionerne glider selv på plads, så de <b>omgiver hinanden</b> med modsat ladning.
-          Din opgave er at ramme det rigtige <b>antal</b>, så ikke en eneste ladning står uden modpart.</p>
-        <div class="salt-valg"><div class="mb-opgplads" id="saltOpgPlads"></div>
+        <p class="sub" style="margin:0 0 12px">Klik ioner fra listen op på bordet i det rigtige <b>antal</b>, så ingen ladning står uden modpart.</p>
+        <div class="mb-opgplads" id="saltOpgPlads"></div>
+        <div class="salt-valg">
         <div class="vt-lbl" style="display:block;margin-bottom:7px">Positive ioner</div>
         <p class="hint" style="margin:-2px 0 8px">Brint er ikke med her. H⁺ sammen med en negativ ion
           giver en <b>syre</b>, ikke et salt — det er en anden historie, og den står i fanen
@@ -4162,20 +4178,19 @@
         <div class="salt-strimmel" id="saltStrimmel"></div>
         <div class="salt-tal" id="saltTal"></div>
         <div class="verdict neutral" id="saltVerdict"></div>
-        <div class="row" style="margin-top:14px">
+        <div class="row" id="saltKnapper" style="margin-top:14px">
           <button class="btn" onclick="bordRyd()">Ryd bordet</button>
           <button class="btn primary" onclick="saltKryds()">Brug krydsreglen</button>
         </div>
         <p class="hint">
-          <b>Krydsreglen:</b> ladningen på den ene ion bliver antallet af den anden.
-          Ca<sup>2+</sup> bærer to ladninger og Cl<sup>−</sup> kun én, så der skal to chlorid til ét calcium — CaCl₂.
+          Klik en ion på bordet for at fjerne den igen.<br><b>Krydsreglen:</b> ladningen på den ene ion bliver antallet
+          af den anden. S<sup>2−</sup> bærer to ladninger og K<sup>+</sup> kun én, så der skal to kalium til ét sulfid — K₂S.
         </p>
         </div>
-        <div id="saltUd"></div>
       </div>
 
       <div>
-        <div class="card">
+        <div class="card" id="saltKrystal">
           <h2>Sådan pakker ionerne sig</h2>
           <p class="sub" style="margin:0 0 14px">Et salt er ikke et molekyle. Ionerne sidder i et
             <b>krystalgitter</b>, hvor hver ion tiltrækkes af <b>alle</b> sine naboer — ikke af én bestemt
@@ -4186,6 +4201,9 @@
             Og fordi gitteret rives fra hinanden i vand, så ionerne kan bevæge sig frit, <b>leder en
             saltopløsning strøm</b> — mens det tørre salt ikke gør.
           </p>
+        </div>
+        <div class="card" id="saltFakta" style="margin-top:18px" hidden>
+          <div class="salt-res"><div id="saltUd"></div><div id="saltTekst"></div></div>
         </div>
       </div>
     </div>
@@ -15837,18 +15855,20 @@ const SALT_INFO = {
   Mg3N2:"Magnesiumnitrid. Når magnesium brænder i luft, bliver langt det meste til magnesiumoxid — men en lille del river fat i luftens kvælstof og danner nitrid. Det er svært: N₂ holdes sammen af en <b>tripelbinding</b>, og der skal en magnesiumflamme til at bryde den. Derfor er nitridet et biprodukt, ikke hovedproduktet.",
   PbS:"Blyglans — den vigtigste blymalm."
 };
+/* kem er det kemiske navn, hvor navnet i daglig tale ikke siger, hvilke ioner det er. Formlen står først, når
+   opgaven er løst: antallet af ioner er netop det, eleven skal finde */
 const SALT_OPG = [
-  {navn:"Køkkensalt",              k:"Na", a:"Cl",   f:"NaCl"},
-  {navn:"Brændt kalk",             k:"Ca", a:"O",    f:"CaO"},
+  {navn:"Køkkensalt",              kem:"natriumchlorid", k:"Na", a:"Cl",   f:"NaCl"},
+  {navn:"Brændt kalk",             kem:"calciumoxid", k:"Ca", a:"O",    f:"CaO"},
   {navn:"Calciumchlorid (brine)",  k:"Ca", a:"Cl",   f:"CaCl2"},
   {navn:"Magnesiumoxid",           k:"Mg", a:"O",    f:"MgO"},
   {navn:"Aluminiumoxid",           k:"Al", a:"O",    f:"Al2O3"},
   {navn:"Magnesiumnitrid",         k:"Mg", a:"N",    f:"Mg3N2"},
   {navn:"Jern(III)oxid",           k:"Fe3",a:"O",    f:"Fe2O3"},
-  {navn:"Natron (Forsøg II)",      k:"Na", a:"HCO3", f:"NaHCO3"},
-  {navn:"Læsket kalk",             k:"Ca", a:"OH",   f:"Ca(OH)2"},
-  {navn:"Afløbsrens (NaOH)",       k:"Na", a:"OH",   f:"NaOH"},
-  {navn:"Kalk",                    k:"Ca", a:"CO3",  f:"CaCO3"},
+  {navn:"Natron (Forsøg II)",      kem:"natriumhydrogencarbonat", k:"Na", a:"HCO3", f:"NaHCO3"},
+  {navn:"Læsket kalk",             kem:"calciumhydroxid", k:"Ca", a:"OH",   f:"Ca(OH)2"},
+  {navn:"Afløbsrens",              kem:"natriumhydroxid", k:"Na", a:"OH",   f:"NaOH"},
+  {navn:"Kalk",                    kem:"calciumcarbonat", k:"Ca", a:"CO3",  f:"CaCO3"},
   {navn:"Kaliumnitrat",            k:"K",  a:"NO3",  f:"KNO3"},
   {navn:"Aluminiumsulfat",         k:"Al", a:"SO4",  f:"Al2(SO4)3"},
   {navn:"Ammoniumsulfat",          k:"NH4",a:"SO4",  f:"(NH4)2SO4"},
@@ -15909,7 +15929,12 @@ function ionStil(z){
       eller at optage dem, der mangler op til 8?</p>
     <div class="ic-valgene">${valg}</div>
     <div id="ionFeedback"></div>`;
-  document.getElementById('ionSpg').scrollIntoView({behavior:'smooth', block:'nearest'});
+  ionFrem(false);
+}
+/* spørgsmålet og svaret på det skal være på skærmen. Når det er afgjort, er valgmulighederne ikke til nytte mere */
+function ionFrem(afgjort){
+  const h = document.getElementById('ionSpg'); h.classList.toggle('afgjort', afgjort);
+  h.scrollIntoView({behavior:ggRoligt() ? 'auto' : 'smooth', block:'nearest'});
 }
 
 function ionForklaring(z){
@@ -15960,7 +15985,7 @@ function ionSvar(z,q){
     fb.className='verdict noble ok';
     fb.innerHTML=`<span class="tag ok">rigtigt</span>${ionForklaring(z)}
       <div class="row" style="margin-top:12px"><button class="btn primary" onclick="ionLuk()">Videre</button></div>`;
-    saltPalette(); saltIonListe(); saltRender();
+    saltPalette(); saltIonListe(); saltRender(); ionFrem(true);
   } else {
     ionForsog++;
     fb.className='verdict neutral';
@@ -15973,6 +15998,7 @@ function ionSvar(z,q){
         <button class="btn" onclick="ionStil(${z})">Prøv igen</button>
         ${ionForsog>=2?`<button class="btn" onclick="ionVis(${z})">Vis svaret</button>`:''}
       </div>`;
+    ionFrem(false);
   }
 }
 function ionVis(z){
@@ -15982,7 +16008,7 @@ function ionVis(z){
   fb.className='verdict ion warn';
   fb.innerHTML=`<span class="tag warn">svaret</span>${ionForklaring(z)}
     <div class="row" style="margin-top:12px"><button class="btn" onclick="ionLuk()">Videre</button></div>`;
-  saltPalette(); saltIonListe(); saltRender();
+  saltPalette(); saltIonListe(); saltRender(); ionFrem(true);
 }
 function ionLuk(){
   ionSpg=null;
@@ -15993,6 +16019,7 @@ function ionLuk(){
 let bord = {ioner:[], next:1};
 let saltK = null, saltA = null;
 let saltOpg = null;
+const STOR_SALT = window.matchMedia('(min-width:1280px)');
 const saltLoest = new Set();
 let saltInit = false;
 
@@ -16053,9 +16080,16 @@ function saltKryds(){
   const k = saltK || bordType(1), a = saltA || bordType(-1);
   if(!k||!a){ saltSig('Læg først én positiv og én negativ ion på bordet.'); return; }
   const g=rxGcd(k.q, Math.abs(a.q));
+  const iOpg = saltOpg!==null && !saltLoest.has(saltOpg);
+  /* i en opgave siger knappen først, hvordan man gør. Et tryk mere lægger ionerne, men så tæller opgaven ikke */
+  if(iOpg && !bord.regel){
+    bord.regel=true;
+    saltSig(`${k.ion} har <b>${k.q}</b>, og ${a.ion} har <b>${Math.abs(a.q)}</b>. Byt tallene om${g>1?', og forkort':''}: så har du antallene. Tryk igen for at se ionerne lagt.`);
+    return;
+  }
   const nk=Math.abs(a.q)/g, na=k.q/g;
   const gamle=bord.ioner;
-  bord={ioner:[],next:bord.next};
+  bord={ioner:[],next:bord.next,regel:bord.regel,vist:iOpg||bord.vist};
   // genbrug id\'erne, så de ioner der allerede ligger der bare glider på plads
   const brugKat=gamle.filter(o=>o.ion.q>0), brugAni=gamle.filter(o=>o.ion.q<0);
   for(let i=0;i<nk;i++) bord.ioner.push(brugKat[i] || {id:bord.next++, ion:k});
@@ -16195,7 +16229,7 @@ function bordTegn(){
       + (k&&a?'<span class="fs-op">og</span>':'')
       + (a?`<span class="fs-tal neg">${na} ×</span><span class="fs-ion neg">${a.ion}</span>`:'')
       + (k&&a?`<span class="fs-pil">→</span>` + (bordUbalance()!==0
-          ? `<span class="fs-op">ikke neutral endnu</span>`
+          ? `<span class="fs-op">ikke neutral</span>`
           : rxGcd(nk,na)>1 ? `<span class="fs-op">kan forkortes</span>`
           : `<span class="fs-formel"><span class="pos">${mbFmt(ionDel(k,nk))}</span><span class="neg">${mbFmt(ionDel(a,na))}</span></span>`):'');
   }
@@ -16219,7 +16253,7 @@ function saltOpgaver(){
   if(!rk) return;                 /* paletten er ikke bygget endnu */
   rk.innerHTML = SALT_OPG.map((o,i)=>
     `<button class="mb-task opg${saltOpg===i?' on':''}${saltLoest.has(i)?' done':''}"
-       onclick="saltVaelgOpg(${i})">${saltLoest.has(i)?'✓ ':''}${o.navn}</button>`).join('');
+       onclick="saltVaelgOpg(${i})">${saltLoest.has(i)?'<span class="flueben">✓ </span>':''}${o.navn}</button>`).join('');
   opgMrk('salt', SALT_OPG.length, saltLoest.size);
 }
 function saltVaelgOpg(i){
@@ -16237,6 +16271,7 @@ function saltRender(){
   const v=document.getElementById('saltVerdict');
   const ud=document.getElementById('saltUd');
   const nk=bordAntal(1), na=bordAntal(-1);
+  document.getElementById('saltFakta').hidden=true;
   const k=bordType(1), a=bordType(-1);
   const plus=k?k.q*nk:0, minus=a?a.q*na:0, sum=plus+minus;
   const fri=Math.abs(sum);
@@ -16261,27 +16296,36 @@ function saltRender(){
   if(fri>0){
     v.className='verdict neutral';
     v.innerHTML=`<span class="tag neutral">${fri} uden modpart</span>
-      Der er <b>${fri}</b> ladning${fri===1?'':'er'} tilbage uden modpart, så bunken er ikke neutral endnu.
-      Læg en <b>${plus+minus>0?a.ion:k.ion}</b> mere på bordet — eller brug <b>krydsreglen</b>.`;
+      Der er <b>${fri}</b> ${sum>0?'positiv':'negativ'}${fri===1?' ladning':'e ladninger'} til overs. Hvilken ion skal der flere af?`;
     ud.innerHTML='';
   } else if(rxGcd(nk,na)>1){
-    const g=rxGcd(nk,na);
     v.className='verdict ion warn';
     v.innerHTML=`<span class="tag warn">kan forkortes</span>Ladningerne går op, men <b>${nk}:${na}</b> kan
-      forkortes til <b>${nk/g}:${na/g}</b>. En formel-enhed skrives altid med det <b>mindst mulige forhold</b>
-      — klik nogle ioner væk fra bordet.`;
+      forkortes. En formel-enhed er det <b>mindst mulige forhold</b> — klik nogle ioner væk fra bordet.`;
     ud.innerHTML='';
   } else {
     v.className='verdict noble ok';
-    v.innerHTML=`<span class="tag ok">saltet er færdigt</span>Hver positiv ladning har fundet en negativ
-      modpart, og forholdet <b>${nk}:${na}</b> kan ikke forkortes. Samlet ladning <b>0</b> — saltet er
-      elektrisk neutralt udadtil. Det er formel-enheden.`;
+    v.innerHTML=`<span class="tag ok">saltet er færdigt</span>Ladningerne går op i <b>0</b>, og forholdet
+      <b>${nk}:${na}</b> kan ikke forkortes. Det er formel-enheden. <button class="salt-ned" onclick="saltTilFakta()">Mere om saltet ↓</button>`;
     saltUdskriv(saltFormel());
   }
   saltTaskBox(fri===0 && k && a && rxGcd(nk,na)===1 ? saltFormel() : null);
   saltModel();
 }
 
+/* ned til det færdige salts formel, masse og forklaring */
+function saltTilFakta(){ document.getElementById('saltFakta').scrollIntoView({block:MB_BRED.matches ? 'nearest' : 'start', behavior:ggRoligt() ? 'auto' : 'smooth'}); }
+/* på en computer: når der vælges en opgave, ruller siden, så opgaven, ionerne, bordet, dommen og krystallen er på skærmen.
+   Klikket fanges på vej ned (true), for knappen selv bliver tegnet om */
+document.addEventListener('click', e => {
+  if(STOR_SALT.matches && e.target.closest && e.target.closest('#saltTasks .mb-task')) requestAnimationFrame(saltFrem);
+}, true);
+function saltFrem(){
+  if(saltOpg===null) return;
+  const top = document.getElementById('saltTasks').getBoundingClientRect().top - 10, bund = id => document.getElementById(id).getBoundingClientRect().bottom,
+    under = Math.max(bund('saltKnapper') + 90, bund('saltKrystal') + 12) - innerHeight;   // dommen fylder mere, når saltet er færdigt
+  if(under > 0 && top > 0) window.scrollBy({top:Math.min(top, under), behavior:ggRoligt() ? 'auto' : 'smooth'});
+}
 function saltTaskBox(formel){
   const box=document.getElementById('saltTaskBox');
   if(!box) return;                /* paletten er ikke bygget endnu */
@@ -16290,29 +16334,32 @@ function saltTaskBox(formel){
     box.innerHTML='Vælg en opgave — så tjekker jeg løbende, om saltet passer.';
     return;
   }
-  const o=SALT_OPG[saltOpg];
-  const mangler=[];
-  if(!findIon(1,o.k))  mangler.push(o.k.replace(/\d/,''));
-  if(!findIon(-1,o.a)) mangler.push(o.a);
+  const o=SALT_OPG[saltOpg], opg=`<b>Opgave:</b> byg <b>${o.navn}</b>${o.kem?`, kemisk navn ${o.kem}`:''}. `;
+  const mangler=[[1,o.k],[-1,o.a]].filter(([f,id])=>!findIon(f,id)).map(([,id])=>id.replace(/\d/,''));
+  box.className='mb-taskbox';
   if(mangler.length){
-    box.className='mb-taskbox';
-    box.innerHTML=`<b>Opgave:</b> byg ${o.navn} — <b>${mbFmt(o.f)}</b>.<br>
-      Du mangler at afgøre <b>${mangler.join(' og ')}</b> i paletten, før ionen kan bruges.`;
+    /* et klik fører til spørgsmålet i trin 1 */
+    box.innerHTML=opg+`Du mangler at afgøre ${mangler.map(e=>`<button class="salt-afgoer" onclick="ionStil(${MB_Z[e]})">${e}</button>`).join(' og ')} i paletten, før ionen kan bruges.`;
     return;
   }
-  if(formel===o.f){
+  if(formel===o.f && bord.vist && !saltLoest.has(saltOpg)){
+    box.innerHTML=opg+`Krydsreglen lagde ionerne: <b>${mbFmt(o.f)}</b>. Ryd bordet, og byg det selv, så tæller opgaven.`;
+  } else if(formel===o.f){
     if(!saltLoest.has(saltOpg)){ saltLoest.add(saltOpg); saltOpgaver(); }
     box.className='mb-taskbox ok';
     box.innerHTML=`<b>${o.navn}</b> — løst ✓ ${mbFmt(o.f)} er rigtigt.`;
   } else {
-    box.className='mb-taskbox';
-    box.innerHTML=`<b>Opgave:</b> byg ${o.navn} — <b>${mbFmt(o.f)}</b>.<br>` +
-      (formel ? `Lige nu har du <b>${mbFmt(formel)}</b>. Tjek om du har valgt de rigtige ioner.`
-              : 'Der er stadig ledige ladninger på bordet.');
+    box.innerHTML=opg + (formel ? `Lige nu har du <b>${mbFmt(formel)}</b>. Er det de rigtige ioner?`
+      : !bordAntal(1) || !bordAntal(-1) ? 'Hvilke to ioner er det, og hvor mange af hver?'
+      : bordUbalance() ? 'Ladningerne går ikke op endnu.' : 'Ladningerne går op, men er det det mindste forhold?');
   }
 }
 
 function saltUdskriv(formel){
+  const ud=document.getElementById('saltUd');
+  document.getElementById('saltFakta').hidden=false;
+  if(ud.firstChild && ud.dataset.f===formel) return;     /* samme salt: lad den sammensatte ion dreje videre */
+  ud.dataset.f=formel;
   const c=rxParse(formel);
   const masse=Object.keys(c).reduce((s,e)=>s + (MASSE_ALLE[e]||0)*c[e], 0);
   const atomer=Object.keys(c).reduce((s,e)=>s+c[e],0);
@@ -16322,7 +16369,7 @@ function saltUdskriv(formel){
   const kilde=(i,tegn)=> i.sam
     ? `er en <b>sammensat ion</b> — flere atomer, der tilsammen bærer ladningen og optræder samlet i formlen`
     : `kommer fra ${ATOM_NAME[i.f]||i.navn}, der ${tegn>0?'afgiver':'optager'} ${Math.abs(i.q)} elektron${Math.abs(i.q)===1?'':'er'}`;
-  document.getElementById('saltUd').innerHTML = `
+  ud.innerHTML = `
     <div class="salt-ud">
       <div class="salt-formel">${mbFmt(formel)}</div>
       <div class="salt-navn">${saltNavn()}</div>
@@ -16330,13 +16377,16 @@ function saltUdskriv(formel){
         <div class="stat"><div class="k">Formel-masse</div><div class="v">${mbNum(masse,1)} <small>u</small></div></div>
         <div class="stat"><div class="k">1 mol vejer</div><div class="v">${mbNum(masse,1)} <small>g</small></div></div>
       </div>
-      <div class="salt-fakta">
+      ${info?`<div class="salt-info">${info}</div>`:''}
+    </div>
+    <div><div class="salt-fakta">
         <div><b>${k.ion}</b> ${kilde(k,1)}</div>
         <div><b>${a.ion}</b> ${kilde(a,-1)}</div>
         <div>Formel-enheden rummer <b>${nk} + ${na} = ${ioner} ioner</b>${
           atomer!==ioner?` — det er <b>${atomer} atomer</b> i alt, fordi ${k.sam||a.sam?'de sammensatte ioner selv består af flere atomer':'ionerne tælles som enheder'}`:''}.</div>
       </div>
-      ${info?`<div class="salt-info">${info}</div>`:''}
+      ${k.sam||a.sam?`<div class="gm-sam"><div id="gmSam"></div>
+        <p id="gmSamTxt"></p></div>`:''}
     </div>`;
 }
 
@@ -16474,10 +16524,8 @@ function gitterModel(host, k, a, nk, na, w, h, stil){
   const colRamme = katFlest ? ION_POS : ION_NEG;
   const colHul   = katFlest ? ION_NEG : ION_POS;
   const idx={};
-  // rammen er én større end hullerne i hver retning, så hver ion i et hul har alle 8 hjørner —
-  // men i den åbne tegning er den ikke: så ligger begge slags yderst, og antallene passer med formlen
-  const ek = aaben ? -1 : 0;
-  for(let i=0;i<=nx+ek;i++) for(let j=0;j<=ny+ek;j++) for(let m=0;m<=nz+ek;m++){
+  // rammen er ikke større end hullerne: så ligger begge slags yderst og kan ses, og antallene passer med formlen
+  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) for(let m=0;m<nz;m++){
     idx[`${i},${j},${m}`]=atoms.length;
     katFlest?antalK++:antalA++;
     atoms.push({el:'', col:colRamme, rad:rRamme, p:[i-nx/2, j-ny/2, m-nz/2]});
@@ -16533,6 +16581,7 @@ function saltModel(){
     saltModelNoegle=null; ryddDoedeViewers();
     host.innerHTML=`<p class="hint" style="margin:0">Byg et færdigt salt i trin 2 — så viser jeg,
       hvordan ionerne pakker sig i krystallen.</p>`;
+    document.getElementById('saltTekst').innerHTML='';
     return;
   }
   const noegle = `${ionKey(k)}|${ionKey(a)}|${nk}:${na}`;
@@ -16562,9 +16611,8 @@ function saltModel(){
       <span><i style="background:${ION_POS}"></i>${k.ion}</span>
       <span><i style="background:${ION_NEG}"></i>${a.ion}</span>
       <span id="gmTal"></span>
-    </div>
-    ${sam?`<div class="gm-sam"><div id="gmSam"></div>
-        <p id="gmSamTxt"></p></div>`:''}
+    </div>`;
+  document.getElementById('saltTekst').innerHTML = `
     <div class="km-regn">
       <b>Sådan hænger gitteret og formlen sammen:</b> ${
         !kendt
@@ -16582,36 +16630,27 @@ function saltModel(){
     </div>
     <p class="sm-txt" id="gmTxt"></p>`;
 
-  const tal = gitterModel(document.getElementById('gmHost'), k, a, nk, na, 560, 400);
-  document.getElementById('gmTal').innerHTML = tal.hul
-    ? `Hver terning i gitteret svarer til én ${tal.ramme.ion} (hvert hjørne deles af 8 terninger), og
-       ${nFaa2(nk,na)} ud af ${Math.max(nk,na)} terninger har en ${tal.ihul.ion} i midten — forholdet ${nk}:${na}`
-    : `I udsnittet: <b>${tal.kat}</b> ${k.ion} og <b>${tal.ani}</b> ${a.ion} — forholdet ${nk}:${na}`;
+  const tal = gitterModel(document.getElementById('gmHost'), k, a, nk, na, 560, MB_BRED.matches ? Math.max(220, Math.min(360, innerHeight - 450)) : 400);
+  document.getElementById('gmTal').innerHTML = `I udsnittet: <b>${tal.kat}</b> ${k.ion} og <b>${tal.ani}</b> ${a.ion} — forholdet ${nk}:${na}`;
   document.getElementById('gmTxt').innerHTML = (tal.hul
-    ? `Sådan er en ionkrystal bygget: <b>${tal.ramme.ion}</b> danner et gennemgående gitter, og
-       <b>${tal.ihul.ion}</b> sidder i <b>hullerne</b> imellem. Derfor er hver ion i et hul omgivet af
-       modsat ladning til alle sider — to ioner med samme ladning kommer aldrig til at ligge og trykke
-       mod hinanden. Kun ${nFaa2(nk,na)} ud af hvert ${Math.max(nk,na)} hul er fyldt, og det er netop
-       dét, der giver forholdet <b>${nk}:${na}</b>.` + (kendt ? '' :
-      ` I modellen sidder hver <b>${tal.ihul.ion}</b> i en terning af 8 <b>${tal.ramme.ion}</b>. I den
-       rigtige krystal er ionerne pakket anderledes — det afhænger også af, hvor store de er — men
-       forholdet <b>${nk}:${na}</b> er det samme.`)
+    ? `<b>${tal.ramme.ion}</b> danner gitteret, og <b>${tal.ihul.ion}</b> sidder i <b>hullerne</b> imellem, så den har
+       modsat ladning på alle sider. Kun ${nFaa2(nk,na)} ud af ${Math.max(nk,na)} huller er fyldt — det giver
+       forholdet <b>${nk}:${na}</b>.` + (kendt ? '' :
+      ` Den rigtige krystal er pakket anderledes, fordi ionernes størrelse også tæller, men forholdet er det samme.`)
     : kendt
       ? `Sådan ser krystallen faktisk ud ved stuetemperatur: ionerne sidder skiftevis i alle tre retninger,
-       og mønsteret fortsætter i det uendelige.`
+       og mønsteret fortsætter til alle sider.`
       : `Her er ionerne tegnet skiftevis i alle tre retninger. Det viser forholdet 1:1 — men det er en
        model af mønsteret, ikke et billede af den rigtige krystal.`)
-    + ` I <b>kalot-modellen</b> er ionerne tegnet i deres <b>rigtige størrelsesforhold</b> —
-       ${ionRadius(a)>ionRadius(k)?a.ion:k.ion} er den største, og naboerne rører hinanden som i den
-       virkelige krystal. Skift til <b>kugle og pind</b> for at kunne se ind i gitteret.
-       Der findes ikke ét molekyle i et gitter; formlen angiver kun <b>forholdet</b>.
+    + ` <b>Kalot-modellen</b> viser ionernes <b>rigtige størrelsesforhold</b>:
+       ${ionRadius(a)>ionRadius(k)?a.ion:k.ion} er størst. Med <b>kugle og pind</b> kan du se ind i gitteret.
        Træk for at dreje modellen, og klik for at stoppe og starte den.`;
 
   if(sam){
     const s2 = k.sam ? k : a;
     const st = samModel(document.getElementById('gmSam'), s2.f, 240, 200);
     document.getElementById('gmSamTxt').innerHTML =
-      `I gitteret ovenfor er <b>${s2.ion}</b> tegnet som én kugle, men den er selv et lille bundt af atomer.
+      `I gitteret er <b>${s2.ion}</b> tegnet som én kugle, men den er selv et lille bundt af atomer.
        ${st?st.navn:''}`;
   }
 }
