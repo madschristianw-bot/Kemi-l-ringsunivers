@@ -21,6 +21,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/13-plads` | på en computer: svaret står på samme skærm som det, man vælger (TEWI, PFAS, flasken, Regn med hjælp), og kloden i »Se det ske« bliver regnet i en baggrundstråd, uden at billedet ændrer sig |
 | `app/14-overblik` | på en computer: indledningen står kun i første afsnit, og afsnitslinjen ligger fast; skydere, billede, tal og forklaring er på skærmen samtidig (Stråling & drivhus, Flasken i praksis); knapperne følger med og hopper ikke; tallene i spektret dækker ikke hinanden; 3D-kuglernes lys |
 | `app/15-arbejdssider` | på en computer, i de vinduer en skolebærbar har: topbjælken på én linje; Byg et atom, Byg molekyler, Byg et salt, Afstem reaktioner og Idealgasloven viser både det, eleven bruger, og svaret; atomerne følger musen; molekylernes form er uændret; også med bredere bogstaver |
+| `app/16-tegninger` | »Fra installationerne« og »Syre i køleanlægget«: tegningen røber ikke svaret, før eleven har svaret; metal-ionen er anodens; forkert svar bliver forklaret; tekst, nummer og boks følges ad; ingen tekster i tegningerne dækker hinanden; det hele er på skærmen samtidig |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
