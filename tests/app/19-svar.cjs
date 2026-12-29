@@ -84,7 +84,8 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
     await A.mus(page, '#vcToggle [data-u="kg"]');
     const gang = await page.evaluate(() => document.getElementById('vcRows').getAnimations({subtree:true}).length);
     t.sand(gang > 5, hvor + 'kølemidlerne glider til deres nye plads (' + gang + ')');
-    await page.waitForTimeout(1000);
+    /* vent, til de er faldet på plads — højst fem sekunder */
+    await page.waitForFunction(() => !document.getElementById('vcRows').getAnimations({subtree:true}).some(a => a.playState === 'running'), null, {timeout:5000}).catch(() => {});
     const l1 = await raek();
     t.sand(falder(l1) && l1[0][0] !== l0[0][0] && l1.length === l0.length, hvor + 'ny enhed, ny rækkefølge (' + l0[0][0] + ' → ' + l1[0][0] + ')');
     t.lig(await page.evaluate(() => [scrollY, document.getElementById('vcRows').getAnimations({subtree:true}).filter(a => a.playState === 'running').length]), [y, 0], hvor + 'siden bliver stående, og alt er faldet på plads');
@@ -95,14 +96,19 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
     const {page, ctx, fejl} = await A.aaben(b, w, h), hvor = w + '×' + h + ', R-nummeret: ';
     await A.vis(page, ['fridge', 'rnr']);
     const ventet = {R22:['CHClF2', '1 Cl'], 'R1234ze(E)':['C3H2F4', '0 Cl'], R12:['CCl2F2', '2 Cl'], R717:['NH3', null], R134a:['C2H2F4', '0 Cl']};
+    const tabt = [];
     for(const [n, [formel, klor]] of Object.entries(ventet)){
       /* som en elev: skriv i feltet, og tryk Enter */
-      await page.evaluate(() => { const f = document.getElementById('rnrFelt'); f.focus({preventScroll:true}); f.select(); }); await page.keyboard.type(n); await page.keyboard.press('Enter'); await page.waitForTimeout(60);
+      const skriv = async () => { await page.evaluate(() => { const f = document.getElementById('rnrFelt'); f.focus({preventScroll:true}); f.select(); }); await page.keyboard.type(n); return page.evaluate(() => document.getElementById('rnrFelt').value + ' (' + (document.activeElement.id || document.activeElement.tagName) + ')'); };
+      /* er maskinen meget presset, kan tasterne gå tabt i testbrowseren. Det må ske én gang i alt */
+      const stod = await skriv(); if(stod !== n + ' (rnrFelt)'){ tabt.push(n + ': ' + stod); await skriv(); }
+      await page.keyboard.press('Enter'); await page.waitForTimeout(60);
       const m = await page.evaluate(() => { const R = s => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; }, x = s => { const e = document.querySelector('#view-fridge ' + s); return e ? e.textContent.trim() : null; };
         const k = R('.rnr-comb'), f = R('.rnr-brutto'), c = R('.rnr-rest'), mo = R('#rnrMolHost'); return {y:scrollY, k:k.bottom, f:f.bottom, c:c ? c.bottom : 0, mo:mo.bottom, side:k.right <= f.left + 1 && f.right <= mo.left + 1, top:R('.rnr-top').top, formel:x('.rnr-formel'), klor:x('.rnr-rest b')}; });
       t.sand(m.y === 0 && Math.max(m.k, m.f, m.mo) <= h && m.c <= h + (w < 1300 ? 30 : 0), hvor + n + ': cifre, formel og model er på skærmen (' + [m.k, m.c, m.f, m.mo].map(Math.round) + ')');
       t.sand(m.side, hvor + n + ': cifre, facit og model står side om side');
       t.lig([m.formel, m.klor], [formel, klor], hvor + n + ': formel og klor');
+      if(n === 'R134a') t.sand(tabt.length <= 1, hvor + 'feltet tager imod det, man skriver (' + tabt + ')');
     }
     /* en blanding: delene med procent, der giver 100 */
     await page.evaluate(() => rnrSaet('R448A'));

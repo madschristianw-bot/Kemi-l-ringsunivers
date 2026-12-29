@@ -11,7 +11,8 @@ const FAST = () => { let x = 20270101; Math.random = () => { x = (x * 16807) % 2
 /* åbner appen med faste tilfældige tal; netkald samles, for appen skal virke uden internet */
 async function aaben(b, bredde, hoejde, ekstra){
   const net = [];
-  const r = await L.aaben(b, Object.assign({ctx:{viewport:{width:bredde, height:hoejde}}, init:FAST}, ekstra || {}));
+  /* vinduets størrelse gælder også, når der gives andre indstillinger med i ctx */
+  const r = await L.aaben(b, Object.assign({init:FAST}, ekstra, {ctx:Object.assign({viewport:{width:bredde, height:hoejde}}, ekstra && ekstra.ctx)}));
   r.page.on('request', q => { if(!/^(file|data|blob|about):/.test(q.url())) net.push(q.url()); });
   return Object.assign(r, {net});
 }

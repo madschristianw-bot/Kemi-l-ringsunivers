@@ -3449,6 +3449,38 @@
     .rg-ind{display:grid;grid-template-columns:minmax(0,230px) minmax(0,190px) minmax(0,1fr);gap:4px 24px;align-items:center}
     .rg-trin{align-items:center;padding-top:7px;padding-bottom:7px} .rg-ind>.rg-hjt{grid-column:2/-1;margin:2px 0 4px} .rg-svar{margin:0}
     .rg-form,.rg-reg{font-size:16px}
+    /* Atomspillet: atom · infoboksens felter · det periodiske system. Når opgaven er afgjort, står begrundelsen dér,
+       hvor det periodiske system stod, så atomet og felterne bliver stående. »Tjek« ligger lige under */
+    #aspOpg:not([hidden]){display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;gap:12px 16px;align-items:start}
+    #aspForm,#aspHoejre{display:contents} #aspVenstre{grid-area:2/1/span 2} #aspHoejre>.card{margin:0!important;grid-area:2/2} #aspHoejre>.card:only-child{grid-area:2/2/auto/-1} #aspHoejre>.asp-ptkort{grid-area:2/3}
+    .asp-boks:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:26px;align-items:start} .asp-boks:only-child>.asp-hvorfor{grid-area:1/2/span 2}
+    .asp-boks:only-child>.asp-hvorfor>:is(:first-child,.quiz-feedback:first-child){margin-top:0}
+    .asp-boks:only-child #aspFb:empty{display:block;border:1px dashed var(--line);color:var(--muted)} .asp-boks:only-child #aspFb:empty::before{content:'Begrundelsen kommer her, når du har svaret.'}
+    .asp-top{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 26px;padding:11px 18px 12px} .asp-top .quiz-bar{grid-area:1/2;gap:6px 24px} .asp-top .quiz-q{grid-area:1/1;margin:0;font-size:19px;align-self:center}
+    .asp-top #aspPrompt{grid-area:2/1/auto/-1;max-width:none;margin:3px 0 8px!important} .asp-top .quiz-track{grid-area:3/1/auto/-1;margin:0;height:4px}
+    #aspOpg .card:not(.asp-top){padding:12px 16px 14px} #aspOpg .card>h2{font-size:16px;margin-bottom:7px} .asp .symbolbox{padding:7px 12px;margin-bottom:7px} .asp .symbolbox{gap:10px} .asp .symbolbox .sym{font-size:38px;min-width:58px} .asp-boks .asp-valg{margin-top:9px} .asp .read{gap:8px;margin:0}
+    .asp .stat{padding:6px 12px 7px;min-height:58px} .asp .stat .v{margin-top:0} .asp .asp-trin button{height:30px} .asp .verdict{margin-top:9px;padding:9px 12px;font-size:14px;line-height:1.45} .asp .quiz-feedback{margin-top:10px;padding:10px 13px;font-size:14px;line-height:1.45}
+    #view-build .asp-stage{max-height:clamp(190px,calc(100vh - 408px),480px)} #view-build .asp-bygform .asp-stage{max-height:clamp(170px,calc(100vh - 484px),440px)} .asp-bygform .shells-legend{display:none}
+    #aspOpg .bin{padding-left:4px;padding-right:4px} #aspOpg .bin .lbl{white-space:nowrap}
+    .asp-bygform .bins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .asp .asp-bygform .counter{gap:clamp(1px,.35vw,8px)} .asp .asp-bygform .counter input.num{width:clamp(30px,2.6vw,44px)} .asp-bygform .counter button{width:30px;height:30px}
+    .asp-bygform .bin{padding:7px 3px 8px;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;align-content:start;gap:0 6px} .asp-bygform .bin .dot{width:18px;height:18px;margin:0} .asp-bygform .bin .lbl{text-align:left;font-size:12px;line-height:1.35} .asp-bygform .bin :is(.counter,.asp-laast,.asp-dit){grid-column:1/-1;margin-top:4px}
+    @media(max-height:800px){ .asp-stage text[y="28"]{font-size:24px} .asp-stage text[y="46"]{font-size:19px;transform:translateY(7px)} #view-build #aspStage text[y="205"][font-size]{font-size:25px} }   /* tegningen er lille her, så skriften i den skal være større */
+    .asp-bygform #aspVenstre>.card{position:relative} .asp-bygform #aspVenstre .row{position:absolute;top:9px;right:12px;margin:0} .asp-bygform #aspVenstre .row .btn{padding:4px 11px;font-size:13px}
+    .asp-ptkort .asp-pt{max-width:none} .asp-ptkort .cell{aspect-ratio:auto;height:clamp(36px,calc(12vh - 41px),62px)} .asp-ptkort .hint{margin:9px 0 0} .asp-handling{grid-area:3/3;margin:0} .asp-handling .btn{padding:8px 16px} #aspHoejre>.asp-boks:not(:only-child){grid-area:2/2/span 2}
+    @media(max-width:1349px){ .asp-bygform .bin .dot{display:none} .asp-bygform .bin .lbl{text-align:center;grid-column:1/-1;font-size:11.5px} .asp-bygform .counter button{width:28px;height:28px} }
+    /* Olie: anlæg og olie på to linjer; under dem står det, man skruer på, ved siden af det, der sker */
+    .ol-valg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;align-items:center;padding:11px 18px} .ol-valg>h2{font-size:16px;margin:0} .ol-valg .mb-tasks{margin:0;gap:6px} .ol-valg .mb-task{padding:4px 11px}
+    .ol-valg>.vt-lbl{grid-area:2/1;margin:0!important;font-size:0} .ol-valg>.vt-lbl::before{content:'Vælg olie';font:600 16px var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+    #olieListe::after{content:'Den blå er den, anlægget normalt bruger';align-self:center;margin-left:8px;font-size:13px;color:var(--muted)} @media(max-width:1349px){ #olieListe::after{content:'Blå: den normale'} }
+    #view-olie .card{padding-top:14px} #view-olie .card:not(.ol-valg)>h2{margin-bottom:9px} #view-olie .sub{max-width:none} #view-olie .card>.sub{margin-bottom:12px!important;font-size:14px}
+    #olieMol{margin-top:-37px} #olieMol .ol-vis{justify-content:flex-end;margin-bottom:9px} .ol-boks{padding:9px 12px 10px} .ol-boks .ol-mol{max-height:clamp(205px,calc(100vh - 468px),300px)}
+    #view-olie .card:has(>.ol-glas){display:flex;flex-direction:column} #olieStatus{order:1} #olieStatus .ol-status-txt{margin:0}
+    .ol-glas{height:clamp(215px,calc(100vh - 458px),380px)} #olieGlasT .ol-styr{margin:0 0 6px} #olieGlasT .ol-gab,.ol-leg{margin-bottom:8px}
+    #olieGlasT label,.ol-hyd label{display:grid;grid-template-columns:auto 62px minmax(0,1fr);align-items:center;gap:0 10px;font-size:13px} #olieDom{border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:14px} .ol-fakta div{padding:6px 12px}
+    #olieVisk{display:grid;grid-template-columns:clamp(290px,27%,380px) minmax(0,1fr);gap:0 22px;align-items:start} #olieVisk>*{grid-column:1/-1} #olieVisk>.ol-vside{grid-area:1/1/span 2} #olieVisk>.ol-vgraf{grid-area:1/2;margin-bottom:6px} #olieVisk>.ol-vgraf+.ol-bl{grid-area:2/2}
+    .ol-vside{display:flex;flex-direction:column} .ol-vside>.ol-bl{order:1;margin:0;padding:8px 12px;line-height:1.45} .ol-vside .ol-styr{display:grid;gap:8px;align-items:stretch} .ol-vside .ol-styr label{flex-flow:row wrap;align-items:center;justify-content:space-between;font-size:13px} .ol-vside .ol-styr label b{font-size:15px} .ol-vside .ol-vtal{grid-template-columns:1fr;gap:6px} .ol-vside .ol-vtal>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 12px} .ol-vside .ol-vtal .v{margin:0;white-space:nowrap}
+    #olieVisk>.ol-liste{columns:2;column-gap:34px} #olieVisk>.ol-liste li{break-inside:avoid}
+    #olieHydro:has(>.ol-hyd){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:0 26px;align-items:start} .ol-reak{flex-wrap:nowrap} .ol-rb{flex:1 1 0;min-width:0;max-width:190px} .ol-hyd .ol-bl{margin-bottom:0} .ol-hyd .ol-reak{align-items:stretch} .ol-rop{align-self:center} .ol-rb{display:flex;flex-direction:column;justify-content:space-between}
     /* R-nummeret: feltet på overskriftens linje, og cifre, facit og model side om side — så er svaret på skærmen.
        Opgaverne står ved siden af regnestykket og ikke nederst på siden */
     #ufp-fridge-rnr>.card{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,31%,430px);grid-template-rows:repeat(4,auto) auto auto;gap:0 26px;align-items:start;padding-top:14px}
@@ -4417,12 +4449,12 @@
 
   <!-- ============ OLIE ============ -->
   <section id="view-olie" style="display:none">
-    <p class="sub">Kompressorens olie kører <b>rundt i anlægget sammen med kølemidlet</b> — den skal ud
+    <p class="sub">Kompressorens olie kører <b>rundt i anlægget sammen med kølemidlet</b> — ud
       gennem kondensator og fordamper og hjem igen. Om det lykkes, afgøres af kemien mellem de to molekyler:
       <b>lige opløser lige</b>. En polær olie kan blande sig med et polært kølemiddel, en upolær olie med et
       upolært. Rammer man forkert, bliver olien liggende ude i anlægget, mens kompressoren løber tør.</p>
 
-    <div class="card">
+    <div class="card ol-valg">
       <h2>Vælg anlæg</h2>
       <div class="mb-tasks" id="olieKM"></div>
       <div class="vt-lbl" style="display:block;margin:16px 0 7px">Og vælg en olie — den blå er den, anlægget normalt bruger</div>
@@ -4442,10 +4474,10 @@
         <div class="ol-leg" id="olieLeg"></div>
         <div id="olieStatus"></div>
         <div id="olieGlasT"></div>
-        <div id="olieDom"></div>
       </div>
       <div class="card">
-        <h2>Data og forklaring</h2>
+        <h2>Kan de bruges sammen?</h2>
+        <div id="olieDom"></div>
         <div id="olieFakta"></div>
         <p class="hint" style="margin-top:16px">
           Olietyper og eksempler er hentet fra BITZER's tekniske dokumentation — KT-500 (kølemiddel- og
@@ -7728,7 +7760,7 @@ function aspBoks(d){
   }
   const lad = md('lad')==='vis' ? m : md('lad')==='live' ? lv : null;
   const linje = md('linje')==='vis' ? m.linje : `<span class="asp-instr">${ASP_INSTR[md('linje')]}</span>`;
-  let h = `<div class="symbolbox${symKl}"><div class="sym">${sym}<span class="charge"${lad ? ` style="color:${lad.ladFarve}"` : ''}>${lad ? lad.ladTxt : ''}</span></div>`
+  let h = `<div class="asp-felter"><div class="symbolbox${symKl}"><div class="sym">${sym}<span class="charge"${lad ? ` style="color:${lad.ladFarve}"` : ''}>${lad ? lad.ladTxt : ''}</span></div>`
         + `<div class="meta"><div class="name">${navn}</div><div class="line">${linje}</div></div></div>`;
 
   // de fire felter
@@ -7741,7 +7773,7 @@ function aspBoks(d){
     const mk = ude && k!=='Z' ? aspMaerke(k) : '', dit = mk ? aspDit(k) : '';
     if(mk && !dit) return `<div class="stat asp-rigtig"><div class="k">${navnK} ${aspMrk('rigtig')}</div><div class="v">${v}</div></div>`;
     return `<div class="stat"><div class="k">${navnK}</div><div class="v">${v}</div>${dit}</div>`;
-  }).join('') + '</div>';
+  }).join('') + '</div></div><div class="asp-hvorfor">';
 
   // elektronernes dom og kernens dom
   const dm = md('dom'), km = md('kerne');
@@ -7764,7 +7796,7 @@ function aspBoks(d){
   }
   h += `<div class="quiz-feedback${ASP.fb ? ' show ' + ASP.fb.cls : ''}" id="aspFb">${ASP.fb ? atNoBrk(ASP.fb.html) : ''}</div>`;
   if(ude && ASP_KOEL[s.p]) h += `<div class="mb-koel"><b>Køleteknik:</b> ${ASP_KOEL[s.p]}</div>`;
-  return h;
+  return h + '</div>';
 }
 /* spillets periodiske system: knapper med data-sz (aldrig data-z og .active, som byggeren leder efter) */
 function aspPT(valgtZ, forkertZ){
@@ -7786,7 +7818,7 @@ function aspHoejre(d){
   let h = `<div class="card asp-boks" id="aspBoksKort"><h2>${titel}</h2>${aspBoks(d)}</div>`;
   if(ASP_TYPER[d.t].felter(d).includes('Z') && !aspUdfoldet()){
     const fk = (ASP.fase==='igen' || ASP.fase==='opbrugt') && ASP.forkert.includes('Z') ? ASP.svar.Z : null;
-    h += `<div class="card" style="margin-top:18px"><h2>Det periodiske system</h2>${aspPT(ASP.svar.Z, fk)}`
+    h += `<div class="card asp-ptkort" style="margin-top:18px"><h2>Det periodiske system</h2>${aspPT(ASP.svar.Z, fk)}`
        + `<p class="hint">Klik på grundstoffet. Tallene øverst er hovedgrupperne.</p></div>`;
   }
   return h;
@@ -7899,7 +7931,7 @@ function aspRulFb(){
   /* bred skærm: knaplinjen står under gitteret og klæber ikke — rul, så både feedbacken og
      knappen med fokus (Næste, Prøv igen, Vis svaret) er fremme */
   if(bar && getComputedStyle(bar).position!=='sticky'){
-    const bund = bar.getBoundingClientRect().bottom + 12;
+    const bund = Math.max(bar.getBoundingClientRect().bottom, r.bottom) + 12;
     if(r.top >= 0 && bund <= innerHeight) return;
     window.scrollBy({top: Math.min(bund - innerHeight, r.top - 12), behavior: glat});
     return;
@@ -8927,6 +8959,7 @@ function kmViewer(vaert, g, opts){
   };
   cv.addEventListener('pointerup', slip); cv.addEventListener('pointercancel', slip);
   v.draw = draw; viewers.push(v); draw();
+  if(!_raf) _raf = requestAnimationFrame(animateViewers);   /* ellers er modellen tom, hvis det er den første, eleven møder */
   return v;
 }
 /* retningen på tværs af en dobbeltbinding i molekylets plan. CO₂ har intet plan: dér er det lodret */
@@ -18845,7 +18878,7 @@ function olieStartAnim(){
     const glas=document.getElementById('olieGlas'); if(!paaSkaerm(glas)){ sidst=0; return; }
     const dt=sidst?Math.min(0.05,(t-sidst)/1000):0.016; sidst=t;
     const bredde=glas.clientWidth;
-    if(bredde && bredde!==A.W) olieMaal(A);
+    if(bredde && (bredde!==A.W || Math.abs(glas.clientHeight-A.H)>1)) olieMaal(A);
     olieFysik(A,dt);
     olieTegn(A,t);
   };
@@ -18912,7 +18945,7 @@ function tegnVisk(){
         fortyndingen er lille. Træk selv skyderen op og se, hvad der ville ske, hvis de blandede sig.</div>`
     : '';
   host.innerHTML=`
-    <div class="ol-styr">
+    <div class="ol-vside"><div class="ol-styr">
       <label style="min-width:110px;flex:0 0 auto">Oliens klasse
         <select onchange="olieSaetVG(this.value)">${Object.keys(VG_DATA).map(g=>
           `<option value="${g}"${+g===olieVG?' selected':''}>VG ${g}</option>`).join('')}</select></label>
@@ -18930,7 +18963,7 @@ function tegnVisk(){
       <div><span class="k"><i style="background:${VISK_FARVE.bland}"></i><span data-v="blandNavn"></span></span>
         <span class="v" data-v="bland"></span></div>
       <div><span class="k">Kølemidlet har tyndet olien ud</span><span class="v" data-v="fald"></span></div>
-    </div>
+    </div></div>
     <div class="ol-vgraf"><div class="ol-vsvg"></div><div class="ol-vtip" hidden></div></div>
     <div class="ol-bl mid" data-v="ekv"></div>
     <div class="ol-kerne"><b>${km.navn.toUpperCase()}:</b> ${VISK_KM_TXT[olieKM]}</div>
@@ -19007,7 +19040,9 @@ function olieViskVis(){
 function olieViskGraf(){
   const box=document.querySelector('#olieVisk .ol-vsvg');
   if(!box) return;
-  const W=Math.max(300, Math.round(box.clientWidth)||640), H=Math.round(Math.min(380, Math.max(270, W*0.42)));
+  const W=Math.max(300, Math.round(box.clientWidth)||640);
+  /* på computeren står kurven ved siden af skyderne og fylder det, der er tilbage af skærmen */
+  const H=Math.round(MB_BRED.matches ? Math.min(460, Math.max(265, innerHeight-400)) : Math.min(380, Math.max(270, W*0.42)));
   const L=50, R=14, Tp=20, B=40, pw=W-L-R, ph=H-Tp-B;
   const x=t=>L+(t-VISK_T0)/(VISK_T1-VISK_T0)*pw;
   const y=v=>Tp+(VISK_HI-Math.log10(Math.max(v,1e-4)))/(VISK_HI-VISK_LO)*ph;
@@ -19093,7 +19128,7 @@ function tegnHydro(){
   }
   const frag=(el,b,g)=>{ const f=fyldBrint(el,b); return olieMolSVG(f.el,f.b,g||[], '#c8b273'); };
   host.innerHTML=`
-    <div class="ol-reak">
+    <div class="ol-hyd"><div class="ol-reak">
       <div class="ol-rb"><div class="ol-rt">Ester-gruppen i olien</div>
         ${frag(['C','C','O','C','O','C'],[[0,1],[1,2],[2,3],[3,4,2],[3,5]],[[4,'polar']])}</div>
       <span class="ol-rop">+</span>
@@ -19108,8 +19143,8 @@ function tegnHydro(){
       <label style="flex:1">Vand i olien <b></b>
         <input type="range" min="0" max="600" step="10" value="${olieVand}" oninput="olieSaetVand(this.value)"></label>
     </div>
-    <div class="ol-bl ol-niv">${olieNiv().map(n=>`<span><b>${n[0]}</b> — ${n[2]}</span>`).join('')}</div>
-    <p class="ol-txt">Vand spalter ester-bindingen og efterlader en <b>carboxylsyre</b> og en <b>alkohol</b>.
+    <div class="ol-bl ol-niv">${olieNiv().map(n=>`<span><b>${n[0]}</b> — ${n[2]}</span>`).join('')}</div></div>
+    <div class="ol-hydt"><p class="ol-txt">Vand spalter ester-bindingen og efterlader en <b>carboxylsyre</b> og en <b>alkohol</b>.
       Reaktionen er den omvendte af den, olien blev fremstillet ved. Syren måles som <b>syretal (TAN)</b>,
       og konsekvenserne kommer i denne rækkefølge:</p>
     <ul class="ol-liste">
@@ -19127,7 +19162,7 @@ function tegnHydro(){
       afsnittet <b>I beholderen</b>. Derfor bruges POE aldrig i et ammoniak-anlæg, uanset hvor tørt det er.</div>`:''}
     <div class="ol-kerne"><b>DERFOR:</b> POE optager vand mange gange hurtigere end mineralsk olie.
       Dunken må kun stå åben få minutter, anlægget skal vakuumeres, og der skal <b>tørrefilter</b> i.
-      Grænseværdierne står i <b>DIN 51503-2</b>.</div>`;
+      Grænseværdierne står i <b>DIN 51503-2</b>.</div></div>`;
   olieVandVis();
 }
 
@@ -19157,6 +19192,7 @@ function olieVandVis(){
   Array.prototype.forEach.call(boks.children,(s,i)=>s.classList.toggle('on',i===niv));
 }
 
+const olieMolH=()=>MB_BRED.matches ? Math.min(300, Math.max(205, innerHeight-468)) : 300;   /* det samme mål som .ol-mol på computeren */
 function renderOlie(){
   const km=OLIE_KM[olieKM], ol=OLIER[olieValg], v=OLIE_MATRIX[olieKM][olieValg];
   const [blNavn,blTxt,blKl]=BL_TXT[v.bl];
@@ -19192,8 +19228,8 @@ function renderOlie(){
   if(olie3D){
     for(let i=viewers.length-1;i>=0;i--)
       if(!viewers[i].cv || !document.body.contains(viewers[i].cv)) viewers.splice(i,1);
-    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 520, 300);
-    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 520, 300);
+    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 520, olieMolH());
+    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 520, olieMolH());
   }
 
   document.getElementById('olieDom').innerHTML = `
@@ -23322,9 +23358,6 @@ function rnr3dVis(r, st){
   const p = mbRelax(st.el.map(e => ({el:e})), st.bind, 3);
   RNR3D.v = kmScene(vaert, kmMolekyle(st.el, st.bind, p), 340, MB_BRED.matches ? 172 : 230);
   RNR3D.nr = nrVis;
-  /* den fælles drejesløjfe kører først, når noget har startet den */
-  if(typeof _raf !== 'undefined' && !_raf && typeof animateViewers === 'function')
-    _raf = requestAnimationFrame(animateViewers);
   rnr3dFarv();
 }
 
