@@ -24,10 +24,15 @@
     --sans:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
     --mono:"Cascadia Mono",Consolas,"SF Mono",ui-monospace,monospace;
   }
+  /* siden er mørk: browserens egne dele (rullebjælke, skydere, felter, lister) skal også være det */
+  :root{color-scheme:dark}
+  :where(input){accent-color:var(--gold)}
   *{box-sizing:border-box}
+  /* tydelig ramme om det, tastaturet står på — :where vejer nul, så alle egne rammer vinder */
+  :where(button,a,summary,select,input,[tabindex]):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   body{
     margin:0;background:
-      radial-gradient(1200px 700px at 70% -10%, #18335a 0%, transparent 55%),
+      radial-gradient(1200px 700px at 70% -10%, #18335a 0%, transparent 55%) no-repeat,
       var(--bg);
     color:var(--ink);font-family:var(--sans);line-height:1.5;
     -webkit-font-smoothing:antialiased;
@@ -96,6 +101,7 @@
   .verdict.ion.warn,.verdict.kerne.warn{background:rgba(241,199,94,.1);border-color:rgba(241,199,94,.45)}
   .verdict.noble{background:rgba(123,224,196,.1);border-color:rgba(123,224,196,.45)}
   .verdict b{color:var(--ink)}
+  .smaa{text-transform:none;letter-spacing:.04em}   /* e⁻, pH og kg inde i en overskrift med store bogstaver */
   .verdict .tag{display:inline-block;font-size:calc(11px + var(--lille));letter-spacing:.1em;text-transform:uppercase;
     padding:2px 8px;border-radius:20px;margin-right:8px;vertical-align:middle;font-weight:600}
   .tag.noble{background:var(--noble);color:#073}
@@ -635,6 +641,7 @@
   .pt-pe{font-size:10.5px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:center}
   .pt-hg{font-size:11.5px;font-weight:700;color:#7cc0ea;display:flex;align-items:flex-end;
     justify-content:center;padding-bottom:3px;letter-spacing:.03em}
+  .pt-kort{display:none}
   .pt-box{pointer-events:none;border-radius:4px;position:absolute;inset:-2px;z-index:4}
   .pt-box.under{border:2.5px dotted var(--pt-stair)}
   .pt-box.fblock{border:2.5px dashed #35b64a}
@@ -943,7 +950,7 @@
   .salt-tal .st-neg{background:rgba(63,169,245,.16);color:#9fd0ff}
   .salt-tal .st-sum{background:var(--panel-2);border:1px solid var(--line);color:var(--muted);font-weight:700}
   .salt-tal .st-sum.ok{background:rgba(90,209,154,.16);color:var(--ok);border-color:rgba(90,209,154,.4)}
-  #saltMsg{min-height:19px;margin-bottom:10px}
+  #saltMsg{min-height:19px;margin:10px 0 -6px}
   .salt-modelhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:10px}
   .sm-navn{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink)}
   .sm-tal,.sm-forhold{font-size:calc(11px + var(--lille));letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;
@@ -1195,7 +1202,7 @@
 .nb .nb-btn.nb-primary:hover{background:#2a5580}
 .nb .nb-spacer{flex:1 1 20px}
 .nb .nb-scrub{display:flex;align-items:center;gap:9px;flex:1 1 220px;min-width:190px}
-.nb .nb-scrub input[type=range]{width:100%;accent-color:#2a5580}
+.nb .nb-scrub input[type=range]{width:100%;accent-color:var(--gold)}
 .nb .nb-scrub label{font-size:calc(12px + var(--tekst));color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .nb select{font:inherit;font-size:calc(14px + var(--tekst));padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)}
 .nb button:focus-visible, .nb select:focus-visible, .nb input:focus-visible{outline:3px solid #3a6fa0;outline-offset:2px}
@@ -1269,7 +1276,7 @@
   .nb .nb-sub, .nb .nb-zoomcap{color:var(--muted)!important}
   .nb .nb-stages button{color:var(--muted)}
   .nb .nb-stages button[aria-pressed="true"]{background:var(--gold);color:#3a2c00}
-  .nb .nb-stages button[aria-pressed="true"] .nb-num{background:rgba(0,0,0,.25);color:#3a2c00}
+  .nb .nb-stages button[aria-pressed="true"] .nb-num{color:#3a2c00}
   .nb .nb-btn{color:var(--ink)}
   .nb .nb-btn.nb-primary{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
   .nb .nb-btn:disabled{opacity:.45}
@@ -2386,12 +2393,14 @@
   /* Byg-opgaverne i palettens tomme felt. Indholdet ligger absolut, så
      boksen ikke kan trække gitterets rækkehøjder ud af facon. */
   .mbpt .mb-opgboks{grid-column:3 / span 10;grid-row:2 / span 4;position:relative;min-height:0}
-  .mbpt .mb-opgind{position:absolute;inset:0;overflow:auto;padding:11px 14px;
+  .mb-opgind{padding:11px 14px;
     background:linear-gradient(180deg,var(--panel-2) 0%,#16283f 100%);
     border:1px solid var(--line);border-radius:12px}
-  .mbpt .mb-opgind h3{font-family:var(--serif);font-size:15.5px;font-weight:600;
+  .mbpt .mb-opgind{position:absolute;inset:0;overflow:auto}
+  .mb-opgind h3{font-family:var(--serif);font-size:15.5px;font-weight:600;
     color:var(--ink);margin:0 0 9px}
-  .mbpt .mb-opgind .mb-taskbox{margin-top:10px}
+  .mb-opgind .mb-taskbox{margin-top:10px}
+  .mb-opgplads:empty{display:none}
   .mbpt-legend{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:12px;font-size:calc(11.5px + var(--lille));color:var(--muted)}
   .mbpt-legend span{display:inline-flex;align-items:center;gap:6px}
   .mbpt-legend i{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid #0003}
@@ -2405,6 +2414,7 @@
   .mb-rule b{color:var(--ink)}
   .mb-stoftype{font-size:calc(13px + var(--tekst));line-height:1.5;padding:10px 13px;border-radius:11px;margin-bottom:12px;
     background:rgba(63,169,245,.08);border:1px solid rgba(63,169,245,.3)}
+  .read+.mb-stoftype{margin-top:10px}
   .mb-stoftype b{color:var(--ink)}
   .mb-stoftype.ion{background:rgba(241,199,94,.08);border-color:rgba(241,199,94,.45)}
   .mb-stoftype.metal{background:rgba(243,160,106,.09);border-color:rgba(243,160,106,.45)}
@@ -2413,6 +2423,7 @@
     background:radial-gradient(circle at 50% 45%, rgba(63,169,245,.07), transparent 65%)}
   .mb-msg{font-size:calc(12.5px + var(--tekst));color:var(--gold);min-height:19px}
   .mb-stagebar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:9px}
+  .mb-count b{color:var(--ink);font-family:var(--serif);font-size:16px}
   .mb-count{font-size:calc(11.5px + var(--lille));color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
   .mb-toolbar .btn:disabled{opacity:.4;cursor:not-allowed}
   .mb-toolbar .btn:disabled:hover{border-color:var(--line);color:var(--muted);transform:none}
@@ -2478,8 +2489,8 @@
   .sb-opg.opg-kort,.rnr-opgfelt.opg-kort{border-left:3px solid var(--gold);
     padding-left:14px;border-radius:0 12px 12px 0}
   .sb-opg.opg-kort.klar,.rnr-opgfelt.opg-kort.klar{border-left-color:var(--ok)}
-  .mbpt .mb-opgind.opg-kort{border-left:3px solid var(--gold)}
-  .mbpt .mb-opgind.opg-kort.klar{border-left-color:var(--ok)}
+  .mb-opgind.opg-kort{border-left:3px solid var(--gold)}
+  .mb-opgind.opg-kort.klar{border-left-color:var(--ok)}
   .mb-taskbox{margin-top:12px;font-size:calc(13.5px + var(--tekst));line-height:1.5;padding:11px 13px;border-radius:11px;
     background:rgba(63,169,245,.08);border:1px solid rgba(63,169,245,.3)}
   .mb-taskbox.ok{background:rgba(90,209,154,.1);border-color:rgba(90,209,154,.5)}
@@ -3167,6 +3178,7 @@
     .ell-afsnit p,.ell-afsnit ul{max-width:118ch}
     /* periodiske systemer: skriften følger feltets størrelse (1366 px → ca. 1, 1768 px og op → 1,28) */
     :root{--u:clamp(.87px,.0725vw,1.28px)}
+    body{background-position:0 0;background-image:radial-gradient(1200px 700px at 70% -110px, #18335a 0%, transparent 55%)}
     .ptbig{min-width:0;grid-template-columns:30px repeat(18,minmax(0,1fr))}
     .pcell .pc-z{font-size:calc(11.5*var(--u))}
     .pcell .pc-mass{font-size:calc(9.8*var(--u))}
@@ -3176,10 +3188,30 @@
     .pcell .pc-econf{font-size:calc(8.5*var(--u));min-width:0;letter-spacing:-.02em}
     .pcell .pc-econf.taet{letter-spacing:-.075em}   /* Fr og Ra: syv skaller og elektronegativitet i samme felt */
     .pt-boxlbl{font-size:11px}
+    /* absolut: ellers optager det felterne, og grundstofferne skubbes ud af deres søjler */
+    .pt-kort{position:absolute;inset:0 12px 22px;display:flex;flex-direction:column;justify-content:center;gap:7px;
+      grid-column:4 / 14;grid-row:3 / 5;padding:0 14px;border-left:3px solid var(--gold)}
+    .pt-kort .eld-head{margin:0} .pt-kort p{margin:0;font-size:14px;color:var(--muted)} .pt-kort p b{color:var(--ink)}
+    .pt-kort .btn{padding:2px 11px;font-size:12.5px;margin-left:8px}
     .pcell .pc-eneg{font-size:calc(9.8*var(--u));flex:none}
     .gv-maerke{font-size:11px}
-    .mbpt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr))}
-    .mbcell{min-height:calc(76*var(--u))}
+    /* byggebordene: palet og opgave til venstre, bordet til højre — alt i samme skærmbillede.
+       Skriften i paletten følger dens egen bredde (69 px pr. felt giver --u = 1). */
+    #ufp-mol-byg,#ufp-salt-byg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px;align-items:start}
+    #ufp-mol-byg>.grid,#ufp-salt-byg>.grid{display:contents}
+    #ufp-mol-byg>.uf-fod,#ufp-salt-byg>.uf-fod{grid-column:1/-1;margin-top:0}
+    #ufp-mol-byg>.card{grid-row:1/span 2}
+    #ufp-salt-byg>.grid>.card{grid-column:2;grid-row:1/span 2}
+    #ufp-salt-byg>.grid>:last-child{grid-column:1;grid-row:2}
+    .mbpt-wrap{container-type:inline-size;overflow:visible;padding-bottom:0}
+    .mbpt.taet{--u:clamp(.8px,calc((100cqw - 42px)/552),1.28px);min-width:0;
+      grid-template-columns:repeat(2,minmax(0,1fr)) 18px repeat(6,minmax(0,1fr))}
+    .mbpt.taet .mc-val,.mbpt.taet .mc-eneg{font-size:calc(9.2*var(--u));padding:0 1px}
+    .mbpt.taet .mbcell{padding-left:3px;padding-right:3px} .mbpt.taet .mc-bot{gap:0}
+    .mbcell{min-height:clamp(calc(66*var(--u)),9.4vh,calc(76*var(--u)))}
+    .mb-opgplads{margin-top:14px}
+    #ufp-mol-byg .mb-rules{grid-template-columns:1fr 1fr}
+    #saltOpgPlads{margin:0 0 14px}
     .mbcell .mc-z{font-size:calc(11.5*var(--u))}
     .mbcell .mc-mass,.mbcell .mc-val,.mbcell .mc-eneg{font-size:calc(9.8*var(--u))}
     .mbcell .mc-sym{font-size:calc(21*var(--u))}
@@ -3188,12 +3220,33 @@
     #view-build .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     #view-build .pt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr))}
     #view-build .cell .z{font-size:calc(8.5*var(--u))}
+    #view-build .pt .cell .s{font-size:calc(14*var(--u))}
+    #view-build #ufp-build-byg .read{margin-top:10px}
     #view-build .cell{justify-content:flex-end;padding-bottom:3px}
     .mbcell .mc-sym,.mbcell .mc-name{display:block}
     .mbcell .mc-bot{margin-top:2px;gap:2px}
     .mbcell .mc-val{padding-left:2px;padding-right:2px}
     /* atommodellen må ikke skubbe plus- og minusknapperne ud af en bærbar skærm */
     #view-build .stage{max-height:clamp(320px,calc(100vh - 478px),560px)}
+    @media(min-width:1280px){
+      /* model, "Hvad har du bygget?" og opgaverne ved siden af hinanden; det periodiske system under de to sidste */
+      #ufp-build-byg>.grid{grid-template:"m i o" auto "m p p" 1fr / minmax(0,1.04fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+      #ufp-build-byg>.grid>div{display:contents}
+      #ufp-build-byg>.grid>div>.card{margin-top:0!important}
+      /* modellen bliver stående, mens man ruller ned til det periodiske system */
+      #ufp-build-byg>.grid>:first-child>:first-child{grid-area:m;position:sticky;top:min(12px,calc(100vh - 657px))}
+      #ufp-build-byg>.grid>:first-child>:last-child{grid-area:o}
+      #ufp-build-byg>.grid>:last-child>:first-child{grid-area:i}
+      #ufp-build-byg>.grid>:last-child>:last-child{grid-area:p;
+        display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:auto auto 1fr;gap:0 20px}
+      #ufp-build-byg .ptwrap{margin-top:0;grid-row:2/span 2}
+      #ufp-build-byg .card>.ptlegend{flex-direction:column;margin-top:0;grid-area:2/2}
+      #ufp-build-byg .card>.ptlegend+.hint{grid-area:3/2}
+      #ufp-build-byg .pt .cell{aspect-ratio:auto;height:calc(34*var(--u))}
+      #ufp-build-byg .bins{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      #ufp-build-byg .bin{padding:12px 3px}
+      #ufp-build-byg .counter{gap:clamp(2px,.45vw,10px)}
+    }
     /* "Forstør": animationerne under hinanden i stedet for side om side, fx til en storskærm */
     .nb .nb-card h2:has(+ .nb-stor-knap){display:inline-block}
     .nb .nb-stor-knap{display:inline-block;margin:0 0 4px 12px;padding:2px 9px;font:600 12px var(--sans);cursor:pointer;
@@ -3209,6 +3262,11 @@
     /* galvanisering: den lange tekst i den brede spalte, de to korte over hinanden */
     #ufp-korr-galv .nb-row3{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
     #ufp-korr-galv .nb-row3>:nth-child(3){grid-column:2;grid-row:1/span 2}
+    /* to metaller mødes: de fire korte svar på én linje, reaktionerne side om side */
+    .korr-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .korr-rx{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+    #korrDom{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+    #korrDom>*{grid-column:1/-1} #korrDom>.korr-koel:has(+.korr-koel),#korrDom>.korr-koel+.korr-koel{grid-column:auto}
     /* kølemidler: smal liste, og kortet med molekyle og tal side om side */
     .fridge-grid{grid-template-columns:minmax(300px,.4fr) minmax(0,1fr);gap:18px}
     .fridge-list{max-height:min(1000px,calc(100vh - 150px));min-height:430px}
@@ -3445,6 +3503,7 @@
       <h2>Vælg et grundstof — de første 20 i det periodiske system</h2>
       <div class="mbpt-wrap"><div class="mbpt" id="mbPalette"></div></div>
       <div class="mb-stairnote" id="mbStairNote"></div>
+      <div class="mb-opgplads" id="mbOpgPlads"></div>
       <div class="mbpt-legend" id="mbPaletteLegend"></div>
       <div class="mb-rules" id="mbRules"></div>
     </div>
@@ -3751,6 +3810,7 @@
           selv på plads, så de <b>omgiver hinanden</b> med modsat ladning — to positive ioner kan jo ikke
           ligge og trykke mod hinanden. Din opgave er at ramme det rigtige <b>antal</b>, så der ikke er en
           eneste ladning tilbage uden modpart. Klik en ion på bordet for at fjerne den igen.</p>
+        <div class="mb-opgplads" id="saltOpgPlads"></div>
         <div class="vt-lbl" style="display:block;margin-bottom:7px">Positive ioner</div>
         <p class="hint" style="margin:-2px 0 8px">Brint er ikke med her. H⁺ sammen med en negativ ion
           giver en <b>syre</b>, ikke et salt — det er en anden historie, og den står i fanen
@@ -3759,10 +3819,10 @@
         <div class="vt-lbl" style="display:block;margin:12px 0 7px">Negative ioner</div>
         <div class="ion-liste" id="saltAni"></div>
 
+        <div class="mb-msg" id="saltMsg"></div>
         <div class="salt-bord" id="saltBord"></div>
         <div class="salt-strimmel" id="saltStrimmel"></div>
         <div class="salt-tal" id="saltTal"></div>
-        <div class="mb-msg" id="saltMsg"></div>
         <div class="verdict neutral" id="saltVerdict"></div>
         <div class="row" style="margin-top:14px">
           <button class="btn" onclick="bordRyd()">Ryd bordet</button>
@@ -3968,7 +4028,7 @@
   </section>
 
   <section class="nb-card">
-    <h2>pH og temperatur</h2>
+    <h2><span class="smaa">pH</span> og temperatur</h2>
     <div style="position:relative">
       <div class="nb-phbar" id="nb_phbar">
         <div class="nb-marker nb-acid" id="nb_mkAcid"><div class="nb-pin">pH 0,0</div><div class="nb-stem"></div></div>
@@ -5225,7 +5285,7 @@
     <p class="sub">Samme tabel som bagerst i KOMP KEMI — samme farver og samme oplysninger:
       atom-nummer, kemisk symbol, navn, atom-masse, elektron-fordeling og elektronegativitet.
       Den <b style="color:var(--pt-stair-lys)">røde metal-trappe</b> deler metaller fra ikke-metaller.
-      Klik et felt for at bygge atomet i fane 1.</p>
+      Klik et felt for at læse om grundstoffet — derfra kan du bygge atomet i fane 1.</p>
 
     <div class="ptbig-wrap">
       <div class="ptbig" id="ptbig"></div>
@@ -6666,18 +6726,49 @@ function buildPT(){
   });
   // spacer row
   for(let i=0;i<18;i++) html+=`<div class="cell empty"></div>`;
-  // f-block (offset by 2 columns, occupying cols 3-18 → 16 wide; pad 2 empty left)
-  fBlock.forEach(row=>{
-    html+=`<div class="cell empty"></div><div class="cell empty"></div>`;
-    row.slice(2).forEach(z=> html += z===null?`<div class="cell empty"></div>`:cellHTML(z));
-  });
+  // f-blokken: 14 felter i søjle 3-16 — to tomme på hver side, så actiniderne står lige under lanthaniderne
+  const luft2='<div class="cell empty"></div>'.repeat(2);
+  fBlock.forEach(row=>{ html += luft2 + row.slice(2).map(cellHTML).join('') + luft2; });
   pt.innerHTML = html;
+  tabelTaster(pt, '.cell[data-z]');
 }
 function cellHTML(z){
   const el = byZ(z);
   return `<div class="cell cat-${el[4]}" data-z="${z}" onclick="setFromZ(${z})" title="${el[2]}">
     <span class="z">${z}</span><span class="s">${el[1]}</span></div>`;
 }
+/* Tastatur i de periodiske systemer: Tab til tabellen, piletaster fra felt til felt, Enter vælger */
+function tabelTaster(tabel, felt){
+  const alle = [...tabel.querySelectorAll(felt)];
+  const paa = c => alle.forEach(x => { x.tabIndex = x===c ? 0 : -1; });
+  alle.forEach(c => { c.setAttribute('role','button'); c.dataset.tast = tabel.id + c.dataset.z; });
+  paa(alle[0]);
+  tabel.addEventListener('focusin', e => { const c = e.target.closest(felt); if(c) paa(c); });
+  tabel.addEventListener('keydown', e => {
+    const c = e.target.closest(felt);
+    const d = {ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowDown:[0,1], ArrowUp:[0,-1]}[e.key];
+    if(!c || !d) return;
+    e.preventDefault();
+    /* det nærmeste felt i pilens retning — hen over de tomme felter */
+    let bedst = null, kort = Infinity;
+    alle.forEach(x => {
+      const dx = (x.offsetLeft-c.offsetLeft)/c.offsetWidth, dy = (x.offsetTop-c.offsetTop)/c.offsetHeight;
+      const frem = dx*d[0]+dy*d[1], skaevt = Math.abs(dx*d[1]+dy*d[0]);
+      if(frem > .5 && skaevt < .4 && frem < kort){ kort = frem; bedst = x; }
+    });
+    if(bedst) bedst.focus();
+  });
+}
+/* Enter og mellemrum på det, der kan klikkes uden at være en rigtig knap (data-tast er dets faste navn).
+   Klikket kan tegne tingen om — så får den nye fokus. */
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if((e.key!=='Enter' && e.key!==' ') || !t.dataset || !t.dataset.tast) return;
+  e.preventDefault();
+  t.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+  const ny = document.querySelector('[data-tast="' + t.dataset.tast + '"]');
+  if(ny && document.activeElement!==ny) ny.focus({preventScroll:true});
+});
 function clearActive(){ document.querySelectorAll('.cell.active').forEach(c=>c.classList.remove('active')); }
 function markActive(z){
   clearActive();
@@ -9239,34 +9330,43 @@ function mbCellHTML(z){
       eneg!==null?`<span class="mc-eneg">${eneg.toFixed(1).replace('.',',')}</span>`:''}</span>
   </button>`;
 }
-/* Byg-opgaverne bor i det tomme felt i paletten: søjle 3-12, hele vejen
-   ned. Tallene er nulindekserede og peger ind i MB_PT_ROWS — flytter man
-   om på rækkerne, skal de med. */
-const MB_OPG_FELT = {r0:0, r1:3, c0:2, c1:11};
+/* De ti tomme søjler mellem hovedgruppe 2 og 3 (nulindekseret, peger ind i
+   MB_PT_ROWS). På telefon og tablet bor byg-opgaverne dér. På en computer
+   skubbes hovedgrupperne sammen, så byggebordet kan stå ved siden af paletten —
+   så står opgaverne i deres egen boks, og eleven ser grundstof, opgave og bord
+   på én gang. */
+const MB_TOM = {fra:2, til:11};
+const MB_BRED = window.matchMedia('(min-width:1180px)');
 
-function mbOpgaveboksHTML(){
-  return `<div class="mb-opgboks"><div class="mb-opgind">
+/* Fælles for de to paletter: celle(z) tegner et grundstof, boks er opgaverne,
+   og plads er stedet uden for paletten, hvor de står på en computer. */
+function mbPaletIndhold(palet, plads, boks, celle){
+  const bred = MB_BRED.matches, mellem = '<div class="mb-mellem"></div>';
+  const raekke = (row, r, felt) => row.map((x, c)=>
+    c<MB_TOM.fra || c>MB_TOM.til ? felt(x)
+    : c>MB_TOM.fra ? ''                       // ingen tomme celler her, ellers skrider grundstofferne
+    : bred ? mellem
+    : r===0 ? `<div class="mb-opgboks">${boks}</div>` : r<0 ? '<div class="hg"></div>'.repeat(MB_TOM.til-MB_TOM.fra+1) : '').join('');
+  palet.classList.toggle('taet', bred);
+  palet.innerHTML = raekke(MB_HG, -1, t=>`<div class="hg">${t}</div>`)
+    + MB_PT_ROWS.map((row, r)=>raekke(row, r, z=> z===null ? '<div class="mbempty"></div>' : celle(z))).join('');
+  if(!bred) plads.innerHTML = '';
+  else if(!plads.firstChild) plads.innerHTML = boks;
+}
+/* vinduet trækkes smalt eller bredt: byg paletterne om med det samme indhold */
+MB_BRED.addEventListener('change', ()=>{
+  if(mbInited){ mbBuildPalette(); mbRenderTasks(); mbCheckTask(mb.atoms.length?mbKey():null); }
+  if(saltInit){ saltPalette(); saltRender(); }
+});
+
+const MB_OPGBOKS = `<div class="mb-opgind">
     <h3><span class="opg-mrk" id="opgmrk-mb">OPGAVER</span>Byg-opgaver</h3>
     <div class="mb-tasks" id="mbTasks"></div>
     <div class="mb-taskbox" id="mbTaskBox">Vælg en opgave — så tjekker jeg løbende, om det du bygger passer.</div>
-  </div></div>`;
-}
+  </div>`;
 
 function mbBuildPalette(){
-  const F = MB_OPG_FELT;
-  let html = MB_HG.map(t=>`<div class="hg">${t}</div>`).join('');
-  MB_PT_ROWS.forEach((row, r)=>{
-    row.forEach((z, c)=>{
-      if(r>=F.r0 && r<=F.r1 && c>=F.c0 && c<=F.c1){
-        /* feltet er opgaveboksens — her skal der ikke stå en tom celle,
-           ellers skubbes grundstofferne ud af deres søjler */
-        if(r===F.r0 && c===F.c0) html += mbOpgaveboksHTML();
-        return;
-      }
-      html += (z===null) ? '<div class="mbempty"></div>' : mbCellHTML(z);
-    });
-  });
-  document.getElementById('mbPalette').innerHTML = html;
+  mbPaletIndhold(document.getElementById('mbPalette'), document.getElementById('mbOpgPlads'), MB_OPGBOKS, mbCellHTML);
   document.getElementById('mbStairNote').innerHTML =
     'metaller ←&nbsp; <b>metal-trappen</b> &nbsp;→ ikke-metaller';
 
@@ -9681,7 +9781,7 @@ function mbRender(){
   });
 
   if(!mb.atoms.length){
-    s+=`<text x="280" y="190" text-anchor="middle" fill="#6d84a5" font-family="Georgia,serif" font-size="17">Bordet er tomt — vælg et grundstof i paletten ovenfor</text>`;
+    s+=`<text x="280" y="190" text-anchor="middle" fill="#6d84a5" font-family="Georgia,serif" font-size="17">Bordet er tomt — vælg et grundstof i paletten</text>`;
   }
   svg.innerHTML=s;
 
@@ -9692,7 +9792,8 @@ function mbRender(){
     del.textContent = valgt ? `Slet ${valgt.el}` : 'Slet valgt atom';
   }
   const t=document.getElementById('mbCount');
-  if(t) t.textContent = mb.atoms.length ? `${mb.atoms.length} af ${MB_MAX} atomer` : '';
+  /* formlen står også ved bordet, for analysen kan ligge under skærmkanten */
+  if(t) t.innerHTML = mb.atoms.length ? `<b>${mbFmt(mbKey())}</b> · ${mb.atoms.length} af ${MB_MAX} atomer` : '';
   mbAnalyse();
   if(mbShow3D) mbDraw3D();
 }
@@ -11690,7 +11791,11 @@ function buildBigPT(){
   html += `<div class="pt-box fblock" style="grid-column:4 / 18;grid-row:10 / 12">
              <span class="pt-boxlbl">Lanthanider · Actinider</span></div>`;
 
+  /* computer: kort svar i det tomme felt over undergrupperne, for detaljerne står under tabellen */
+  html += '<div class="pt-kort" id="ptKort" aria-live="polite"></div>';
+
   pt.innerHTML=html;
+  tabelTaster(pt, '.pcell[data-z]');
 
   ptShow(elDetZ);
 
@@ -12899,18 +13004,18 @@ function ptShow(z){
       Det er for svært at rive tre elektroner af så lille et atom, så bor danner ikke en simpel ion — det
       <b>deler</b> elektroner i molekyle-bindinger.`;
   } else if(z===50 || z===82 || z===83){
-    regel = `<span class="tag ion">afgiver ${ion} e⁻</span><b>${el[2]}</b> står i hovedgruppe ${hg}, men er et <b>metal</b>.
+    regel = `<span class="tag ion">afgiver ${ion} <span class="smaa">e⁻</span></span><b>${el[2]}</b> står i hovedgruppe ${hg}, men er et <b>metal</b>.
       Det <b>afgiver</b> typisk kun ${ion} af sine ${ydre} yderste elektroner og bliver til ionen
       <b>${sym}<sup>${ion}+</sup></b>. Ionen når ikke ædelgas-struktur — de tunge metaller følger ikke ædelgas-reglen helt.`;
   } else if(ion>0){
-    regel = `<span class="tag ion">afgiver ${ion} e⁻</span><b>${el[2]}</b> står i hovedgruppe ${hg} og har
-      ${ydre} elektron${ydre===1?'':'er'} i yderste skal. Det er lettest at <b>afgive</b> dem og lade skallen
+    regel = `<span class="tag ion">afgiver ${ion} <span class="smaa">e⁻</span></span><b>${el[2]}</b> står i hovedgruppe ${hg} og har
+      ${ydre} elektron${ydre===1?'':'er'} i yderste skal. Det er lettest at <b>afgive</b> ${ydre===1?'den':'dem'} og lade skallen
       nedenunder blive den nye yderste — så bliver atomet til ionen
       <b>${sym}<sup>${ion===1?'+':ion+'+'}</sup></b>${somÆdelgas(z-ion)}.`;
   } else if(ion<0){
-    regel = `<span class="tag ion">optager ${-ion} e⁻</span><b>${el[2]}</b> står i hovedgruppe ${hg} og mangler
-      ${-ion} elektron${ion===-1?'':'er'} i at nå 8. Det <b>optager</b> dem og bliver til ionen
-      <b>${sym}<sup>${ion===-1?'–':(-ion)+'–'}</sup></b>${somÆdelgas(z-ion)}.`;
+    regel = `<span class="tag ion">optager ${-ion} <span class="smaa">e⁻</span></span><b>${el[2]}</b> står i hovedgruppe ${hg} og mangler
+      ${-ion} elektron${ion===-1?'':'er'} i at nå 8. Det <b>optager</b> ${ion===-1?'den':'dem'} og bliver til ionen
+      <b>${sym}<sup>${ion===-1?'−':(-ion)+'−'}</sup></b>${somÆdelgas(z-ion)}.`;
   } else {
     regel = `<span class="tag neutral">deler elektroner</span><b>${el[2]}</b> står i hovedgruppe 4 med
       ${ydre} elektroner i yderste skal. Det er lige langt til at afgive fire og til at optage fire — derfor
@@ -12924,6 +13029,20 @@ function ptShow(z){
     træk fra begge sider af skellet.</div>`
     : `<div class="eld-note">Ligger på <b>metal-trappen</b> — et halvmetal, der har
     egenskaber fra begge sider af skellet.</div>`;
+
+  const chips = `<span class="eld-chip">${kat}</span>
+          ${side===kat?'':`<span class="eld-chip ${erMetal?'m':'i'}">${side}</span>`}`;
+  const kort = el[4]==='noble' ? 'har fyldt sin yderste skal og danner ingen bindinger'
+    : hg===null ? 'afgiver elektroner og danner positive ioner — ofte flere slags'
+    : z===1 ? 'kan både <b>dele</b> sin elektron og <b>afgive</b> den, så den bliver til <b>H⁺</b>'
+    : ion ? `${ion>0?'afgiver':'optager'} <b>${Math.abs(ion)} e⁻</b> og bliver til <b>${ionLabel(sym, ion)}</b>`
+    : '<b>deler</b> elektroner i molekyle-bindinger';
+  document.getElementById('ptKort').innerHTML = `
+    <div class="eld-head"><h3>${el[2]} <span>${sym}</span></h3>${chips}</div>
+    <p>Atomnummer <b>${z}</b> · <b>${el[3].toFixed(1).replace('.',',')}</b> u · skaller <b>${shellText(z)}</b>${
+      eneg!==null?` · elektronegativitet <b>${eneg.toFixed(1).replace('.',',')}</b>`:''} · ${faseTxt.toLowerCase()}</p>
+    <p>${el[2]} ${kort}.
+      <button class="btn" onclick="document.getElementById('ptDetailCard').scrollIntoView({behavior:'smooth',block:'start'})">Læs mere ↓</button></p>`;
 
   document.getElementById('ptDetail').innerHTML = `
     <div class="eld">
@@ -12942,8 +13061,7 @@ function ptShow(z){
       <div class="eld-right">
         <div class="eld-head">
           <h3>${el[2]} <span>${sym}</span></h3>
-          <span class="eld-chip">${kat}</span>
-          ${side===kat?'':`<span class="eld-chip ${erMetal?'m':'i'}">${side}</span>`}
+          ${chips}
         </div>
 
         <div class="eld-facts">
@@ -14836,27 +14954,14 @@ function saltCellHTML(z){
     <span class="mc-bot">${bund}</span>
   </button>`;
 }
-function saltOpgaveboksHTML(){
-  return `<div class="mb-opgboks"><div class="mb-opgind">
+const SALT_OPGBOKS = `<div class="mb-opgind">
     <h3><span class="opg-mrk" id="opgmrk-salt">OPGAVER</span>Byg-opgaver</h3>
     <div class="mb-tasks" id="saltTasks"></div>
     <div class="mb-taskbox" id="saltTaskBox">Vælg en opgave — så tjekker jeg løbende, om saltet passer.</div>
-  </div></div>`;
-}
+  </div>`;
 
 function saltPalette(){
-  const F = MB_OPG_FELT;
-  let html = MB_HG.map(t=>`<div class="hg">${t}</div>`).join('');
-  MB_PT_ROWS.forEach((row, r)=>row.forEach((z, c)=>{
-    if(r>=F.r0 && r<=F.r1 && c>=F.c0 && c<=F.c1){
-      /* feltet er opgaveboksens — ingen tom celle her, ellers skrider
-         grundstofferne en søjle til højre */
-      if(r===F.r0 && c===F.c0) html += saltOpgaveboksHTML();
-      return;
-    }
-    html += (z===null) ? '<div class="mbempty"></div>' : saltCellHTML(z);
-  }));
-  document.getElementById('ionPalette').innerHTML=html;
+  mbPaletIndhold(document.getElementById('ionPalette'), document.getElementById('saltOpgPlads'), SALT_OPGBOKS, saltCellHTML);
   /* Paletten bygges forfra, hver gang en ion bliver afgjort — og boksen
      med. Så skal brikkerne tegnes igen, ellers står opgaverne tomme. */
   saltOpgaver();
@@ -15275,7 +15380,7 @@ function saltTaskBox(formel){
   if(mangler.length){
     box.className='mb-taskbox';
     box.innerHTML=`<b>Opgave:</b> byg ${o.navn} — <b>${mbFmt(o.f)}</b>.<br>
-      Du mangler at afgøre <b>${mangler.join(' og ')}</b> i paletten her omkring, før ionen kan bruges.`;
+      Du mangler at afgøre <b>${mangler.join(' og ')}</b> i paletten, før ionen kan bruges.`;
     return;
   }
   if(formel===o.f){
@@ -18191,7 +18296,7 @@ function olieViskGraf(){
       <circle cx="${xt}" cy="${y(vo).toFixed(1)}" r="5" fill="${VISK_FARVE.olie}" stroke="#13243a" stroke-width="2"/>
       ${olieOpl>0?`<circle cx="${xt}" cy="${y(vm).toFixed(1)}" r="5" fill="${VISK_FARVE.bland}" stroke="#13243a" stroke-width="2"/>`:''}
     </g>
-    <text class="ol-vlbl" x="${(x40+9).toFixed(1)}" y="${(y40-9).toFixed(1)}">VG ${olieVG} ved 40 °C</text>
+    <text class="ol-vlbl" x="${x40.toFixed(1)}" y="${(y40-22).toFixed(1)}" text-anchor="middle">VG ${olieVG} ved 40 °C</text>
     <line class="ol-vkryds" x1="0" x2="0" y1="${Tp}" y2="${Tp+ph}" style="display:none"/>
   </svg>`;
   const tip=document.querySelector('#olieVisk .ol-vtip');
@@ -18500,7 +18605,8 @@ function korrSkala(){
     const rolle = m.s===korrA ? 'A' : m.s===korrB ? 'B' : '';
     s+=`<line x1="${o.x.toFixed(1)}" y1="${yL}" x2="${x.toFixed(1)}" y2="${(side==='over'?y+14:y-16).toFixed(1)}"
           stroke="${valgt?'#f1c75e':'#3a5f8f'}" stroke-width="${valgt?1.6:1}"/>`;
-    s+=`<g class="korr-m${valgt?' on':''}" onclick="korrVaelg('${m.s}')" style="cursor:pointer">
+    s+=`<g class="korr-m${valgt?' on':''}" onclick="korrVaelg('${m.s}')" style="cursor:pointer"
+          tabindex="0" role="button" aria-pressed="${valgt}" data-tast="korr-${m.s}">
         <rect x="${(x-29).toFixed(1)}" y="${(y-13).toFixed(1)}" width="58" height="27" rx="7"
               fill="${valgt?'rgba(241,199,94,.18)':'rgba(15,30,50,.85)'}"
               stroke="${valgt?'#f1c75e':'#2a4160'}"/>
@@ -20386,7 +20492,7 @@ const FASE_STOF = {
     },
     kurve:{sub:{T:-22}, smelt:{p:30}, damp:{T:215}},
     pktEt:{tripel:{dx:9, dy:6, anker:'start'}, kritisk:{dx:-9, dy:-20, anker:'end'}},
-    atm:[{k:'smelt1atm', tekst:'0 °C', anker:'end', dx:-5, dy:12, smal:{anker:'start', dx:5, dy:-21}}, {k:'kog1atm', tekst:'100 °C', anker:'middle', dx:0, dy:12}],
+    atm:[{k:'smelt1atm', tekst:'0 °C', anker:'end', dx:-5, dy:12, smal:{anker:'start', dx:5, dy:-21}}, {k:'kog1atm', tekst:'100 °C', anker:'start', dx:6, dy:12}],
     haeldning:'Smeltekurven går næsten lodret op og hælder svagt mod venstre.'
   },
   CO2: {
@@ -22176,7 +22282,7 @@ function rnrTegn(){
      nummeret alene, om der er klor i. */
   if(r.antal && r.pladser != null)
     h += '<div class="rnr-rest' + (rnrFrem === 'Cl' ? ' on' : '') +
-      '" onclick="rnrSaetFrem(\'Cl\')" title="Vis klor i modellen"' +
+      '" onclick="rnrSaetFrem(\'Cl\')" title="Vis klor i modellen" tabindex="0" role="button" data-tast="rnr-klor"' +
       ' style="border-left-color:' + (ATOM_COL.Cl || '#a8e063') + '">' +
       '<span><i class="rnr-prik" style="background:' + (ATOM_COL.Cl || '#a8e063') + '"></i>' +
       '… og resten er klor:</span>' +
@@ -23289,7 +23395,7 @@ function pfasBygVej(){
     '<button type="button" class="btn" data-gaa="1">Næste trin →</button></div>';
   tk.innerHTML = PFAS_VEJ_KM.map(([k]) => PFAS_VEJ[k].map((t, i) =>
     `<div data-km="${k}" data-trin="${i}"><p>${t.x}</p>${t.chip ? `<span class="pfas-chip">${t.chip.replace(' %', '&nbsp;%')}</span>` : ''}</div>`).join('')).join('');
-  st.innerHTML = ['Levetid i luften', 'GWP', 'TFA pr. kg, der slipper ud'].map(k =>
+  st.innerHTML = ['Levetid i luften', 'GWP', 'TFA pr. <span class="smaa">kg</span>, der slipper ud'].map(k =>
     `<div class="stat"><div class="k">${k}</div><div class="v"></div></div>`).join('');
   km.addEventListener('click', e => {
     const b = e.target.closest('button[data-km]');
@@ -33297,7 +33403,7 @@ if(tilTewi) tilTewi.addEventListener('click', () => showTab('tewi'));
 
 const SPEK_KB = 1.380649e-23;                  /* Boltzmanns konstant, J/K */
 
-/* λ·B(λ) — energi pr. logaritmisk bølgelængdeinterval. λ i µm. */
+/* λ·B(λ) — energi pr. logaritmisk bølgelængdeinterval. λ i µm. Må ikke ganges med λ igen. */
 function spekPlanck(lam, T){
   const l = lam * 1e-6;
   const x = FYS.h*FYS.c/(l*SPEK_KB*T);
@@ -33427,15 +33533,16 @@ function tegnSpektrum(){
   let maksSol = 0, maksJord = 0;
   for(let L = SPEK.L0; L <= SPEK.L1; L += 0.004){
     const lam = Math.pow(10, L);
-    maksSol  = Math.max(maksSol,  lam*spekPlanck(lam, 5772));
-    maksJord = Math.max(maksJord, lam*spekPlanck(lam, 288));
+    maksSol  = Math.max(maksSol,  spekPlanck(lam, 5772));
+    maksJord = Math.max(maksJord, spekPlanck(lam, 288));
   }
-  [[5772, maksSol, '#F2D06B', 'Solen'], [288, maksJord, '#8C8A3C', 'Jorden']].forEach(([T,mx,farve,navn]) => {
-    const d = spekKurve(lam => lam*spekPlanck(lam, T), SPEK.aTop, SPEK.aBund, mx);
+  /* toppen ligger ved 3670/T (Wien for λ·B(λ)): 0,64 µm og 12,7 µm. Navnene står lidt ved siden af,
+     fri af de stiplede linjer ved 0,7 og 13 µm. */
+  [[5772, maksSol, '#F2D06B', 'Solen', 0.53], [288, maksJord, '#8C8A3C', 'Jorden', 17]].forEach(([T,mx,farve,navn,lNavn]) => {
+    const d = spekKurve(lam => spekPlanck(lam, T), SPEK.aTop, SPEK.aBund, mx);
     el('path', {d:d + 'L'+SPEK.x1+' '+SPEK.aBund+' L'+SPEK.x0+' '+SPEK.aBund+' Z',
                 fill:farve, 'fill-opacity':.85}, svg);
-    const top = 3670/T;                                     /* Wien for λ·B(λ) */
-    tekst(spekX(top), SPEK.aTop + 62, navn, {'text-anchor':'middle', 'font-size':13,
+    tekst(spekX(lNavn), SPEK.aTop + 62, navn, {'text-anchor':'middle', 'font-size':13,
           'font-weight':650, fill:'#2A2410'}, svg);
   });
 
@@ -33448,7 +33555,7 @@ function tegnSpektrum(){
   });
   [[spekX(0.1), spekX(0.4), 'Ultraviolet stråling'],
    [spekX(0.4), spekX(0.7), 'Synligt lys'],
-   [spekX(0.7), spekX(70),  'Infrarød stråling — varme']].forEach(([a,b,s]) => {
+   [spekX(0.7), spekX(8),   'Infrarød stråling — varme']].forEach(([a,b,s]) => {
     tekst((a+b)/2, SPEK.aBund+42, s, {'text-anchor':'middle', 'font-size':12, fill:'var(--daemp)'}, svg);
   });
   tekst(SPEK.x1, SPEK.aBund+64, 'bølgelængde i mikrometer', {'text-anchor':'end',
@@ -37429,7 +37536,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kølemiddel-sammenligning</title>
 <style>
-  :root{--lille:0px;--tekst:0px;
+  :root{color-scheme:dark;--lille:0px;--tekst:0px;
     --bg1:#0a0f1a;--bg2:#0d1526;--panel:#0f1828;--line:#1e293b;
     --txt:#e2e8f0;--mut:#64748b;--mut2:#94a3b8;--plot:#0b1220;
     --a:#38bdf8;--b:#f59e0b;--good:#22c55e;--warn:#f59e0b;--bad:#ef4444;
