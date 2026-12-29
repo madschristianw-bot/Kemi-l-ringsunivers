@@ -16,7 +16,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/08-nytanlaeg` | »Må kølemidlet bruges i et nyt anlæg?« — hvert svar mod lovteksten |
 | `app/09-computer` | browserens Tilbage og Frem, links til et afsnit, minustegn, periodisk system, og at siden ikke regner det samme to gange |
 | `app/10-byggeborde` | opgave, valg og bord i samme skærmbillede på fire computerskærme, grundstoffernes søjler, tastatur, e⁻ og pH, og solens og jordens strålingskurver |
-| `app/11-reaktioner` | modellerne i reaktions-skemaerne og »Syre eller base?«: rigtige atomer, bindinger, vinkler og ladninger, intet atom skjult, og at de 14 skemaer kan være på skærmen |
+| `app/11-reaktioner` | modellerne i reaktions-skemaerne og »Syre eller base?«: rigtige atomer, bindinger, vinkler og ladninger, intet atom skjult, og at de 14 skemaer kan være på skærmen. Animationen i »Princippet«: hvert atom flytter ét sted hen, ladningerne går op hele vejen, og tallet bliver først vist, når eleven har haft chancen for at svare |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
