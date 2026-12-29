@@ -431,7 +431,7 @@
     border-color:transparent}
   .uf-nr,#view-gw .uf-nr{display:inline-flex;align-items:center;justify-content:center;
     width:19px;height:19px;border-radius:50%;background:rgba(143,166,198,.2);
-    font-size:calc(11px + var(--lille));font-weight:700;color:var(--muted);flex:none}
+    font-size:calc(11px + var(--lille));font-weight:700;color:#a9bbd6;flex:none}
   .uf-knap.on,#view-gw .uf-knap.on{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
   .uf-knap.on .uf-nr,#view-gw .uf-knap.on .uf-nr{background:rgba(58,44,0,.2);color:#3a2c00}
   .uf-fod{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -498,6 +498,7 @@
   .fr-item.active{outline:2px solid var(--gold);background:#2a3f5e}
   .fr-item .rname{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--ink)}
   .fr-item .rsub{font-size:calc(11.5px + var(--lille));color:var(--muted)}
+  .fr-item.active .rsub{color:#b4c5de}
   .fr-item .rchip{font-size:calc(10px + var(--lille));letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:12px;flex-shrink:0;font-weight:600}
   .chip-nat{background:rgba(123,224,196,.18);color:var(--noble)}
   .chip-hfc{background:rgba(241,199,94,.18);color:var(--gold)}
@@ -587,7 +588,7 @@
     --pt-lanth:#b3e5a1;    /* lanthanider/actinider   */
     --pt-stair:#e01b0d;    /* metal-trappen           */
     --pt-stair-lys:#ff6a52; /* samme streg paa moerk bund (tekst, signatur) */
-    --pt-synth:#c0339a;    /* kunstigt fremstillede   */
+    --pt-synth:#8a0f72;    /* kunstigt fremstillede   */
   }
   .ptbig{grid-template-columns:34px repeat(18,minmax(56px,1fr));min-width:1090px;position:relative}
   .pcell.pg-alkali{background:var(--pt-hg1)}
@@ -637,8 +638,9 @@
   .pt-box{pointer-events:none;border-radius:4px;position:absolute;inset:-2px;z-index:4}
   .pt-box.under{border:2.5px dotted var(--pt-stair)}
   .pt-box.fblock{border:2.5px dashed #35b64a}
-  .pt-boxlbl{position:absolute;top:-9px;left:10px;font-size:9.5px;font-weight:700;background:var(--panel);
+  .pt-boxlbl{position:absolute;bottom:100%;left:0;margin-bottom:2px;font-size:9.5px;font-weight:700;background:var(--panel);
     padding:0 6px;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .pcell.empty.pt-luft{min-height:15px;padding:0}   /* plads til mærkatet over f-blokken */
   .pt-box.under .pt-boxlbl{color:#ff9d83}
   .pt-box.fblock .pt-boxlbl{color:#8fe09b}
   .pt-stairnote{text-align:center;font-size:12.5px;color:var(--muted);font-style:italic;margin:12px 0 0}
@@ -908,7 +910,7 @@
     border:1px solid var(--line);border-radius:12px;
     background:radial-gradient(circle at 50% 45%, rgba(63,169,245,.07), transparent 65%)}
   .salt-tomt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    color:#6d84a5;font-family:var(--serif);font-size:16px;text-align:center;padding:0 20px}
+    color:var(--muted);font-family:var(--serif);font-size:16px;text-align:center;padding:0 20px}
   .si{position:absolute;height:52px;display:flex;align-items:center;justify-content:center;
     border-radius:13px;font-family:var(--serif);font-weight:700;font-size:20px;cursor:pointer;
     border:1.5px solid;padding:0;z-index:2;
@@ -1465,7 +1467,7 @@
   #view-gw .nyt-plade dl{margin:0}
   #view-gw .nyt-plade dl > div,#view-gw .nyt-pl-felt{display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:10px;align-items:baseline;
     padding:2px 0;border-bottom:1px solid rgba(70,87,98,.28);font-size:.92rem}
-  #view-gw .nyt-plade dt,#view-gw .nyt-pl-felt label{color:#475762}
+  #view-gw .nyt-plade dt,#view-gw .nyt-pl-felt label{color:#3c4a55}
   #view-gw .nyt-plade dd{margin:0;font-weight:650;color:#15202a}
   #view-gw .nyt-pl-felt{grid-template-columns:9.4rem 8.2rem auto;align-items:center;padding:4px 0}
   #view-gw .nyt-pl-felt:last-child{border-bottom:0;padding-bottom:0}
@@ -1883,7 +1885,7 @@
   .ig-dk span b{display:inline;font-size:inherit;color:var(--ink)}
   .ig-to{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
   .ig-to div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;
-    text-align:center;opacity:.55}
+    text-align:center;opacity:.85}
   .ig-to div.binder{opacity:1;border-color:var(--gold);background:rgba(241,199,94,.1)}
   .ig-to .lbl{display:block;font-size:calc(9.5px + var(--lille));letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
   .ig-to .tal{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin:2px 0}
@@ -2147,7 +2149,7 @@
   .ph-trin{aspect-ratio:1/1.5;border:none;border-radius:7px;cursor:pointer;position:relative;
     display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;transition:.14s;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-  .ph-trin span{font-family:var(--serif);font-weight:700;font-size:calc(14px + var(--tekst));color:rgba(0,0,0,.62)}
+  .ph-trin span{font-family:var(--serif);font-weight:700;font-size:calc(14px + var(--tekst))}
   .ph-trin:hover{transform:translateY(-3px)}
   .ph-trin.on{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-3px)}
   .ph-ender{display:flex;justify-content:space-between;font-size:calc(11px + var(--lille));color:var(--muted);margin:7px 2px 16px}
@@ -2375,7 +2377,7 @@
   .mbcell.ph-gas .mc-sym{color:#b91c1c}
   .mbcell.ph-liquid .mc-sym{color:#1d4ed8}
   .mbcell.mb-noble{border:1px dashed #0d111977}
-  .mbcell.mb-laast{opacity:.42;filter:grayscale(.35)}
+  .mbcell.mb-laast{opacity:.62;filter:grayscale(.35)}
   .mbcell.mb-laast:hover{outline:2px solid var(--proton);transform:none}
   .mbcell.mb-laast .mc-val{background:#ffffff55}
   .mbcell.mbstair-l{border-left:3px solid #0d1119}
@@ -3015,7 +3017,7 @@
   /* ---- galvaniserings-kortet: den lille spændingsrække ---- */
   .gv-raekke{display:flex;flex-direction:column;gap:6px;margin:2px 0 10px}
   .gv-m{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;
-    padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);opacity:.5}
+    padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);opacity:.88}
   .gv-m.gv-med{opacity:1}
   .gv-m .gv-sym{font-family:var(--serif);font-weight:700;font-size:15px}
   .gv-m .gv-navn{font-size:calc(12.5px + var(--tekst));color:var(--muted)}
@@ -3064,7 +3066,7 @@
   .rnr-molnavn b{display:block;font-family:var(--mono);font-size:15px;color:var(--gold)}
   .rnr-molnavn span{display:block;font-size:calc(12px + var(--tekst));color:var(--muted);margin-top:3px}
   .rnr-isork{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
-  .rnr-isork .mb-task i{font-style:normal;opacity:.7;font-size:calc(11px + var(--lille));margin-left:2px}
+  .rnr-isork .mb-task i{font-style:normal;opacity:.85;font-size:calc(11px + var(--lille));margin-left:2px}
   .rnr-molfod{font-size:calc(11px + var(--lille));color:var(--muted);margin-top:9px;line-height:1.45}
   .rnr-h3{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);margin:26px 0 10px}
   .rnr-vaelg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
@@ -3171,8 +3173,11 @@
     .pcell .pc-sym{font-size:calc(20*var(--u))}
     .pcell{padding:3px}
     .pcell .pc-name{font-size:calc(8.7*var(--u))}
-    .pcell .pc-econf{font-size:calc(8.5*var(--u))}
-    .pcell .pc-eneg{font-size:calc(9.8*var(--u))}
+    .pcell .pc-econf{font-size:calc(8.5*var(--u));min-width:0;letter-spacing:-.02em}
+    .pcell .pc-econf.taet{letter-spacing:-.075em}   /* Fr og Ra: syv skaller og elektronegativitet i samme felt */
+    .pt-boxlbl{font-size:11px}
+    .pcell .pc-eneg{font-size:calc(9.8*var(--u));flex:none}
+    .gv-maerke{font-size:11px}
     .mbpt{min-width:0;grid-template-columns:repeat(18,minmax(0,1fr))}
     .mbcell{min-height:calc(76*var(--u))}
     .mbcell .mc-z{font-size:calc(11.5*var(--u))}
@@ -8870,7 +8875,7 @@ function showRefr(rcode){
   document.getElementById('frFacts').innerHTML =
     `<div class="fr-fact">
        <div class="k">${r.r==='R744'?'Sublimationspunkt':'Normalt kogepunkt'}</div>
-       <div class="v">${r.bp>0?'+':''}${r.bp} <small>°C</small></div>
+       <div class="v">${gradTegn(r.bp)} <small>°C</small></div>
        <div class="sub">${r.r==='R744'
          ? 'ved 1 atm går tøris direkte fra fast stof til gas — flydende CO₂ findes kun over 5,2 bar (tripelpunktet, −56,6 °C)'
          : 'ved 1 atm — lavt kogepunkt = køler ved lave temperaturer'}</div>
@@ -9760,7 +9765,7 @@ function mbIdentify(key){
   return e;
 }
 function mbFmt(f){ return f.replace(/(\d+)/g,'<sub>$1</sub>'); }
-function mbNum(x,d){ return x.toLocaleString('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function mbNum(x,d){ return x.toLocaleString('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d}).replace('-','−'); }   // −0,76 med rigtigt minus
 
 function mbAnalyse(){
   const c=mbCount(), key=mbKey();
@@ -11634,7 +11639,7 @@ function pcellHTML(z){
       <div class="pc-name">${el[2]}</div>
     </div>
     <div class="pc-bot">
-      <span class="pc-econf">${shellText(z)}</span>
+      <span class="pc-econf${z===87||z===88?' taet':''}">${shellText(z)}</span>
       ${eneg!==null?`<span class="pc-eneg">${eneg.toFixed(1).replace('.',',')}</span>`:''}
     </div>
   </div>`;
@@ -11676,7 +11681,7 @@ function buildBigPT(){
              <span class="pt-boxlbl">Undergrupper</span></div>`;
 
   // luft + f-blokken
-  for(let i=0;i<19;i++) html += '<div class="pcell empty"></div>';
+  for(let i=0;i<19;i++) html += '<div class="pcell empty pt-luft"></div>';
   fBlock.forEach(row=>{
     html += '<div class="pt-pe"></div><div class="pcell empty"></div><div class="pcell empty"></div>';
     row.slice(2).forEach(z=> html += z===null ? '<div class="pcell empty"></div>' : pcellHTML(z));
@@ -12052,8 +12057,10 @@ function vapAt(rcode, t){
   if(!row) return null;
   return {h:row[0], vg:row[1], p:row[2], qv:row[0]/row[1]};
 }
+/* en temperatur med fortegn og rigtigt minus: +10, 0, −10 */
+function gradTegn(t){ return (t>0?'+':'') + String(t).replace('-','−'); }
 function vapTempChips(id, fn){
-  return VAP_T.map(t=>`<button class="${t===vapT?'on':''}" onclick="${fn}(${t})">${t>0?'+':''}${t} °C</button>`).join('');
+  return VAP_T.map(t=>`<button class="${t===vapT?'on':''}" onclick="${fn}(${t})">${gradTegn(t)} °C</button>`).join('');
 }
 function setVapT(t){
   vapT=t; vcT=t;
@@ -12062,7 +12069,7 @@ function setVapT(t){
 }
 /* kølemiddel-kortet over den kritiske temperatur: R1150 ved +10…+30 °C og R23 ved +30 °C */
 function vapKritiskKort(rcode, t, tc){
-  let s=`Ved ${t>0?'+':''}${t} °C er <b>${rcode}</b> over sin <b>kritiske temperatur</b> på ${mbNum(tc,1)} °C.
+  let s=`Ved ${gradTegn(t)} °C er <b>${rcode}</b> over sin <b>kritiske temperatur</b> på ${mbNum(tc,1)} °C.
     Over den kan dampen ikke gøres flydende, uanset hvor højt trykket bliver — så der er ingen væske at fordampe
     og ingen fordampningsvarme.`;
   if(rcode==='R1150') s+=` Ethylen bruges derfor kun i et <b>kaskadeanlæg</b>, hvor den fordamper langt under 0 °C,
@@ -12088,7 +12095,7 @@ function renderVapor(rcode){
     const tc=VAP_TC[rcode];
     host.innerHTML = `<div class="fr-meter" style="margin-bottom:18px">${chips}
       <div class="vap-flow">${tc!==undefined && vapT>=tc ? vapKritiskKort(rcode, vapT, tc)
-      : `Vand er <b>frosset</b> ved ${vapT} °C — det kan altså ikke fordampe som
+      : `Vand er <b>frosset</b> ved ${gradTegn(vapT)} °C — det kan altså ikke fordampe som
       kølemiddel her. R718 kan kun bruges over 0 °C, typisk i absorptions- og turbo-anlæg til aircondition.`}</div></div>`;
     return;
   }
@@ -12130,7 +12137,7 @@ function renderVapor(rcode){
         ${mbNum(d.h,0)} / ${mbNum(d.vg, d.vg>=10?1:d.vg>=1?2:d.vg>=0.01?4:5)} = <b>${mbNum(d.qv,0)} kJ/m³</b></div>
 
       <div class="vap-forces">${fTags}</div>
-      <div class="vap-flow">Ved <b>10 kW</b> køleeffekt og ${vapT>0?'+':''}${vapT} °C fordampning:
+      <div class="vap-flow">Ved <b>10 kW</b> køleeffekt og ${gradTegn(vapT)} °C fordampning:
         massestrøm <b>${mbNum(mFlow,1)} kg/h</b> — men kompressoren skal sluge <b>${mbNum(vFlow,1)} m³/h</b> damp.
         ${kommentar}<br>
         Molmasse ${mbNum(vp.M,1)} g/mol · fordampningsvarme ${mbNum(molar,1)} kJ/mol.
@@ -12153,7 +12160,7 @@ function setVcT(t){
 }
 function vcTempChips(){
   return VAP_T_KOLD.concat(VAP_T, VAP_T_VARM).map(t=>(t===VAP_T[0]||t===VAP_T_VARM[0]?'<span class="vt-skille" aria-hidden="true"></span>':'')
-    + `<button class="${t===vcT?'on':''}" onclick="setVcT(${t})">${t>0?'+':''}${t} °C</button>`).join('');
+    + `<button class="${t===vcT?'on':''}" onclick="setVcT(${t})">${gradTegn(t)} °C</button>`).join('');
 }
 /* {h, vg, p, qv} · {kritisk: Tc} over den kritiske temperatur ·
    {fast: tripelpunkt} under tripelpunktet — fast stof (vand under 0 °C, ammoniak og CO₂ ved −90 °C) ·
@@ -12461,7 +12468,7 @@ function drawVapChart(){
       <span class="vc-kritisk">Over kritisk temperatur <span style="white-space:nowrap">(T<sub>c</sub>&nbsp;=&nbsp;${mbNum(d.tc,1)}&nbsp;°C)</span>&nbsp;— ingen fordampning</span>
     </div>`).join('');
 
-  const T=`${vcT>0?'+':''}${vcT} °C`;
+  const T=`${gradTegn(vcT)} °C`;
   const n=document.getElementById('vcNote');
   if(varm){
     if(n) n.innerHTML = (vcT<100 ? vcKondNote() : vcVarmNote()) + `<br><span style="opacity:.75">Værdier ved mættet damp, ${T}. Beregnet med CoolProp
@@ -12573,7 +12580,7 @@ function renderPH(){
   document.getElementById('phRefr').value=phR;
   document.getElementById('phT0').innerHTML = PH_T0.map(t=>{
     const ok=Object.keys(cyc).some(k=>+k.split('|')[0]===t);
-    return `<button class="${t===phT0?'on':''}" ${ok?'':'disabled'} onclick="setPhT0(${t})">${t>0?'+':''}${t} °C</button>`;
+    return `<button class="${t===phT0?'on':''}" ${ok?'':'disabled'} onclick="setPhT0(${t})">${gradTegn(t)} °C</button>`;
   }).join('');
   document.getElementById('phTc').innerHTML = PH_TC.map(t=>{
     const ok=Object.keys(cyc).some(k=>+k.split('|')[1]===t);
@@ -13771,7 +13778,7 @@ function qzStartSkaerm(){
       const valgt=qz.emner.has(k);
       return `<button class="mb-task qz-vaelg${valgt?' on':''}" onclick="qzSaetEmne('${k}')">
         <span class="qz-tjek">${valgt?'✓':'+'}</span>${QZ_EMNE[k].navn}
-        <span style="opacity:.6">${antal}</span></button>`;
+        <span style="opacity:.8">${antal}</span></button>`;
     }).join('');
   document.getElementById('qzSvaer').innerHTML =
     [['alle','Alle spørgsmål'],['let','Grundlæggende'],['svaer','Kun de svære']]
@@ -15791,10 +15798,15 @@ const PH_KOEL = {
 let sbPH = 1;
 function sbVaelgPH(p){ sbPH=p; sbRenderPH(); }
 
+/* sort eller hvidt tal — det, der er lettest at læse på farven */
+function phBlaek(h){
+  const f = i => { const v = parseInt(h.slice(i, i+2), 16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
+  return .2126*f(1) + .7152*f(3) + .0722*f(5) > 0.19 ? '#0d1119' : '#ffffff';
+}
 function sbRenderPH(){
   const p=sbPH, i=PH_INFO[p], farve=PH_FARVE[p];
   document.getElementById('sbSkala').innerHTML = PH_FARVE.map((c,n)=>
-    `<button class="ph-trin${n===p?' on':''}" style="background:${c}" onclick="sbVaelgPH(${n})">
+    `<button class="ph-trin${n===p?' on':''}" style="background:${c};color:${phBlaek(c)}" onclick="sbVaelgPH(${n})">
        <span>${n}</span></button>`).join('');
 
   const gange = Math.pow(10, Math.abs(7-p));
@@ -16549,7 +16561,7 @@ function renderGlid(rcode){
       ${glidSVG(kurve)}
 
       <div class="gl-dom ${azeo?'ok':'glid'}">
-        <b>Glid ved ${vapT>0?'+':''}${vapT} °C fordampning: ${mbNum(glid,2)} K</b>
+        <b>Glid ved ${gradTegn(vapT)} °C fordampning: ${mbNum(glid,2)} K</b>
         ${azeo
           ? ` — altså reelt nul. Kurven er flad hele vejen igennem fordamperen.`
           : ` — temperaturen stiger fra ${mbNum(kurve[0],1)} °C ved den første boble til
@@ -17590,8 +17602,15 @@ function olieSaetGlasT(v){
 ============================================================ */
 const OLIE_R = {H:0.36, C:0.54, O:0.52, N:0.52, F:0.50};       // kuglernes radius, i samme mål som bindingerne
 
-/* et molekyle i 3D: skelettet får sine brint, og alle bindinger samme skala */
+/* et molekyle i 3D: skelettet får sine brint, og alle bindinger samme skala.
+   Formen er den samme hver gang, så den regnes kun første gang, molekylet vises —
+   ellers skulle hvert skift af afsnit vente på den. */
+const OLIE_3D = {};
 function olie3DMol(el, bonds, ring, aro){
+  const k = JSON.stringify([el, bonds, ring, aro]);
+  return OLIE_3D[k] || (OLIE_3D[k] = olie3DMolRegn(el, bonds, ring, aro));
+}
+function olie3DMolRegn(el, bonds, ring, aro){
   const f = fyldBrint(el, bonds, ring, aro), p = olie3DGeom(f.el, f.b, f.ring);
   let L = 0; f.b.forEach(([i, j]) => { L += Math.hypot(p[i][0]-p[j][0], p[i][1]-p[j][1], p[i][2]-p[j][2]); });
   const k = 1.5/(L/f.b.length || 1.5);
@@ -18290,7 +18309,7 @@ function renderOlie(){
 
   document.getElementById('olieKM').innerHTML = Object.keys(OLIE_KM).map(k=>
     `<button class="mb-task${k===olieKM?' on':''}" onclick="olieSaetKM('${k}')">${OLIE_KM[k].navn}
-      <span style="opacity:.6">${OLIE_KM[k].type}</span></button>`).join('');
+      <span style="opacity:.8">${OLIE_KM[k].type}</span></button>`).join('');
   document.getElementById('olieListe').innerHTML = Object.keys(OLIER).map(o=>
     `<button class="mb-task${o===olieValg?' on':''}${o===km.std?' anbef':''}"
       onclick="olieSaetOlie('${o}')">${OLIER[o].kort} — ${OLIER[o].navn}</button>`).join('');
@@ -18439,27 +18458,26 @@ function korrSkala(){
   /* Liggende skala. Den lodrette version blev for smal: sytten metaller på
      430 px giver 25 px pr. etiket, og så stuves navnene oven i hinanden.
      Vandret er der plads til både symbol, navn og potential. */
-  const W=980, H=210, mV=60, mH=54, yAkse=104;
+  const W=980, H=188, mV=60, mH=54, yAkse=104;
   const Emin=-3.25, Emax=1.75;
   const X=e=>mV+(e-Emin)/(Emax-Emin)*(W-mV-mH);
   let s='';
 
   s+=`<defs><linearGradient id="korrGrad" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stop-color="#e8533f"/><stop offset="1" stop-color="#5ad19a"/></linearGradient></defs>`;
-  s+=`<rect x="${mV}" y="${yAkse-5}" width="${W-mV-mH}" height="10" rx="5"
-        fill="url(#korrGrad)" opacity=".55"/>`;
+  s+=`<rect x="${mV}" y="${yAkse-8}" width="${W-mV-mH}" height="16" rx="8"
+        fill="url(#korrGrad)" opacity=".5"/>`;
 
-  // gradinddeling
+  // gradinddeling — tallene står inde i bjælken, så stregerne til metallerne ikke går gennem dem
   [-3,-2,-1,0,1].forEach(e=>{
-    s+=`<line x1="${X(e).toFixed(1)}" y1="${yAkse-9}" x2="${X(e).toFixed(1)}" y2="${yAkse+9}"
-          stroke="#4a6a95" stroke-width="1.2"/>`;
-    s+=`<text x="${X(e).toFixed(1)}" y="${yAkse+26}" text-anchor="middle"
-          font-size="9.5" fill="#8fa6c6">${e>0?'+':''}${e},0 V</text>`;
+    s+=`<path d="M${X(e).toFixed(1)} ${yAkse-11}v4m0 14v4" stroke="#7f9cc4" stroke-width="1.2"/>`;
+    s+=`<text x="${X(e).toFixed(1)}" y="${yAkse+3.5}" text-anchor="middle"
+          font-size="9.5" font-weight="600" fill="#eaf2ff">${gradTegn(e)},0 V</text>`;
   });
   /* Brintelektroden er nulpunktet, men den er ikke et metal og hører ikke
      hjemme blandt dem, man kan vælge. Den står derfor kun som den stiplede
      linje med sit mærkat. */
-  s+=`<line x1="${X(0).toFixed(1)}" y1="26" x2="${X(0).toFixed(1)}" y2="${H-30}"
+  s+=`<path d="M${X(0).toFixed(1)} 26V${yAkse-12}M${X(0).toFixed(1)} ${yAkse+12}V${H-10}"
         stroke="#8fa6c6" stroke-dasharray="4 4" opacity=".45"/>`;
   s+=`<text x="${(X(0)+6).toFixed(1)}" y="34" font-size="9.5" fill="#9fd0ff">0 V · brintelektroden</text>`;
 
@@ -18477,7 +18495,7 @@ function korrSkala(){
     if(x-sidst[side] < 62) x = sidst[side]+62;
     sidst[side]=x;
     const y  = side==='over' ? 62 : 150;
-    const yL = side==='over' ? yAkse-9 : yAkse+9;   // hvor stregen møder aksen
+    const yL = side==='over' ? yAkse-10 : yAkse+10;   // hvor stregen møder aksen
     const valgt = m.s===korrA || m.s===korrB;
     const rolle = m.s===korrA ? 'A' : m.s===korrB ? 'B' : '';
     s+=`<line x1="${o.x.toFixed(1)}" y1="${yL}" x2="${x.toFixed(1)}" y2="${(side==='over'?y+14:y-16).toFixed(1)}"
@@ -18486,10 +18504,10 @@ function korrSkala(){
         <rect x="${(x-29).toFixed(1)}" y="${(y-13).toFixed(1)}" width="58" height="27" rx="7"
               fill="${valgt?'rgba(241,199,94,.18)':'rgba(15,30,50,.85)'}"
               stroke="${valgt?'#f1c75e':'#2a4160'}"/>
-        <text x="${x.toFixed(1)}" y="${(y-3).toFixed(1)}" text-anchor="middle" font-size="12"
+        <text x="${x.toFixed(1)}" y="${(y-.5).toFixed(1)}" text-anchor="middle" font-size="12"
               font-weight="${valgt?'700':'600'}"
               fill="${valgt?'#f1c75e':'#eaf2ff'}">${m.s}</text>
-        <text x="${x.toFixed(1)}" y="${(y+9).toFixed(1)}" text-anchor="middle" font-size="8.5"
+        <text x="${x.toFixed(1)}" y="${(y+10).toFixed(1)}" text-anchor="middle" font-size="8.5"
               fill="${valgt?'#f1c75e':'#8fa6c6'}">${m.E>0?'+':''}${mbNum(m.E,2)}</text>
         ${rolle?`<circle cx="${(x+29).toFixed(1)}" cy="${(y-13).toFixed(1)}" r="7" fill="#f1c75e"/>
                  <text x="${(x+29).toFixed(1)}" y="${(y-13).toFixed(1)}" text-anchor="middle"
@@ -19173,7 +19191,7 @@ function igStyrVis(maks){
   const kn=document.getElementById('igKM'), st=document.getElementById('igStyr');
   if(!kn.firstElementChild) kn.innerHTML = Object.keys(GASD.km).map(x=>
     `<button class="mb-task" data-km="${x}" onclick="igSaetKM('${x}')">${GASD.km[x].navn}
-      <span style="opacity:.6">${GASD.km[x].type}</span></button>`).join('');
+      <span style="opacity:.8">${GASD.km[x].type}</span></button>`).join('');
   [...kn.children].forEach(b=>b.classList.toggle('on', b.dataset.km===igKM));
   if(!st.firstElementChild){
     const rk=(navn,id,saet,enh,f,s)=>`<label>${navn}
@@ -22174,8 +22192,8 @@ function rnrTegn(){
       (M != null ? '<span><b>' + tal1(M) + '</b> g/mol</span>' : '') +
       (gr ? '<span><b>' + gr.kort + '</b></span>' : '') +
       (kendt ? (kendt.r === 'R744'      /* CO2 har ingen væske ved 1 atm — den sublimerer */
-                 ? '<span>sublimerer ved <b>' + kendt.bp + ' °C</b></span>'
-                 : '<span>kogepunkt <b>' + kendt.bp + ' °C</b></span>') +
+                 ? '<span>sublimerer ved <b>' + String(kendt.bp).replace('-','−') + ' °C</b></span>'
+                 : '<span>kogepunkt <b>' + String(kendt.bp).replace('-','−') + ' °C</b></span>') +
                '<span>sikkerhed <b>' + kendt.safety + '</b></span>' : '') +
       '</div></div>';
 
@@ -27430,7 +27448,7 @@ function gv_paneler(){
       const kl = rolle === 'anode' ? ' gv-anode' : rolle === 'katode' ? ' gv-katode' : '';
       return '<div class="gv-m' + kl + (erBel || erStaal ? ' gv-med' : '') + '">' +
         '<span class="gv-sym">' + m[0] + '</span><span class="gv-navn">' + m[1] + '</span>' +
-        '<span class="gv-e">' + m[2].toLocaleString('da-DK', {minimumFractionDigits: 2}) + ' V</span>' +
+        '<span class="gv-e">' + mbNum(m[2], 2) + ' V</span>' +
         '<span class="gv-rolle">' + rolle + '</span></div>';
     }).join('') + '</div><p class="nb-eqnote">' + B.rolle + '</p>';
   }
@@ -30068,10 +30086,41 @@ function klodeR(c, R){ return R*c.f/Math.sqrt(Math.max(1e-6, c.d*c.d - R*R)); }
    pixels, så UVC kan tegnes tættere end UVA og varmestråling meget længere
    end begge — forskellen bliver til noget, man kan se.
    Amplituden går mod nul i begge ender, så det ligner en pakke og ikke en
-   uendelig bølge. */
+   uendelig bølge. Den forreste ende lyser, så man kan se, hvilken vej den er på vej. */
 function boelge(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa){
   const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy);
   if(L < 2){ return; }
+  const tog = boelgeBillede(L, bl, amp, farve, bred);
+  if(tog){
+    const a = alfa == null ? 1 : alfa;
+    g.save();
+    g.translate(x1, y1); g.rotate(Math.atan2(dy, dx)); g.globalAlpha = Math.min(1, a);
+    g.drawImage(tog.cv, -tog.m*L/tog.L, -tog.m, tog.cv.width/tog.q*L/tog.L, tog.cv.height/tog.q);
+    g.restore();
+    glimt(g, x2, y2, 4 + bred*2.2, farve, a*0.85);
+    return;
+  }
+  boelgeStreg(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa);
+  glimt(g, x2, y2, 4 + bred*2.2, farve, (alfa == null ? 1 : alfa)*0.85);
+}
+/* De fleste bølgetog har samme længde hele vejen og ligner sig selv i hvert
+   billede. Når samme tog er tegnet nogle gange, gemmes det som et færdigt
+   billede, der bare lægges ind — stregerne var halvdelen af arbejdet før. */
+let TOG = {}, togAntal = 0;
+function boelgeBillede(L, bl, amp, farve, bred){
+  const Lh = Math.round(L), q = 2*Math.max(1, window.devicePixelRatio || 1), k = [Lh, bl, amp, farve, bred, q].join();
+  const t = TOG[k];
+  if(t && t.cv) return t;
+  if(!t){ TOG[k] = {n:1}; return null; }
+  if(++t.n < 12) return null;
+  if(++togAntal > 40){ TOG = {}; togAntal = 0; return null; }
+  const m = Math.ceil(amp + bred*1.7 + 1), cv = laerredNy((Lh + 2*m)*q, 2*m*q), b = cv.getContext('2d');
+  b.scale(q, q);
+  boelgeStreg(b, m, m, m + Lh, m, bl, amp, farve, bred, 1);
+  return TOG[k] = {cv:cv, L:Lh, m:m, q:q};
+}
+function boelgeStreg(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa){
+  const dx = x2-x1, dy = y2-y1, L = Math.hypot(dx, dy);
   const ux = dx/L, uy = dy/L, nx = -uy, ny = ux;
   const n = Math.max(8, Math.min(260, Math.round(L/1.7)));   /* for få punkter gav zigzag på en lang bølge */
   const svingninger = Math.max(0.8, L/bl);
@@ -30090,8 +30139,6 @@ function boelge(g, x1, y1, x2, y2, bl, amp, farve, bred, alfa){
   g.globalAlpha = al;      g.lineWidth = bred;     g.stroke();
   g.globalAlpha = al*0.55; g.lineWidth = Math.max(0.6, bred*0.34); g.strokeStyle = '#ffffff'; g.stroke();
   g.globalAlpha = 1;
-  /* forreste ende lyser — man skal kunne se, hvilken vej den er på vej */
-  glimt(g, x2, y2, 4 + bred*2.2, farve, al*0.85);
 }
 /* ---------- lys og kugler, der er regnet én gang ----------
    Glød, kugler og små molekyler er de samme i hvert eneste billede. De
@@ -30297,8 +30344,11 @@ function jordStoej(x, y){
 /* Et kort over et udsnit af verden som farver + havmaske. Hele verden
    (kloden i 'Vejen ind', 1536×768) eller et udsnit i højere opløsning
    (jorden i 'Vejen ud'). Støjen regnes i grader, så skove og bjergrygge
-   har samme størrelse i virkeligheden, uanset kortets opløsning. */
-function jordKort(sp){
+   har samme størrelse i virkeligheden, uanset kortets opløsning.
+   Det tager omkring et sekund, så kortet regnes i små trin (yield): enten
+   i browserens pauser, før det skal bruges, eller på én gang, hvis det
+   haster — se kortKlar. */
+function* jordKortTrin(sp){
   const W = sp.W, H = sp.H, lon0 = sp.lon0, lon1 = sp.lon1, lat0 = sp.lat0, lat1 = sp.lat1;
   const ppd = W/(lon1 - lon0);                                 /* punkter pr. grad */
   const X = lon => (lon - lon0)/(lon1 - lon0)*W, Y = lat => (lat1 - lat)/(lat1 - lat0)*H;
@@ -30313,17 +30363,19 @@ function jordKort(sp){
   m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
   m.globalCompositeOperation = 'lighter';
   m.save(); m.shadowColor = 'rgba(0,255,0,1)'; m.shadowBlur = ppd*1.6; m.fillStyle = 'rgba(0,255,0,1)';
-  JORD_LAND.forEach(p => { sti(m, p); m.fill(); }); m.restore();
+  /* at læse ét punkt får browseren til at tegne færdig nu — ellers samler den det hele til sidst */
+  for(const p of JORD_LAND){ sti(m, p); m.fill(); m.getImageData(0, 0, 1, 1); yield; }
+  m.restore();
   m.fillStyle = 'rgba(255,0,0,1)';
   JORD_LAND.forEach(p => { sti(m, p); m.fill(); });
   m.save(); m.strokeStyle = 'rgba(0,0,255,1)'; m.lineCap = 'round'; m.lineJoin = 'round';
   m.shadowColor = 'rgba(0,0,255,1)'; m.shadowBlur = ppd*0.9;
-  JORD_BJERGE.forEach(bj => {
+  for(const bj of JORD_BJERGE){
     m.lineWidth = bj[0]*0.8*ppd;
     m.beginPath();
     for(let i = 1; i < bj.length; i += 2){ const x = X(bj[i]), y = Y(bj[i+1]); i > 1 ? m.lineTo(x,y) : m.moveTo(x,y); }
-    m.stroke();
-  });
+    m.stroke(); m.getImageData(0, 0, 1, 1); yield;
+  }
   m.restore();
   /* maske 2: rød = ørken, grøn = regnskov, blå = is — bløde kanter */
   const ok = document.createElement('canvas'); ok.width = W; ok.height = H;
@@ -30331,11 +30383,11 @@ function jordKort(sp){
   o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
   o.globalCompositeOperation = 'lighter';
   o.shadowBlur = ppd*5;
-  JORD_OMRAADER.forEach(a => {
+  for(const a of JORD_OMRAADER){
     const f = a[0] === 'oerken' ? 'rgba(255,0,0,1)' : a[0] === 'skov' ? 'rgba(0,255,0,1)' : 'rgba(0,0,255,1)';
     o.fillStyle = f; o.shadowColor = f;
-    sti(o, a.slice(1)); o.fill();
-  });
+    sti(o, a.slice(1)); o.fill(); o.getImageData(0, 0, 1, 1); yield;
+  }
   const M = m.getImageData(0, 0, W, H).data, O = o.getImageData(0, 0, W, H).data;
 
   /* farverne */
@@ -30345,7 +30397,7 @@ function jordKort(sp){
   const mix = (a, b2, k) => [a[0] + (b2[0]-a[0])*k, a[1] + (b2[1]-a[1])*k, a[2] + (b2[2]-a[2])*k];
 
   const data = new Uint8ClampedArray(W*H*3), hav = new Uint8Array(W*H);
-  for(let y = 0; y < H; y++){
+  const raekke = y => {
     const lat = lat1 - (y + 0.5)/H*(lat1 - lat0), al = Math.abs(lat);
     for(let x = 0; x < W; x++){
       const lon = lon0 + (x + 0.5)/W*(lon1 - lon0);
@@ -30412,28 +30464,52 @@ function jordKort(sp){
       if(gx > 7.5 - 0.12 || gy > 7.5 - 0.12){ const k = land ? 0.10 : 0.16; c = [c[0] + (255-c[0])*k, c[1] + (255-c[1])*k, c[2] + (255-c[2])*k]; }
       data[i3] = c[0]; data[i3+1] = c[1]; data[i3+2] = c[2];
     }
-  }
+  };
+  for(let y = 0; y < H; y++){ raekke(y); if(y % 4 === 3) yield; }
   return {w:W, h:H, data:data, hav:hav, lon0:lon0, lon1:lon1, lat0:lat0, lat1:lat1};
 }
-/* Kortet til kloden — bygges én gang. Kun den del, kamInd kan se
-   (længde −144 til 35, bredde 25 til 90 i det bredeste lærred): det er
-   færre punkter end hele verden, men dobbelt så skarpt. */
-const JORD_TEX = {kort:null};
-function jordTekstur(){
-  if(!JORD_TEX.kort){
-    const K = JORD_TEX.kort = jordKort({lon0:-180, lon1:45, lat0:22, lat1:90, W:1688, H:510});
+/* De to kort, der skal bruges. Hvert regnes én gang. */
+const KORT_TRIN = {
+  /* Kortet til kloden. Kun den del, kamInd kan se (længde −144 til 35,
+     bredde 25 til 90 i det bredeste lærred): det er færre punkter end hele
+     verden, men dobbelt så skarpt. */
+  klode: function*(){
+    const K = yield* jordKortTrin({lon0:-180, lon1:45, lat0:22, lat1:90, W:1688, H:510});
     /* Skyerne i deres eget grove kort. Støjen forskydes af en anden støj,
        så de trækkes ud i hvirvler og bånd som på et satellitbillede. */
     const w = K.sw = 420, h = K.sh = 127, s = K.sky = new Float32Array(w*h);
-    for(let y = 0; y < h; y++) for(let x = 0; x < w; x++){
+    const raekke = y => { for(let x = 0; x < w; x++){
       const lon = -180 + 225*(x + 0.5)/w, lat = 90 - 68*(y + 0.5)/h;
       const a = lon*Math.max(0.25, Math.cos(lat*Math.PI/180)), v1 = jordStoej(a*0.055 + 7, lat*0.055 + 3), v2 = jordStoej(a*0.055 - 4, lat*0.055 + 11);
       const n = 0.62*jordStoej(a*0.075 + v1*3.2, lat*0.12 + v2*3.2) + 0.38*jordStoej(a*0.40 + v2*5, lat*0.46 + v1*5);
       const k = Math.max(0, Math.min(1, (n - 0.50)/0.20));
       s[y*w + x] = k*k*(3 - 2*k);
-    }
-  }
-  return JORD_TEX.kort;
+    } };
+    for(let y = 0; y < h; y++){ raekke(y); if(y % 8 === 7) yield; }
+    return K;
+  },
+  /* udsnittet til jorden i 'Vejen ud' */
+  ud: function*(){ return yield* jordKortTrin({lon0:-35, lon1:55, lat0:44, lat1:84, W:1800, H:800}); }
+};
+const KORT = {};
+const kortPlads = navn => KORT[navn] || (KORT[navn] = {it:KORT_TRIN[navn](), kort:null});
+function kortTrin(k){ const r = k.it.next(); if(r.done) k.kort = r.value; }
+/* kortet, når det skal bruges nu: mangler der noget, regnes resten på én gang */
+function kortKlar(navn){ const k = kortPlads(navn); while(!k.kort) kortTrin(k); return k.kort; }
+/* Fanen er åbnet: regn kortene færdige i pauserne, så siden ikke står stille,
+   når eleven kommer til »Se det ske«. Før frøs den over et sekund to gange. */
+function kortForud(){
+  const vent = window.requestIdleCallback ? f => window.requestIdleCallback(f, {timeout:400})
+                                          : f => setTimeout(() => f({timeRemaining:() => 0}), 24);
+  const lidt = frist => {
+    do{
+      const navn = Object.keys(KORT_TRIN).find(n => !kortPlads(n).kort);
+      if(!navn) return;
+      kortTrin(kortPlads(navn));
+    } while(frist.timeRemaining() > 6);
+    vent(lidt);
+  };
+  vent(lidt);
 }
 /* skydækket i et punkt, 0..1, bilineært */
 function jordSky(K, lon, lat){
@@ -30469,7 +30545,7 @@ const JORD_KUGLE = {w:0, h:0, dpr:0, cv:null};
 function jordKugle(c){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   if(JORD_KUGLE.cv && JORD_KUGLE.w === c.W && JORD_KUGLE.h === c.H && JORD_KUGLE.dpr === dpr) return JORD_KUGLE.cv;
-  const tex = jordTekstur(), AF = [0, 0, 0, 0];
+  const tex = kortKlar('klode'), AF = [0, 0, 0, 0];
   const Wd = Math.round(c.W*dpr), Hd = Math.round(c.H*dpr);
   const cv = document.createElement('canvas'); cv.width = Wd; cv.height = Hd;
   const g = cv.getContext('2d');
@@ -31097,13 +31173,11 @@ function udHimmel(g, cv, j){
    perspektiv, og kortet er regnet i højere opløsning over netop det
    udsnit. Billedet regnes én gang pr. lærredsstørrelse og gemmes. */
 const UD_SYN = {lonC:10, latB:52, dNear:300, wNear:900, eks:0.85, dis:1400};
-const UD_KORT = {kort:null};
 const UD_JORD = {w:0, h:0, dpr:0, cv:null};
 function udJordBillede(cv, j){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   if(UD_JORD.cv && UD_JORD.w === cv.w && UD_JORD.h === cv.h && UD_JORD.dpr === dpr) return UD_JORD.cv;
-  if(!UD_KORT.kort) UD_KORT.kort = jordKort({lon0:-35, lon1:55, lat0:44, lat1:84, W:1800, H:800});
-  const K = UD_KORT.kort, S = UD_SYN, AF = [0, 0, 0, 0];
+  const K = kortKlar('ud'), S = UD_SYN, AF = [0, 0, 0, 0];
   const Wd = Math.round(cv.w*dpr), Hd = Math.round(cv.h*dpr);
   const ud = document.createElement('canvas'); ud.width = Wd; ud.height = Hd;
   const g = ud.getContext('2d');
@@ -31817,7 +31891,20 @@ function zoomRamme(g, cv){
   const r0 = zoomRektangel(cv);
   if(!r0) return null;
   const x = r0.x, y = r0.y, w = r0.w, h = r0.h;
+  const b = zoomBund(x - Math.floor(x), w, h);
   g.save();
+  g.drawImage(b.cv, Math.floor(x) - 40, y - 40, b.w, b.h);
+  g.beginPath(); g.roundRect(x, y, w, h, 14); g.clip();
+  return r0;
+}
+/* bunden i vinduet med skyggen udenom. Den er ens i hvert billede, så den males kun, når størrelsen skifter. */
+let ZOOMBUND = {};
+function zoomBund(fx, w, h){
+  const q = Math.min(2, window.devicePixelRatio || 1), k = [fx, w, h, q].join();
+  if(ZOOMBUND.k === k) return ZOOMBUND;
+  const W = Math.ceil(w + 81), H = Math.ceil(h + 86), cv = laerredNy(W*q, H*q), g = cv.getContext('2d'), x = 40 + fx, y = 40;
+  if(!g.roundRect) g.roundRect = function(x,y,w,h){ this.rect(x,y,w,h); };
+  g.setTransform(q, 0, 0, q, 0, 0);
   g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 6;
   g.beginPath(); g.roundRect(x, y, w, h, 14);
   g.fillStyle = '#08101b'; g.fill();
@@ -31826,7 +31913,7 @@ function zoomRamme(g, cv){
   const gr = g.createRadialGradient(x+w*0.5, y+h*0.44, 8, x+w*0.5, y+h*0.44, w*0.72);
   gr.addColorStop(0, '#1b3a58'); gr.addColorStop(0.55, '#0f2338'); gr.addColorStop(1, '#070e18');
   g.fillStyle = gr; g.fillRect(x, y, w, h);
-  return r0;
+  return ZOOMBUND = {k:k, cv:cv, w:cv.width/q, h:cv.height/q};
 }
 
 /* Blinket skal kendes, FØR vinduet tegnes, for lup-linjen går under det. */
@@ -32776,7 +32863,10 @@ function mol3dMaal(){
   /* samme baggrund som i zoom-vinduet: lys bag molekylet, mørk ude i siden */
   const bg = g.createRadialGradient(bred*0.5, hoej*0.44, 10, bred*0.5, hoej*0.44, Math.max(bred*0.55, hoej*0.8));
   bg.addColorStop(0, '#1b3a58'); bg.addColorStop(0.5, '#0f2338'); bg.addColorStop(1, '#08101b');
-  MOL3D.bag = bg;
+  /* males én gang og lægges ind som billede — ellers var den over halvdelen af arbejdet */
+  const cv = laerredNy(el.width, el.height), b = cv.getContext('2d');
+  b.setTransform(dpr, 0, 0, dpr, 0, 0); b.fillStyle = bg; b.fillRect(0, 0, bred + 1, hoej + 1);
+  MOL3D.bag = cv;
   return MOL3D;
 }
 
@@ -32911,7 +33001,7 @@ function bygMolekyle(id){
   function tegn(t, dt){
     if(!MOL3D.g) return;
     const g = MOL3D.g, w = MOL3D.w, h = MOL3D.h, k = MOL3D.kam;
-    g.fillStyle = MOL3D.bag; g.fillRect(0, 0, w, h);
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(MOL3D.bag, 0, 0); g.restore();
 
     if(MOL3D.auto && !S.pause && !MOL3D.traek) MOL3D.drej += dt*0.40;
 
@@ -33464,6 +33554,7 @@ window.initGW = function(){
   fgas();
   spekOpsaet();
   requestAnimationFrame(loop);
+  kortForud();
 };
 
 /* testkroge til den headless kontrol */
@@ -36166,7 +36257,7 @@ function misOversigt(){
       const f = MISSIONER.filter(m => (m.art||'koel') === k
                   && (S.missioner[m.id]||{}).faerdig).length;
       return `<button class="${art===k?'on':''}" onclick="LR.misArt('${k}')">${navn}
-        <span style="opacity:.6">${f}/${n}</span></button>`;
+        <span style="opacity:.8">${f}/${n}</span></button>`;
     }).join('')}
   </div>
   <p class="sub">${beskriv} Der er ingen nye oplysninger i missionerne — kun spørgsmål, du skal
@@ -36631,7 +36722,7 @@ function hentFil(fil){
     try{ sessionStorage.setItem(BESKED, txt); }catch(e){}
     /* siden åbner altid på Mit læringsunivers — start i toppen, hvor beskeden står */
     try{ history.scrollRestoration = 'manual';
-         if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}   // et delt link skal ikke tage over
+         history.replaceState(null, '', location.pathname + location.search); }catch(e){}   // hverken et link eller det sidste afsnit skal tage over
     location.reload();
   }).catch(() => filBesked('Filen kunne ikke læses. Prøv igen.', 'bad'))
     .then(() => { filIGang = false; });
@@ -36962,6 +37053,7 @@ window.LR._traekFra = w => { try{ w.addEventListener('dragenter', slipInd); w.ad
    Laget rører ikke ved indholdet. Det flytter kun de elementer, der
    allerede står i HTML'en, ind i paneler, og lægger sig uden om
    showTab. Fjerner man hele blokken, virker appen som før.
+   Den sørger også for browserens Tilbage og Frem.
    ============================================================ */
 (function(){
 'use strict';
@@ -37203,6 +37295,7 @@ function genstartFane(fane, beholdPlads){
 
 function visUnderfane(fane, noegle, rul){
   if(!UNDERFANER[fane]) return;
+  husk();
   saetPanel(fane, noegle);
   genstartFane(fane, true);
 
@@ -37246,13 +37339,65 @@ function aabnDelt(){
 window.addEventListener('hashchange', aabnDelt);
 document.addEventListener('DOMContentLoaded', aabnDelt);   // først da er h log p-kilden længere nede læst
 
+/* ---------- browserens Tilbage og Frem ----------
+   Hvert skift af fane eller afsnit er ét skridt i browserens historik, så
+   Tilbage fører til det forrige afsnit — før lukkede den hele siden.
+   Adressen følger med (…#gw/nyt), så en genindlæsning bliver, hvor man er,
+   og så man kan sende et link direkte til et afsnit. */
+let faneNu = 'elev', husker = false;
+const sted = () => ({fane:faneNu, afsnit:UNDERFANER[faneNu] ? UF_VALG[faneNu] : null});
+const stedAdresse = s => location.pathname + location.search + (s.fane === 'elev' ? '' : '#' + s.fane + (s.afsnit ? '/' + s.afsnit : ''));
+const sammeSted = (a, b) => a.fane === b.fane && a.afsnit === b.afsnit;
+/* kaldes, FØR der skiftes. Et klik kan skifte både fane og afsnit; det er stadig kun ét skridt. */
+function husk(){
+  if(iGang || husker) return;
+  husker = true;
+  const y = window.scrollY;
+  Promise.resolve().then(() => {
+    husker = false;
+    const til = sted(), fra = history.state;
+    try{
+      if(!fra || !fra.fane)                                    // lige åbnet: her er der ikke noget at gå tilbage til
+        history.replaceState(til, '', HLOGP_LINK.test(location.hash) ? undefined : stedAdresse(til));
+      else if(!sammeSted(fra, til)){
+        /* et delt h log p-link gælder kun, til man går videre */
+        history.replaceState(Object.assign({}, fra, {y:y}), '', stedAdresse(fra));
+        history.pushState(til, '', stedAdresse(til));
+      }
+    }catch(e){}                                                // en indlejret side må ikke røre adressen
+  });
+}
+function gaaTil(s){
+  husk();
+  if(UNDERFANER[s.fane] && s.afsnit) UF_VALG[s.fane] = s.afsnit;   // et ukendt afsnit bliver til fanens første
+  window.showTab(s.fane);
+  const plads = () => window.scrollTo(0, s.y || 0);
+  plads(); requestAnimationFrame(plads); setTimeout(plads, 0);     // sidst, for showTab ruller selv op i toppen de samme tre gange
+}
+function stedFraAdresse(){
+  if(!location.hash) return {fane:'elev'};
+  const m = /^#([a-z]+)(?:\/([a-z0-9]+))?$/.exec(location.hash);
+  return m && Object.prototype.hasOwnProperty.call(SPOR_FOR, m[1]) ? {fane:m[1], afsnit:m[2]} : null;
+}
+window.addEventListener('popstate', e => {
+  if(e.state && e.state.fane) gaaTil(e.state);
+  else if(!HLOGP_LINK.test(location.hash)){ const s = stedFraAdresse(); if(s) gaaTil(s); }   // adressen er rettet i hånden
+});
+/* pladsen på siden gemmes, når rulningen er faldet til ro, så Frem og en genindlæsning også lander rigtigt */
+let rulUr = 0;
+window.addEventListener('scroll', () => {
+  clearTimeout(rulUr);
+  rulUr = setTimeout(() => {
+    try{ if(history.state && history.state.fane) history.replaceState(Object.assign({}, history.state, {y:window.scrollY}), ''); }catch(e){}
+  }, 200);
+}, {passive:true});
+
 if(typeof window.showTab === 'function'){
   const org = window.showTab;
   window.showTab = function(navn){
+    husk();
     const r = org.apply(this, arguments);
-    /* et delt h log p-link gælder kun, til man går videre — ellers sprang en genindlæsning tilbage */
-    if(navn !== 'phlogp' && HLOGP_LINK.test(location.hash))
-      try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    faneNu = navn;
     const s = SPOR_FOR[navn];
     if(s){ sporNu = s; sidsteFane[s] = navn; tegnSpor(); }
     /* fanen er lige blevet synlig — vis det afsnit, der stod åbent, og lad
@@ -37265,6 +37410,14 @@ if(typeof window.showTab === 'function'){
   };
 }
 tegnSpor();
+
+/* siden er åbnet med et afsnit i adressen, eller den er genindlæst */
+document.addEventListener('DOMContentLoaded', () => {
+  if(HLOGP_LINK.test(location.hash)) return;
+  try{ history.scrollRestoration = 'manual'; }catch(e){}           // pladsen på siden står i historikken
+  const s = history.state && history.state.fane ? history.state : stedFraAdresse();
+  if(s && s.fane !== 'elev') gaaTil(s); else { husk(); if(s && s.y) window.scrollTo(0, s.y); }
+});
 
 })();
 </script>

@@ -14,6 +14,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/06-tal` | GWP mod lovteksten, F-gasberegneren og TEWI |
 | `app/07-dellink` | »Del link« i h log p |
 | `app/08-nytanlaeg` | »Må kølemidlet bruges i et nyt anlæg?« — hvert svar mod lovteksten |
+| `app/09-computer` | browserens Tilbage og Frem, links til et afsnit, minustegn, periodisk system, og at siden ikke regner det samme to gange |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
