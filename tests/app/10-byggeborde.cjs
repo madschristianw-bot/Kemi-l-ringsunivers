@@ -31,11 +31,11 @@ const SOEJLER = sel => {
     await A.vis(page, ['mol', 'byg']);
     await page.click('#mbTasks button');                              // Vand
     await page.click('#mbPalette .mbcell:has-text("Oxygen")');
-    await page.click('text=Fyld op med H');
+    await page.click('.mb-toolbar .primary');                         // Fyld op med H
     let m = await page.evaluate(SPAEND, ['#mbPalette', '#mbTaskBox', '#mbStage', '#mbMsg']);
     t.sand(m.hoej <= h, hvor + 'molekyler: palet, opgave og bord fylder ' + m.hoej + ' px');
     t.sand(m.h[0] < m.v[2], hvor + 'molekyler: bordet står ved siden af paletten');
-    t.sand(m.h[1] < m.v[2], hvor + 'molekyler: opgaven står ved siden af bordet');
+    t.sand(m.top[1] > m.top[3] && m.v[1] >= m.v[2], hvor + 'molekyler: svaret på opgaven står lige under bordet');
     t.sand(/løst ✓/.test(await page.textContent('#mbTaskBox')), hvor + 'molekyler: vand er løst');
     t.lig(await page.evaluate(() => document.getElementById('mbCount').textContent), 'H2O · 18,0 u · 3 af 50 atomer', hvor + 'formlen står ved bordet');
     t.lig(await page.evaluate(SOEJLER, '#mbPalette'), {n:20, hg:8, fejl:[]}, hvor + 'molekyler: søjlerne');

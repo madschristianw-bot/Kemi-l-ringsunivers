@@ -45,12 +45,12 @@ const ROEBER = {
       t.sand(c.L.every(x => x.t >= c.kb - 1 && x.b <= h + 1), hvor + 'efter »Afspil« er hele scenen på skærmen under knapperne (' + c.L.map(x => Math.round(x.t) + '–' + Math.round(x.b)) + ')');
       t.sand(c.kt >= -1 && c.kb <= h, hvor + 'knapperne er stadig på skærmen');
       const d0 = (await maal()).tid; await page.waitForTimeout(350); t.sand((await maal()).tid > d0, hvor + 'filmen kører efter »Afspil«');
-      await page.click(f.afspil); t.lig(await ro(page), y, hvor + 'næste tryk flytter ikke siden');
+      await A.mus(page, f.afspil); t.lig(await ro(page), y, hvor + 'næste tryk flytter ikke siden');
       /* nede ved forklaringen bliver siden stående, når der trykkes i de knapper, der følger med */
       await page.evaluate(q => { const s = document.querySelector(q).closest('.nb').querySelector('.nb-grid .nb-canvas-shell').getBoundingClientRect(); scrollBy(0, s.top + s.height*0.6); }, f.afspil);
       /* teksterne kan blive en linje kortere eller længere, så det er forklaringens plads på skærmen, der måles */
       const sted = () => page.evaluate(q => Math.round(document.querySelector(q).closest('.nb').querySelector('.nb-grid').nextElementSibling.getBoundingClientRect().top), f.afspil);
-      const n = await ro(page), p0 = await sted(); if(n > y + 60){ await page.click(f.skift); await ro(page); const p1 = await sted(); t.sand(Math.abs(p1 - p0) <= 24, hvor + 'siden bliver stående, når man læser forklaringen (' + p0 + ' → ' + p1 + ')'); }
+      const n = await ro(page), p0 = await sted(); if(n > y + 60){ await A.mus(page, f.skift); await ro(page); const p1 = await sted(); t.sand(Math.abs(p1 - p0) <= 24, hvor + 'siden bliver stående, når man læser forklaringen (' + p0 + ' → ' + p1 + ')'); }
       await page.evaluate(() => scrollTo(0, 0));
     }
     await A.vis(page, ['rx', 'princip']); await page.click('#rp_afspil'); await ro(page);

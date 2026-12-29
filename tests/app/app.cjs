@@ -57,4 +57,12 @@ function scripts(){
   return {html:s, liste:ud, linje};
 }
 
-module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts});
+/* Et klik med musen, der hvor knappen er. page.click() må selv rulle siden, når klikket skal prøves igen,
+   så den duer ikke, når det netop er rulningen, der måles. */
+async function mus(page, sel){
+  const r = await page.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height/2; return {x, y, fri:e.contains(document.elementFromPoint(x, y))}; }, sel);
+  if(!r.fri) throw new Error('Knappen ' + sel + ' er dækket eller uden for skærmen');
+  await page.mouse.click(r.x, r.y);
+}
+
+module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts, mus});
