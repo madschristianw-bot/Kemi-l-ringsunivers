@@ -1589,7 +1589,8 @@
   .lr-omr-gaa:hover{color:var(--gold);border-color:var(--gold)}
   .lr-omr-gaa.tom{border:none;background:none}
   .lr-omr:hover{background:var(--panel-2)}
-  .lr-omr-navn{font-size:calc(13.5px + var(--tekst))}
+  .lr-omr-navn{font-family:inherit;font-size:calc(13.5px + var(--tekst));line-height:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+  .lr-omr-navn:focus-visible,.lr-omr-gaa:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:5px}
   .lr-omr-bar{height:9px;border-radius:5px;background:#0e1d31;border:1px solid var(--line);overflow:hidden}
   .lr-omr-fill{height:100%;border-radius:4px;transition:width .5s ease}
   .lr-omr.sikker .lr-omr-fill{background:var(--ok)}
@@ -1783,7 +1784,7 @@
   .pak-indtast{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:14px}
   .pak-indtast label{display:block;font-size:calc(12px + var(--tekst));letter-spacing:.09em;text-transform:uppercase;
     color:var(--muted)}
-  .pak-indtast input{display:block;margin-top:6px;padding:9px 12px;border-radius:9px;width:210px;
+  .pak-indtast input{display:block;margin-top:6px;padding:9px 12px;border-radius:9px;width:100%;min-width:210px;box-sizing:border-box;
     background:#0e1d31;border:1px solid var(--line);color:var(--ink);font:inherit;
     font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
   .pak-indtast input:focus{outline:2px solid var(--electron);outline-offset:1px}
@@ -3266,6 +3267,15 @@
     .tabs{margin:4px 0 12px;gap:2px}
     .tab{padding:9px 12px}
     .sub{max-width:125ch;margin:4px 0 12px;font-size:14.5px;line-height:1.5}
+    #view-phlogp>.sub{max-width:none;margin-bottom:8px} .ph-host{margin-top:0}
+    /* elevens side: navn, fremskridt og tal på én linje; det, der skal gøres, ved siden af progressionen */
+    .lr-hero{display:grid;grid-template-columns:auto minmax(220px,1fr) minmax(0,1.9fr);gap:0 30px;align-items:center}
+    .lr-hero-top{display:block} .lr-skift{margin-top:8px} .lr-prog,.lr-noegletal{margin:0}
+    .lr-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;align-items:start}
+    .lr-omr-navn::before{content:'▸';display:inline-block;width:1.15em;color:var(--muted)} .lr-omr-navn[aria-expanded="true"]::before{content:'▾'}
+    .lr-omr{padding:4px 10px;grid-template-columns:minmax(0,13.6em) minmax(60px,1fr) 52px 34px 26px}
+    .lr-fejlliste{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px} .lr-fejlliste .lr-fejl{margin:0}
+    .fase-kort{position:relative} .fase-kort>.mb-tasks{position:absolute;top:14px;right:18px;margin:0}
     .uf-raekke,#view-gw .uf-raekke{margin:0 0 14px}
     .card+.uf-raekke{margin-top:14px}
     /* animation og nærbillede side om side, så begge ses på én gang */
@@ -4357,10 +4367,8 @@
 
   <!-- ============ H LOG P ============ -->
   <section id="view-phlogp" style="display:none">
-    <p class="sub">Her ligger <b>kølemiddel-sammenligneren</b>: to kølemidler op mod hinanden i
-      log p,h-diagrammet ved et valgt temperatursæt. Du kan ændre fordampnings- og kondenseringstemperatur,
-      overhedning og underkøling, slå kompressordata og sugegasveksler til, og se hele kredsprocessen tegnet
-      med tal på hvert punkt — samt to-trins og booster-anlæg. Data kommer fra CoolProp.</p>
+    <p class="sub">Sæt to kølemidler op mod hinanden, og se, hvad temperaturerne gør ved kredsprocessen og tallene.
+      NH₃ åbner et to-trins anlæg, CO₂ et booster-anlæg. Data: CoolProp.</p>
     <div class="ph-host" id="phlogpHost"></div>
   </section>
 
@@ -5791,12 +5799,10 @@
 
   <!-- ===================== FASEDIAGRAMMER (EKSTRA MATERIALER) ===================== -->
   <section id="view-fase" style="display:none">
-    <p class="sub">Det her er <b>ekstra materiale</b>. Det er ikke kemi F-pensum, og det tæller
-      ikke med i din progression. Det bygger videre på noget, du allerede kender:
-      <b>mætningstrykket</b> fra <b>Idealgasloven</b> — trykket, hvor væske og damp er i
-      ligevægt — er én af kurverne i et fasediagram.</p>
+    <p class="sub"><b>Ekstra materiale</b> — ikke kemi F-pensum, og det tæller ikke med i din progression.
+      <b>Mætningstrykket</b>, du kender fra Idealgasloven, er én af kurverne i et fasediagram.</p>
 
-    <div class="card">
+    <div class="card fase-kort">
       <h2>Hvad et fasediagram viser</h2>
       <p class="sub">Et fasediagram er et kort over, hvilken tilstand et stof er i — fast stof, væske
         eller gas — ved en bestemt temperatur og et bestemt tryk. Kurverne er grænserne: på en kurve
@@ -5809,7 +5815,7 @@
         uden tal — det her kan du aflæse. Trykaksen er logaritmisk: hver streg op er 10 gange så meget tryk.</p>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-top:18px">
       <h2>Vand og CO₂ side om side</h2>
       <p class="sub">De to diagrammer har de samme dele, men de ligger meget forskellige steder — og
         smeltekurverne hælder hver sin vej.</p>
@@ -5838,7 +5844,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="margin-top:18px">
       <h2>I køleteknikken</h2>
       <p class="sub">Begge diagrammer har betydning i maskinrummet — CO₂ som kølemiddel, vand som fugt,
         der ikke må være i anlægget.</p>
@@ -36423,11 +36429,12 @@ function rensS(d){
   /* fanen havner i et onclick — derfor kun et navn, der står på en fane */
   const fane = typeof sidst.fane === 'string' && /^[a-z]{1,20}$/.test(sidst.fane) && sidst.fane !== 'elev'
             && document.getElementById('tab-' + sidst.fane) ? sidst.fane : null;
+  const uf = fane && typeof sidst.uf === 'string' && /^[a-z0-9]{1,20}$/.test(sidst.uf) && document.getElementById('ufk-' + fane + '-' + sidst.uf) ? sidst.uf : null;
   return {
     elev:{navn:rensTekst(d.elev.navn, 80), hold:rensTekst(d.elev.hold, 80),
           oprettet:erTal(d.elev.oprettet, 0, 1e13) ? d.elev.oprettet : 0},
     h:d.h.map(rensHaendelse).filter(Boolean).sort((a,b) => a.ts - b.ts).slice(-MAKS_HAENDELSER),
-    sidst:{fane:fane, ts:fane && erTal(sidst.ts, 0, 1e13) ? sidst.ts : 0},
+    sidst:Object.assign({fane:fane, ts:fane && erTal(sidst.ts, 0, 1e13) ? sidst.ts : 0}, uf ? {uf:uf} : {}),
     aktivTid:erTal(d.aktivTid, 0, 1e8) ? d.aktivTid : 0,
     pakker:rensPakker(d.pakker),
     missioner:rensMissioner(d.missioner)
@@ -37094,7 +37101,10 @@ function pakInd(){
     const org = window.showTab;
     window.showTab = function(navn){
       const r = org.apply(this, arguments);
-      if(navn !== 'elev'){ S.sidst = {fane:navn, ts:NU()}; gemSnart(); }
+      if(navn !== 'elev'){
+        const k = document.querySelector('[id^="ufk-' + navn + '-"].on');                     /* afsnittet, der står fremme */
+        S.sidst = {fane:navn, ts:NU()}; if(k) S.sidst.uf = k.id.slice(navn.length + 5); gemSnart();
+      }
       return r;
     };
   }
@@ -37124,8 +37134,10 @@ function tegnElev(){
   if(!vaert) return;
   if(!S.elev.navn){ vaert.innerHTML = velkomst(); return; }
   const s = samlet();
-  vaert.innerHTML = hilsen(s) + pakkekort() + omraadeliste() + naeste(s) + fejlkort()
-                  + maerkekort() + afleverKort(s);
+  /* det, eleven skal gøre, først — en opgave fra underviseren går forud. Progressionen står ved siden af på en computer */
+  const opg = pakkekort(), nu = naeste(s);
+  vaert.innerHTML = hilsen(s) + '<div class="lr-side"><div>' + (S.pakker.length ? opg + nu : nu + opg)
+                  + '</div><div>' + omraadeliste() + '</div></div>' + fejlkort() + maerkekort() + afleverKort(s);
 }
 
 function velkomst(){
@@ -37247,7 +37259,7 @@ function omraadeliste(){
     const bredde = m.pct == null ? 0 : m.pct;
     return `
     <div class="lr-omr ${n.kl}" onclick="LR.foldUd('${o}')">
-      <div class="lr-omr-navn">${esc(LR_OMR[o].navn)}</div>
+      <button type="button" class="lr-omr-navn" id="lrOmr-${o}" aria-expanded="false" aria-controls="lrDet-${o}">${esc(LR_OMR[o].navn)}</button>
       <div class="lr-omr-bar"><div class="lr-omr-fill" style="width:${bredde}%"></div></div>
       <div class="lr-omr-tal">${m.pct == null ? '—' : m.pct+' %'}</div>
       <div class="lr-omr-daek">${m.daekning}/${m.ialt}</div>
@@ -37261,10 +37273,8 @@ function omraadeliste(){
   return `
   <div class="card" style="margin-top:18px">
     <h2>Din progression</h2>
-    <p class="hint" style="margin:0 0 14px">Klik på et område for at se de enkelte kompetencer.
-      Tallet er, hvor sikkert det sidder, og det lille tal er, hvor mange af områdets kompetencer
-      du har været i gang med. Hver kompetence har en <b>vej videre</b>: knappen til højre åbner
-      det sted i appen, der træner netop den, og <b>Øv</b> giver en quizrunde med kun de spørgsmål.</p>
+    <p class="hint" style="margin:0 0 12px">Klik på et område for at se de enkelte kompetencer og øve dem.
+      Procenten er, hvor sikkert området sidder. Det lille tal er, hvor mange af kompetencerne du har prøvet.</p>
     <div class="lr-omrliste">${raekker}</div>
   </div>`;
 }
@@ -37286,9 +37296,12 @@ function kompetenceliste(omr){
   }).join('');
 }
 
+/* afsnittets navn uden nummeret foran */
+const ufNavn = k => [...k.childNodes].filter(n => n.nodeType === 3).map(n => n.data).join('').trim() || k.textContent.replace(/^\s*\d+\s*/, '').trim();
 function naeste(s){
   const sv = svage(3);
-  const fanenavn = LR_FANE[S.sidst.fane] || S.sidst.fane;
+  const afsnit = S.sidst.uf && document.getElementById('ufk-' + S.sidst.fane + '-' + S.sidst.uf);
+  const fanenavn = (LR_FANE[S.sidst.fane] || S.sidst.fane) + (afsnit ? ' · ' + ufNavn(afsnit) : '');
   let kort = '';
   if(sv.length){
     kort = sv.map(x => {
@@ -37320,7 +37333,7 @@ function naeste(s){
   const fortsaet = S.sidst.fane
     ? `<div class="lr-fortsaet">
          <span>Sidst var du i gang med <b>${esc(fanenavn)}</b></span>
-         <button class="btn primary" onclick="showTab('${S.sidst.fane}')">Fortsæt hvor du slap →</button>
+         <button class="btn primary" onclick="LR.fortsaet()">Fortsæt hvor du slap →</button>
        </div>` : '';
   return `<div class="card" style="margin-top:18px"><h2>Hvad skal du gøre nu?</h2>${fortsaet}${kort}</div>`;
 }
@@ -37334,14 +37347,14 @@ function fejlkort(){
     <h2>Mine fejl</h2>
     <p class="hint" style="margin:0 0 14px">De opgaver, du endnu ikke har fået rigtigt. De forsvinder
       herfra, så snart du klarer dem.</p>
-    ${vis.map(x => `
+    <div class="lr-fejlliste">${vis.map(x => `
       <div class="lr-fejl">
         <div class="lr-fejl-top">
           <span class="lr-fejl-emne">${esc(LR_KOMP[x.k] ? LR_KOMP[x.k].navn : x.k)}</span>
           <span class="lr-fejl-antal">${x.fejl} ${x.fejl === 1 ? 'gang' : 'gange'} forkert</span>
         </div>
         <div class="lr-fejl-q">${x.item ? x.item.q : beskrivAktivitet(x.a)}</div>
-      </div>`).join('')}
+      </div>`).join('')}</div>
     ${f.length > vis.length ? `<p class="hint">…og ${f.length-vis.length} mere.</p>` : ''}
     <div class="row" style="margin-top:14px">
       <button class="btn primary" onclick="LR.oevFejl()">Øv mine fejl (${Math.min(f.length,10)} opgaver) →</button>
@@ -37976,8 +37989,10 @@ window.LR = {
     gem(); tegnElev();
   },
   foldUd(o){
-    const d = document.getElementById('lrDet-'+o);
-    if(d) d.style.display = d.style.display === 'none' ? 'block' : 'none';
+    const d = document.getElementById('lrDet-'+o), k = document.getElementById('lrOmr-'+o);
+    if(!d) return;
+    const aaben = d.style.display === 'none';
+    d.style.display = aaben ? 'block' : 'none'; if(k) k.setAttribute('aria-expanded', aaben ? 'true' : 'false');
   },
   /* Afsnittet vælges FØR fanen skiftes: så er fanen stadig skjult, og
      showTab kan rulle op i toppen bagefter uden at blive trukket tilbage
@@ -37985,6 +38000,11 @@ window.LR = {
   gaaTil(k){
     const s = LR_STED[k];
     if(!s) return;
+    if(s.uf && typeof window.visUnderfane === 'function') window.visUnderfane(s.fane, s.uf);
+    showTab(s.fane);
+  },
+  fortsaet(){
+    const s = S.sidst; if(!s.fane) return;
     if(s.uf && typeof window.visUnderfane === 'function') window.visUnderfane(s.fane, s.uf);
     showTab(s.fane);
   },
@@ -38807,6 +38827,7 @@ document.addEventListener('DOMContentLoaded', () => {
   .phchip .dotc{width:12px;height:12px;border-radius:3px;display:inline-block;opacity:.35}
   .phchip.on{color:#f8fafc;background:#0c1f33}
   .phchip.on .dotc{opacity:1}
+  .ph-noegle{display:none}
   .phhint{font-size:calc(12px + var(--tekst));color:var(--mut2);margin-bottom:10px}
   .cyctoggle{display:flex;align-items:center;gap:10px;margin:4px 0 14px;font-size:calc(12px + var(--tekst));color:var(--mut2)}
   .segbtns{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
@@ -38896,14 +38917,20 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   /* computer: valgene til venstre og diagrammet ved siden af, så man ser ændringen med det samme */
   @media(min-width:1100px){
-    body{padding:14px 16px !important}
-    header{padding-bottom:10px;margin-bottom:0}
-    .brand{gap:12px} .snow{font-size:24px} .title{font-size:17px;letter-spacing:2px}
-    .brand .subtitle{display:inline-block;margin:1px 10px 0 0}
+    body{padding:10px 16px 14px !important}
+    header{padding-bottom:8px;margin-bottom:0}
+    .brand{gap:12px} .snow{font-size:22px} .title{font-size:16px;letter-spacing:1.5px}
+    .brand>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px} .brand .subtitle{margin:0} .brand .kun-tlf{display:none}
+    /* felterne siger selv, hvad de er: temperaturerne skal kunne ses sammen med diagrammet */
+    .ph-valg>.phead,.ph-valg .chiprow .chip:first-child{display:none}
+    .ph-valg,.ph-dia{padding:12px 14px}
+    .ph-valg .selwrap{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px} .ph-valg .selwrap select{grid-column:1/-1}
+    .ph-valg .selwrap label.lab{margin:0} .ph-valg .chiprow{grid-row:1;grid-column:2;margin:0;justify-content:flex-end}
     .wrap{display:grid;grid-template-columns:clamp(300px,23vw,360px) minmax(0,1fr);gap:14px 16px;align-items:start}
     .wrap>*{grid-column:1/-1}
     .wrap>.panel{margin-top:0 !important;min-width:0}
     .wrap>.ph-valg{grid-column:1} .wrap>.ph-dia{grid-column:2}
+    .wrap.ph-enkel>.ph-valg{grid-row:2/span 2} .wrap.ph-enkel>.ph-dia{grid-row:2} .wrap.ph-enkel>.ph-tabel{grid-column:2;grid-row:3}
     .ph-valg .toprow{grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
     .ph-valg .tempset{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
     .ph-valg .ihxrow{flex-direction:column;align-items:stretch;gap:11px}
@@ -38916,8 +38943,17 @@ document.addEventListener('DOMContentLoaded', () => {
     .ph-valg .scenariorow{gap:6px} .ph-valg .scenario-lab{flex:1 1 100%}
     .ph-dia{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
     .ph-dia>.phead,.ph-dia>.phhint,.ph-dia>.chips,.ph-dia>svg,.ph-dia>div:last-child,.ph-dia>.smal-tekst{flex:1 1 100%}
-    .ph-dia>.phhint{margin-bottom:7px} .ph-dia>.chips{margin-bottom:10px;gap:6px}
-    .ph-dia>.cyctoggle{margin:0 0 10px}
+    .ph-dia>.phead{flex:0 0 auto;border:0;padding:0;margin:0 0 7px;letter-spacing:1px} .ph-dia>.phhint{flex:0 1 auto;margin:0 0 7px auto}
+    .ph-dia>.chips{margin-bottom:8px;gap:6px}
+    .ph-dia>.cyctoggle{margin:0 0 8px}
+    .ph-noegle{flex:1 1 100%;display:grid;grid-template-columns:auto .85fr 1.25fr 1.3fr 1fr 1fr;margin-bottom:8px;background:var(--plot);border:1px solid var(--line);border-radius:8px;padding:6px 0}
+    .nk{display:grid;grid-template-columns:auto auto 1fr;column-gap:12px;padding:0 12px;border-left:1px solid var(--line);align-content:end;min-width:0} .nk:first-child{border-left:0}
+    .nk span{grid-column:1/-1;font-size:12px;color:var(--mut2);white-space:nowrap} .nk i{font-style:normal;color:var(--mut)}
+    .nk b{font-family:var(--mono);font-size:15px;font-weight:400;white-space:nowrap} .nk .A{color:var(--a)} .nk .B{color:var(--b)} .nk b.win{font-weight:700}
+    .ph-noegle .note{grid-column:1/-1;margin:6px 12px 0}
+  }
+  @media(min-width:1100px) and (max-width:1260px){ .nk{padding:0 8px;column-gap:9px} .nk span{font-size:11.5px} .nk b{font-size:14px} }
+  @media(min-width:1100px){
     .ts-top{grid-template-columns:minmax(0,760px) minmax(0,1fr)}
     table.cmp{max-width:1180px;margin:0 auto}
     table.cmp tbody tr:not(.sec):hover td{background:#12203a}
@@ -38965,11 +39001,12 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="brand"><span class="snow">&#9878;</span>
       <div><div class="title">KØLEMIDDEL-SAMMENLIGNING</div>
       <div class="subtitle">Af Mads Christian Søgaard Wendelboe</div>
-      <div class="subtitle">To kølemidler op mod hinanden ved valgt temperatursæt (CoolProp data)</div></div>
+      <div class="subtitle kun-tlf">To kølemidler op mod hinanden ved valgt temperatursæt (CoolProp data)</div></div>
     </div>
     <div class="hdr-actions">
       <button type="button" id="exportPng" class="actbtn">⤓ Diagram (PNG)</button>
       <button type="button" id="exportTable" class="actbtn">⤓ Tabel (PNG)</button>
+      <button type="button" class="scenbtn share" id="shareBtn">🔗 Del link</button>
     </div>
   </header>
 
@@ -38982,7 +39019,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <button type="button" class="scenbtn" data-scen="klima">Klima 0/+45</button>
       <button type="button" class="scenbtn" data-scen="nh3">NH₃ industri</button>
       <button type="button" class="scenbtn" data-scen="co2">CO₂ supermarked</button>
-      <button type="button" class="scenbtn share" id="shareBtn">🔗 Del link</button>
     </div>
     <div class="toprow">
       <div class="selwrap selA"><label class="lab">Kølemiddel A</label>
@@ -39046,7 +39082,7 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="phhint">Klik på kølemidlerne for at få vist deres 2-faseområde</div>
     <div class="chips" id="phChips"></div>
     <div class="cyctoggle" style="gap:12px">
-      <span style="flex:0 0 auto">Vis kredsproces (båd):</span>
+      <span style="flex:0 0 auto">Vis kredsproces:</span>
       <div class="segbtns" id="cycSeg">
         <button type="button" data-v="both" class="seg on">Begge</button>
         <button type="button" data-v="A" class="seg">Kun A</button>
@@ -39060,8 +39096,9 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="cyctoggle">
       <label class="switch"><input type="checkbox" id="dhToggle"><span class="slider"></span></label>
-      <span>Vis Δh-værdier på processen (Δh<sub>0</sub>, Δh<sub>komp</sub>, Δh<sub>c</sub>)</span>
+      <span>Vis Δh-værdier på processen</span>
     </div>
+    <div class="ph-noegle" id="phNoegle"></div>
     <svg id="bigPhSvg" viewBox="0 0 1140 620"></svg>
     <div style="font-size:11px;color:var(--mut);margin-top:8px">
       Mætningskurver (væske- og dampgren) med fælles entalpi-reference: h = 200 kJ/kg for mættet væske ved 0 °C — samme nulpunkt som danske/DTU log p–h diagrammer. Toppen af hver klokke er det kritiske punkt.
@@ -39158,7 +39195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
   </section>
 
-  <section class="panel" style="margin-top:16px">
+  <section class="panel ph-tabel" style="margin-top:16px">
     <div class="phead">SAMMENLIGNING VED VALGT TEMPERATURSÆT</div>
     <table class="cmp">
       <thead><tr><th>Parameter</th><th class="hA" id="thA">A</th><th class="hB" id="thB">B</th><th class="unitcol">Enhed</th></tr></thead>
@@ -39459,18 +39496,20 @@ function renderTable(){
   const msgs=[];
   if(transA||transB){
     const which=[transA?nA:null,transB?nB:null].filter(Boolean).join(" og ");
-    msgs.push(`${which}: t_c = ${tc} °C er over den kritiske temperatur (31 °C). CO₂ kan ikke kondensere, og sammenligningen regner kun subkritisk — se CO₂-booster-anlægget ovenfor for transkritisk drift med gaskøler.`);
+    msgs.push(`${which}: t<sub>c</sub> = ${tc} °C er over den kritiske temperatur (31 °C). CO₂ kan ikke kondensere, og sammenligningen regner kun subkritisk — se CO₂-booster-anlægget ovenfor for transkritisk drift med gaskøler.`);
   }
-  if(bad.length){
+  const uden=bad.filter(n=>!(n===nA&&transA)&&!(n===nB&&transB));      // den transkritiske er forklaret i linjen over
+  if(uden.length){
     // Blandinger (R404A, R407C, R449A) er kun beregnet fra 20 °C og op, fordi
     // deres temperaturglid gør underkølingen tvetydig ved lavere temperaturer.
     const lav = tc < 20;
-    msgs.push(`${bad.join(" og ")} har ingen gyldig proces ved dette temperatursæt` +
+    msgs.push(`${uden.join(" og ")} har ingen gyldig proces ved dette temperatursæt` +
       (lav ? ` — blandinger er kun beregnet for kondensering fra 20 °C og op.` : `.`));
   }
   if(msgs.length){note.style.display="block"; note.innerHTML=msgs.join("<br>");}
   else note.style.display="none";
 
+  const bedst=row=>row.hb==null||!A||!B||row.fa!=null||!isFinite(row.va)||!isFinite(row.vb)||row.va===row.vb?"":(row.hb?row.va>row.vb:row.va<row.vb)?"A":"B";
   // adjust COP/t2 for valgt sh/sc? grid bruger faste SH=5,SC=2 -> vis note hvis afviger
   const rows=buildRows(A,B,mA,mB,REF.refs[nA].nbp,REF.refs[nB].nbp,transA,transB);
   const body=document.getElementById("cmpBody"); body.innerHTML="";
@@ -39484,14 +39523,18 @@ function renderTable(){
     const tdA=document.createElement("td");tdA.className=row.lab==="Type"?"v ord":"v";tdA.innerHTML=sa;
     const tdB=document.createElement("td");tdB.className=row.lab==="Type"?"v ord":"v";tdB.innerHTML=sb;
     // winner highlight (kun numeriske med hb defineret og begge gyldige)
-    if(row.hb!=null && A && B && row.fa==null && isFinite(row.va) && isFinite(row.vb) && row.va!==row.vb){
-      const aWin = row.hb ? row.va>row.vb : row.va<row.vb;
-      if(aWin){tdA.classList.add("win","winA");} else {tdB.classList.add("win","winB");}
-    }
+    const vinder=bedst(row);
+    if(vinder==="A") tdA.classList.add("win","winA"); else if(vinder==="B") tdB.classList.add("win","winB");
     tr.appendChild(tdA);tr.appendChild(tdB);
     const tdU=document.createElement("td");tdU.className="unitcol";tdU.textContent=row.u;tr.appendChild(tdU);
     body.appendChild(tr);
   });
+  /* computer: de vigtigste tal over diagrammet, så de skifter for øjnene af en. Hentet fra tabellens rækker */
+  const tal=(row,v,gyldig,side)=>`<b class="${side}${bedst(row)===side?" win":""}">${gyldig?fmt(v,row.d):"—"}</b>`;
+  document.getElementById("phNoegle").innerHTML=`<div class="nk"><span>Nøgletal</span><b class="A win">${nA}</b><b class="B win">${nB}</b></div>`+
+    [[/^COP/,"COP<sub>køl</sub>"],[/^Volumetrisk/,"Kuldeydelse q<sub>v</sub>"],[/^Specifik kulde/,"Kuldeydelse Δh<sub>0</sub>"],[/^Hotgas/,"Hotgas t<sub>2</sub>"],[/^Trykforhold/,"Trykforhold π<sub>p</sub>"]]
+    .map(([re,navn])=>{ const row=rows.find(x=>x.lab&&re.test(x.lab)); return `<div class="nk"><span>${navn}${row.u==="–"?"":` <i>${row.u}</i>`}</span>${tal(row,row.va,A,"A")}${tal(row,row.vb,B,"B")}</div>`; }).join("")+
+    (msgs.length?`<div class="note">${msgs.join("<br>").replace("anlægget ovenfor","anlægget nedenfor")}</div>`:"");
   drawSat(nA,nB,te,tc);
   buildCalc(nA,nB,A,B,te,tc);
 }
@@ -40081,6 +40124,11 @@ function drawTwoStage(){
       ${R2?`<div class="step" style="color:var(--mut)">Til sammenligning: ${closed?"åben mellemkøler":`lukket mellemkøler (ΔT = ${R2.dT} K)`} giver COP ${f(R2.cop2,2)}.</div>`:""}
     </div></div>`;
 }
+/* computer: uden to-trins- og booster-anlægget står tabellen i samme spalte som diagrammet */
+function phPlads(){
+  const skjult=id=>document.getElementById(id).style.display==="none";
+  document.querySelector(".wrap").classList.toggle("ph-enkel",skjult("twoStagePanel")&&skjult("boosterPanel"));
+}
 function updateTwoStageVisibility(){
   const nA=document.getElementById("refA").value, nB=document.getElementById("refB").value;
   const nh3=(nA==="R717"||nB==="R717");
@@ -40093,6 +40141,7 @@ function updateTwoStageVisibility(){
     if(tog.checked) body.style.display="block";
     if(tog.checked) drawTwoStage();
   }
+  phPlads();
 }
 
 // ── CO2 TRANSKRITISK BOOSTER ──────────────────────────────────────────────
@@ -40406,6 +40455,7 @@ function updateBoosterVisibility(){
     const body=document.getElementById("boosterBody");
     if(tog.checked){ body.style.display="block"; drawBooster(); }
   }
+  phPlads();
 }
 
 

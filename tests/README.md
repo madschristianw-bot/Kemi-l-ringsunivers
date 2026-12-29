@@ -23,6 +23,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/15-arbejdssider` | på en computer, i de vinduer en skolebærbar har: topbjælken på én linje; Byg et atom, Byg molekyler, Byg et salt, Afstem reaktioner og Idealgasloven viser både det, eleven bruger, og svaret; atomerne følger musen; molekylernes form er uændret; også med bredere bogstaver |
 | `app/16-tegninger` | »Fra installationerne«, »Når jern ruster« og »Syre i køleanlægget«: tegningen røber ikke svaret, før eleven har svaret; metal-ionen er anodens; forkert svar bliver forklaret; tekst, nummer og boks følges ad; ingen tekster i tegningerne dækker hinanden; det hele er på skærmen samtidig |
 | `app/17-animationer` | på en computer: animationen venter, til scenen kan ses, »Afspil« fører den frem på skærmen, og siden bliver stående, når man læser forklaringen; teksten røber ikke svaret på »Gæt først«; dommen i spændingsrækken er rigtig og på skærmen; ved afstemning ses dom, tal og atom-regnskab samtidig |
+| `app/18-overblik` | Computeren: »Hvad skal du gøre nu?« ved siden af progressionen, »Fortsæt hvor du slap« åbner det rigtige afsnit, temperaturfelter, nøgletal og diagram på skærmen i h log p (nøgletallene er tabellens), og Fasediagrammer |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
