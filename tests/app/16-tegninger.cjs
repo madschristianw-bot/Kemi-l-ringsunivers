@@ -1,4 +1,4 @@
-/* Tegningerne af rigtige anlæg: »Fra installationerne« og »Syre i køleanlægget«.
+/* Tegningerne af rigtige anlæg: »Fra installationerne«, »Når jern ruster« og »Syre i køleanlægget«.
    Eleven skal svare, før tegningen røber noget, og teksterne i tegningen må ikke dække hinanden. */
 const A = require('./app.cjs');
 
@@ -67,6 +67,37 @@ const sammenstoed = (page, q) => page.evaluate(q => {
   await page.click('#korrCases button:nth-child(3)'); await page.click('#udeEfter .btn'); await page.waitForTimeout(100);
   t.lig(await page.evaluate(() => [korrA, korrB, document.getElementById('ufp-korr-par').getClientRects().length > 0]), ['Al', 'Cu', true], '»Se de to metaller i modellen« åbner modellen med aluminium og kobber');
 
+  /* når jern ruster: forsøget først, så dråben */
+  await A.vis(page, ['korr', 'rust']);
+  const R = '#rustTegn svg', synlig = k => page.evaluate(k => [...document.querySelectorAll('#rustTegn .' + k)].some(e => getComputedStyle(e).visibility === 'visible'), k);
+  t.sand(!(await synlig('r1')) && !(await page.isVisible('#rustEfter')), 'tre søm: tegningen røber ikke svaret på forhånd');
+  t.lig(await sammenstoed(page, R), [], 'tre søm, før svaret: tekster i tegningen');
+  await page.focus('#rustGaet .gaet-svar button'); await page.keyboard.press('Enter'); await page.waitForTimeout(550);
+  t.lig(await page.evaluate(() => { const B = [...document.querySelectorAll('#rustGaet .gaet-svar button')]; return [B.indexOf(document.activeElement), B.find(b => b.classList.contains('facit')).textContent]; }), [0, 'Kun i C'], 'tre søm: fokus bliver på svaret, og det rigtige er markeret');
+  t.sand(await synlig('r1') && await page.isVisible('#rustEfter'), 'tre søm: rusten og forklaringen vises efter svaret');
+  t.lig(await sammenstoed(page, R), [], 'tre søm, efter svaret: tekster i tegningen');
+  await page.click('#rustEfter .btn');
+  /* atomer og ladninger skal gå op i alle fire skemaer */
+  const skema = await page.evaluate(() => [...document.querySelectorAll('#rustTrin button')].map(b => b.lastChild.textContent));
+  t.lig(skema.length, 4, 'fire trin i dråben');
+  skema.forEach(s => {
+    const side = x => { const n = {}, ned = c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c), op = c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c);
+      x.split(' + ').forEach(l => { const m = /^(\d*)(.*?)([⁰¹²³⁴-⁹]*)([⁺⁻]?)$/.exec(l.trim()), k = +(m[1] || 1);
+        if(m[4]) n.q = (n.q || 0) + k * (m[4] === '⁺' ? 1 : -1) * ([...m[3]].reduce((a, c) => a * 10 + op(c), 0) || 1);
+        if(m[2] !== 'e') for(const a of m[2].replace(/[()]/g, '').matchAll(/([A-Z][a-z]?)([₀-₉]*)/g)) n[a[1]] = (n[a[1]] || 0) + k * ([...a[2]].reduce((v, c) => v * 10 + ned(c), 0) || 1); });
+      return JSON.stringify(Object.entries(n).filter(x => x[1]).sort()); };
+    const [v, h] = s.split(' → '); t.lig(side(v), side(h), 'rust: ' + s + ' er afstemt');
+  });
+  for(let i = 0; i < 4; i++){
+    await page.click(`#rustTrin li:nth-child(${i + 1}) button`); await page.waitForTimeout(550);
+    const lag = []; for(const k of ['r2', 'r3', 'r4']) lag.push(await synlig(k));
+    t.lig(lag, [i >= 1, i >= 2, i >= 3], `dråben, trin ${i + 1}: tegningen viser det, der er sket indtil nu`);
+    t.lig(await page.evaluate(() => [...document.querySelectorAll('#rustTrin li p')].map(p => p.getClientRects().length > 0)), [0, 1, 2, 3].map(n => n === i), `dråben, trin ${i + 1}: kun ét trin er foldet ud`);
+    t.lig(await sammenstoed(page, R), [], `dråben, trin ${i + 1}: tekster i tegningen`);
+    const bund = await page.evaluate(() => Math.round(Math.max(document.querySelector('#rustTegn svg').getBoundingClientRect().bottom, document.getElementById('rustTrin').getBoundingClientRect().bottom)));
+    t.sand(bund <= 680, `dråben, trin ${i + 1}: tegning og tekst er på skærmen samtidig (${bund})`);
+  }
+
   /* syre i køleanlægget */
   await A.vis(page, ['sb', 'anlaeg']);
   for(let i = 0; i < 4; i++){
@@ -89,7 +120,7 @@ const sammenstoed = (page, q) => page.evaluate(q => {
 
   /* telefon: under hinanden og ikke bredere end skærmen */
   const tlf = await A.aaben(b, 390, 800); fejl.push(tlf.fejl);
-  for(const s of [['korr', 'case'], ['sb', 'anlaeg']]){
+  for(const s of [['korr', 'case'], ['korr', 'rust'], ['sb', 'anlaeg']]){
     await A.vis(tlf.page, s);
     t.sand(await tlf.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'telefon: ' + A.navn(s) + ' er ikke bredere end skærmen');
   }

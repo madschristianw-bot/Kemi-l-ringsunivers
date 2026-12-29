@@ -93,6 +93,30 @@ const facit = id => id in LOV ? LOV[id] : BLANDING[id] && Math.round(Object.entr
   t.sand(flaske.n >= 200, 'returflasken: kun ' + flaske.n + ' fyldninger prøvet');
   t.lig(flaske.fejl, [], 'returflasken: trykket i en væskefyldt flaske');
 
+  /* Ellære, »Regn selv«: facit er regnet her ud fra opgaveteksterne, ikke taget fra appen */
+  const e = 1.602e-19, aar = 365 * 24 * 3600, ellFacit = [[.5 * 60], [6 * 120], [.25 * 4 * 3600], [900 / 180], [.08 * 60 / e], null, [20e-6 * aar, 20e-6 * aar / e], [1e20 * e / 3.2]];
+  await A.vis(page, ['el', 'opg']);
+  t.lig(await page.evaluate(() => ELL_OPG.length), ellFacit.length, 'antal opgaver i Regn selv');
+  const komma = v => String(+v.toPrecision(3)).replace('.', ',');
+  const tjek = async svar => { for(const [i, v] of svar.entries()) await page.fill(`.ell-rsvar:nth-child(${i + 1}) input`, v); await page.keyboard.press('Enter'); return page.textContent('#ellFb'); };
+  for(const [i, f] of ellFacit.entries()){
+    await page.click(`#ellOpgListe button:nth-child(${i + 1})`);
+    const nr = `Regn selv, opgave ${i + 1}`;
+    if(!f){ t.sand(await page.isVisible('#ellOpgBoks textarea'), nr + ': eleven skal kunne skrive sin forklaring'); continue; }
+    t.sand(!(await page.isVisible('#ellVisK')) && !(await page.textContent('#ellOpgSvar')), nr + ': svaret kan ses, før eleven har prøvet');
+    const skriv = v => { if(v < 1e6) return komma(v); const p = Math.floor(Math.log10(v)); return komma(v / 10 ** p) + '·10^' + p; };
+    t.sand(/Ikke helt|passer ikke/.test(await tjek(f.map(v => skriv(v * 1.1)))), nr + ': et svar, der er 10 % forkert, bliver godkendt');
+    t.sand(await page.isVisible('#ellVisK') && !(await page.evaluate(i => ellLoest.has(i), i)), nr + ': efter et forkert svar skal svaret kunne vises, og opgaven må ikke tælle som løst');
+    const tid = await page.evaluate(i => ELL_SVARFELT[i].flatMap((x, n) => x.fejl.map(([v]) => [n, v])), i);
+    for(const [n, v] of tid) t.sand(Math.abs(v - f[n]) > f[n] * .02, `${nr}: den typiske fejl ${v} er det samme som facit`);
+    t.sand((await tjek(f.map(skriv))).startsWith('Rigtigt'), nr + ': facit ' + f.map(skriv) + ' bliver ikke godkendt');
+    t.sand(await page.evaluate(i => ellLoest.has(i), i) && (await page.textContent('#ellOpgSvar')).length > 60, nr + ': udregningen vises ikke efter et rigtigt svar');
+  }
+  /* potensen i sit eget lille felt, og en typisk fejl med sin egen forklaring */
+  await page.click('#ellOpgListe button:nth-child(5)'); await page.fill('.ell-rsvar input', '3,0'); await page.fill('.ell-reks', '19'); await page.click('#ellOpgBoks .btn.primary');
+  t.sand((await page.textContent('#ellFb')).startsWith('Rigtigt'), 'Regn selv: 3,0 med 19 i potensfeltet bliver ikke godkendt');
+  await page.click('#ellOpgListe button:nth-child(2)'); t.sand(/sekunder/.test(await tjek(['12'])), 'Regn selv: at regne med minutter får ikke sin egen forklaring');
+
   A.ingenFejl(t, fejl);
   await b.close();
   t.slut();

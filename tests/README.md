@@ -7,11 +7,11 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | Fil | Prøver |
 |---|---|
 | `app/01-kode` | at filen er hel, at koden kan læses, at ingen funktion findes i to udgaver, og at intet hentes fra nettet |
-| `app/02-faner` | alle faner og afsnit på to computerskærme og en telefon, og at menuen virker |
+| `app/02-faner` | alle faner og afsnit på to computerskærme og en telefon, at tegningerne kan finde deres farver, og at menuen virker |
 | `app/03-betjening` | at alle skydere kan trækkes fra ende til ende, og at alle lister, felter og knapper virker |
-| `app/04-quiz` | alle spørgsmål: facit godkendes, og et forkert svar afvises |
-| `app/05-forloeb` | alle missioner, og at elevens progression bliver gemt |
-| `app/06-tal` | GWP mod lovteksten, F-gasberegneren og TEWI |
+| `app/04-quiz` | alle spørgsmål: facit godkendes, og et forkert svar afvises; træningsrunden viser ikke facit, før eleven har fået sit andet forsøg |
+| `app/05-forloeb` | alle missioner, at et forkert svar ikke røber facit, og at elevens progression bliver gemt |
+| `app/06-tal` | GWP mod lovteksten, F-gasberegneren, TEWI og opgaverne i Ellære |
 | `app/07-dellink` | »Del link« i h log p |
 | `app/08-nytanlaeg` | »Må kølemidlet bruges i et nyt anlæg?« — hvert svar mod lovteksten |
 | `app/09-computer` | browserens Tilbage og Frem, links til et afsnit, minustegn, periodisk system, og at siden ikke regner det samme to gange |
@@ -21,7 +21,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/13-plads` | på en computer: svaret står på samme skærm som det, man vælger (TEWI, PFAS, flasken, Regn med hjælp), og kloden i »Se det ske« bliver regnet i en baggrundstråd, uden at billedet ændrer sig |
 | `app/14-overblik` | på en computer: indledningen står kun i første afsnit, og afsnitslinjen ligger fast; skydere, billede, tal og forklaring er på skærmen samtidig (Stråling & drivhus, Flasken i praksis); knapperne følger med og hopper ikke; tallene i spektret dækker ikke hinanden; 3D-kuglernes lys |
 | `app/15-arbejdssider` | på en computer, i de vinduer en skolebærbar har: topbjælken på én linje; Byg et atom, Byg molekyler, Byg et salt, Afstem reaktioner og Idealgasloven viser både det, eleven bruger, og svaret; atomerne følger musen; molekylernes form er uændret; også med bredere bogstaver |
-| `app/16-tegninger` | »Fra installationerne« og »Syre i køleanlægget«: tegningen røber ikke svaret, før eleven har svaret; metal-ionen er anodens; forkert svar bliver forklaret; tekst, nummer og boks følges ad; ingen tekster i tegningerne dækker hinanden; det hele er på skærmen samtidig |
+| `app/16-tegninger` | »Fra installationerne«, »Når jern ruster« og »Syre i køleanlægget«: tegningen røber ikke svaret, før eleven har svaret; metal-ionen er anodens; forkert svar bliver forklaret; tekst, nummer og boks følges ad; ingen tekster i tegningerne dækker hinanden; det hele er på skærmen samtidig |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv

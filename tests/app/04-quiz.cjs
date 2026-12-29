@@ -81,10 +81,22 @@ const A = require('./app.cjs');
   await page.evaluate(() => { resetQuizScreens(); LR.saetMaade(true); qz.tf = {}; qzStart(); qz.liste = QZ.filter(q => (q.type || 'mc') === 'mc').slice(0, 1); qzSpg(); });
   const klik = async rigtig => page.click(`#quizOptions .quiz-opt:nth-child(${await page.evaluate(r => qz.vist.indexOf(r ? qz.liste[0].c : (qz.liste[0].c + 1) % qz.liste[0].o.length), rigtig) + 1})`);
   await klik(false);
+  const facit = () => page.evaluate(() => document.querySelectorAll('#quizOptions .correct').length);
+  t.lig(await facit(), 0, 'træningsrunden viser facit, før eleven har fået sit andet forsøg');
   t.sand(/prøv igen/i.test(await page.textContent('#quizFeedback')), 'træningsrunden giver ikke et forsøg mere');
   await page.click('#quizFeedback button.primary');
   await klik(true);
   t.sand(/2\. forsøg/.test(await page.textContent('#quizFeedback')) && await page.isVisible('#quizNextBtn'), 'træningsrunden kommer ikke videre efter andet forsøg');
+
+  /* det samme, hvor der er flere rigtige: kun det, eleven selv har ramt, må være grønt — og »Vis mig svaret« viser det hele */
+  await page.evaluate(() => { resetQuizScreens(); LR.saetMaade(true); qz.tf = {}; qzStart(); qz.liste = QZ.filter(q => q.type === 'multi' && q.c.length > 1).slice(0, 1); qz.i = 0; qzSpg(); });
+  for(let n = 1; n <= 2; n++){
+    await page.evaluate(() => { const c = qz.liste[0].c, B = [...document.querySelectorAll('#quizOptions .qz-multi')]; B.find(b => c.includes(qz.vist[+b.dataset.i])).click(); B.find(b => !c.includes(qz.vist[+b.dataset.i])).click(); qzTjek(); });
+    t.lig(await facit(), 1, `flere rigtige, forsøg ${n}: kun elevens eget rigtige svar må være grønt`);
+    if(n === 1) await page.click('#quizFeedback button.primary');
+  }
+  await page.evaluate(() => LR.visSvaret());
+  t.lig(await facit(), await page.evaluate(() => qz.liste[0].c.length), '»Vis mig svaret« viser alle de rigtige');
 
   A.ingenFejl(t, fejl);
   await b.close();

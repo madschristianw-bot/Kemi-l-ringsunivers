@@ -43,6 +43,26 @@ const path = require('path');
   await page.reload();
   t.lig(await staar(page), foer, 'progressionen efter genindlæsning');
 
+  /* et forkert svar giver et spor og et forsøg mere — uden at facit bliver vist. Og sagen bliver stående hele vejen */
+  {
+    const p2 = await A.aaben(b, 1366, 768), p = p2.page;
+    await p.fill('#lrHold', 'T'); await p.fill('#lrNavn', 'Test'); await p.click('[onclick="LR.opret()"]'); await p.evaluate(() => showTab('mis'));
+    const m = missioner.find(m => m.trin[0].type === 'valg' && m.trin.length > 1), x = m.trin[0], forkert = (x.svar + 1) % x.n;
+    await p.evaluate(id => LR.aabnMission(id), m.id);
+    await p.click(`#misIndhold .mis-valgknap[data-i="${forkert}"]`);
+    t.sand(/prøv igen/i.test(await p.textContent('#misFb')), 'missionen giver ikke et forsøg mere');
+    t.lig(await p.locator('.mis-valgknap.rigtig').count(), 0, 'missionen viser facit, før eleven har fået sit andet forsøg');
+    await p.click('#misFb button');
+    t.lig(await p.evaluate(() => [...document.querySelectorAll('.mis-valgknap:disabled')].map(b => +b.dataset.i)), [forkert], 'kun det svar, eleven har prøvet, er slået fra');
+    await p.click(`#misIndhold .mis-valgknap[data-i="${(x.svar + 2) % x.n}"]`);
+    t.lig(await p.evaluate(() => [...document.querySelectorAll('.mis-valgknap.rigtig')].map(b => +b.dataset.i)), [x.svar], 'efter to forkerte svar vises det rigtige');
+    await p.click('#misFb button.primary');
+    const s = await p.evaluate(() => ({sag:document.querySelector('.mis-optakt').getClientRects().length > 0, fundet:document.querySelectorAll('.mis-fundet li').length,
+      ved:document.querySelector('.mis-sag').getBoundingClientRect().right <= document.querySelector('.mis-spg').getBoundingClientRect().left}));
+    t.lig(s, {sag:true, fundet:1, ved:true}, 'på trin 2 står sagen ved siden af spørgsmålet med det, der er fundet ud af');
+    A.ingenFejl(t, p2.fejl, 'mission med forkerte svar');
+  }
+
   /* gem i en fil, og hent den i en tom browser */
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[onclick="LR.gemFil()"]')]);
   const fil = path.join(A.TMP, 'kemi-progression-' + process.pid + '.json');

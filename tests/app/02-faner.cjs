@@ -16,12 +16,19 @@ const A = require('./app.cjs');
       await page.waitForTimeout(120);
       const r = await page.evaluate(([f, k]) => {
         const v = document.getElementById(k ? 'ufp-' + f + '-' + k : 'view-' + f);
-        return {tekst:v.innerText, bred:document.documentElement.scrollWidth - window.innerWidth, hoej:v.offsetHeight};
+        /* en farve eller markør, som ligger i en tegning på en skjult side, bliver ikke vist: tegningen står uden farve */
+        const farver = new Set();
+        v.querySelectorAll('svg *').forEach(e => { if(e.getClientRects().length) for(const at of ['fill', 'stroke', 'filter', 'clip-path', 'mask', 'marker-end', 'marker-start', 'style']){
+          const m = /url\(["']?#([^"')]+)/.exec(e.getAttribute(at) || ''), d = m && document.getElementById(m[1]);
+          if(m && (!d || !d.closest('svg').getClientRects().length)) farver.add(m[1]);
+        } });
+        return {farver:[...farver], tekst:v.innerText, bred:document.documentElement.scrollWidth - window.innerWidth, hoej:v.offsetHeight};
       }, x);
       t.sand(r.hoej > 80 && (x[0] === 'phlogp' || r.tekst.trim().length > 40), `${hvor} er tom`);
       const d = A.DAARLIG.exec(r.tekst);
       t.sand(!d, `${hvor}: »${d && r.tekst.slice(Math.max(0, d.index - 40), d.index + 30).replace(/\s+/g, ' ')}«`);
       t.sand(r.bred <= 0, `${hvor} er ${r.bred} px for bred`);
+      t.lig(r.farver, [], `${hvor}: farver i tegningen, som ikke kan findes`);
     }
     const f = await A.hlogp(page);
     const r = await f.evaluate(() => ({tekst:document.body.innerText, bred:document.documentElement.scrollWidth - window.innerWidth}));
