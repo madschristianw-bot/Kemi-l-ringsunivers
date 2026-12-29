@@ -1440,10 +1440,75 @@
   #view-gw .chip.obs{color:var(--fluor);border-color:rgba(255,214,92,.5)}
   #view-gw .chip.stop{color:var(--rod);border-color:rgba(255,122,107,.5)}
   #view-gw .tewi-henvis{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+
+  /* ---- opgaven: må kølemidlet bruges i et nyt anlæg? ---- */
+  #view-gw .nyt-opg.opg-kort{border-left:3px solid var(--gold)}
+  #view-gw .nyt-opg.opg-kort.klar{border-left-color:var(--ok)}
+  #view-gw .nyt-brikker{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  #view-gw .nyt-brikker button{padding:5px 11px;border-radius:20px;font-size:.86rem;border-color:rgba(241,199,94,.42);background:#1a1a1f;color:#d8c48f}
+  #view-gw .nyt-brikker button:hover{border-color:var(--gold);color:var(--gold)}
+  #view-gw .nyt-brikker button.done{border-color:var(--ok);color:var(--ok);background:rgba(90,209,154,.07)}
+  #view-gw .nyt-brikker button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#3a2c00;box-shadow:none;font-weight:650}
+  #view-gw .nyt-brikker button.done[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#04331f}
+  #view-gw .nyt-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px 34px;align-items:start}
+  #view-gw .nyt-tegn{position:relative;background:#101820;border:1px solid var(--kant);border-bottom:0;border-radius:10px 10px 0 0}
+  #view-gw .nyt-tegn svg{display:block;width:100%;height:auto;max-height:140px}
+  /* mærkepladen: lyst stål med nitter i hjørnerne, som på et rigtigt anlæg */
+  #view-gw .nyt-plade{position:relative;padding:10px 30px 11px;border-radius:0 0 10px 10px;color:#1b252d;
+    background:
+      radial-gradient(circle at 13px 13px,#f4f7f9 0 1.5px,#7d8a94 2px 4.5px,transparent 5px),
+      radial-gradient(circle at calc(100% - 13px) 13px,#f4f7f9 0 1.5px,#7d8a94 2px 4.5px,transparent 5px),
+      radial-gradient(circle at 13px calc(100% - 13px),#f4f7f9 0 1.5px,#7d8a94 2px 4.5px,transparent 5px),
+      radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#f4f7f9 0 1.5px,#7d8a94 2px 4.5px,transparent 5px),
+      linear-gradient(125deg,#d3dae0 0%,#b9c3cb 38%,#d6dde2 55%,#b3bec7 100%)}
+  #view-gw .nyt-pl-top{font-size:.74rem;letter-spacing:.2em;font-weight:700;color:#475762;border-bottom:1.5px solid #6d7c87;padding-bottom:3px;margin-bottom:2px}
+  #view-gw .nyt-plade dl{margin:0}
+  #view-gw .nyt-plade dl > div,#view-gw .nyt-pl-felt{display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:10px;align-items:baseline;
+    padding:2px 0;border-bottom:1px solid rgba(70,87,98,.28);font-size:.92rem}
+  #view-gw .nyt-plade dt,#view-gw .nyt-pl-felt label{color:#475762}
+  #view-gw .nyt-plade dd{margin:0;font-weight:650;color:#15202a}
+  #view-gw .nyt-pl-felt{grid-template-columns:9.4rem 8.2rem auto;align-items:center;padding:4px 0}
+  #view-gw .nyt-pl-felt:last-child{border-bottom:0;padding-bottom:0}
+  #view-gw .nyt-pl-felt input{font:inherit;font-weight:650;width:100%;padding:3px 9px;border-radius:5px;border:2px solid #7a8894;background:#fbfcfd;color:#101a22}
+  #view-gw .nyt-pl-felt input::placeholder{color:#6b7882;font-weight:400}
+  #view-gw .nyt-pl-felt input.ok{border-color:#1f8a4c;background:#e9f7ee}
+  #view-gw .nyt-pl-felt input.fejl{border-color:#c43d2e;background:#fdeeec}
+  #view-gw .nyt-pl-felt input:disabled{color:#101a22;opacity:1}
+  #view-gw .nyt-stempel{position:absolute;right:14px;bottom:12px;transform:rotate(-6deg);padding:5px 13px;border:3px solid;border-radius:7px;
+    font-weight:800;letter-spacing:.06em;font-size:1.02rem;background:rgba(16,24,32,.88)}
+  #view-gw .nyt-stempel.ja{color:var(--groen)} #view-gw .nyt-stempel.nej{color:var(--rod)}
+  #view-gw .nyt-et{padding:0 0 11px;margin:0 0 11px;border-bottom:1px solid var(--kant)}
+  #view-gw .nyt-et h3{margin:0 0 .3em}
+  #view-gw .nyt-et p{margin:0 0 .6em;color:var(--daemp);font-size:.93rem}
+  #view-gw .nyt-et > :last-child{margin-bottom:0}
+  #view-gw button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
+  #view-gw .nyt-valg{display:flex;flex-wrap:wrap;gap:8px}
+  #view-gw .nyt-valg button[aria-pressed="true"]:disabled{opacity:1}
+  #view-gw .nyt-valg button.ok{border-color:var(--groen);box-shadow:inset 0 -2px 0 var(--groen)}
+  #view-gw .nyt-valg button.fejl{border-color:var(--rod);box-shadow:inset 0 -2px 0 var(--rod)}
+  #view-gw .nyt-hint{font-size:.92rem;color:var(--fluor);margin-top:7px;max-width:70ch}
+  #view-gw .nyt-hint:empty{display:none}
+  #view-gw .nyt-knapper{display:flex;flex-wrap:wrap;gap:8px}
+  #view-gw .nyt-knapper .nyt-tjek{background:var(--teal);border-color:var(--teal);color:#06202f;font-weight:650}
+  #view-gw .nyt-knapper .nyt-tjek:hover{background:#7cc1f4}
+  #view-gw .nyt-opg [hidden]{display:none}
+  #view-gw .nyt-svar:not(:empty){margin-top:18px;padding:14px 16px 6px;background:var(--gw-panel);border-radius:8px;border-left:3px solid var(--rod)}
+  #view-gw .nyt-svar.ja:not(:empty){border-left-color:var(--groen)}
+  #view-gw .nyt-svar p{max-width:none}
+  #view-gw .nyt-svar dl{margin:0;display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:7px 14px;font-size:.95rem}
+  #view-gw .nyt-svar dt{color:var(--daemp)} #view-gw .nyt-svar dd{margin:0 0 4px}
+  #view-gw .nyt-kilde{color:var(--daemp);font-size:.9rem}
+  #view-gw .k-nye td:nth-child(2){white-space:nowrap}
   @media (max-width:720px){
     #view-gw .split-hoved,#view-gw .split-raekke{grid-template-columns:1fr}
     #view-gw .split-raekke > div:first-child{padding-bottom:0;font-weight:600}
     #view-gw .kort{padding:18px 14px}
+    #view-gw .nyt-grid{grid-template-columns:minmax(0,1fr)}
+    #view-gw .nyt-plade{padding-left:22px;padding-right:22px}
+    #view-gw .nyt-plade dl > div{grid-template-columns:7.4rem minmax(0,1fr)}
+    #view-gw .nyt-pl-felt{grid-template-columns:7.4rem minmax(0,8.2rem) auto}
+    #view-gw .nyt-svar dl{grid-template-columns:1fr;gap:2px}
+    #view-gw .nyt-svar dd{margin-bottom:9px}
   }
 
   /* ===== læringslag · elevens egen side ===== */
@@ -4774,42 +4839,9 @@
         <div class="krav" id="k-krav"></div>
       </div>
 
-      <h3>Hvad må der fyldes på et nyt anlæg?</h3>
-      <p>EU sætter en øvre grænse for GWP, når F-gas skal bruges i <b>nye</b> anlæg. Den 1. januar 2027 bliver
-      den strammere for chillere, varmepumper og aircondition. Et anlæg, der allerede er i drift, må køre videre.</p>
-      <div class="tabelboks">
-      <table class="k-nye">
-        <thead><tr><th>Nyt anlæg</th><th>F-gassens GWP fra 1. januar 2027</th><th>Senere</th></tr></thead>
-        <tbody>
-          <tr><td>Køleskab og fryser til husholdning</td><td>ingen F-gas</td><td>—</td></tr>
-          <tr><td>Køleanlæg samlet fra fabrik, fx plug-in-kølemøbler</td><td>under 150</td><td>—</td></tr>
-          <tr><td>Centralanlæg i butikker, 40 kW og op</td><td>under 150 <span class="mrk">(HFC i kaskadens primærkreds: under 1.500)</span></td><td>—</td></tr>
-          <tr><td>Andre køleanlæg</td><td>under 2.500</td><td>2030: under 150</td></tr>
-          <tr><td>Chiller, op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
-          <tr><td>Chiller, over 12 kW</td><td><b>under 750</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
-          <tr><td>Varmepumpe og aircondition i ét stykke (monoblok), op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
-          <tr><td>Monoblok, 12–50 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
-          <tr><td>Monoblok, over 50 kW</td><td>ingen grænse endnu</td><td>2030: under 150</td></tr>
-          <tr><td>Split, luft til vand, op til 12 kW</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2035: ingen F-gas</td></tr>
-          <tr><td>Split, luft til luft, op til 12 kW</td><td>under 750 <span class="mrk">(én inde- og én udedel med under 3 kg HFC)</span></td><td>2029: under 150 · 2035: ingen F-gas</td></tr>
-          <tr><td>Split, over 12 kW</td><td>ingen grænse endnu <span class="mrk">(med under 3 kg HFC: under 750)</span></td><td>2029: under 750 · 2033: under 150</td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="note k-nye-n">Flere af grænserne kan fraviges, hvis sikkerheden på stedet kræver det, og nogle gælder ikke anlæg,
-      der køler produkter til under −50 °C. Enkelte varmepumper til indendørs opstilling har fået et års udsættelse
-      til udgangen af 2027. Naturlige kølemidler er ikke F-gasser og har ingen GWP-grænse her.</p>
-
-      <div class="pointe">
-        <p><b>Danmark er strengere end EU.</b> Siden 1. januar 2026 må nye køleanlæg, airconditionanlæg og varmepumper
-        højst være fyldt med HFC svarende til <b>5 tons CO₂</b>. Det er ca. 7,4 kg R32, 3,6 kg R449A eller 3,5 kg R134a.
-        Er anlægget samlet færdigt fra fabrik i et kompakt kabinet, er grænsen i stedet 10 kg for køleanlæg og 50 kg for
-        varmepumper. Blandinger med HFC tæller med, rene HFO'er gør ikke. Både EU's og Danmarks grænse skal være overholdt.</p>
-      </div>
-      <p class="note k-nye-n">Kilder: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#anx_IV" target="_blank" rel="noopener">Forordning (EU) 2024/573</a>: grænserne i tabellen
-      står i bilag IV, lækagekontrol i art. 5, lækagealarm i art. 6, logbog i art. 7 og servicestoppet i art. 13 ·
-      Udsættelsen for enkelte varmepumper: <a href="http://data.europa.eu/eli/reg_impl/2026/2486/oj" target="_blank" rel="noopener">gennemførelsesforordning (EU) 2026/2486</a> ·
-      De danske grænser: <a href="https://www.retsinformation.dk/eli/lta/2025/1511" target="_blank" rel="noopener">bekendtgørelse nr. 1511 af 1. december 2025</a>, bilag 1, nr. 2, 4 og 5. Status december 2026 — reglerne ændrer sig, så tjek den nyeste udgave.</p>
+      <p class="note k-nye-n">Kilde: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#art_5" target="_blank" rel="noopener">forordning (EU) 2024/573</a>:
+      lækagekontrol i art. 5, lækagealarm i art. 6, logbog i art. 7 og servicestoppet i art. 13. Hvad der må fyldes på et nyt anlæg,
+      står under <button type="button" class="nyt-link" onclick="visUnderfane('gw','nyt',true)">Nyt anlæg</button>.</p>
 
       <h3>De naturlige vinder frem — men de koster noget hver især</h3>
       <ul>
@@ -4840,6 +4872,107 @@
         så du kan se hvilken af dem der faktisk fylder mest.</p>
         <p class="tewi-henvis"><button type="button" id="gw-til-tewi">Åbn TEWI-fanen →</button></p>
       </div>
+    </section>
+
+    <!-- ---------------- 6. NYT ANLÆG: OPGAVEN ---------------- -->
+    <section class="kort nyt-opg">
+      <h2><span class="opg-mrk" id="opgmrk-nyt">OPGAVER</span>Må kølemidlet bruges i et nyt anlæg?</h2>
+      <p>Udfyld mærkepladen, og afgør, om EU's og Danmarks grænse er overholdt. Begge skal være det, før anlægget må sættes op.</p>
+      <div class="nyt-brikker" id="nytListe"></div>
+
+      <div class="nyt-grid">
+        <div class="nyt-anlaeg">
+          <div class="nyt-tegn"><div id="nytTegn"></div><div class="nyt-stempel" id="nytStempel" hidden></div></div>
+          <div class="nyt-plade" id="nytPlade">
+            <div class="nyt-pl-top">MÆRKEPLADE</div>
+            <dl id="nytData"></dl>
+            <div class="nyt-pl-felt"><label for="nytGwp">GWP</label>
+              <input id="nytGwp" type="text" inputmode="decimal" autocomplete="off" placeholder="slå op"
+                     oninput="nytSkriv('gwp',this.value)" onkeydown="if(event.key==='Enter')nytTjek()"></div>
+            <div class="nyt-pl-felt"><label for="nytTon">CO₂-ækvivalent</label>
+              <input id="nytTon" type="text" inputmode="decimal" autocomplete="off" placeholder="regn ud"
+                     oninput="nytSkriv('ton',this.value)" onkeydown="if(event.key==='Enter')nytTjek()"><span>tons</span></div>
+          </div>
+        </div>
+
+        <div class="nyt-trin">
+          <div class="nyt-et">
+            <h3>1. Udfyld de to tomme felter på mærkepladen</h3>
+            <p>De skal stå på alle nye anlæg med F-gas
+              (<a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#art_12" target="_blank" rel="noopener">art. 12, stk. 3</a>).
+              Slå GWP op i forordningen (<a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#anx_I" target="_blank" rel="noopener">bilag I</a> har HFC,
+              <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#anx_VI" target="_blank" rel="noopener">bilag VI</a> har naturlige og blandinger)
+              eller i fanen <span class="ubrudt"><button type="button" class="nyt-link" onclick="showTab('fridge');visUnderfane('fridge','vaelg')">Kølemidler</button>.</span>
+              Regn så: kg · GWP ÷ 1.000 = tons CO₂.</p>
+            <div class="nyt-hint" id="nytH-tal"></div>
+          </div>
+          <div class="nyt-et">
+            <h3>2. Er EU's GWP-grænse overholdt?</h3>
+            <p>Find anlægstypen i <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#anx_IV" target="_blank" rel="noopener">forordning (EU) 2024/573, bilag IV</a>,
+              og hold øje med datoen.</p>
+            <div class="nyt-valg" id="nytV-eu">
+              <button type="button" data-v="1" aria-pressed="false" onclick="nytVaelg('eu',1)">Ja, overholdt</button>
+              <button type="button" data-v="0" aria-pressed="false" onclick="nytVaelg('eu',0)">Nej, overskredet</button></div>
+            <div class="nyt-hint" id="nytH-eu"></div>
+          </div>
+          <div class="nyt-et">
+            <h3>3. Er Danmarks grænse for fyldningen overholdt?</h3>
+            <p>Se <a href="https://www.retsinformation.dk/eli/lta/2025/1511" target="_blank" rel="noopener">bekendtgørelse nr. 1511/2025</a>, bilag 1, nr. 2, 4 og 5.</p>
+            <div class="nyt-valg" id="nytV-dk">
+              <button type="button" data-v="1" aria-pressed="false" onclick="nytVaelg('dk',1)">Ja, overholdt</button>
+              <button type="button" data-v="0" aria-pressed="false" onclick="nytVaelg('dk',0)">Nej, overskredet</button></div>
+            <div class="nyt-hint" id="nytH-dk"></div>
+          </div>
+          <div class="nyt-knapper">
+            <button type="button" class="nyt-tjek" id="nytTjekK" onclick="nytTjek()">Tjek svarene</button>
+            <button type="button" id="nytVisK" onclick="nytVis()" hidden>Vis svaret</button>
+            <button type="button" class="nyt-tjek" id="nytNaesteK" onclick="nytNaeste()" hidden>Næste anlæg →</button>
+            <button type="button" id="nytIgenK" onclick="nytIgen()" hidden>Prøv igen</button>
+          </div>
+        </div>
+      </div>
+      <div class="nyt-svar" id="nytSvar" aria-live="polite"></div>
+      <p class="note k-nye-n">I opgaverne kommer anlægget på markedet i det år, der står på pladen, og der er ingen særlige
+      sikkerhedskrav på stedet. Reglerne står også samlet i tabellen herunder.</p>
+    </section>
+
+    <!-- ---------------- 7. NYT ANLÆG: REGLERNE ---------------- -->
+    <section class="kort">
+      <h2>Reglerne for nye anlæg</h2>
+      <p>EU sætter en øvre grænse for GWP, når F-gas skal bruges i <b>nye</b> anlæg. Den 1. januar 2027 bliver
+      den strammere for chillere, varmepumper og aircondition. Et anlæg, der allerede er i drift, må køre videre.</p>
+      <div class="tabelboks">
+      <table class="k-nye">
+        <thead><tr><th>Nyt anlæg</th><th>Bilag IV</th><th>F-gassens GWP fra 1. januar 2027</th><th>Senere</th></tr></thead>
+        <tbody>
+          <tr><td>Køleskab og fryser til husholdning</td><td>nr. 2 b</td><td>ingen F-gas</td><td>—</td></tr>
+          <tr><td>Køleanlæg samlet fra fabrik, fx plug-in-kølemøbler</td><td>nr. 3 c og 4</td><td>under 150</td><td>—</td></tr>
+          <tr><td>Centralanlæg i butikker, 40 kW og op</td><td>nr. 6</td><td>under 150 <span class="mrk">(HFC i kaskadens primærkreds: under 1.500)</span></td><td>—</td></tr>
+          <tr><td>Andre køleanlæg</td><td>nr. 5 b og 5 c</td><td>under 2.500</td><td>2030: under 150</td></tr>
+          <tr><td>Chiller, op til 12 kW</td><td>nr. 7 b og 7 c</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
+          <tr><td>Chiller, over 12 kW</td><td>nr. 7 d</td><td><b>under 750</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
+          <tr><td>Varmepumpe og aircondition i ét stykke (monoblok), op til 12 kW</td><td>nr. 8 b og 8 c</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2032: ingen F-gas</td></tr>
+          <tr><td>Monoblok, 12–50 kW</td><td>nr. 8 d</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>—</td></tr>
+          <tr><td>Monoblok, over 50 kW</td><td>nr. 8 e</td><td>ingen grænse endnu</td><td>2030: under 150</td></tr>
+          <tr><td>Split, luft til vand, op til 12 kW</td><td>nr. 9 b og 9 d</td><td><b>under 150</b> <span class="chip obs">ny grænse</span></td><td>2035: ingen F-gas</td></tr>
+          <tr><td>Split, luft til luft, op til 12 kW</td><td>nr. 9 a, 9 c og 9 d</td><td>under 750 <span class="mrk">(én inde- og én udedel med under 3 kg HFC)</span></td><td>2029: under 150 · 2035: ingen F-gas</td></tr>
+          <tr><td>Split, over 12 kW</td><td>nr. 9 a, 9 e og 9 f</td><td>ingen grænse endnu <span class="mrk">(med under 3 kg HFC: under 750)</span></td><td>2029: under 750 · 2033: under 150</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note k-nye-n">Flere af grænserne kan fraviges, hvis sikkerheden på stedet kræver det, og nogle gælder ikke anlæg,
+      der køler produkter til under −50 °C. Enkelte varmepumper til indendørs opstilling har fået et års udsættelse
+      til udgangen af 2027. Naturlige kølemidler er ikke F-gasser og har ingen GWP-grænse her.</p>
+
+      <div class="pointe">
+        <p><b>Danmark er strengere end EU.</b> Siden 1. januar 2026 må nye køleanlæg, airconditionanlæg og varmepumper
+        højst være fyldt med HFC svarende til <b>5 tons CO₂</b>. Det er ca. 7,4 kg R32, 3,6 kg R449A eller 3,5 kg R134a.
+        Er anlægget samlet færdigt fra fabrik i et kompakt kabinet, er grænsen i stedet 10 kg for køleanlæg og 50 kg for
+        varmepumper. Blandinger med HFC tæller med, rene HFO'er gør ikke. Både EU's og Danmarks grænse skal være overholdt.</p>
+      </div>
+      <p class="note k-nye-n">Kilder: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02024R0573-20240220#anx_IV" target="_blank" rel="noopener">forordning (EU) 2024/573, bilag IV</a> ·
+      Udsættelsen for enkelte varmepumper: <a href="http://data.europa.eu/eli/reg_impl/2026/2486/oj" target="_blank" rel="noopener">gennemførelsesforordning (EU) 2026/2486</a> ·
+      De danske grænser: <a href="https://www.retsinformation.dk/eli/lta/2025/1511" target="_blank" rel="noopener">bekendtgørelse nr. 1511 af 1. december 2025</a>, bilag 1, nr. 2, 4 og 5. Status december 2026 — reglerne ændrer sig, så tjek den nyeste udgave.</p>
     </section>
 
     <p class="note" style="margin-top:34px">
@@ -7739,7 +7872,7 @@ function showTab(name){
   if(name==='ptable') buildBigPT();
   if(name==='build' && typeof aspInit==='function') aspInit();
   if(name==='tewi') initTEWI();
-  if(name==='gw') initGW();
+  if(name==='gw'){ initGW(); initNytAnlaeg(); }
   if(name==='elev' && typeof initElev==='function') initElev();
   if(name==='mis'  && typeof initMis==='function')  initMis();
   /* Op i toppen af den nye fane. Glat rulning bliver afbrudt, når sidens
@@ -9772,7 +9905,7 @@ function opgMrk(id, antal, loest){
                 : loest     ? 'OPGAVER · ' + loest + ' af ' + antal + ' løst'
                             : 'OPGAVER · ' + antal;
   /* kortet omkring mærkatet får kanten — find det nærmeste, der kan bære den */
-  const kort = n.closest('.card, .sb-opg, .mb-opgind, .rnr-opgfelt');
+  const kort = n.closest('.card, .sb-opg, .mb-opgind, .rnr-opgfelt, .nyt-opg');
   if(kort){ kort.classList.add('opg-kort'); kort.classList.toggle('klar', faerdig); }
 }
 
@@ -22188,6 +22321,247 @@ function rnrTjekOpg(){
   }
 }
 
+/* ============================================================
+   MÅ KØLEMIDLET BRUGES I ET NYT ANLÆG?
+   ------------------------------------------------------------
+   Eleven får et anlæg, udfylder GWP og CO₂-ækvivalent på mærkepladen og
+   afgør, om EU's og Danmarks grænse er overholdt. Svarene regnes af lovens
+   tal her — ingen af dem er skrevet ind ved opgaven:
+     EU       forordning (EU) 2024/573, bilag IV (GWP-grænse efter anlægstype og år)
+     Danmark  bekendtgørelse nr. 1511 af 1. december 2025, bilag 1, nr. 2, 4 og 5
+   Prøves mod loven i tests/app/08-nytanlaeg.cjs.
+   ============================================================ */
+const NYT_EU = {   /* lim: F-gassens GWP skal være under dette tal. null = ingen grænse endnu */
+  '3c':{nr:'nr. 3, litra c', type:'Køleskabe og frysere til kommerciel brug, samlet fra fabrik', lim:150},
+  '5b':{nr:'nr. 5, litra b', type:'Køleanlæg, der ikke er samlet fra fabrik', lim:2500, sen:'Fra 1. januar 2030 er grænsen 150 (litra c).'},
+  '5c':{nr:'nr. 5, litra c', type:'Køleanlæg, der ikke er samlet fra fabrik, fra 1. januar 2030', lim:150, sen:'Før 2030 er grænsen 2.500 (litra b).'},
+  '6': {nr:'nr. 6',          type:'Centralanlæg i butikker på 40 kW og op', lim:150},
+  '7d':{nr:'nr. 7, litra d', type:'Chillere over 12 kW, fra 1. januar 2027', lim:750},
+  '8b':{nr:'nr. 8, litra b', type:'Varmepumper i ét stykke på højst 12 kW, fra 1. januar 2027', lim:150, sen:'Fra 1. januar 2032 må der slet ikke være F-gas i (litra c).'},
+  '9a':{nr:'nr. 9, litra a', type:'Todelte splitanlæg med under 3 kg HFC', lim:750, sen:'Fra 1. januar 2029 er grænsen 150 for luft til luft (litra c).'},
+  '9c':{nr:'nr. 9, litra c', type:'Splitanlæg, luft til luft, på højst 12 kW, fra 1. januar 2029', lim:150, sen:'Før 2029 er grænsen 750 (litra a).'},
+  '9e':{nr:'nr. 9, litra e', type:'Splitanlæg over 12 kW', lim:null}
+};
+/* tegn: hvilken tegning · fab: samlet færdigt fra fabrik i ét kabinet · vp: varmepumpe */
+const NYT_OPG = [
+  {id:'kiosk-r290', navn:'Kølemøbel med stik, til en kiosk', tegn:'moebel',  fab:1,       yd:'0,6 kW køl',                aar:2027, r:'R290',  kg:0.14, eu:'3c'},
+  {id:'kiosk-r134a',navn:'Kølemøbel med stik, til en kiosk', tegn:'moebel',  fab:1,       yd:'0,6 kW køl',                aar:2027, r:'R134a', kg:0.35, eu:'3c'},
+  {id:'koele-r404a',navn:'Kølerum hos en slagter',           tegn:'rum',                  yd:'2,5 kW køl',                aar:2027, r:'R404A', kg:1.2,  eu:'5b'},
+  {id:'koele-r449a',navn:'Kølerum hos en slagter',           tegn:'rum',                  yd:'4 kW køl',                  aar:2027, r:'R449A', kg:3.2,  eu:'5b'},
+  {id:'frost-r449a',navn:'Frostrum på et bageri',            tegn:'frost',                yd:'5 kW køl',                  aar:2027, r:'R449A', kg:5.5,  eu:'5b'},
+  {id:'split-r410a',navn:'Splitanlæg med én indedel',        tegn:'split',                yd:'3,5 kW køl, luft til luft', aar:2027, r:'R410A', kg:1.1,  eu:'9a'},
+  {id:'split-r32',  navn:'Splitanlæg med én indedel',        tegn:'split',                yd:'3,5 kW køl, luft til luft', aar:2027, r:'R32',   kg:0.9,  eu:'9a'},
+  {id:'mono-r32',   navn:'Varmepumpe, monoblok',             tegn:'mono',    fab:1, vp:1, yd:'9 kW varme, luft til vand', aar:2027, r:'R32',   kg:1.6,  eu:'8b'},
+  {id:'super-r744', navn:'Centralanlæg i et supermarked',    tegn:'central',              yd:'80 kW køl',                 aar:2027, r:'R744',  kg:150,  eu:'6'},
+  {id:'super-r449a',navn:'Centralanlæg i et supermarked',    tegn:'central',              yd:'60 kW køl',                 aar:2027, r:'R449A', kg:95,   eu:'6'},
+  {id:'chil-lille', navn:'Chiller til et mejeri',            tegn:'chiller', fab:1,       yd:'35 kW køl',                 aar:2027, r:'R513A', kg:9,    eu:'7d'},
+  {id:'chil-stor',  navn:'Chiller til et mejeri',            tegn:'chiller', fab:1,       yd:'110 kW køl',                aar:2027, r:'R513A', kg:28,   eu:'7d'},
+  {id:'vrf-r410a',  navn:'Splitanlæg med tre indedele',      tegn:'vrf',                  yd:'22 kW køl, luft til luft',  aar:2027, r:'R410A', kg:6.5,  eu:'9e'},
+  {id:'split-2029', navn:'Splitanlæg med én indedel',        tegn:'split',                yd:'3,5 kW køl, luft til luft', aar:2029, r:'R32',   kg:1,    eu:'9c'},
+  {id:'frost-2030', navn:'Frostrum på et bageri',            tegn:'frost',                yd:'5 kW køl',                  aar:2030, r:'R455A', kg:4,    eu:'5c'}
+];
+const nytLoest = new Set();
+const nytTilst = {};
+let nytNr = null;
+
+const nytBek = t => `<a href="https://www.retsinformation.dk/eli/lta/2025/1511" target="_blank" rel="noopener">${t}</a>`;
+const nytKg = v => v.toLocaleString('da-DK', {maximumFractionDigits:2}) + ' kg';
+const nytTon = v => v.toLocaleString('da-DK', v < 0.001 ? {maximumSignificantDigits:2} : {maximumFractionDigits:2}) + ' t CO₂e';
+function nytHvem(o){
+  const x = REFR.find(q => q.r === o.r), nat = x.type === 'nat';
+  return {x, nat, gwp:x.gwp, ton:o.kg * x.gwp / 1000};
+}
+/* EU: bilag IV rammer kun F-gasser, og kun når GWP når op på grænsen */
+function nytEU(o){
+  const h = nytHvem(o), e = NYT_EU[o.eu], sted = gwpLink('F', 'anx_IV', '2024/573, bilag IV, ' + e.nr);
+  if(h.nat) return {ok:true, sted, tekst:`${o.r} er et naturligt kølemiddel og ikke en F-gas. GWP-grænsen gælder kun F-gasser.`};
+  if(e.lim === null) return {ok:true, sted, tekst:'Der er ingen GWP-grænse for anlægget endnu. Den første for splitanlæg over 12 kW kommer 1. januar 2029: under 750. ' +
+    'Grænsen i litra a gælder kun todelte anlæg med under 3 kg.'};
+  return {ok:h.gwp < e.lim, sted, tekst:`${e.type}: GWP skal være under ${gwpTal(e.lim)}. ${o.r} har ${gwpTal(h.gwp)}.` + (e.sen ? ' ' + e.sen : '')};
+}
+/* Danmark: HFC er forbudt i nye varer, undtagen dem i bilag 1 */
+function nytDK(o){
+  const h = nytHvem(o), stk = nr => nytBek('Bekendtgørelse 1511/2025, bilag 1, ' + nr);
+  const bl = h.x.blend && h.x.type === 'hfo' ? ' Blandinger med HFC tæller med.' : '';
+  if(h.nat) return {ok:true, sted:nytBek('Bekendtgørelse 1511/2025, § 1'), tekst:`Reglen gælder HFC, og ${o.r} er ikke en HFC.`};
+  if(o.fab && o.vp && o.kg <= 50) return {ok:true, sted:stk('nr. 2'), tekst:`Varmepumper samlet færdigt fra fabrik må have op til 50 kg HFC. Her er ${nytKg(o.kg)}.`};
+  if(h.ton <= 5) return {ok:true, sted:stk('nr. 4'), tekst:`Grænsen er 5 t CO₂e. Fyldningen svarer til ${nytTon(h.ton)}.` + bl};
+  if(o.fab && !o.vp && o.kg >= 0.15 && o.kg <= 10) return {ok:true, sted:stk('nr. 5'), tekst:`Fyldningen svarer til ${nytTon(h.ton)} og er over grænsen på 5 t. ` +
+    `Men køleanlæg samlet færdigt fra fabrik må i stedet have op til 10 kg HFC, og her er ${nytKg(o.kg)}.` + bl};
+  return {ok:false, sted:stk(o.fab ? 'nr. 4 og 5' : 'nr. 4'), tekst:`Grænsen er 5 t CO₂e. Fyldningen svarer til ${nytTon(h.ton)}.` + bl +
+    (o.fab ? ` Køleanlæg samlet færdigt fra fabrik må i stedet have op til 10 kg, men her er ${nytKg(o.kg)}.`
+           : ` Der må højst være ca. ${tal1(5000 / h.gwp)} kg ${o.r} på.`)};
+}
+
+/* ---- tegningerne: kobber = kølemiddelrør, gule prikker = samlinger lavet på stedet, blå/rød = vand ---- */
+const NYT_TEGN = (() => {
+  const K = (x, y, w, h, r) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r == null ? 5 : r}" fill="url(#nytStaal)" stroke="#6b8293" stroke-width="1.5"/>`;
+  const V = (x, y, r) => { let s = `<circle cx="${x}" cy="${y}" r="${r}" fill="#0f171e" stroke="#7f95a4" stroke-width="1.5"/>`;
+    for(let i = 0; i < 4; i++) s += `<path d="M${x} ${y}q${r * .55} ${-r * .15} ${r * .3} ${-r * .8}q${-r * .45} ${r * .1} ${-r * .3} ${r * .8}" fill="#8fa8b8" transform="rotate(${i * 90 + 20} ${x} ${y})"/>`;
+    return s + `<circle cx="${x}" cy="${y}" r="${r * .17}" fill="#cdd9e1"/>`; };
+  const R = d => `<path d="${d}" fill="none" stroke="#5e3214" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e0955a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const W = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const P = (...a) => a.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="#ffd65c" stroke="#3a2c00" stroke-width="1.2"/>`).join('');
+  const C = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s || 1})"><rect x="-11" y="-13" width="22" height="26" rx="9" fill="#3f5566" stroke="#9db2c0" stroke-width="1.4"/><path d="M-11 -2h22" stroke="#9db2c0" stroke-width="1"/></g>`;
+  const T = (x, y, t, a) => `<text x="${x}" y="${y}" font-size="13" fill="#b4c5d0" text-anchor="${a || 'middle'}">${t}</text>`;
+  const gulv = '<path d="M14 150H426" stroke="#3b4c59" stroke-width="2"/>';
+  const vaeg = (x, y) => `<path d="M${x} ${y}V150" stroke="#51636f" stroke-width="7"/>`;
+  const sne = (x, y) => `<g stroke="#9fdcff" stroke-width="2" stroke-linecap="round">${[0, 60, 120].map(v => `<path d="M${x - 9} ${y}h18" transform="rotate(${v} ${x} ${y})"/>`).join('')}</g>`;
+  const LEG = (saml, vand) => (saml ? P([22, 14]) + T(32, 18, 'samling lavet på stedet', 'start') : T(16, 18, 'kølekredsen er loddet færdig på fabrikken', 'start')) + (vand ? T(424, 18, 'blå og rød: vand', 'end') : '');
+  const rum = frost => `<rect x="196" y="32" width="196" height="118" rx="3" fill="${frost ? '#15303f' : '#16292f'}" stroke="#7f95a4" stroke-width="4"/>` +
+    `<rect x="336" y="74" width="40" height="74" fill="#22343f" stroke="#7f95a4" stroke-width="1.5"/><circle cx="343" cy="112" r="2.6" fill="#cdd9e1"/>` +
+    `<path d="M212 128h100M212 104h100" stroke="#5d7280" stroke-width="2.5"/>` + [218, 244, 270, 292].map((x, i) => `<rect x="${x}" y="${i % 2 ? 110 : 113}" width="18" height="${i % 2 ? 18 : 15}" rx="2" fill="#6b4f3a"/>`).join('') +
+    K(222, 42, 78, 34) + V(244, 59, 12) + V(277, 59, 12) + (frost ? sne(322, 58) : '') +
+    K(48, 78, 92, 70) + V(77, 113, 22) + C(118, 120, .9) + R('M130 94H172V54H222') + P([140, 94], [218, 54]) + T(94, 70, 'aggregat') + T(362, 66, frost ? '−20 °C' : '');
+  const D = {
+    moebel: `<rect x="160" y="26" width="120" height="124" rx="6" fill="url(#nytStaal)" stroke="#6b8293" stroke-width="1.5"/><rect x="169" y="35" width="102" height="76" rx="3" fill="#12313c" stroke="#8fd3e6" stroke-width="1.5"/>` +
+      `<path d="M169 60h102M169 85h102" stroke="#8fa8b8" stroke-width="2"/>` + [35, 60, 86].map((y, j) => [0, 1, 2, 3, 4, 5].map(i => `<path d="M${179 + i * 15} ${y + 24}v-11q0 -3 2 -4v-4h4v4q2 1 2 4v11z" fill="${['#c9704f', '#5f9e6b', '#d3a64b'][(i + j) % 3]}"/>`).join('')).join('') +
+      `<path d="M182 38l-8 70M190 38l-8 70" stroke="#d6f3fb" stroke-opacity=".22" stroke-width="4"/>` + C(188, 131, .78) + V(254, 131, 12) + R('M197 124H222V138H236') +
+      `<path d="M280 138h34q12 0 12 -12v-40" fill="none" stroke="#a9bbc7" stroke-width="3"/><rect x="316" y="62" width="20" height="26" rx="4" fill="#d5dee4"/><path d="M322 62v-8M330 62v-8" stroke="#d5dee4" stroke-width="3"/>` + gulv + LEG(0),
+    rum: rum(0) + gulv + LEG(1), frost: rum(1) + gulv + LEG(1),
+    split: vaeg(226, 26) + K(76, 84, 104, 64) + V(118, 116, 25) + C(164, 122, .8) + K(262, 40, 118, 32, 8) + '<path d="M272 64h98" stroke="#9db2c0" stroke-width="2"/>' +
+      '<path d="M286 82q6 9 0 18M316 82q6 9 0 18M346 82q6 9 0 18" fill="none" stroke="#7fd0f0" stroke-width="2.5" stroke-linecap="round"/>' +
+      R('M180 104H206V54H262') + P([180, 104], [262, 54]) + T(128, 76, 'udedel') + T(321, 34, 'indedel') + gulv + LEG(1),
+    mono: vaeg(246, 26) + K(48, 62, 148, 86) + V(92, 105, 31) + C(146, 122, .95) + '<rect x="170" y="76" width="16" height="56" rx="3" fill="#526a7a" stroke="#9db2c0"/>' + R('M146 108V84H170M170 126H158') +
+      W('M186 86H316', '#ff8a76') + W('M186 122H316', '#6fb2ff') + '<rect x="316" y="48" width="58" height="100" rx="14" fill="url(#nytStaal)" stroke="#6b8293" stroke-width="1.5"/>' + T(345, 42, 'beholder') + T(122, 54, 'varmepumpe') + gulv + LEG(0, 1),
+    central: K(30, 78, 134, 70) + C(56, 122) + C(96, 122) + C(136, 122) + R('M46 92H178V52H392') + R('M224 52V74M308 52V74M392 52V74') +
+      [192, 276, 360].map((x, i) => `<path d="M${x} 74h64v74h-64z" fill="#12313c" stroke="#8fa8b8" stroke-width="2"/><path d="M${x + 4} 98h56M${x + 4} 122h56" stroke="#8fa8b8" stroke-width="2"/>` +
+        [0, 1, 2, 3].map(j => `<rect x="${x + 7 + j * 13}" y="${[84, 108, 133][(j + i) % 3]}" width="10" height="${[14, 14, 13][(j + i) % 3]}" rx="1.5" fill="${['#c9704f', '#5f9e6b', '#d3a64b'][(i + j) % 3]}"/>`).join('')).join('') +
+      P([164, 92], [224, 70], [308, 70], [392, 70]) + T(97, 70, 'kompressorer') + gulv + LEG(1),
+    chiller: K(70, 74, 236, 74) + [112, 188, 264].map(x => `<path d="M${x - 28} 74l5 -20h46l5 20z" fill="#2a3b47" stroke="#6b8293" stroke-width="1.5"/><ellipse cx="${x}" cy="55" rx="21" ry="5" fill="#0f171e" stroke="#8fa8b8" stroke-width="1.5"/>`).join('') +
+      C(106, 120) + C(146, 120) + '<rect x="236" y="92" width="22" height="46" rx="3" fill="#526a7a" stroke="#9db2c0"/>' + R('M106 107V94H200M200 94V130H236M236 100H214') + W('M258 100H424', '#6fb2ff') + W('M258 130H424', '#ff8a76') + gulv + LEG(0, 1),
+    vrf: vaeg(186, 26) + K(46, 66, 104, 82) + V(82, 92, 17) + V(82, 128, 17) + C(128, 122, .85) + R('M150 88H168V40H396V62') + R('M236 40V62M316 40V62') +
+      [202, 282, 362].map(x => K(x, 62, 68, 20, 4) + `<path d="M${x + 14} 90l-7 14M${x + 34} 90v14M${x + 54} 90l7 14" stroke="#7fd0f0" stroke-width="2.5" stroke-linecap="round"/>`).join('') +
+      P([150, 88], [236, 62], [316, 62], [396, 62]) + T(98, 58, 'udedel') + T(316, 126, 'tre indedele') + gulv + LEG(1)
+  };
+  return n => '<svg viewBox="0 0 440 158" role="img" aria-label="Tegning af anlægget"><defs><linearGradient id="nytStaal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d5b"/><stop offset="1" stop-color="#22313c"/></linearGradient></defs>' + D[n] + '</svg>';
+})();
+
+function nytS(){ const id = NYT_OPG[nytNr].id; return nytTilst[id] || (nytTilst[id] = {gwp:'', ton:'', eu:null, dk:null, f:0, slut:'', tjekket:null}); }
+function nytBrikker(){
+  const rk = document.getElementById('nytListe');
+  if(!rk) return;
+  rk.innerHTML = NYT_OPG.map((o, i) => `<button type="button" class="${nytLoest.has(o.id) ? 'done' : ''}" aria-pressed="${i === nytNr}" title="${o.navn} · ${o.r} · ${o.aar}" onclick="nytAabn(${i})">` +
+    `${nytLoest.has(o.id) ? '✓ ' : ''}${i + 1}</button>`).join('');
+  opgMrk('nyt', NYT_OPG.length, nytLoest.size);
+}
+function nytAabn(i){
+  nytNr = i;
+  const o = NYT_OPG[i], s = nytS();
+  document.getElementById('nytTegn').innerHTML = NYT_TEGN(o.tegn);
+  document.getElementById('nytData').innerHTML = [['Anlæg', o.navn], ['Samling', o.fab ? 'fra fabrik, i ét kabinet' : 'på stedet'], ['Ydelse', o.yd],
+    ['Nyt på markedet', 'marts ' + o.aar], ['Kølemiddel', o.r], ['Fyldning', nytKg(o.kg)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  document.getElementById('nytGwp').value = s.gwp;
+  document.getElementById('nytTon').value = s.ton;
+  nytBrikker(); nytTegn();
+}
+/* Viser tilstanden. Felterne selv bygges aldrig om, så markøren bliver stående, mens man skriver. */
+function nytTegn(){
+  const o = NYT_OPG[nytNr], s = nytS(), t = s.tjekket || {}, slut = !!s.slut;
+  ['gwp', 'ton'].forEach(k => {
+    const n = document.getElementById(k === 'gwp' ? 'nytGwp' : 'nytTon');
+    n.className = k in t ? (t[k].ok ? 'ok' : 'fejl') : '';
+    n.disabled = slut;
+  });
+  document.getElementById('nytH-tal').innerHTML = [t.gwp, t.ton].map(x => x && x.hint).filter(Boolean).join('<br>');
+  ['eu', 'dk'].forEach(k => {
+    document.querySelectorAll('#nytV-' + k + ' button').forEach(b => {
+      const valgt = s[k] === +b.dataset.v;
+      b.setAttribute('aria-pressed', valgt ? 'true' : 'false');
+      b.className = valgt && t[k] ? (t[k].ok ? 'ok' : 'fejl') : '';
+      b.disabled = slut;
+    });
+    document.getElementById('nytH-' + k).innerHTML = t[k] && t[k].hint || '';
+  });
+  document.getElementById('nytTjekK').hidden = slut;
+  document.getElementById('nytVisK').hidden = slut || s.f < 2;
+  document.getElementById('nytNaesteK').hidden = document.getElementById('nytIgenK').hidden = !slut;
+  const st = document.getElementById('nytStempel'), sv = document.getElementById('nytSvar');
+  st.hidden = !slut;
+  if(!slut){ sv.innerHTML = ''; return; }
+  const h = nytHvem(o), eu = nytEU(o), dk = nytDK(o), ja = eu.ok && dk.ok;
+  st.textContent = ja ? 'MÅ SÆTTES OP' : 'MÅ IKKE SÆTTES OP';
+  st.className = 'nyt-stempel ' + (ja ? 'ja' : 'nej');
+  sv.className = 'nyt-svar ' + (ja ? 'ja' : 'nej');
+  const chip = x => `<span class="chip ${x.ok ? 'ok' : 'stop'}">${x.ok ? 'overholdt' : 'overskredet'}</span> `;
+  sv.innerHTML = `<p><b>${ja ? 'Ja, anlægget må sættes op. Begge grænser er overholdt.' : 'Nej, anlægget må ikke sættes op. ' +
+      (!eu.ok && !dk.ok ? 'Både EU\'s og Danmarks grænse er overskredet.' : !eu.ok ? 'EU\'s GWP-grænse er overskredet.' : 'Danmarks grænse for fyldningen er overskredet.')}</b></p>` +
+    `<dl><dt>GWP</dt><dd>${o.r}: ${gwpVis(o.r, h.gwp)}. <span class="nyt-kilde">2024/573, ${gwpKort(o.r)}</span></dd>` +
+    `<dt>CO₂-ækvivalent</dt><dd>${nytKg(o.kg)} · ${gwpTal(h.gwp)} ÷ 1.000 = ${nytTon(h.ton)}</dd>` +
+    `<dt>EU</dt><dd>${chip(eu)}${eu.tekst} <span class="nyt-kilde">${eu.sted}</span></dd>` +
+    `<dt>Danmark</dt><dd>${chip(dk)}${dk.tekst} <span class="nyt-kilde">${dk.sted}</span></dd></dl>`;
+}
+/* rettes et svar, forsvinder dommen over netop dét */
+function nytSkriv(k, v){ const s = nytS(); s[k] = v; if(s.tjekket){ delete s.tjekket[k]; nytTegn(); } }
+function nytVaelg(k, v){ const s = nytS(); s[k] = v; if(s.tjekket) delete s.tjekket[k]; nytTegn(); }
+
+function nytTjek(){
+  const o = NYT_OPG[nytNr], s = nytS(), h = nytHvem(o), t = {};
+  if(s.slut) return;
+  /* GWP: heltallet eller det uafrundede tal er lige godt */
+  const okG = talRammer(s.gwp, h.gwp, h.gwp >= 100 ? Math.max(0.6, 0.004 * h.gwp) : 0.004);
+  const foer = GWP_FOER[o.r], gammelt = !okG && foer !== undefined && talRammer(s.gwp, foer, 0.004 * foer);
+  if(!talTolkninger(s.gwp).length) t.gwp = {ok:false, hint:'Skriv kølemidlets GWP på mærkepladen.'};
+  else t.gwp = okG ? {ok:true} : {ok:false, hint:gammelt
+    ? `${gwpTal(foer)} er det gamle GWP-tal for ${o.r}. Find det nye: ${gwpKort(o.r)}.`
+    : `GWP passer ikke. Slå ${o.r} op: ${gwpKort(o.r)}.`};
+  /* CO₂-ækvivalent: et afrundet tal er nok, og næsten nul må skrives som 0 */
+  const tol = T => Math.max(0.02 * T, Math.min(0.05, 0.12 * T), T < 0.001 ? 0.001 : 0);
+  const okT = talRammer(s.ton, h.ton, tol(h.ton));
+  const eget = !okG && talTolkninger(s.gwp).some(g => talRammer(s.ton, o.kg * g / 1000, tol(o.kg * g / 1000)));
+  if(!talTolkninger(s.ton).length) t.ton = {ok:false, hint:'Regn CO₂-ækvivalenten ud: kg · GWP ÷ 1.000.'};
+  else t.ton = okT ? {ok:true} : {ok:false, hint:
+      eget ? 'Du har regnet rigtigt med dit GWP-tal. Ret GWP først, og regn så igen.'
+    : talRammer(s.ton, h.ton * 1000, 20 * h.ton) && h.ton >= 0.001 ? 'Det er i kg. Del med 1.000 for at få tons.'
+    : `CO₂-ækvivalenten passer ikke. Gang ${nytKg(o.kg)} med GWP, og del med 1.000.`};
+  /* grænserne bedømmes først, når tallene er rigtige — det er dem, afgørelsen hviler på */
+  if(t.gwp.ok && t.ton.ok){
+    const eu = nytEU(o), dk = nytDK(o), e = NYT_EU[o.eu];
+    t.eu = s.eu === null ? {ok:false, hint:'Vælg ja eller nej.'} : !!s.eu === eu.ok ? {ok:true} : {ok:false, hint:h.nat
+      ? `Bilag IV gælder F-gasser. Er ${o.r} en F-gas?`
+      : `Se bilag IV, ${e.lim === null ? 'nr. 9. Hvornår begynder grænserne for anlæg over 12 kW?' : e.nr + '. Sammenlign grænsen med GWP-tallet.'}`};
+    t.dk = s.dk === null ? {ok:false, hint:'Vælg ja eller nej.'} : !!s.dk === dk.ok ? {ok:true} : {ok:false, hint:h.nat
+      ? `Bekendtgørelsen gælder HFC. Er ${o.r} en HFC?`
+      : 'Se på fyldningen i tons CO₂, og om anlægget er samlet på stedet eller færdigt fra fabrik (nr. 4 og ' + (o.vp ? '2).' : '5).')};
+  }
+  s.tjekket = t;
+  const alle = ['gwp', 'ton', 'eu', 'dk'].every(k => t[k] && t[k].ok);
+  /* et tomt felt er ikke et forsøg */
+  const tomt = !talTolkninger(s.gwp).length || !talTolkninger(s.ton).length || (t.eu && (s.eu === null || s.dk === null));
+  if(!tomt) s.f++;
+  if(alle){
+    s.slut = 'loest';
+    if(!nytLoest.has(o.id)){ nytLoest.add(o.id); try{ window.nytSvar(o.id, true, s.f); }catch(e){} }
+    nytBrikker();
+  }
+  nytTegn();
+}
+function nytVis(){
+  const o = NYT_OPG[nytNr], s = nytS(), h = nytHvem(o);
+  s.slut = 'vist'; s.f = Math.max(s.f, 2);
+  s.gwp = gwpTal(h.gwp); s.ton = nytTon(h.ton).split(' ')[0]; s.eu = +nytEU(o).ok; s.dk = +nytDK(o).ok; s.tjekket = null;
+  document.getElementById('nytGwp').value = s.gwp;
+  document.getElementById('nytTon').value = s.ton;
+  /* at se svaret er ikke at løse opgaven */
+  if(!nytLoest.has(o.id)){ try{ window.nytSvar(o.id, false, 9); }catch(e){} }
+  nytTegn();
+}
+function nytIgen(){ const s = nytS(); Object.assign(s, {gwp:'', ton:'', eu:null, dk:null, slut:'', tjekket:null}); nytAabn(nytNr); }
+/* den næste, der mangler — ellers bare den næste i rækken */
+function nytNaeste(){
+  const n = NYT_OPG.length;
+  let i = (nytNr + 1) % n;
+  for(let k = 0; k < n && nytLoest.has(NYT_OPG[i].id); k++) i = (i + 1) % n;
+  nytAabn(nytLoest.has(NYT_OPG[i].id) ? (nytNr + 1) % n : i);
+}
+/* læringslaget pakker denne ind og gemmer svaret i elevens historik */
+function nytSvar(id, rigtigt, forsoeg){ return true; }
+function initNytAnlaeg(){
+  if(nytNr !== null || !document.getElementById('nytListe')) return;
+  const i = NYT_OPG.findIndex(o => !nytLoest.has(o.id));
+  nytAabn(i < 0 ? 0 : i);
+}
+
 function initRnr(){
   const rk = document.getElementById('rnrHurtig');
   if(rk && !rk.children.length){
@@ -32617,12 +32991,16 @@ window.addEventListener('resize', () => {
    ============================================================ */
 const uret = {t:0, sidste:0, frames:0, maalinger:[], skjult:false};
 let aktiv = null;
+/* Er elementets afsnit fremme? Scenen og molekylet ligger i hver sit afsnit af fanen. */
+const fremme = id => { const n = document.getElementById(id), p = n && n.parentElement; return !!p && p.offsetParent !== null; };
 function loop(nu){
   requestAnimationFrame(loop);
   /* Fanen ligger nu i en app med fjorten andre. Er den skjult, skal der
      hverken tegnes eller taelles tid — og uret nulstilles, saa der ikke
      springes et stort tidsskridt, foerste gang man kommer tilbage. */
-  if(!rod || rod.offsetParent === null){ uret.sidste = 0; uret.skjult = true; return; }
+  /* Det samme gælder, når eleven står i et af fanens andre afsnit: kun det, der kan ses, tegnes. */
+  const seScene = fremme('scene'), seMol = fremme('mol3d');
+  if(!seScene && !seMol){ uret.sidste = 0; uret.skjult = true; return; }
   if(uret.skjult){
     /* Fanen var skjult — maaske mens vinduet skiftede stoerrelse. Maal op,
        foer der tegnes, ellers staar laerredet i den gamle bredde. */
@@ -32644,8 +33022,8 @@ function loop(nu){
      for billedet aendrer sig ikke (en skyder slaar igennem inden 100 ms). */
   if(S.pause && (uret.frames % 6)) return;
   const dtA = S.pause ? 0 : dt;
-  if(aktiv && aktiv.frame) aktiv.frame(uret.t, dtA, uret.frames);
-  if(molVis && molVis.frame) molVis.frame(uret.t, dtA, uret.frames);
+  if(seScene && aktiv && aktiv.frame) aktiv.frame(uret.t, dtA, uret.frames);
+  if(seMol && molVis && molVis.frame) molVis.frame(uret.t, dtA, uret.frames);
 }
 
 /* ============================================================
@@ -32794,7 +33172,7 @@ function fgas(){
     : k.gwp >= 750 ? ' <span class="mrk">Fra 2032 må ny '+k.id+' ikke bruges til service af stationære køleanlæg (GWP ≥ 750). Chillere er undtaget.</span>' : '';
   /* nyt anlæg: EU's forbud ved GWP ≥ 2500 (bilag IV, nr. 5) og Danmarks grænse på 5 t CO₂e (bek. 1511/2025, bilag 1) */
   const nyt = !hfc ? '' : k.gwp >= 2500 ? ' <span class="mrk">Nyt køleanlæg: '+k.id+' er forbudt (GWP ≥ 2500).</span>'
-    : ' <span class="mrk">Nyt anlæg i Danmark, der samles på stedet: højst ca. '+tal(5000/k.gwp,1)+' kg '+k.id+' (5 t CO₂e). EU-grænserne herunder gælder også.</span>';
+    : ' <span class="mrk">Nyt anlæg i Danmark, der samles på stedet: højst ca. '+tal(5000/k.gwp,1)+' kg '+k.id+' (5 t CO₂e). EU-grænserne under »Nyt anlæg« gælder også.</span>';
   document.getElementById('k-krav').innerHTML =
     '<span class="chip '+chip+'">'+interval+'</span> '+logbog+ekstra+stop+nyt+
     (naturlig ? ' <span class="mrk">'+k.id+' er ikke en F-gas — der er ingen fluor i molekylet. Men den er omfattet af arbejdsmiljø- og trykreglerne.</span>' : '');
@@ -35188,6 +35566,15 @@ function pakInd(){
     };
   }
 
+  /* --- Nyt anlæg: må kølemidlet bruges? Ét svar pr. anlæg, og »Vis svaret« tæller som ikke klaret --- */
+  if(typeof window.nytSvar === 'function'){
+    const org = window.nytSvar;
+    window.nytSvar = function(id, rigtigt, forsoeg){
+      try{ log('nyt:'+id, 'gw-co2e', rigtigt, {f: forsoeg}); }catch(e){}
+      return org.apply(this, arguments);
+    };
+  }
+
   /* --- modelleringsopgaverne under Den kovalente binding --- */
   if(typeof window.kbSvar === 'function'){
     const org = window.kbSvar;
@@ -35365,6 +35752,7 @@ function pakInd(){
     try{ tag('sb',   sbOpgLoest); }catch(e){}
     try{ tag('rnr',  rnrLoest);   }catch(e){}
     try{ tag('sik',  sikLoest);   }catch(e){}
+    try{ tag('nyt',  nytLoest);   }catch(e){}
     try{ tag('ion',  ionLoest);   }catch(e){}
 
     (S.h || []).forEach(e => {
@@ -35386,7 +35774,7 @@ function pakInd(){
        Det meste bygges først, når eleven åbner fanen, men paletten i
        Ioner og salte er der fra start. */
     ['mbRenderTasks','atRenderTasks','rxChips','saltOpgaver','sbOpgBrikker','rnrOpgBrikker',
-     'sikTegnStofBrikker','sikTegnSdsBrikker','sikTegnUheldBrikker',
+     'sikTegnStofBrikker','sikTegnSdsBrikker','sikTegnUheldBrikker','nytBrikker',
      'saltPalette','saltIonListe'].forEach(f => {
       try{ if(typeof window[f] === 'function') window[f](); }catch(err){}
     });
@@ -35668,6 +36056,8 @@ function beskrivAktivitet(a){
   if(a.startsWith('atom:')) return 'Byg-opgave i Byg et atom';
   if(a.startsWith('rx:'))   return 'Afstemning: ' + a.slice(3);
   if(a.startsWith('salt:')) return 'Salt-opgave i Ioner og salte';
+  if(a.startsWith('nyt:')){ const o = NYT_OPG.find(x => x.id === a.slice(4));
+    return 'Må kølemidlet bruges i et nyt anlæg?' + (o ? ' ' + o.navn + ' med ' + o.r : '') + ' — under Stråling & drivhus → Nyt anlæg'; }
   if(a.startsWith('atomspil:')){ const niv = +a.split(':')[1];
     const nv = (typeof ASP_NIV !== 'undefined' && ASP_NIV[niv-1]) ? ' »' + ASP_NIV[niv-1].navn + '«' : '';
     return 'Atomspillet, niveau ' + niv + nv + ' — spil niveauet igen under Byg et atom → Atomspillet'; }
@@ -36647,7 +37037,8 @@ const UNDERFANER = {
     ['mol',   'Hvorfor drivhusgas?',      [3]],
     ['spek',  'Strålingen og vinduet',    [4]],
     ['tal',   'ODP og GWP',               [5]],
-    ['koel',  'I maskinrummet',           [6, 7]]
+    ['koel',  'I maskinrummet',           [6, 9]],
+    ['nyt',   'Nyt anlæg',                [7, 8]]
   ],
   flaske: [
     ['prak',   'Flasken i praksis', [1]],

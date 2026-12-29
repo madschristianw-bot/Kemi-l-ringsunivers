@@ -13,6 +13,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/05-forloeb` | alle missioner, og at elevens progression bliver gemt |
 | `app/06-tal` | GWP mod lovteksten, F-gasberegneren og TEWI |
 | `app/07-dellink` | »Del link« i h log p |
+| `app/08-nytanlaeg` | »Må kølemidlet bruges i et nyt anlæg?« — hvert svar mod lovteksten |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
@@ -32,5 +33,7 @@ npm test
 
 - **Nyt kølemiddel:** skriv dets GWP — og blandingens dele — ind øverst i
   `app/06-tal.cjs`. Tag tallet fra forordningen, ikke fra appen.
+- **Nyt anlæg eller nye regler i »Nyt anlæg«:** ret reglerne øverst i
+  `app/08-nytanlaeg.cjs` efter loven.
 - **Nye tekster i Atomspillet:** kør `ASP_NYE_SNAPSHOTS=1 node alle.cjs atomspil`,
   og se ændringerne i `atomspil/tekster.json` igennem, før de gemmes.
