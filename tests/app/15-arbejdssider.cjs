@@ -46,6 +46,16 @@ const A = require('./app.cjs');
     const bord = await r('#saltBord'), kat = await r('#saltKat'), dom = await r('#saltVerdict');
     if(w >= 1280) t.lig([bord.t, bord.b], [f0.t, f0.b], hvor + 'Byg et salt: bordet flytter sig ikke, når der lægges ioner på');
     if(w >= 1280) t.sand(kat.r <= bord.l && dom.l === bord.l && dom.t < h, hvor + 'Byg et salt: bord og dom står ved siden af ionerne (' + dom.t + ')');
+    /* det største salt i opgaverne: alle ioner og rammen om formel-enheden ligger inden for bordet */
+    const stort = await page.evaluate(async () => {
+      ionLoest.add('Al'); saltPalette(); saltIonListe(); bordRyd();
+      const k = (id, x) => [...document.querySelectorAll('#' + id + ' button')].find(b => b.textContent.includes(x)).click();
+      for(let i = 0; i < 2; i++) k('saltKat', 'aluminium'); for(let i = 0; i < 3; i++) k('saltAni', 'sulfat');
+      await new Promise(f => setTimeout(f, 900));
+      const bo = document.getElementById('saltBord').getBoundingClientRect(), el = [...document.querySelectorAll('#saltBord .si, #saltBord .salt-halo.on, #saltBord .salt-halo.on span')];
+      return {n:el.length, inde:el.every(e => { const r = e.getBoundingClientRect(); return r.top >= bo.top && r.bottom <= bo.bottom && r.left >= bo.left && r.right <= bo.right; })};
+    });
+    t.lig(stort, {n:7, inde:true}, hvor + 'Byg et salt: Al₂(SO₄)₃ og rammen om formel-enheden er inden for bordet');
     await page.evaluate(() => document.getElementById('saltAni').scrollIntoView({block:'end', behavior:'instant'})); await page.waitForTimeout(50);
     const rul = [await r('#saltBord'), await r('#saltAni')];
     if(w >= 1280) t.sand(rul[0].t >= 0 && rul[0].b <= h && rul[1].b <= h + 1, hvor + 'Byg et salt: bordet er på skærmen sammen med de negative ioner');

@@ -3408,7 +3408,7 @@
       #ufp-salt-byg>.grid>.card>:is(h2,.sub,#saltUd){grid-column:1/-1}
       /* bordet bliver stående, mens man ruller i ionerne */
       .salt-bordspalte{position:sticky;top:10px} .salt-valg{display:flex;flex-direction:column} .salt-valg>.hint{order:1;margin:12px 0 0!important} 
-      .salt-bordspalte .salt-bord{margin-top:4px;height:clamp(190px,calc(100vh - 500px),250px)} #saltMsg{min-height:40px;display:grid;align-content:end;line-height:1.45} #ionPalette .mc-name{font-size:calc(10*var(--u))}
+      .salt-bordspalte .salt-bord{margin-top:4px;height:clamp(184px,calc(100vh - 504px),250px)} #saltMsg{min-height:40px;margin-bottom:0;display:grid;align-content:end;line-height:1.45} #ionPalette .mc-name{font-size:calc(10*var(--u))}
       /* Idealgasloven: skydere, cylinder og regnestykke ved siden af hinanden */
       .gv-top{grid-template-columns:minmax(0,1.35fr) minmax(280px,.72fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px} .gv-venstre{display:contents}
       #gvEnheder{grid-area:1/1} #gvRaekker{grid-area:2/1/span 2} .gv-hoejre{display:contents} #gvMol{grid-area:1/2/span 3} .gv-omregn{grid-area:3/3;margin-top:14px;align-self:start} .gv-regn{grid-area:1/3/span 2;display:flex;flex-direction:column}
@@ -3964,10 +3964,9 @@
     <div class="grid" style="margin-top:18px">
       <div class="card">
         <h2>Trin 2 — byg saltet af ioner</h2>
-        <p class="sub" style="margin:0 0 12px">Klik en ion i listen for at lægge den på bordet. Ionerne glider
-          selv på plads, så de <b>omgiver hinanden</b> med modsat ladning — to positive ioner kan jo ikke
-          ligge og trykke mod hinanden. Din opgave er at ramme det rigtige <b>antal</b>, så der ikke er en
-          eneste ladning tilbage uden modpart. Klik en ion på bordet for at fjerne den igen.</p>
+        <p class="sub" style="margin:0 0 12px">Klik en ion i listen for at lægge den på bordet, og klik på den dér for
+          at fjerne den igen. Ionerne glider selv på plads, så de <b>omgiver hinanden</b> med modsat ladning.
+          Din opgave er at ramme det rigtige <b>antal</b>, så ikke en eneste ladning står uden modpart.</p>
         <div class="salt-valg"><div class="mb-opgplads" id="saltOpgPlads"></div>
         <div class="vt-lbl" style="display:block;margin-bottom:7px">Positive ioner</div>
         <p class="hint" style="margin:-2px 0 8px">Brint er ikke med her. H⁺ sammen med en negativ ion
@@ -4857,11 +4856,13 @@
             eller er blandet. Det er den direkte økonomiske grund til ikke at blande.</span></div>
         </div>
         <div class="ig-kilde"><b>Kilder:</b> Arbejdstilsynets vejledning <b>B.4.4 om køleanlæg og
-          varmepumper</b>, <b>Kølebranchens Miljøordning</b> (kmo.dk) og <b>AKB Nyt nr. 3, juni 2019</b>
+          varmepumper</b> (punkt 5), <b>Kølebranchens Miljøordning</b> (kmo.dk) og <b>AKB Nyt nr. 3, juni 2019</b>
           om returordningen for brandbare kølemidler. Reglerne opdateres løbende —
           tjek den gældende udgave på at.dk og kmo.dk, og følg altid <b>flaskens egen mærkning</b> og
-          grossistens anvisninger. Certifikatkrav til arbejde på køleanlæg står i bekendtgørelsen om
-          anvendelse af trykbærende udstyr.</div>
+          grossistens anvisninger. Kravet om <b>kølemontørcertifikat</b> står i bekendtgørelse
+          nr. 1978 af 27. oktober 2021 om arbejdsmiljøfaglige uddannelser, <b>§ 11 og bilag 5</b> (som ændret i 2024).
+          Kravene til <b>firmaet</b> står i bekendtgørelse nr. 498 af 22. maj 2024 om anvendelse af trykbærende
+          udstyr, <b>bilag 7, punkt 6</b>.</div>
       </div>
   </section>
 
@@ -5667,14 +5668,14 @@
       <div class="ell-blok-tabel"><div class="ell-h3">Typiske mærkestrømme (grove pejlemærker)</div><table><tr><th>Anlæg</th><th>Forsyning</th><th>Typisk mærkestrøm</th></tr><tr><td>Husholdningskøleskab, frostboks (hermetisk)</td><td>230 V, 1-faset</td><td>ca. 0,5 - 2 A</td></tr><tr><td>Mindre kølerum, kølemøbel, varmepumpe</td><td>230 V, 1-faset</td><td>ca. 3 - 10 A</td></tr><tr><td>Mellemstort anlæg, kompressor 2 - 10 kW</td><td>400 V, 3-faset</td><td>ca. 4 - 20 A</td></tr></table></div>
       <div class="ell-blok-pointe"><div class="ell-h3">Mærkepladen er facit</div><p>På kompressorens <b>mærkeplade</b> står <b>mærkestrømmen</b> — den strøm, motoren er bygget til at trække i normal, kontinuerlig drift. Det er den værdi, du måler op imod med tangamperemetret. Står der 8,4 A, og du måler 12 A på en fase, er der noget galt: for højt kondenseringstryk, en fase der halter, et leje der binder, eller et motorværn der er sat forkert.</p><p>Mærkepladen slår altid en tabel. Kan du ikke læse den, står tallene i databladet.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Startstrømmen</div><p>I det øjeblik motoren starter, står rotoren stille. Den er endnu ikke begyndt at modvirke sin egen forsyning, og motoren opfører sig i et kort øjeblik nærmest som en kortslutning. Derfor trækker den langt mere end sin mærkestrøm.</p><p><b>Startstrømmen</b> ligger typisk på <b>4 - 8 gange mærkestrømmen</b> ved direkte start. En kompressor med 8 A i mærkestrøm kan altså kortvarigt trække 32 - 64 A. På mange mærkeplader står tallet direkte, ofte som LRA (locked rotor ampere).</p><p>Det varer kort: fra brøkdele af et sekund op til et par sekunder, indtil motoren har fået omdrejninger. Men det har to konsekvenser, du skal kunne:</p><ul><li><b>Sikringen skal kunne holde til det.</b> En sikring, der udløser på 30 A, dur ikke til en motor, der lovligt trækker 40 A i et halvt sekund hver gang, den starter. Derfor bruger man sikringer og automatsikringer med en karakteristik, der er træg over for korte spidser, men stadig hurtig ved en rigtig kortslutning.</li><li><b>Du må ikke starte den for tit.</b> Hver start er en varmepuls i viklingen, og en stillestående motor bliver ikke kølet af kølemidlet. Databladet angiver et maksimalt antal starter i timen — typisk et sted mellem 6 og 12 — og ofte også en mindste pausetid. Et anlæg, der pendler (korte tænd-sluk), slider ikke bare på kompressoren: det koger den langsomt.</li></ul></div>
-      <div class="ell-blok-tekst"><div class="ell-h3">Sikring og motorværn: to forskellige job</div><p>En sikring reagerer på <b>strøm</b>, ikke på spænding. Grunden er ligetil: det er strømmen, der laver varmen i lederen. Effekten, der bliver til varme i et kabel, følger strømmen i anden potens — dobbelt så stor strøm giver fire gange så meget varme. Spændingen driver strømmen af sted, men det er antallet af ladninger pr. sekund, der får isoleringen til at smelte.</p><p>Derfor er en sikring i praksis en beskyttelse af <b>kablet</b>. Den er valgt efter, hvad ledningen tåler, og efter at den skal kunne holde til startstrømmen.</p><p><b>Motorværnet</b> er et andet job. Det er indstillet på motorens mærkestrøm og reagerer på moderat overbelastning over tid — den slags, der ikke er dramatisk nok til at slå en sikring, men som stille og roligt varmer viklingen ihjel. Nogle kompressorer har desuden en indbygget klikson eller en PTC-føler i selve viklingen, der måler temperaturen direkte i stedet for at gætte den ud fra strømmen.</p></div>
+      <div class="ell-blok-tekst"><div class="ell-h3">Sikring og motorværn: to forskellige job</div><p>En sikring reagerer på <b>strøm</b>, ikke på spænding. Grunden er ligetil: det er strømmen, der laver varmen i lederen. Effekten, der bliver til varme i et kabel, følger strømmen i anden potens — dobbelt så stor strøm giver fire gange så meget varme. Spændingen driver strømmen af sted, men det er antallet af ladninger pr. sekund, der får isoleringen til at smelte.</p><p>Derfor er en sikring i praksis en beskyttelse af <b>kablet</b>. Den er valgt efter, hvad ledningen tåler, og efter at den skal kunne holde til startstrømmen.</p><p><b>Motorværnet</b> er et andet job. Det er indstillet på motorens mærkestrøm og reagerer på moderat overbelastning over tid — den slags, der ikke er dramatisk nok til at slå en sikring, men som stille og roligt varmer viklingen ihjel. Nogle kompressorer har desuden en indbygget klixon eller en PTC-føler i selve viklingen, der måler temperaturen direkte i stedet for at gætte den ud fra strømmen.</p></div>
       <div class="ell-blok-fejl"><div class="ell-h3">Almindelig fejlslutning: sikringen passer på kompressoren</div><p>Det gør den ikke. Sikringen er dimensioneret efter kablet og efter startstrømmen — den skal kunne se 40 A i et sekund uden at blinke. En motor kan brænde af på 20 - 30 % for høj strøm i timevis, og det opdager sikringen aldrig.</p><p>Det er <b>motorværnet</b>, der passer på motoren. Hvis nogen har skruet motorværnet op, fordi "den blev ved med at falde ud", har de fjernet den eneste beskyttelse, motoren havde — og fejlen, der fik den til at falde ud, sidder der stadig.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Burnout: når kemi og ellære mødes</div><p>Viklingen i en hermetisk kompressor er kobbertråd med et tyndt lag isolerende lak. Den lak har en temperaturgrænse — for almindelige isoleringsklasser i området 130 - 155 °C. Bliver den overskredet længe nok, bliver lakken sprød og revner.</p><p>Så er der to kobbertråde, der rører hinanden et sted, hvor de ikke skal. Modstanden falder, strømmen stiger, varmen stiger, mere isolering svigter. Det løber løbsk på minutter. Det kalder man en <b>burnout</b>.</p><p>Og her kommer kemien ind: en burnout sker inde i kølemidlet og olien. Ved flere hundrede grader er HFC-kølemidler ikke længere stabile — de bliver spaltet. Fluor fra kølemidlet ender som <b>flussyre (HF)</b>, ofte sammen med carbonylfluorid (COF<sub>2</sub>), der reagerer videre med vand til endnu mere HF. Olien forkuller og gør systemet sort og surt.</p><p>Vær præcis her, for det er en typisk sammenblanding: <b>saltsyre (HCl) kræver klor</b>. Rene HFC'er som R134a og R404A indeholder ikke klor, så de danner ikke HCl af sig selv. Er der derimod gammelt R22 (en HCFC) i systemet, eller klorholdig plast i nærheden, kan der også dannes HCl.</p><p>Konsekvensen på værkstedet er den samme uanset hvilken syre: åbner du et burnout-anlæg uden handsker, briller og udluftning, får du syre på huden og i lungerne. HF er ikke som andre syrer — den trænger ind gennem huden og går efter knoglerne, og den gør ondt for sent. Suget skal køre, og systemet skal renses grundigt med filtertørrer og olieskift, ellers æder resterne den nye kompressor op.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Statisk elektricitet: ladning der bliver siddende</div><p>Indtil nu har ladningen bevæget sig. <b>Statisk elektricitet</b> er det modsatte: ladning, der er blevet flyttet over på noget, den ikke kan komme væk fra igen. Du gnider to materialer mod hinanden — kølemiddel der strømmer gennem en slange, en plastfolie der rives af, dine sko mod et betongulv — og elektronerne bliver hængende på den ene. Overskud af elektroner det ene sted, underskud det andet. Nøjagtig samme regnskab som med ionerne.</p><p>Et menneske kan uden videre lade sig op til flere kilovolt. Med en kropskapacitans i størrelsesordenen 150 pF og 10 kV på kroppen er energien i den gnist, du afgiver, omkring 7,5 mJ.</p><p>Til sammenligning: for at antænde <b>propan (R290)</b> i luft skal der cirka <b>0,25 mJ</b> til, og blandingen brænder i et bredt område omkring 2 - 10 volumenprocent. Der er altså rigeligt med energi i en almindelig statisk gnist. Det samme gælder isobutan (R600a).</p><p>Derfor: ved omfyldning, ved tømning, ved alt arbejde med brændbare kølemidler skal du lave <b>potentialudligning</b> — forbinde flaske, anlæg og dig selv, så alt har samme potential — og <b>jorde</b>. Der er ingen gnist mellem to ting, der står på <b>samme potential</b>.</p></div>
       <div class="ell-blok-fejl"><div class="ell-h3">Almindelig fejlslutning: "jeg mærkede ingenting, så der var ingen gnist"</div><p>Grænsen for, hvad et menneske overhovedet kan mærke som et statisk stød, ligger typisk omkring 1 mJ. Propan tændes ved cirka en fjerdedel af det.</p><p>Du kan altså afgive en gnist, der er rigelig til at antænde R290, uden at du selv registrerer noget som helst. Derfor er jording ikke noget, man gør, når man kan mærke, at der er statisk. Det er noget, man gør hver gang.</p></div>
-      <div class="ell-blok-pointe"><div class="ell-h3">Hvorfor jording virker</div><p>Jording fjerner ikke ladningen ved et trylleslag. Den giver ladningen <b>et sted at gå hen</b>, langsomt og løbende, i stedet for at samle sig op og til sidst springe alt på én gang som en gnist.</p><p>Til statisk afledning skal der ikke meget til — en forbindelse på under 1 MΩ leder ladningen væk hurtigt nok, og det er derfor afledende slanger og måtter må have så høj en modstand. Beskyttelsesjord mod fejlstrøm er en helt anden og langt hårdere fordring, og de krav står i stærkstrømsbekendtgørelsen. De to slags jording løser to forskellige problemer, selv om ledningen kan ende samme sted.</p></div>
+      <div class="ell-blok-pointe"><div class="ell-h3">Hvorfor jording virker</div><p>Jording fjerner ikke ladningen ved et trylleslag. Den giver ladningen <b>et sted at gå hen</b>, langsomt og løbende, i stedet for at samle sig op og til sidst springe alt på én gang som en gnist.</p><p>Til statisk afledning skal der ikke meget til — en forbindelse på under 1 MΩ leder ladningen væk hurtigt nok, og det er derfor afledende slanger og måtter må have så høj en modstand. Beskyttelsesjord mod fejlstrøm er en helt anden og langt hårdere fordring, og de krav står i installationsbekendtgørelsen (bekendtgørelse nr. 1082 af 12. juli 2016). De to slags jording løser to forskellige problemer, selv om ledningen kan ende samme sted.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Ledere og isolatorer</div><p>Hvorfor leder kobber, og hvorfor gør PVC ikke?</p><p>Du kender svaret fra metalbindingen. I et metal slipper atomerne deres yderste elektroner løs i en fælles sky — kobber slipper én pr. atom, og det svarer til omkring 10<sup>29</sup> frie elektroner pr. kubikmeter. De hører ikke til ét bestemt atom, og de kan flytte sig, så snart der lægges en spænding på. Det er også derfor, kobber både leder strøm og varme godt, og hvorfor det er sejt i stedet for skørt: skyen holder sammen på ionerne, uanset hvordan de forskyder sig.</p><p>I PVC og gummi er elektronerne bundet i elektronparbindinger mellem bestemte atomer. Der er ingen fri sky. Skal en elektron videre, skal den rives ud af en binding, og det koster meget mere energi, end en almindelig spænding kan levere.</p><p>Forskellen er ikke lille. Kobber har en resistivitet omkring 1,7 · 10<sup>−8</sup> Ω·m, PVC i størrelsesordenen 10<sup>14</sup> Ω·m — over 20 tierpotenser til forskel. Det er derfor kablet er kobber indeni og plast udenpå, og det er derfor en revne i den plast er alvorlig: der er intet mellemtrin mellem "leder fint" og "leder ikke".</p></div>
-      <div class="ell-blok-pointe"><div class="ell-h3">Kort sagt</div><ul><li>Mærkepladen har mærkestrømmen. Det er den, du måler op imod.</li><li>Startstrømmen er typisk 4 - 8 gange så stor, men kortvarig. Den bestemmer valget af sikring og sætter grænsen for, hvor tit anlægget må starte.</li><li>Sikringen beskytter kablet mod strøm. Motorværnet beskytter motoren.</li><li>En burnout er ellære, der bliver til kemi: overophedet vikling spalter kølemidlet, og du står med HF i systemet.</li><li>Statisk ladning tændes ved energier, du ikke kan mærke. Potentialudligning og jording giver ladningen et sted at gå hen.</li><li>Alle tal skal efterprøves på mærkeplade, i datablad og efter stærkstrømsbekendtgørelsen. Intervallerne her er til at pejle efter, ikke til at dimensionere efter.</li></ul></div>
+      <div class="ell-blok-pointe"><div class="ell-h3">Kort sagt</div><ul><li>Mærkepladen har mærkestrømmen. Det er den, du måler op imod.</li><li>Startstrømmen er typisk 4 - 8 gange så stor, men kortvarig. Den bestemmer valget af sikring og sætter grænsen for, hvor tit anlægget må starte.</li><li>Sikringen beskytter kablet mod strøm. Motorværnet beskytter motoren.</li><li>En burnout er ellære, der bliver til kemi: overophedet vikling spalter kølemidlet, og du står med HF i systemet.</li><li>En statisk gnist kan antænde propan ved energier, du ikke kan mærke. Potentialudligning og jording giver ladningen et sted at gå hen.</li><li>Alle tal skal efterprøves på mærkeplade, i datablad og efter installationsbekendtgørelsen. Intervallerne her er til at pejle efter, ikke til at dimensionere efter.</li></ul></div>
       </div>
     </div>
 
@@ -9408,7 +9409,7 @@ const MB_DB = {
   "C5H10":{n:"Cyclopentan", r:"Cyclopentan", t:"Fem carbon i en ring med kun enkeltbindinger — ringen koster to hydrogen ligesom en dobbeltbinding. Kogepunkt +49 °C. Opskumningsmiddel i isoleringen i køleskabe."},
   "CH4O":{n:"Methanol (træsprit)", t:"Bærer faresymbolet 'Akut giftig' — få mL kan give blindhed."},
   "C2H6O":{n:"Ethanol (sprit)", t:"Alkohol-gruppen –OH gør molekylet polært, så det blander sig med vand."},
-  "HCl":{n:"Hydrogenchlorid", t:"Opløst i vand: saltsyre, en stærk syre. Dannes bl.a. når PVC brænder — årsag til syreregn."},
+  "HCl":{n:"Hydrogenchlorid", t:"Opløst i vand: saltsyre, en stærk syre. Dannes bl.a., når PVC brænder, og kan bidrage til syreregn."},
   "HF":{n:"Hydrogenfluorid", t:"Opløst i vand: flussyre. Dannes når fluorholdige kølemidler møder åben ild eller en varm flade — derfor må man aldrig lodde eller svejse på et anlæg med kølemiddel i."},
   "H2S":{n:"Svovlbrinte (dihydrogensulfid)", t:"Lugter af rådne æg. Kogepunkt −60 °C mod vandets +100 °C — forskellen skyldes, at H₂S næsten ikke danner hydrogen-bindinger."},
   "SO2":{n:"Svovldioxid", t:"Dannes når svovlholdigt brændsel afbrændes. Med vand bliver det til svovlsyrling og svovlsyre — syreregn."},
@@ -14895,7 +14896,7 @@ const ERSTAT = {
     alt:[["R513A","retro","Azeotrop blanding af R1234yf og R134a. Driftsbilledet er næsten identisk med R134a, og den er stadig A1 — derfor det nemmeste skifte. GWP falder til 629 (før 631)."],
          ["R1234yf","nyt","Den rene HFO med GWP 0,501 (før 4). Meget tæt på R134a i drift, men A2L: svagt brandbart, så anlæg og værktøj skal være godkendt."],
          ["R290","nat","Højere kapacitet pr. m³, så kompressoren kan blive mindre. GWP 0,02 (før 3), men A3."]]},
-  R407A:{note:"R407A har et GWP på 2.107. Den blev brugt som første afløser for R404A, men ligger stadig over det, F-gasforordningen tillader i nye anlæg.",
+  R407A:{note:"R407A har et GWP på 2.107. Den blev brugt som første afløser for R404A, men ligger stadig over det, F-gasforordningen tillader i nye anlæg i flere anvendelser.",
     alt:[["R449A","retro","Næsten samme driftsbillede, men GWP falder fra 2.107 til 1.396 (før 1.397). Begge er zeotrope og bruger POE, så skiftet er forholdsvis enkelt."],
          ["R744","nyt","Naturligt alternativ til nybyg med GWP = 1."]]},
   R407F:{note:"R407F har et GWP på 1.825 — bedre end R404A og R407A, men stadig over grænsen for nye anlæg i flere anvendelser.",
@@ -15537,9 +15538,10 @@ function bordTegn(){
   const balance = bordUbalance()===0 && bordType(1) && bordType(-1) && rxGcd(bordAntal(1),bordAntal(-1))===1;
   if(balance){
     const x0=Math.min(...kasser.map(k=>k.x)), x1=Math.max(...kasser.map(k=>k.x+k.w));
-    const y0=Math.min(...kasser.map(k=>k.y)), y1=Math.max(...kasser.map(k=>k.y+k.h+26));
-    halo.style.left=(x0-13)+'px'; halo.style.top=(y0-13)+'px';
-    halo.style.width=(x1-x0+26)+'px'; halo.style.height=(y1-y0+22)+'px';
+    /* rammen bliver inden for bordet, også når bordet er lavt; øverst er der plads til ordet på stregen */
+    const y0=Math.max(9, Math.min(...kasser.map(k=>k.y))-13), y1=Math.min((host.clientHeight||250)-6, Math.max(...kasser.map(k=>k.y+k.h))+13);
+    halo.style.left=(x0-13)+'px'; halo.style.top=y0+'px';
+    halo.style.width=(x1-x0+26)+'px'; halo.style.height=(y1-y0)+'px';
     halo.innerHTML='<span>formel-enhed</span>';
     requestAnimationFrame(()=>halo.classList.add('on'));
   } else halo.classList.remove('on');
@@ -16732,7 +16734,7 @@ QZ.push(
  e:"Propan, ammoniak og kuldioxid forekommer naturligt og har alle ODP 0 og meget lavt GWP. De tre andre er syntetiske."},
 {t:'bind',d:3,k:'bind-polaritet',type:'multi',q:"Hvilke af disse molekyler er upolære?",
  o:["CO₂","CH₄","O₂","H₂O","NH₃","HCl"], c:[0,1,2],
- e:"CO₂ er lineært og CH₄ tetraedrisk, så bindings-dipolerne ophæver hinanden. O₂ har slet ingen forskel i elektronegativitet. Vand og ammoniak er bøjede, og HCl har kun én polær binding."},
+ e:"CO₂ er lineært og CH₄ tetraedrisk, så bindings-dipolerne ophæver hinanden. O₂ har slet ingen forskel i elektronegativitet. Vand er bøjet, ammoniak er pyramideformet, og HCl har kun én polær binding."},
 {t:'pt',d:2,k:'pt-grupper',type:'multi',q:"Hvilke af disse grundstoffer er ikke-metaller?",
  o:["Svovl","Chlor","Nitrogen","Aluminium","Calcium","Natrium"], c:[0,1,2],
  e:"Svovl, chlor og nitrogen står til højre for metal-trappen. Al, Ca og Na er metaller."},
@@ -17000,7 +17002,7 @@ const NYE_REFR2 = [
      Object.assign({pct:"30 %"}, R1234yf_KOMP)
    ],
    tags:[["HFO/HFC-blanding",""],["Ikke brandbart","safe"],["Temperatur-glid","danger"]],
-   desc:"Lavet til <b>transportkøl</b> — lastbiler, trailere og containere — som afløser for R404A. Driftsbilledet ligner R404A så meget, at anlægget kan blive stående, og afgangstemperaturen stiger kun lidt — langt mindre end med R407F eller R449A. GWP falder fra 3.922 til 2.139 (før 2.140), hvilket ikke er nok til nye anlæg, men var nok til at komme videre. Blandingen er <b>zeotrop</b> med et glid på ca. 4 K."},
+   desc:"Lavet til <b>transportkøl</b> — lastbiler, trailere og containere — som afløser for R404A. Driftsbilledet ligner R404A så meget, at anlægget kan blive stående, og afgangstemperaturen stiger kun lidt — langt mindre end med R407F eller R449A. GWP falder fra 3.922 til 2.139 (før 2.140), hvilket ikke er nok til mange typer nye anlæg, men var nok til at komme videre. Blandingen er <b>zeotrop</b> med et glid på ca. 4 K."},
   {r:"R507A", name:"HFC-blanding (azeotrop)", formula:"blanding", type:"hfc",
    atoms:{C:2,H:1,F:5}, gwp:3985, odp:0, bp:-47, safety:"A1", ped:2,
    blend:[
@@ -17677,7 +17679,7 @@ function initPHLOGP(){
 /* ============================================================
    OLIE OG KØLEMIDDEL
    Kilder: BITZER KT-500 (kølemiddel/olie-tabeller), AT-640 (ammoniak),
-   AT-660 (propan), A-270 og AF-710 (olie-oversigter), samt DIN 51503.
+   AT-660 (propan), ST-500 (skruekompressorer), A-270 og AF-710 (olie-oversigter), samt DIN 51503.
 ============================================================ */
 
 /* ---------- olietyperne ---------- */
@@ -17705,14 +17707,14 @@ const OLIER = {
     grupper:[[4,'polar'],[9,'polar'],[14,'polar'],[19,'polar']],
     txt:"En <b>ester</b>: fire fedtsyre-arme sat på et centralt alkohol-molekyle. Hver arm har en <b>C=O-gruppe</b>, hvor oxygen trækker hårdt i elektronerne — dét gør olien <b>polær</b>, og derfor kan den blande sig med de polære HFC- og HFO-kølemidler. Prisen er, at ester-bindingen kan spaltes af vand."},
   PAG:{navn:"Polyalkylenglykol", kort:"PAG", kemi:"Polyether — gentagne ilt-led",
-    pol:"polær", vg:"ISO VG 46–220", bitzer:"B-PAG 100 · BSG 68K", vand:"MEGET høj — mest af alle",
+    pol:"polær", vg:"ISO VG 46–220", bitzer:"BSG 68K · B-PAG 100 · B-PAG 220", vand:"MEGET høj — mest af alle",
     el:['C','C','O', 'C','C','O', 'C','C','O', 'C','C', 'C','C','C'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],
        [1,11],[4,12],[7,13]],
     grupper:[[2,'polar'],[5,'polar'],[8,'polar']],
     txt:"En lang kæde med <b>ilt-atomer indbygget</b> mellem carbon-leddene. Ilt-atomerne gør molekylet polært, men uden ester-gruppens svaghed over for vand. PAG optager til gengæld selv fugt og <b>må aldrig blandes med mineralsk olie eller POE</b>."},
   PAO:{navn:"Poly-alfa-olefin", kort:"PAO", kemi:"Syntetisk, forgrenet kulbrinte",
-    pol:"upolær", vg:"ISO VG 32–68", bitzer:"SHC 226E · SHC 230", vand:"meget lav",
+    pol:"upolær", vg:"ISO VG 32–220", bitzer:"SHC 226E · SHC 230", vand:"meget lav",
     el:['C','C','C','C','C','C','C','C', 'C','C', 'C','C'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7], [2,8],[8,9], [5,10],[10,11]],
     grupper:[], txt:"Kemisk set det samme som mineralsk olie — rene kulbrinter — men <b>bygget molekyle for molekyle</b> i stedet for destilleret. Kæderne er langt mere ens i længde og forgrening end i mineralsk olie, og det giver langt bedre egenskaber ved lave temperaturer og et meget højt viskositetsindeks."}
@@ -17732,7 +17734,7 @@ const OLIE_KM = {
     b:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8],[2,9],[2,10]],
     pol:"upolær (dipol 0,08 D)", rho:"493 kg/m³ ved 25 °C",
     anlaeg:"Varmepumper, køleskabe, mindre kompakte anlæg",
-    std:"PAO", bitzer:"SHC 230 · B-PAG 100 · BSG 68K",
+    std:"PAG", bitzer:"BSG 68K (PAG) · SHC 226E (PAO)",
     kerne:"Propan er selv en kulbrinte — <b>præcis samme stoftype som kulbrinte-olierne</b> (mineralsk olie, alkylbenzen og PAO). Her er problemet ikke, at de ikke kan blandes, men at de blander sig <b>alt for godt</b>."},
   R744:{navn:"R744", type:"CO₂", formel:"CO2", farve:"#f59e0b",
     el:['C','O','O'], b:[[0,1,2],[0,2,2]],
@@ -17744,7 +17746,7 @@ const OLIE_KM = {
     el:['N','H','H','H'], b:[[0,1],[0,2],[0,3]],
     pol:"stærkt polær (dipol 1,47 D)", rho:"603 kg/m³ ved 25 °C",
     anlaeg:"Industri, store frostanlæg, proceskøling",
-    std:"MO", bitzer:"B 100 · Reniso KC 68 · SHC 226E (PAO)",
+    std:"MO", bitzer:"Reniso KC 68 · SHC 226E (PAO)",
     kerne:"Ammoniak er <b>stærkt polært</b> og danner hydrogen-bindinger. Mineralsk olie er det stik modsatte, og de to blander sig praktisk talt <b>slet ikke</b> — opløseligheden er under én milliontedel. Det er ikke en fejl: hele anlægget er bygget op omkring det."}
 };
 
@@ -17753,20 +17755,20 @@ const OLIE_MATRIX = {
   R134a:{
     MO :{bl:'ingen', dom:'uegnet', txt:"Upolær olie og polært, klorfrit kølemiddel blander sig ikke. Olien følger med ud i anlægget, men <b>kommer aldrig tilbage</b> — den bliver liggende som en film i fordamperen, hvor den både ødelægger varmeovergangen og efterlader kompressoren uden smøring."},
     AB :{bl:'ingen', dom:'uegnet', txt:"Den aromatiske ring hjælper en smule, men langtfra nok. Alkylbenzen blev brugt til R22, hvor kloret gjorde arbejdet — det er der ikke mere."},
-    POE:{bl:'fuld', dom:'anbefalet', txt:"Ester-gruppens C=O er polær ligesom R134a, og de to blander sig fuldstændigt i hele driftsområdet. Olien følger kølemidlet rundt og kommer tilbage til kompressoren af sig selv. <b>Det er derfor BITZER fylder BSE 32 på alle HFC- og HFO-kompressorer.</b>"},
+    POE:{bl:'fuld', dom:'anbefalet', txt:"Ester-gruppens C=O er polær ligesom R134a, og de to blander sig fuldstændigt i hele driftsområdet. Olien følger kølemidlet rundt og kommer tilbage til kompressoren af sig selv. <b>Derfor er ester-olien BSE 32 BITZERs standard i stempelkompressorer til de fleste HFC- og HFO-kølemidler.</b>"},
     PAG:{bl:'fuld', dom:'saerlig', txt:"Blander sig fint og bruges i bilklima-anlæg med R134a. I stationære anlæg er den sjælden — og den <b>må aldrig blandes med POE eller mineralsk olie</b>."},
     PAO:{bl:'ingen', dom:'uegnet', txt:"PAO er kemisk set en kulbrinte ligesom mineralsk olie, bare syntetisk fremstillet. Den er lige så upolær — og lige så uegnet."}},
   R290:{
     MO :{bl:'formeget', dom:'brugbar', txt:"Kulbrinte i kulbrinte: de blander sig i alle forhold. Problemet er, at propan opløses i <b>meget store mængder</b> i olien og fortynder den, så viskositeten falder drastisk. Kræver høj basisviskositet, oliesumpvarmer og styr på overhedningen."},
     AB :{bl:'formeget', dom:'brugbar', txt:"Samme billede som mineralsk olie — fuld blandbarhed og kraftig fortynding."},
     POE:{bl:'fuld', dom:'brugbar', txt:"Blander sig godt med propan og bruges i anlæg, hvor kompressoren i forvejen er fyldt med ester-olie. Fortyndingen er stadig betydelig."},
-    PAG:{bl:'delvis', dom:'anbefalet', txt:"Her vender fordelen: propan opløses <b>mindre</b> i den polære PAG end i en kulbrinte-olie, så viskositeten holder bedre. Netop derfor bruger BITZER B-PAG 100 og BSG 68K til R290."},
-    PAO:{bl:'formeget', dom:'anbefalet', txt:"Standardvalget til propan-kompressorer. Fuldt blandbar som en kulbrinte, men med et meget højt viskositetsindeks, så den holder på filmen selv når propanen fortynder den."}},
+    PAG:{bl:'delvis', dom:'anbefalet', txt:"Her vender fordelen: propan opløses <b>mindre</b> i den polære PAG end i en kulbrinte-olie, så viskositeten holder bedre. Netop derfor er PAG-olien <b>BSG 68K</b> BITZERs standard i stempelkompressorer til R290."},
+    PAO:{bl:'formeget', dom:'anbefalet', txt:"BITZERs alternativ til PAG i propan-kompressorer (SHC 226E). Fuldt blandbar som en kulbrinte, men med et meget højt viskositetsindeks, så den holder på filmen, selv når propanen fortynder den. Til gengæld kræver den mindst 20 K overhedning ved kompressorens sugeside. De to olier må ikke blandes."}},
   R744:{
     MO :{bl:'ingen', dom:'uegnet', txt:"CO₂ og mineralsk olie skiller. Olien bliver hængende i systemet, og i et CO₂-anlæg med lange rør og lave temperaturer er der ingen vej tilbage til kompressoren."},
     AB :{bl:'ingen', dom:'uegnet', txt:"Samme problem som mineralsk olie."},
-    POE:{bl:'formeget', dom:'anbefalet', txt:"Ester-oliens polære grupper griber fat i CO₂-molekylets kvadrupol, og de to blander sig. Men CO₂ opløses i <b>meget store mængder</b> — derfor er BSE 60K og BSE 85K langt tykkere olier (ISO VG ca. 60 og 85) end de VG 32, man bruger til R134a. Den høje basisviskositet er der netop for at kompensere for fortyndingen."},
-    PAG:{bl:'delvis', dom:'saerlig', txt:"Bruges i enkelte CO₂-anlæg, men er ikke standard hos kompressorfabrikanterne."},
+    POE:{bl:'formeget', dom:'anbefalet', txt:"Ester-oliens polære grupper griber fat i CO₂-molekylets kvadrupol, og de to blander sig. Men CO₂ opløses i <b>meget store mængder</b> — derfor er BSE 60K og BSE 85K tykkere olier (55 og 80 cSt ved 40 °C) end de VG 32, man bruger til R134a. Den høje basisviskositet er der netop for at kompensere for fortyndingen."},
+    PAG:{bl:'delvis', dom:'saerlig', txt:"Bruges i CO₂-anlæg med særligt høje tryk. BITZER kræver PAG-olien <b>BSG 68K</b>, når trykket kommer over 40 bar på lavtrykssiden eller 120 bar på højtrykssiden. I andre CO₂-anlæg er ester-olien det almindelige."},
     PAO:{bl:'ingen', dom:'uegnet', txt:"Både PAO og CO₂ er upolære — men en ren kulbrinte har ingen polære grupper, som CO₂'s kvadrupol kan gribe fat i. De skiller, ligesom med mineralsk olie."}},
   R717:{
     MO :{bl:'ingen', dom:'anbefalet', txt:"Her er <b>manglende blandbarhed selve løsningen</b>. Ammoniak og mineralsk olie skiller fuldstændigt — opløseligheden er under én milliontedel. Anlægget bygges derfor med <b>olieudskiller</b> efter kompressoren og <b>oliepotter med aftapning</b> i bunden af fordamper og beholdere. Flydende ammoniak vejer kun ca. 600 kg/m³ mod oliens ca. 900, så <b>olien synker til bunds</b> og kan tappes af."},
@@ -18608,7 +18610,7 @@ function olieGlasStyr(){
         ? 'De to stoffer skiller ved <b>enhver</b> temperatur. Men flydende CO₂ er tungere end olien ved lave temperaturer og lettere over ca. 10 °C — derfor <b>skifter olien side</b>. Over 31 °C findes der slet ingen flydende CO₂.'
         : 'De to stoffer skiller ved <b>enhver</b> temperatur — det ændrer skyderen ikke på.')
       : gab!==undefined
-        ? `Blandbar ned til omkring <b>${gab} °C</b>. Under den temperatur åbner et
+        ? `Blandbar ned til omkring <b>${String(gab).replace('-','−')} °C</b>. Under den temperatur åbner et
            <b>blandbarhedsgab</b>, og de skiller i to lag. Derfor er lave fordampningstemperaturer
            det kritiske sted at kigge.`
         : 'Blandbar i hele det temperaturområde, et køleanlæg arbejder i.'}</p>`;
@@ -34427,7 +34429,7 @@ QZ.push(
 {t:'bind',d:3,k:'bind-polaritet',type:'sorter',q:"Sortér molekylerne: polære eller upolære?",
  kasser:['Polært molekyle','Upolært molekyle'],
  brikker:[['H₂O',0],['NH₃',0],['HCl',0],['CO₂',1],['CH₄',1],['O₂',1],['C₃H₈ (propan)',1],['CH₂F₂ (R32)',0]],
- e:"En polær binding er ikke nok — molekylets form skal også lade dipolerne stå tilbage. CO₂ er lineært og CH₄ symmetrisk, så bindingerne ophæver hinanden. Vand og ammoniak er bøjede, HCl har kun én skæv binding, og i R32 sidder de to fluor-atomer til samme side."},
+ e:"En polær binding er ikke nok — molekylets form skal også lade dipolerne stå tilbage. CO₂ er lineært og CH₄ symmetrisk, så bindingerne ophæver hinanden. Vand er bøjet, ammoniak er pyramideformet, HCl har kun én skæv binding, og i R32 sidder de to fluor-atomer til samme side."},
 {t:'bind',d:3,k:'bind-imf',type:'sorter',q:"Sortér stofferne efter den stærkeste kraft mellem deres molekyler.",
  kasser:['Hydrogen-bindinger','Dipol-dipol','Kun London-kræfter'],
  brikker:[['H₂O',0],['NH₃',0],['CH₃OH (methanol)',0],['R134a (C₂H₂F₄)',1],['HCl',1],['Propan (C₃H₈)',2],['CO₂',2],['N₂',2]],
@@ -34685,7 +34687,7 @@ QZ.push(
  svar:2.41, enhed:"bar", tol:0.05, hint:"Ved fast volumen er p/T konstant.",
  e:"2,0 × 353 / 293 = 2,4 bar absolut — p/T er konstant, men kun med absolut tryk. Det gælder for gas alene. Er der væske i flasken, følger trykket damptrykskurven i stedet — og den stiger langt stejlere. Derfor må flasker ikke stå i solen."},
 {t:'gas',d:1,k:'gas-lov',type:'tal',q:"Skriv værdien af gaskonstanten R i J/(mol·K) med to decimaler.",
- svar:8.31, enhed:"J/(mol·K)", tol:0.01, hint:"Den står nederst i fanen Idealgasloven — og den giver altid det samme.",
+ svar:8.31, enhed:"J/(mol·K)", tol:0.01, hint:"Den står i fanen Idealgasloven — og den giver altid det samme.",
  e:"R = 8,31 J/(mol·K) — eller 8,314, hvis man tager en decimal mere. Den er den samme for alle gasser; det er derfor, den hedder den universelle gaskonstant."},
 {t:'gas',d:1,k:'gas-lov',type:'udfyld',q:"Udfyld: enhederne i idealgasloven.",
  tekst:"Idealgasloven skrives p·V = n·R·T. Trykket p måles i ___, volumen V i ___ og temperaturen T i ___.",
@@ -34858,7 +34860,7 @@ QZ.push(
  brikker:[['R134a',0],['R32',0],['CO₂ (R744)',0],['Propan (R290)',1],['Ammoniak (R717)',1]],
  e:"For R134a tillader ADR 1,047 kg/L, men den danske grænse er 0,6 — næsten det halve; det samme for R32 og CO₂. Propan og ammoniak er så lette som væske, at ADR's faktor ligger under 0,6, og så er ADR strengest. CO₂, propan og ammoniak hører slet ikke hjemme i KMO's returflaske — her sammenlignes kun reglerne."},
 {t:'flaske',d:2,k:'fla-retur',type:'par',q:"Sæt reglen sammen med den, der har fastsat den.",
- par:[["Fyldningsfaktorer ved transport på vej","ADR"],["Krav til selve flasken: stål, mindst 14 L, og kg pr. liter","Arbejdstilsynet — vejledning B.4.4"],["Hvad der må i returflasken, og pant pr. kg","KMO — Kølebranchens Miljøordning"],["Kølemontørcertifikat, kategori I–IV","Bekendtgørelsen om anvendelse af trykbærende udstyr"]],
+ par:[["Fyldningsfaktorer ved transport på vej","ADR"],["Krav til selve flasken: stål, mindst 14 L, og kg pr. liter","Arbejdstilsynet — vejledning B.4.4"],["Hvad der må i returflasken, og pant pr. kg","KMO — Kølebranchens Miljøordning"],["Kølemontørcertifikat, type I–III","Bekendtgørelsen om arbejdsmiljøfaglige uddannelser"]],
  e:"ADR handler om transport, Arbejdstilsynet om selve beholderen, KMO om, hvad der må komme i den. Den strengeste regel er den, der gælder — og flaskens egen mærkning slår altid et regnestykke. F-gas-certifikatet kommer oveni fra F-gasforordningen."},
 {t:'flaske',d:2,k:'fla-retur',type:'tekst',q:"Hvilken farve er den særlige returflaske til brandbare HFC'er og HFO'er mærket med?",
  svar:['rød/orange','rødorange','rød-orange','rød','orange','rød og orange','rødogorange','roed/orange','roedorange','roed','orange/rød','orangerød','orange-rød','orange og rød','orangeogrød','orangeroed','orange/roed'], facit:"Rød/orange", plads:"farve",
