@@ -985,13 +985,14 @@
     padding:16px 4px 12px;margin-bottom:2px}
   .rx-sp{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
   .rx-top{display:flex;align-items:center;gap:5px}
-  .rx-mods{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;
-    max-width:min(340px,34vw)}
-  .rxm{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:1px}
-  .rxm.salt{border-style:dashed}
+  .rx-mods{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px}
+  .rx-mods:empty{display:none}
+  .rxm{display:block;box-sizing:content-box;padding:8px;border-radius:14px;
+    background:radial-gradient(ellipse at 50% 38%,rgba(130,175,235,.13),rgba(130,175,235,.035) 75%)}
   .rxm.ny{animation:rxpop .45s cubic-bezier(.22,1.4,.4,1)}
   @keyframes rxpop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-  .rx-modelnote{text-align:center;max-width:70ch;margin:0 auto 14px}
+  #rxModelNote sup,#rxModelNote sub{line-height:0}
+  .rx-plus{color:#ff9d8b;font-weight:600} .rx-minus{color:#8ecbff;font-weight:600}
   .rx-step{display:flex;flex-direction:column;gap:2px}
   .rx-step button{width:22px;height:17px;padding:0;line-height:1;font-size:9px;border-radius:5px;
     border:1px solid var(--line);background:#0e1d31;color:var(--muted);cursor:pointer}
@@ -1014,6 +1015,25 @@
     box-shadow:inset 0 0 0 1px rgba(6,14,24,.35)}
   .rx-ok{color:var(--ok);font-weight:700}
   .rx-diff{font-size:calc(11.5px + var(--lille));color:var(--warn);font-weight:400}
+  .rx-eq .rx-arrow{transition:color .3s} .rx-eq.ok .rx-arrow{color:var(--ok)}
+  .rx-rk{display:none}
+  /* på en computer er regnskabet en vægt: atomet i midten, venstre og højre sides kugler på hver sin side */
+  @media(min-width:1180px){
+    .rx-eq{gap:10px 16px;padding:8px 0 6px}
+    .rx-sp{gap:12px}
+    .rx-top{gap:7px}
+    .rx-coef,.rx-f{font-size:32px} .rx-coef{min-width:38px}
+    .rx-op{font-size:28px;margin-top:7px} .rx-arrow{font-size:36px;margin-top:-4px}
+    .rx-step{gap:3px} .rx-step button{width:30px;height:21px;font-size:11px}
+    .rx-tbl{grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr) 10.5em;gap:7px 12px}
+    .rx-tbl .rx-hd{grid-row:1;text-align:center} .rx-tbl .rx-cell,.rx-tbl .rx-rk{grid-row:var(--r)}
+    .rx-rk{display:flex;min-width:0} .rx-rk.rv{grid-column:1;justify-content:flex-end} .rx-rk.rh{grid-column:5}
+    .rx-tbl .hv{grid-column:1/3} .rx-tbl .vt{grid-column:2} .rx-tbl .hs,.rx-tbl .sym{grid-column:3} .rx-tbl .hh{grid-column:4/6} .rx-tbl .ht{grid-column:4} .rx-tbl .hd,.rx-tbl .dt{grid-column:6}
+    .rx-tbl .vt,.rx-tbl .ht{font-size:17px;min-width:1.4em} .rx-tbl .vt{text-align:right} .rx-tbl .hv{text-align:right} .rx-tbl .hh{text-align:left}
+    .rx-bund{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:start;margin-top:14px}
+    .rx-bund .row{margin-top:0!important} .rx-bund .hint{margin:0}
+    .rx-dot{width:28px;height:28px}
+  }
 
   .chip-hfo{background:rgba(63,169,245,.2);color:#9fd0ff}
 
@@ -2210,8 +2230,9 @@
   @media(max-width:620px){.sbm-lbl{min-width:100%}}
   .sbm-kort{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.2fr);gap:22px;align-items:start}
   @media(max-width:820px){.sbm-kort{grid-template-columns:1fr}}
+  @media(min-width:821px){.sbm-fig{min-height:352px;display:flex;flex-direction:column}}   /* samme højde, så teksten ikke hopper */
   .sbm-fig{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px}
-  .sbm{width:100%;height:auto;display:block;max-height:330px}
+  .sbm{max-width:100%;height:auto;display:block;margin:auto}
   .sbm-head{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:10px}
   .sbm-head h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0}
   .sbm-formel{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--gold)}
@@ -2244,7 +2265,7 @@
     border-radius:10px;padding:8px 12px;font-size:calc(12.5px + var(--tekst));line-height:1.5;color:var(--muted)}
   .sbm-r-navn{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
   .sbm-r.sur{border-left-color:#e8533f}   .sbm-r.sur .sbm-r-navn{color:#ff9d83}
-  .sbm-r.ohion{border-left-color:#5ad19a} .sbm-r.ohion .sbm-r-navn{color:var(--ok)}
+  .sbm-r.ohion{border-left-color:#3fa9f5} .sbm-r.ohion .sbm-r-navn{color:#8ecbff}
   .sbm-r.par{border-left-color:#7be0c4}   .sbm-r.par .sbm-r-navn{color:var(--noble)}
   .sbm-r.ikke{border-left-color:#8fa6c6}
   .sbm-r.ohkov{border-left-color:#8fa6c6}
@@ -3752,17 +3773,6 @@
     <div class="card">
       <h2><span class="opg-mrk" id="opgmrk-rx">OPGAVER</span>Afstem et reaktions-skema</h2>
       <div class="mb-tasks" id="rxTasks"></div>
-    </div>
-
-    <div class="card" style="margin-top:18px">
-      <h2>Afstem skemaet</h2>
-      <div class="rx-eq" id="rxEq"></div>
-      <p class="hint rx-modelnote" id="rxModelNote"></p>
-      <div class="verdict neutral" id="rxVerdict"></div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn" onclick="rxNulstil()">Nulstil koefficienter</button>
-        <button class="btn" onclick="rxFacit()">Vis facit</button>
-      </div>
       <p class="hint">
         <b>Sådan gør du:</b> brug ▲ og ▼ — eller klik på selve tallet for at tælle op.
         Start med det grundstof, der kun optræder ét sted på hver side (ofte carbon),
@@ -3770,6 +3780,18 @@
         og sæt det halve tal foran O₂. Det ødelægger ikke de andre grundstoffer.
         Giver det en halv, så gang hele skemaet med 2.
       </p>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Afstem skemaet</h2>
+      <div class="rx-eq" id="rxEq"></div>
+      <div class="verdict neutral" id="rxVerdict"></div>
+      <div class="rx-bund"><div class="row" style="margin-top:14px">
+        <button class="btn" onclick="rxNulstil()">Nulstil koefficienter</button>
+        <button class="btn" onclick="rxFacit()">Vis facit</button>
+      </div>
+        <p class="hint" id="rxModelNote"></p>
+      </div>
     </div>
 
     <div class="grid" style="margin-top:18px">
@@ -13221,9 +13243,10 @@ function initRX(){
   rxRender();
 }
 function rxChips(){
-  document.getElementById('rxTasks').innerHTML = RX.map((r,i)=>
-    `<button class="mb-task opg${r.id===rxAktiv?' on':''}${rxLoest.has(r.id)?' done':''}"
-      onclick="rxVaelg('${r.id}')">${rxLoest.has(r.id)?'✓ ':''}${i+1}. ${r.navn}</button>`).join('');
+  const el=document.getElementById('rxTasks');
+  if(!el.children.length) el.innerHTML = RX.map(r=>`<button onclick="rxVaelg('${r.id}')"></button>`).join('');
+  RX.forEach((r,i)=>{ const b=el.children[i], loest=rxLoest.has(r.id);
+    b.className='mb-task opg'+(r.id===rxAktiv?' on':'')+(loest?' done':''); b.textContent=(loest?'✓ ':'')+(i+1)+'. '+r.navn; });
   opgMrk('rx', RX.length, RX.filter(r=>rxLoest.has(r.id)).length);
 }
 function rxVaelg(id){ rxAktiv=id; rxChips(); rxRender(); }
@@ -13242,60 +13265,86 @@ function rxKlik(i){
 function rxNulstil(){ rxFacitVist.delete(rxAktiv); rxKoef[rxAktiv]=new Array(rxArter(rxOpg()).length).fill(1); rxRender(); }
 function rxFacit(){ rxFacitVist.add(rxAktiv); rxKoef[rxAktiv]=rxOpg().facit.slice(); rxRender(); }
 
-function rxRender(){
-  const r=rxOpg(), koef=rxKoef[r.id];
-  const n=r.v.length;
-
-  // selve ligningen — med partikler under hvert stof
-  const vis = rxKanVises(r, koef);
-  const art=(f,i)=>{
-    let mods='';
-    if(vis){
-      const foer = rxSidst[r.id] ? (rxSidst[r.id][i]||0) : 0;
-      for(let n2=0;n2<koef[i];n2++) mods += rxModelSVG(f, n2>=foer);
-    }
-    return `<div class="rx-sp">
+/* Skemaet bygges én gang; derefter bliver kun tallene og partiklerne skiftet, så knapperne bliver stående */
+let rxBygget = {};
+function rxByg(r){
+  const el = document.getElementById('rxEq'), n = r.v.length, arter = rxArter(r);
+  el.innerHTML = arter.map((f, i) => (i === n ? '<span class="rx-op rx-arrow">→</span>' : i ? '<span class="rx-op">+</span>' : '') +
+    `<div class="rx-sp">
       <div class="rx-top">
         <div class="rx-step">
-          <button onclick="rxSaet(${i},1)" aria-label="flere">▲</button>
-          <button onclick="rxSaet(${i},-1)" aria-label="færre">▼</button>
+          <button onclick="rxSaet(${i},1)" aria-label="flere ${f}">▲</button>
+          <button onclick="rxSaet(${i},-1)" aria-label="færre ${f}">▼</button>
         </div>
-        <button class="rx-coef${koef[i]>1?' on':''}" onclick="rxKlik(${i})" title="klik for at tælle op">${koef[i]}</button>
+        <button class="rx-coef" onclick="rxKlik(${i})" title="klik for at tælle op"></button>
         <span class="rx-f">${mbFmt(f)}</span>
       </div>
-      ${vis?`<div class="rx-mods">${mods}</div>`:''}
-    </div>`;
-  };
-  let eq='';
-  r.v.forEach((f,i)=>{ if(i) eq+='<span class="rx-op">+</span>'; eq+=art(f,i); });
-  eq+='<span class="rx-op rx-arrow">→</span>';
-  r.h.forEach((f,i)=>{ if(i) eq+='<span class="rx-op">+</span>'; eq+=art(f,n+i); });
-  document.getElementById('rxEq').innerHTML=eq;
+      <div class="rx-mods"></div>
+    </div>`).join('');
+  const st = getComputedStyle(el), W = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight), luft = parseFloat(st.columnGap) || 0;
+  const top = [...el.querySelectorAll('.rx-top')].map(e => e.offsetWidth + 34);              /* 34: plads til et tocifret tal */
+  const tegn = [...el.querySelectorAll('.rx-op')].reduce((s, e) => s + e.offsetWidth, 0) + luft*(el.children.length - 1) + 4;
+  const p = rxPlads(r, W, top, tegn);
+  [...el.querySelectorAll('.rx-mods')].forEach((e, i) => { e.style.maxWidth = Math.ceil(p.maks[i]) + 'px'; });
+  rxBygget = {id:r.id, W:W, bred:el.clientWidth, s:p.s};
+}
+window.addEventListener('resize', () => {
+  const el = document.getElementById('rxEq');
+  if(rxBygget.id && el.clientWidth && el.clientWidth !== rxBygget.bred) rxRender();
+});
+
+/* atom-regnskabets kugler: én for hvert atom, og en tom, stiplet ring for hvert, der mangler */
+function rxKugler(cv, el, antal, mangler, venstre){
+  const W = cv.parentNode.clientWidth, n = antal + mangler; cv.width = cv.height = 0; cv.style.width = cv.style.height = '0px';
+  if(!W || !n || n > 90) return;
+  const paa = d => Math.max(1, Math.floor((W + 3)/(d + 3)));
+  let d = 17; while(d > 9 && Math.ceil(n/paa(d)) > 2) d--;
+  const pr = Math.min(n, paa(d)), R = Math.ceil(n/pr), B = pr*(d + 3), H = R*(d + 3), dpr = Math.max(2, window.devicePixelRatio || 1), g = cv.getContext('2d');
+  cv.width = B*dpr; cv.height = H*dpr; cv.style.width = B + 'px'; cv.style.height = H + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for(let i = 0; i < n; i++){
+    const k = i % pr, x = venstre ? B - 1.5 - d - k*(d + 3) : 1.5 + k*(d + 3), y = 1.5 + Math.floor(i/pr)*(d + 3);
+    if(i < antal){ g.drawImage(kmKugle(ATOM_COL[el] || '#b0b0b0', 0, true), x, y, d, d); continue; }
+    g.strokeStyle = '#f1c75e'; g.lineWidth = 1.4; g.setLineDash([2.6, 2.2]); g.beginPath(); g.arc(x + d/2, y + d/2, d/2 - 1, 0, 6.2832); g.stroke(); g.setLineDash([]);
+  }
+}
+
+function rxRender(){
+  const r=rxOpg(), koef=rxKoef[r.id], el=document.getElementById('rxEq');
+  if(rxBygget.id !== r.id || (el.clientWidth && el.clientWidth !== rxBygget.bred)) rxByg(r);
+
+  // tallene, og partiklerne under hvert stof
+  const vis = rxKanVises(r, koef, rxBygget.W), arter = rxArter(r), sidst = rxSidst[r.id] || [];
+  [...el.querySelectorAll('.rx-sp')].forEach((e, i) => {
+    const c = e.querySelector('.rx-coef'), m = e.querySelector('.rx-mods'), n = vis ? koef[i] : 0;
+    c.textContent = koef[i]; c.classList.toggle('on', koef[i] > 1); c.setAttribute('aria-label', koef[i] + ' ' + arter[i] + ' — klik for at tælle op');
+    while(m.children.length > n) m.lastChild.remove();
+    while(m.children.length < n) m.appendChild(rxPartikel(arter[i], rxBygget.s, m.children.length >= (sidst[i] || 0)));
+  });
   rxSidst[r.id]=koef.slice();
   const note=document.getElementById('rxModelNote');
-  if(note) note.innerHTML = vis
-    ? 'Under hvert stof står lige så mange partikler, som tallet foran siger. Sætter du tallet op, kommer der én mere — og så kan du se atomerne blive talt med. '
-      + 'Stregerne er <b>kovalente bindinger</b> — to streger er en dobbeltbinding. Er rammen stiplet, er stoffet et <b>salt</b>: '
-      + 'dér holder ionerne sammen af ladning, og plus og minus står ved de atomer, der bærer den. Inde i en sammensat ion som '
-      + 'CO₃²⁻ er bindingerne derimod kovalente.'
+  if(note) note.innerHTML = vis ? rxModelTekst(arter)
     : 'Der er for mange partikler i dette skema til at tegne dem — hold øje med atom-regnskabet i stedet.';
 
   // atom-regnskab
   const {V,H,sym}=rxTael(r,koef);
   document.getElementById('rxCount').innerHTML =
     `<div class="rx-tbl">
-       <div class="rx-hd">Atom</div><div class="rx-hd">Venstre</div><div class="rx-hd">Højre</div><div class="rx-hd"></div>
-       ${sym.map(s=>{
-         const a=V[s]||0, b=H[s]||0, ok=a===b;
-         return `<div class="rx-cell sym"><span class="rx-dot" style="background:${ATOM_COL[s]||'#8fa6c6'};color:${atomInk(s)}">${s}</span></div>
-                 <div class="rx-cell ${ok?'':'bad'}">${a}</div>
-                 <div class="rx-cell ${ok?'':'bad'}">${b}</div>
-                 <div class="rx-cell">${ok?'<span class="rx-ok">✓</span>':`<span class="rx-diff">${a>b?'mangler '+(a-b)+' til højre':'mangler '+(b-a)+' til venstre'}</span>`}</div>`;
+       <div class="rx-hd hs">Atom</div><div class="rx-hd hv">Venstre</div><div class="rx-hd hh">Højre</div><div class="rx-hd hd"></div>
+       ${sym.map((s, i)=>{
+         const a=V[s]||0, b=H[s]||0, ok=a===b, r2='style="--r:'+(i+2)+'"';
+         return `<div class="rx-cell sym" ${r2}><span class="rx-dot" style="background:${ATOM_COL[s]||'#8fa6c6'};color:${atomInk(s)}">${s}</span></div>
+                 <div class="rx-cell vt ${ok?'':'bad'}" ${r2}>${a}</div>
+                 <div class="rx-cell ht ${ok?'':'bad'}" ${r2}>${b}</div>
+                 <div class="rx-cell dt" ${r2}>${ok?'<span class="rx-ok">✓</span>':`<span class="rx-diff">${a>b?'mangler '+(a-b)+' til højre':'mangler '+(b-a)+' til venstre'}</span>`}</div>
+                 <div class="rx-rk rv" ${r2}><canvas data-k="${s}|${a}|${Math.max(0,b-a)}|v" aria-hidden="true"></canvas></div>
+                 <div class="rx-rk rh" ${r2}><canvas data-k="${s}|${b}|${Math.max(0,a-b)}|h" aria-hidden="true"></canvas></div>`;
        }).join('')}
      </div>`;
+  document.querySelectorAll('#rxCount canvas').forEach(c=>{ const [e,n2,m,side]=c.dataset.k.split('|'); rxKugler(c, e, +n2, +m, side==='v'); });
 
   // dom
   const skæve=sym.filter(s=>(V[s]||0)!==(H[s]||0));
+  el.classList.toggle('ok', !skæve.length && koef.reduce((a,b)=>rxGcd(a,b))===1);
   const v=document.getElementById('rxVerdict');
   if(!skæve.length){
     let g=koef.reduce((a,b)=>rxGcd(a,b));
@@ -13323,6 +13372,21 @@ function rxRender(){
   document.getElementById('rxInfo').innerHTML =
     `<p class="eld-txt" style="margin-top:0">${r.txt}</p>` +
     (r.koel?`<div class="eld-koel"><b>KØL-KOBLING:</b> ${r.koel}</div>`:'');
+}
+
+/* forklaringen til modellerne: kun det, der er med i netop dette skema */
+function rxModelTekst(arter){
+  const M = arter.map(rxModel), sam = new Set(), io = M.some(m => m.ioner.length);
+  const dobbelt = M.some(m => m.b.some(b => b[2] === 2)), tre = M.some(m => m.b.some(b => b[2] === 3));
+  M.forEach(m => m.ioner.forEach(n => { if(n.f) sam.add(n.f + '|' + n.q); }));
+  const navn = [...sam].map(t => { const [f, q] = t.split('|'); return `<b>${mbFmt(f)}<sup>${q}</sup></b>`; });
+  let s = '<b>Modellerne:</b> under hvert stof står lige så mange partikler, som tallet foran siger. '
+    + 'Pindene er <b>kovalente bindinger</b>' + (dobbelt ? ' — to pinde er en dobbeltbinding' + (tre ? ', tre er en tripelbinding' : '') : tre ? ' — tre pinde er en tripelbinding' : '') + '.';
+  if(io) s += ' I et <b>salt</b> er der ingen pind mellem ionerne: dér er det plus og minus, der holder sammen. '
+    + 'Hver ion har sin egen sky — <span class="rx-plus">rød om plus</span> og <span class="rx-minus">blå om minus</span>.';
+  if(navn.length) s += ` ${navn.join(' og ')} er <b>${navn.length > 1 ? 'sammensatte ioner' : 'en sammensat ion'}</b>: `
+    + `flere atomer, der er bundet sammen og følges ad som én ion.`;
+  return s;
 }
 
 /* ============================================================
@@ -15700,169 +15764,231 @@ function saltModel(){
    Under hvert stof tegnes lige så mange partikler, som
    koefficienten siger. Sætter man tallet op, dukker der
    én mere op — så kan man se atomerne komme til.
-============================================================ */
-const RX_MODEL = {
-  H2   :{el:['H','H'],                       b:[[0,1,1]]},
-  O2   :{el:['O','O'],                       b:[[0,1,2]]},
-  N2   :{el:['N','N'],                       b:[[0,1,3]]},
-  H2O  :{el:['O','H','H'],                   b:[[0,1],[0,2]]},
-  CO2  :{el:['C','O','O'],                   b:[[0,1,2],[0,2,2]]},
-  CO   :{el:['C','O'],                       b:[[0,1,3]]},
-  CH4  :{el:['C','H','H','H','H'],           b:[[0,1],[0,2],[0,3],[0,4]]},
-  NH3  :{el:['N','H','H','H'],               b:[[0,1],[0,2],[0,3]]},
-  SO2  :{el:['S','O','O'],                   b:[[0,1,2],[0,2,2]]},
-  SO3  :{el:['S','O','O','O'],               b:[[0,1,2],[0,2,2],[0,3,2]]},
-  H2SO4:{el:['S','O','O','O','O','H','H'],   b:[[0,1,2],[0,2,2],[0,3],[0,4],[3,5],[4,6]]},
-  C3H8 :{el:['C','C','C','H','H','H','H','H','H','H','H'],
-         b:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8],[2,9],[2,10]]},
-  C4H10:{el:['C','C','C','C','H','H','H','H','H','H','H','H','H','H'],
-         b:[[0,1],[0,2],[0,3],[0,13],[1,4],[1,5],[1,6],[2,7],[2,8],[2,9],[3,10],[3,11],[3,12]]},  /* isobutan (R600a): forgrenet, C0 i midten med ét H */
-  /* rene grundstoffer */
-  C    :{el:['C'],  b:[]},
-  /* Rene metaller er hverken molekyler eller salte — de har et
-     metalgitter. Flaget ion:true gav dem saltets stiplede ramme og
-     dermed en forkert mærkat. */
-  Mg   :{el:['Mg'], b:[]},
-  Fe   :{el:['Fe'], b:[]},
-  Al   :{el:['Al'], b:[]},
-  /* Salte — formel-enheder, ikke molekyler. q er ionladningerne, sat paa
-     de enkelte atomer: metallet afgav sine elektroner, og i en sammensat
-     ion sidder minusset paa de iltatomer, der kun har én binding.
-     Inde i den sammensatte ion er bindingerne derimod kovalente, og
-     bindingsordenen er skrevet paa — det er dét, der goer carbonat til
-     en enhed og ikke fire loese kugler. */
-  MgO      :{el:['Mg','O'],                       b:[],                          ion:true,
-             q:{0:'2+', 1:'2−'}},
-  /* ionerne skiftes i ringen, saa de to 3+-ioner ikke staar som naboer */
-  Fe2O3    :{el:['Fe','O','Fe','O','O'],          b:[],                          ion:true,
-             q:{0:'3+', 1:'2−', 2:'3+', 3:'2−', 4:'2−'}},
-  Al2O3    :{el:['Al','O','Al','O','O'],          b:[],                          ion:true,
-             q:{0:'3+', 1:'2−', 2:'3+', 3:'2−', 4:'2−'}},
-  /* Saltene med en sammensat ion har faste pladser (pos, i ångström, y op): metalionen
-     sidder op ad det iltatom, der bærer minusset, så plus og minus står sammen.
-     qa er retningen (grader, 0 = højre, 90 = op), ladningstegnet sidder i, uden for kuglen. */
-  NaOH     :{el:['Na','O','H'],                   b:[[1,2]],                     ion:true,
-             q:{0:'+', 1:'−'},
-             pos:[[-1.05,0],[0,0],[0.95,0]], qa:{0:90, 1:90}},
-  "Ca(OH)2":{el:['Ca','O','H','O','H'],           b:[[1,2],[3,4]],               ion:true,
-             q:{0:'2+', 1:'−', 3:'−'},
-             pos:[[0,0],[-1.05,0],[-1.75,-0.62],[1.05,0],[1.75,-0.62]], qa:{0:90, 1:90, 3:90}},
-  /* carbonat: én C=O og to C–O⁻ — calciumionen sidder mellem de to O⁻ */
-  CaCO3    :{el:['Ca','C','O','O','O'],           b:[[1,2,2],[1,3],[1,4]],       ion:true,
-             q:{0:'2+', 3:'−', 4:'−'},
-             pos:[[0,-1.25],[0,0.25],[0,1.5],[-1.08,-0.37],[1.08,-0.37]], qa:{0:270, 3:165, 4:15}},
-  Na2CO3   :{el:['Na','Na','C','O','O','O'],      b:[[2,3,2],[2,4],[2,5]],       ion:true,
-             q:{0:'+', 1:'+', 4:'−', 5:'−'},
-             pos:[[-1.85,-1.05],[1.85,-1.05],[0,0.25],[0,1.5],[-1.08,-0.37],[1.08,-0.37]],
-             qa:{0:225, 1:315, 4:150, 5:30}},
-  /* hydrogencarbonat: C=O, C–O–H og C–O⁻ — natriumionen ved O⁻ */
-  NaHCO3   :{el:['Na','C','O','O','O','H'],       b:[[1,2],[1,3,2],[1,4],[2,5]], ion:true,
-             q:{0:'+', 4:'−'},
-             pos:[[1.85,-1.05],[0,0.25],[-1.08,-0.37],[0,1.5],[1.08,-0.37],[-1.9,0.12]], qa:{0:315, 4:30}},
-  /* sulfat: to S=O og to S–O⁻ — en natriumion ved hver O⁻ */
-  Na2SO4   :{el:['Na','Na','S','O','O','O','O'],  b:[[2,3,2],[2,4,2],[2,5],[2,6]], ion:true,
-             q:{0:'+', 1:'+', 5:'−', 6:'−'},
-             pos:[[-2.3,-0.62],[2.3,-0.62],[0,0],[0,1.45],[0,-1.45],[-1.45,0],[1.45,0]],
-             qa:{0:225, 1:315, 5:135, 6:45}}
-};
 
-const rxLayoutCache = {};
-function rxLayout(f){
-  if(rxLayoutCache[f]) return rxLayoutCache[f];
-  const m=RX_MODEL[f]; if(!m) return null;
-  const els=m.el.map(e=>({el:e}));
-  /* MgO, Fe2O3 og Al2O3 har ingen kovalente bindinger — de er ioner, der
-     holder sammen af ladning. Saa har mbRelax intet at arbejde med, og
-     atomerne endte i en klump, hvor ladningstegnene laa oven paa
-     nabokuglen. De laegges i stedet paa en ring med luft imellem, saa
-     baade symbol og ladning kan laeses. */
-  const ring = m.b.length===0 && m.el.length>1;
-  const p = m.pos ? m.pos
-          : m.el.length===1 ? [[0,0]]
-          : m.b.length===0
-            ? m.el.map((e,i)=>{
-                const a = -Math.PI/2 + i*2*Math.PI/m.el.length;
-                const R = 0.60 + m.el.length*0.17;
-                return [Math.cos(a)*R, Math.sin(a)*R];
-              })
-            : mbRelax(els, m.b, 2);
-  /* Kuglerne var saa store i forhold til bindingslaengden, at stregen
-     forsvandt bag dem — der stod ca. 1 px tilbage mellem O og H i vand.
-     Mindre kugler og flere pixels pr. ångström, saa bindingen kan ses.
-     Det er en kugle-og-pind-model nu, ikke en rumfyldende. */
-  /* I et salt tegnes de frie ioner med ionradius: metalionen er mindre end sit atom, O²⁻ er større.
-     Atomer i en sammensat ion (OH⁻, CO₃²⁻, SO₄²⁻) har bindinger og beholder den kovalente radius. */
-  const fri = i => !m.b.some(b=>b[0]===i||b[1]===i);
-  const r = m.el.map((e,i)=> (m.ion && fri(i) && ION_RADIUS[e]) ? 5.0 + ION_RADIUS[e]*3.6 : 5.0 + (MB_COVR[e]||0.9)*3.6);
-  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  const K=23;                                   // px pr. ångström
-  const q0=m.q||{};
-  const pts=p.map((q,i)=>({x:q[0]*K, y:-q[1]*K, r:r[i], el:m.el[i], q:q0[i]||''}));
-  /* ladningstegnet sidder lige uden for kuglen: i retningen qa, i ringen udad fra midten,
-     ellers oppe til højre. Så ligger det hverken oven på bogstavet eller på nabokuglen */
-  pts.forEach((q,i)=>{
-    if(!q.q) return;
-    const g = (m.qa && m.qa[i]!=null) ? m.qa[i]
-            : ring ? Math.atan2(p[i][1], p[i][0])*180/Math.PI : 45;
-    const a = g*Math.PI/180, d = q.r + 5 + (q.q.length>1 ? 3.5*Math.abs(Math.cos(a)) : 0);
-    q.lx = q.x + d*Math.cos(a); q.ly = q.y - d*Math.sin(a);
-  });
-  pts.forEach(q=>{ x0=Math.min(x0,q.x-q.r); x1=Math.max(x1,q.x+q.r);
-                   y0=Math.min(y0,q.y-q.r); y1=Math.max(y1,q.y+q.r);
-                   if(q.q){ const hw=3.5*q.q.length+1;   /* tegnet skal med i rammen */
-                            x0=Math.min(x0,q.lx-hw); x1=Math.max(x1,q.lx+hw);
-                            y0=Math.min(y0,q.ly-6); y1=Math.max(y1,q.ly+6); } });
-  const pad=3;
-  const ud={pts, bonds:m.b, ion:!!m.ion,
-            vb:[x0-pad, y0-pad, (x1-x0)+2*pad, (y1-y0)+2*pad]};
-  rxLayoutCache[f]=ud;
-  return ud;
+   Kugler og pinde er de samme som i 3D-modellerne (kmKugle og kmRoer),
+   og vinklerne er de rigtige. Modellerne står stille og er drejet, så
+   hvert eneste atom kan ses og tælles.
+
+   Én sky = én ion: rød om plus-ioner, blå om minus-ioner. En sammensat
+   ion har én fælles sky med sin formel på. Pindene inde i den er kovalente
+   bindinger; mellem ionerne er der ingen pind, for dér holder ladningen sammen.
+   Alle mål er i Å, x mod højre, y op, z mod beskueren.
+============================================================ */
+const RX_STRAEK = 1.16;                               /* bindingerne er trukket lidt ud, så pindene kan ses og tælles */
+const RX_R = {H:0.31, C:0.42, N:0.41, O:0.40, S:0.52, Cl:0.56, Mg:0.50, Fe:0.48, Al:0.46};
+const RX_ION_R = {Na:0.43, Ca:0.43, Mg:0.40, Fe:0.40, Al:0.39, O:0.50};   /* metalionen er mindre end sit atom, O²⁻ er større */
+const RX_SKY = 0.10;                                  /* skyens afstand til kuglerne */
+
+function rxVip(p, ry, rx){                            /* drej om den lodrette og derefter om den vandrette akse (grader) */
+  const a = ry*Math.PI/180, b = rx*Math.PI/180, x = Math.cos(a)*p[0] + Math.sin(a)*p[2], z = -Math.sin(a)*p[0] + Math.cos(a)*p[2];
+  return [x, Math.cos(b)*p[1] - Math.sin(b)*z, Math.sin(b)*p[1] + Math.cos(b)*z];
 }
-function rxModelSVG(f, ny){
-  const L=rxLayout(f); if(!L) return '';
-  // tegn i naturlig størrelse, så store molekyler ikke bliver mikroskopiske
-  const sc=Math.min(1, 118/Math.max(L.vb[2], L.vb[3]));
-  const w=Math.round(L.vb[2]*sc), h=Math.round(L.vb[3]*sc);
-  let s='';
-  L.bonds.forEach(([i,j,o])=>{
-    const A=L.pts[i], B=L.pts[j];
-    const dx=B.y-A.y, dy=A.x-B.x, Ln=Math.hypot(dx,dy)||1;
-    const off = o===3?[-3.4,0,3.4] : o===2?[-3,3] : [0];
-    off.forEach(k=>{
-      s+=`<line x1="${(A.x+k*dx/Ln).toFixed(1)}" y1="${(A.y+k*dy/Ln).toFixed(1)}"
-                x2="${(B.x+k*dx/Ln).toFixed(1)}" y2="${(B.y+k*dy/Ln).toFixed(1)}"
-                stroke="#8fa6c6" stroke-width="${o>1?1.5:2.1}" stroke-linecap="round"/>`;
+/* et molekyle fra de rigtige 3D-koordinater, set fra den vinkel, hvor intet atom skjuler et andet */
+function rxFra3D(g, ry, rx){
+  return {at:g.atoms.map(a => ({el:a.el, p:rxVip(a.p, ry, rx).map(t => t*RX_STRAEK)})),
+          b:g.bonds.map(b => [b[0], b[1], b[2] === 3 ? 3 : b[2] ? 2 : 1])};
+}
+const rxPar = (a, b, L, o) => ({at:[{el:a, p:[-L*RX_STRAEK/2, 0, 0]}, {el:b, p:[L*RX_STRAEK/2, 0, 0]}], b:[[0, 1, o]]});
+const rxAt = (el, x, y, z, q) => ({el:el, p:[x, y, z || 0], q:q || ''});
+/* carbonat-trekanten: C=O op, de to andre O skråt ned. SO₃ har samme form */
+const RX_TRE = [[0, 1.46], [-1.264, -0.73], [1.264, -0.73]];
+/* tetraederen SO₄: to S=O bagud og fremad foroven, to S–O forneden */
+const RX_TETRA = [[0, 0.97, 1.37], [0, 0.97, -1.37], [-1.37, -0.97, 0], [1.37, -0.97, 0]].map(p => rxVip(p, -47, 6));
+/* det sted, noget sidder i afstanden d fra O nummer i i tetraederen: 108° ud fra S–O-bindingen og ud til siden */
+function rxYderst(i, d){
+  const o = RX_TETRA[i], L = Math.hypot(...o), u = o.map(t => -t/L), h = [Math.sign(o[0]), 0, 0], k = h[0]*u[0];
+  const w = h.map((t, n) => t - k*u[n]), W = Math.hypot(...w), v = 108*Math.PI/180;
+  return o.map((t, n) => t + d*(Math.cos(v)*u[n] + Math.sin(v)*w[n]/W));
+}
+const RX_MODEL = {
+  H2   :() => rxPar('H', 'H', 0.80, 1),
+  O2   :() => rxPar('O', 'O', 1.21, 2),
+  N2   :() => rxPar('N', 'N', 1.16, 3),
+  CO   :() => rxPar('C', 'O', 1.18, 3),
+  H2O  :() => rxFra3D(water_3D(), 0, 0),
+  CO2  :() => rxFra3D(co2_3D(), 0, 0),
+  CH4  :() => rxFra3D(kmMolekyle(['C','H','H','H','H'], [[0,1],[0,2],[0,3],[0,4]], [[0,0,0],[0,1,0],[1,-.3,0],[-.5,-.3,.9],[-.5,-.3,-.9]]), 8, 28),
+  NH3  :() => rxFra3D(ammonia_3D(), -76, 15),
+  C3H8 :() => rxFra3D(propane_3D(), 39, 0),
+  C4H10:() => rxFra3D(isobutane_3D(), 9, 0),             /* isobutan (R600a): forgrenet, med ét H på det midterste C */
+  SO2  :() => ({at:[rxAt('S', 0, 0), rxAt('O', -1.45, -0.85), rxAt('O', 1.45, -0.85)], b:[[0,1,2],[0,2,2]]}),   /* 119° */
+  SO3  :() => ({at:[rxAt('S', 0, 0)].concat(RX_TRE.map(q => rxAt('O', q[0]*1.13, q[1]*1.13))), b:[[0,1,2],[0,2,2],[0,3,2]]}),
+  H2SO4:() => ({at:[rxAt('S', 0, 0)].concat(RX_TETRA.map(q => rxAt('O', ...q)), rxAt('H', ...rxYderst(2, 1.11)), rxAt('H', ...rxYderst(3, 1.11))),
+                b:[[0,1,2],[0,2,2],[0,3,1],[0,4,1],[3,5,1],[4,6,1]]}),
+  /* rene grundstoffer. Metallerne er hverken molekyler eller salte — de har et metalgitter */
+  C    :() => ({at:[rxAt('C', 0, 0)],  b:[]}),
+  Mg   :() => ({at:[rxAt('Mg', 0, 0)], b:[]}),
+  Fe   :() => ({at:[rxAt('Fe', 0, 0)], b:[]}),
+  Al   :() => ({at:[rxAt('Al', 0, 0)], b:[]}),
+  /* Salte — formel-enheder, ikke molekyler. q er ladningen på atomet: i en sammensat ion
+     sidder minusset på de O, der kun har én binding, og metalionen ligger op ad dem.
+     ioner: hvilke atomer hører til samme ion, dens ladning og eventuelt dens formel og hvor den skal stå */
+  MgO      :() => ({at:[rxAt('Mg', -0.52, 0, 0, '2+'), rxAt('O', 0.58, 0, 0, '2−')], b:[], ioner:[{i:[0], q:'2+'}, {i:[1], q:'2−'}]}),
+  Fe2O3    :() => rxOxid('Fe'),
+  Al2O3    :() => rxOxid('Al'),
+  NaOH     :() => ({at:[rxAt('Na', -1.06, 0, 0, '+'), rxAt('O', 0, 0, 0, '−'), rxAt('H', 1.03, 0.36)], b:[[1,2,1]],
+                    ioner:[{i:[0], q:'+'}, {i:[1,2], q:'−', f:'OH', t:[0.42, -0.74]}]}),
+  "Ca(OH)2":() => ({at:[rxAt('Ca', 0, 0, 0, '2+'), rxAt('O', -1.06, 0, 0, '−'), rxAt('H', -2.09, 0.36), rxAt('O', 1.06, 0, 0, '−'), rxAt('H', 2.09, 0.36)], b:[[1,2,1],[3,4,1]],
+                    ioner:[{i:[0], q:'2+'}, {i:[1,2], q:'−', f:'OH', t:[-1.52, -0.74]}, {i:[3,4], q:'−', f:'OH', t:[1.52, -0.74]}]}),
+  /* carbonat: én C=O og to C–O⁻ — calciumionen sidder mellem de to O⁻ */
+  CaCO3    :() => ({at:[rxAt('Ca', 0, -1.17, 0, '2+')].concat(rxCarbonat()), b:[[1,2,2],[1,3,1],[1,4,1]],
+                    ioner:[{i:[0], q:'2+'}, {i:[1,2,3,4], q:'2−', f:'CO3', t:[1.18, 0.78]}]}),
+  Na2CO3   :() => ({at:[rxAt('Na', -2.30, -0.98, 0, '+'), rxAt('Na', 2.30, -0.98, 0, '+')].concat(rxCarbonat()), b:[[2,3,2],[2,4,1],[2,5,1]],
+                    ioner:[{i:[0], q:'+'}, {i:[1], q:'+'}, {i:[2,3,4,5], q:'2−', f:'CO3', t:[1.18, 0.78]}]}),
+  /* hydrogencarbonat: C=O, C–O–H og C–O⁻ — natriumionen ved O⁻ */
+  NaHCO3   :() => { const c = rxCarbonat(); c[2].q = '';
+                    return {at:[rxAt('Na', 2.30, -0.98, 0, '+')].concat(c, rxAt('H', -2.09, 0.01)), b:[[1,2,2],[1,3,1],[1,4,1],[3,5,1]],
+                    ioner:[{i:[0], q:'+'}, {i:[1,2,3,4,5], q:'−', f:'HCO3', t:[1.28, 0.78]}]}; },
+  /* sulfat: to S=O og to S–O⁻ — en natriumion ved hver O⁻ */
+  Na2SO4   :() => ({at:[rxAt('Na', ...rxYderst(2, 1.06), '+'), rxAt('Na', ...rxYderst(3, 1.06), '+'), rxAt('S', 0, 0)].concat(RX_TETRA.map((q, i) => rxAt('O', q[0], q[1], q[2], i > 1 ? '−' : ''))),
+                    b:[[2,3,2],[2,4,2],[2,5,1],[2,6,1]],
+                    ioner:[{i:[0], q:'+'}, {i:[1], q:'+'}, {i:[2,3,4,5,6], q:'2−', f:'SO4', t:[2.00, 0.80]}]})
+};
+function rxCarbonat(){ return [rxAt('C', 0, 0)].concat(RX_TRE.map((q, i) => rxAt('O', q[0], q[1], 0, i ? '−' : ''))); }
+/* Fe₂O₃ og Al₂O₃: ionerne ligger skiftevis, så hver plus-ion har en minus-ion på begge sider */
+function rxOxid(m){
+  const at = [-1.90, -0.95, 0, 0.95, 1.90].map((x, i) => i % 2 ? rxAt(m, x, -0.29, 0, '3+') : rxAt('O', x, 0.29, 0, '2−'));
+  return {at:at, b:[], ioner:at.map((a, i) => ({i:[i], q:a.q}))};
+}
+
+const rxLager = {};
+function rxModel(f){
+  if(rxLager[f]) return rxLager[f];
+  return RX_MODEL[f] ? (rxLager[f] = rxMaal(RX_MODEL[f]())) : null;
+}
+/* modellen med radier og ydre mål. a.rolle bruges i "Syre eller base?": 'sur' får en ring,
+   'ikke' og 'ohkov' er brint og OH, der bliver siddende, og 'par' er frie elektronpar (a.par stk.) */
+function rxMaal(m){
+  const io = m.ioner || [], sky = new Set(); io.forEach(n => n.i.forEach(i => sky.add(i)));
+  const alene = new Set(io.filter(n => n.i.length === 1).map(n => n.i[0]));
+  m.ioner = io; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const med = (x, y, a, b) => { x0 = Math.min(x0, x - a); x1 = Math.max(x1, x + a); y0 = Math.min(y0, y - b); y1 = Math.max(y1, y + b); };
+  m.at.forEach((a, i) => {
+    a.r = ((alene.has(i) && RX_ION_R[a.el]) || RX_R[a.el] || 0.42) * (1 + 0.055*a.p[2]);      /* det forreste er en anelse større */
+    const r = a.r + (sky.has(i) ? RX_SKY + 0.05 : a.rolle === 'sur' || a.rolle === 'ohkov' ? 0.18 : 0.02); med(a.p[0], a.p[1], r, r);
+    if(a.rolle !== 'par') return;
+    /* parret peger væk fra bindingerne. Vandets oxygen har to, ammoniaks nitrogen ét */
+    let v = [0, 0]; m.b.forEach(b => { const n = b[0] === i ? b[1] : b[1] === i ? b[0] : -1; if(n >= 0) v = v.map((t, k) => t - (m.at[n].p[k] - a.p[k])); });
+    const g = Math.hypot(...v) > 0.05 ? Math.atan2(v[1], v[0]) : Math.PI/2, R = a.r + 0.21;
+    a.prik = (a.par === 2 ? [g - 0.62, g + 0.62] : [g]).flatMap(w => [-0.13, 0.13].map(d => [a.p[0] + Math.cos(w)*R - Math.sin(w)*d, a.p[1] + Math.sin(w)*R + Math.cos(w)*d]));
+    a.prik.forEach(q => med(q[0], q[1], 0.12, 0.12));
+  });
+  io.forEach(n => { if(n.t){ n.b = rxSkrift(null, rxIonStykker(n.f, n.q), 0, 0, 0.36); med(n.t[0], n.t[1], n.b/2 + 0.03, 0.24); } });
+  m.maal = [x0, y0, x1, y1]; m.b0 = x1 - x0; m.h0 = y1 - y0;
+  return m;
+}
+/* formel med ladning som stykker: [tekst, 0 på linjen · −1 sænket · 1 hævet] */
+function rxIonStykker(f, q){ return f.split(/(\d+)/).filter(Boolean).map(t => [t, /\d/.test(t) ? -1 : 0]).concat(q ? [[q, 1]] : []); }
+/* skriver stykkerne centreret om (x, y) og giver bredden. Uden ctx måles der kun */
+let rxMaaler = null;
+function rxSkrift(ctx, st, x, y, px, farve, lille){
+  const m = rxMaaler || (rxMaaler = document.createElement('canvas').getContext('2d')), sk = lille || 0.66, font = p => '700 ' + p + 'px Georgia, serif';
+  const b = st.map(([t, h]) => { m.font = font(100); return m.measureText(t).width/100 * px * (h ? sk : 1); }), W = b.reduce((s, t) => s + t, 0);
+  if(!ctx) return W;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = farve;
+  let q = x - W/2; const g = y + px*0.34;
+  st.forEach(([t, h], i) => { ctx.font = font((px * (h ? sk : 1)).toFixed(2)); ctx.fillText(t, q, g - (h > 0 ? px*0.40 : h < 0 ? -px*0.16 : 0)); q += b[i]; });
+  return W;
+}
+
+/* én partikel som færdigt billede i størrelsen s px pr. Å. Alle ens partikler er kopier af det */
+const rxBilleder = {};
+function rxBillede(f, s){
+  const dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1)), nr = f + '|' + s + '|' + dpr;
+  return rxBilleder[nr] || (rxBilleder[nr] = rxTegn(rxModel(f), s, dpr));
+}
+function rxTegn(m, s, dpr){
+  const [x0, , , y1] = m.maal, B = Math.ceil(m.b0*s), H = Math.ceil(m.h0*s);
+  const lag = () => { const c = document.createElement('canvas'); c.width = B*dpr; c.height = H*dpr; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g; };
+  const ctx = lag(), S = q => ({x:(q[0] - x0)*s, y:(y1 - q[1])*s, k:s});
+  /* skyerne: én samlet form om alle ionens kugler og pinde, og en tynd kant om den */
+  m.ioner.forEach(n => {
+    const col = n.q.includes('+') ? ION_POS : ION_NEG, form = (g, luft) => {
+      g.lineCap = 'round'; g.fillStyle = g.strokeStyle = '#000';
+      n.i.forEach(i => { const p = S(m.at[i].p); g.beginPath(); g.arc(p.x, p.y, m.at[i].r*s + luft, 0, 6.2832); g.fill(); });
+      m.b.forEach(b => { if(!n.i.includes(b[0])) return; const p = S(m.at[b[0]].p), q = S(m.at[b[1]].p);
+        g.lineWidth = 2*(0.24*s + luft); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); });
+    };
+    [[RX_SKY*s, 0, 0.24], [RX_SKY*s, Math.max(1.2, 0.03*s), 0.95]].forEach(([ud, kant, a]) => {
+      const g = lag(); form(g, ud);
+      if(kant){ g.globalCompositeOperation = 'destination-out'; form(g, ud - kant); }
+      g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, B, H);
+      ctx.globalAlpha = a; ctx.drawImage(g.canvas, 0, 0, B, H); ctx.globalAlpha = 1;
     });
   });
-  L.pts.forEach(q=>{
-    s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r.toFixed(1)}"
-          fill="${ATOM_COL[q.el]||'#b0b0b0'}" stroke="rgba(6,14,24,.7)" stroke-width="1"/>`;
-    s+=`<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-          font-family="Georgia,serif" font-weight="700" font-size="${(q.r*0.98).toFixed(1)}"
-          fill="${atomInk(q.el)}">${q.el}</text>`;
-    /* ionladningen lige uden for kuglen (se rxLayout). Med moerk kontur, saa den kan laeses. */
-    if(q.q){
-      s+=`<text x="${q.lx.toFixed(1)}" y="${q.ly.toFixed(1)}"
-            text-anchor="middle" dominant-baseline="central"
-            font-family="Georgia,serif" font-weight="700" font-size="11"
-            fill="#ffe08a" stroke="rgba(6,14,24,.92)" stroke-width="3"
-            paint-order="stroke">${q.q}</text>`;
+  /* pinde og kugler, det bagerste først */
+  const zs = m.at.map(a => a.p[2]), zmax = Math.max(...zs), dyb = z => Math.min(0.5, (zmax - z)/6), ting = m.at.map(a => ({z:a.p[2], a:a}));
+  const g3 = {atoms:m.at, bonds:m.b.map(b => [b[0], b[1], b[2] === 1 ? 0 : b[2]])};
+  m.b.forEach((b, nr2) => {
+    const A = m.at[b[0]], C = m.at[b[1]], d = C.p.map((t, i) => t - A.p[i]), L = Math.hypot(...d), u = d.map(t => t/L), n = b[2], w = n > 1 ? 0.062 : 0.09;
+    const af = n > 1 ? kmPlan(g3, g3.bonds[nr2], u) : [0, 0, 0];
+    for(let i = 0; i < n; i++){
+      const k = (i - (n - 1)/2) * (n === 3 ? 0.21 : 0.27), P = A.p.map((t, j) => t + af[j]*k);
+      const fA = Math.sqrt(Math.max(0, A.r*A.r - Math.pow(Math.abs(k) + w, 2))) - 0.02, fC = L - Math.sqrt(Math.max(0, C.r*C.r - Math.pow(Math.abs(k) + w, 2))) + 0.02, midt = (fA + fC)/2;
+      const pkt = t => P.map((q, j) => q + u[j]*t), z = P[2] + u[2]*midt, op = u[2] >= 0 ? 1 : -1;
+      ting.push({z:z - 1e-4*op, r:[pkt(fA), pkt(midt), w, ATOM_COL[A.el]]}, {z:z + 1e-4*op, r:[pkt(midt), pkt(fC), w, ATOM_COL[C.el]]});
     }
   });
-  return `<svg class="rxm${ny?' ny':''}${L.ion?' salt':''}" width="${w}" height="${h}"
-     viewBox="${L.vb.join(' ')}" role="img" aria-label="${f}">${s}</svg>`;
+  ting.sort((a, b) => a.z - b.z).forEach(e => {
+    if(e.r){ kmRoer(ctx, e.r[0], e.r[1], e.r[2], e.r[3], S, dyb((e.r[0][2] + e.r[1][2])/2)*KM_DISMAX); return; }
+    const a = e.a, p = S(a.p), R = a.r*s;
+    if(a.rolle === 'sur' || a.rolle === 'ohkov'){
+      ctx.strokeStyle = a.rolle === 'sur' ? '#ff6a4d' : '#a9bdd9'; ctx.lineWidth = 0.055*s; ctx.setLineDash(a.rolle === 'sur' ? [] : [0.12*s, 0.10*s]);
+      ctx.beginPath(); ctx.arc(p.x, p.y, R + 0.13*s, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+    }
+    (a.prik || []).forEach(q => { const k = S(q), r = 0.085*s; ctx.drawImage(kmKugle('#7be0c4', 0, true), k.x - r, k.y - r, 2*r, 2*r); });
+    ctx.globalAlpha = a.rolle === 'ikke' ? 0.5 : 1;                     /* den sure brint skal træde frem */
+    ctx.drawImage(kmKugle(ATOM_COL[a.el] || '#b0b0b0', Math.round(dyb(a.p[2])*KM_DISTRIN), R*dpr < 32), p.x - R, p.y - R, 2*R, 2*R);
+    /* bogstavet og ladningen står på kuglen: Ca²⁺, O⁻ */
+    rxSkrift(ctx, [[a.el, 0]].concat(a.q ? [[a.q, 1]] : []), p.x + (a.q ? R*0.04 : 0), p.y + (a.q ? R*0.10 : 0),
+      R*(a.q ? (a.el.length > 1 ? 0.80 : a.q.length > 1 ? 0.92 : 1.02) : a.el.length > 1 ? 0.92 : 1.08), atomInk(a.el), 0.68);
+    ctx.globalAlpha = 1;
+  });
+  m.ioner.forEach(n => { if(n.t){ const p = S(n.t); rxSkrift(ctx, rxIonStykker(n.f, n.q), p.x, p.y, 0.36*s, n.q.includes('+') ? '#ffb4a6' : '#a9d6ff'); } });
+  return {cv:ctx.canvas, b:B, h:H};
 }
-/* hvor mange partikler i alt — bruges til at afgøre, om de kan være der */
-function rxKanVises(r, koef){
-  const arter=rxArter(r);
+function rxPartikel(f, s, ny){
+  const b = rxBillede(f, s), cv = document.createElement('canvas');
+  cv.className = 'rxm' + (ny ? ' ny' : ''); cv.width = b.cv.width; cv.height = b.cv.height;
+  cv.style.width = b.b + 'px'; cv.style.height = b.h + 'px'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', f);
+  cv.getContext('2d').drawImage(b.cv, 0, 0);
+  return cv;
+}
+/* hvor store modellerne kan være, og hvor bredt hvert stof må fylde, før det går ned på næste række.
+   top: bredden af formlerne, tegn: det, plusser, pil og luft tager */
+const RX_KANT = 16, RX_LUFT = 7;                      /* partiklens egen margen og luften mellem to */
+function rxPlads(r, W, top, tegn){
+  const arter = rxArter(r), M = arter.map(rxModel);
+  if(W < 700){ const s = Math.min(30, ...M.map(m => Math.floor((W - RX_KANT)/m.b0))); return {s:s, maks:M.map(() => W)}; }
+  const bred = (s, kol) => M.map((m, i) => Math.max(top[i], kol[i]*(Math.ceil(m.b0*s) + RX_KANT + RX_LUFT) - RX_LUFT));
+  const sum = b => b.reduce((a, t) => a + t, 0) + tegn;
+  /* det højeste molekyle må fylde en fjerdedel af skærmen, så regnskabet også kan ses */
+  const stoerst = Math.max(30, Math.min(54, Math.floor(0.235*window.innerHeight/Math.max(...M.map(m => m.h0)))));
+  let s = 20, kol = null;
+  for(const [raekker, mindst] of [[1, 34], [2, 30], [3, 26], [4, 20], [6, 14]]){
+    const k = r.facit.map(n => Math.ceil(n/raekker));
+    for(let t = stoerst; t >= mindst && !kol; t--) if(sum(bred(t, k)) <= W){ s = t; kol = k; }
+    if(kol) break;
+  }
+  if(!kol) kol = r.facit.map(() => 1);
+  /* den plads, der er tilbage, deles ud — så er der også plads til at prøve sig frem */
+  for(let flyt = true; flyt;){
+    flyt = false;
+    kol.map((k, i) => [k, i]).sort((a, b) => a[0] - b[0]).forEach(([, i]) => { const k = kol.slice(); k[i]++; if(k[i] <= 8 && sum(bred(s, k)) <= W){ kol = k; flyt = true; } });
+  }
+  return {s:s, maks:bred(s, kol)};
+}
+/* er der plads til at tegne dem alle? På en computer er der til 13 O₂ på én gang */
+function rxKanVises(r, koef, W){
+  const arter=rxArter(r), stor = W >= 700;
   let atomer=0, kopier=0;
   for(let i=0;i<arter.length;i++){
-    const m=RX_MODEL[arter[i]];
+    const m=rxModel(arter[i]);
     if(!m) return false;
-    atomer += m.el.length*koef[i];
+    atomer += m.at.length*koef[i];
     kopier += koef[i];
   }
-  return atomer<=76 && kopier<=22;
+  return atomer <= (stor ? 170 : 76) && kopier <= (stor ? 48 : 22);
 }
 
 /* ============================================================
@@ -16303,7 +16429,7 @@ const SB_MOL = [
       accepterede — de er to <b>modeller</b> af det samme molekyle.`
   },
   txt:"Begge brintatomer sidder på hver sit <b>oxygen</b>, og begge kan afgives. Derfor kaldes svovlsyre en <b>to-protonsyre</b> — og derfor skal der dobbelt så meget base til at neutralisere den.",
-  note:"<b>De to slags bindinger er ikke tilfældige.</b> De to oxygen med <b>dobbeltbinding</b> har begge deres pladser brugt på svovl — der er ingen plads til brint. De to med <b>enkeltbinding</b> har én plads tilbage, og dér sidder brinten. Man kan altså aflæse direkte på stregerne, hvor de sure brintatomer sidder.<br><br>Alle stregerne er ganske almindelige <b>elektronpar-bindinger</b> — en dobbeltbinding er bare to par i stedet for ét. Det usædvanlige er <b>antallet</b>: svovl holder på seks par og har dermed 12 elektroner yderst, ikke 8.<br><br>Det må grundstofferne fra <b>3. periode og nedefter</b> godt. Du møder det samme i <b>fosforsyre H₃PO₄</b> (fosfor med fem bindinger), i <b>sulfat SO₄²⁻</b> og i <b>SF₆</b> — isolationsgassen i højspændingsanlæg, som med et GWP på 24.300 (forordning (EU) 2024/573, bilag I, del 3; før 22.800) er den kraftigste drivhusgas overhovedet og reguleres sammen med F-gasserne.<br><br>Carbon, nitrogen, oxygen og fluor fra <b>2. periode</b> kan derimod ikke. Og eftersom stort set alle kølemidler er bygget af netop dem, holder ædelgas-reglen uden undtagelse i alt det, I ellers arbejder med."},
+  note:"<b>De to slags bindinger er ikke tilfældige.</b> De to oxygen med <b>dobbeltbinding</b> har begge deres pladser brugt på svovl — der er ingen plads til brint. De to med <b>enkeltbinding</b> har én plads tilbage, og dér sidder brinten. Man kan altså aflæse direkte på bindingerne, hvor de sure brintatomer sidder.<br><br>Alle stregerne er ganske almindelige <b>elektronpar-bindinger</b> — en dobbeltbinding er bare to par i stedet for ét. Det usædvanlige er <b>antallet</b>: svovl holder på seks par og har dermed 12 elektroner yderst, ikke 8.<br><br>Det må grundstofferne fra <b>3. periode og nedefter</b> godt. Du møder det samme i <b>fosforsyre H₃PO₄</b> (fosfor med fem bindinger), i <b>sulfat SO₄²⁻</b> og i <b>SF₆</b> — isolationsgassen i højspændingsanlæg, som med et GWP på 24.300 (forordning (EU) 2024/573, bilag I, del 3; før 22.800) er den kraftigste drivhusgas overhovedet og reguleres sammen med F-gasserne.<br><br>Carbon, nitrogen, oxygen og fluor fra <b>2. periode</b> kan derimod ikke. Og eftersom stort set alle kølemidler er bygget af netop dem, holder ædelgas-reglen uden undtagelse i alt det, I ellers arbejder med."},
 
  {id:"CH3COOH", navn:"Eddikesyre", f:"CH3COOH", art:"syre",
   note:"Læg mærke til de to oxygen: det med <b>dobbeltbinding</b> har ingen brint, for begge dets pladser er brugt på carbon. Kun det med <b>enkeltbinding</b> har en plads tilbage til brint — og det er dét brint, der kan afgives.",
@@ -16322,7 +16448,7 @@ const SB_MOL = [
  {id:"NaOH", navn:"Natriumhydroxid", f:"NaOH", art:"base",
   el:['Na','O','H'], b:[[1,2]], ion:[[0,1]], ladning:{0:'+',1:'–'}, rolle:{1:'ohion',2:'ohion'},
   fakta:["Ion-binding mellem Na⁺ og OH⁻","OH⁻ kan rive sig helt løs i vand","Den frie OH⁻ griber en H⁺ og bliver til vand"],
-  txt:"Natrium og hydroxid holdes sammen af en <b>ion-binding</b> — den stiplede streg. I vand går de fra hinanden, og den frie <b>OH⁻</b> kan gribe fat i en H⁺ og blive til vand. Det er dét, der gør NaOH til en stærk base."},
+  txt:"Natrium og hydroxid holdes sammen af en <b>ion-binding</b>: der er ingen pind imellem dem, kun plus og minus, der trækker i hinanden. Den blå sky viser, at <b>OH⁻</b> er én samlet ion. I vand går de fra hinanden, og den frie <b>OH⁻</b> kan gribe fat i en H⁺ og blive til vand. Det er dét, der gør NaOH til en stærk base."},
 
  {id:"Ca(OH)2", navn:"Calciumhydroxid", f:"Ca(OH)2", art:"base",
   el:['Ca','O','H','O','H'], b:[[1,2],[3,4]], ion:[[0,1],[0,3]], ladning:{0:'2+',1:'–',3:'–'},
@@ -16375,95 +16501,39 @@ let sbMolValgt = 0, sbAltVis = false;
 function sbVaelgMol(i){ sbMolValgt=i; sbAltVis=false; sbRenderMol(); }
 function sbSaetAlt(v){ sbAltVis=v; sbRenderMol(); }
 
-function sbMolSVG(m, ladning){
-  const els=m.el.map(e=>({el:e}));
-  const alle=(m.b||[]).concat((m.ion||[]).map(([i,j])=>[i,j,1]));
-  const p = mbRelax(els, alle, 2);
-  const K=34;
-  const pts=p.map((q,i)=>({x:q[0]*K, y:-q[1]*K, el:m.el[i],
-                           r: 11 + (MB_COVR[m.el[i]]||0.9)*7, rolle:m.rolle[i]}));
-  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  pts.forEach(q=>{ x0=Math.min(x0,q.x-q.r-16); x1=Math.max(x1,q.x+q.r+16);
-                   y0=Math.min(y0,q.y-q.r-16); y1=Math.max(y1,q.y+q.r+16); });
-  let s='';
-  (m.b||[]).forEach(([i,j,o])=>{
-    const A=pts[i],B=pts[j];
-    const dx=B.y-A.y, dy=A.x-B.x, L=Math.hypot(dx,dy)||1;
-    const off=(o===3)?[-6,0,6]:(o===2)?[-5.6,5.6]:[0];
-    const tyk=(o>1)?2.5:3;
-    off.forEach(k=>{
-      s+=`<line x1="${(A.x+k*dx/L).toFixed(1)}" y1="${(A.y+k*dy/L).toFixed(1)}"
-                x2="${(B.x+k*dx/L).toFixed(1)}" y2="${(B.y+k*dy/L).toFixed(1)}"
-                stroke="#8fa6c6" stroke-width="${tyk}" stroke-linecap="round"/>`;
-    });
-  });
-  (m.ion||[]).forEach(([i,j])=>{
-    const A=pts[i],B=pts[j];
-    s+=`<line x1="${A.x.toFixed(1)}" y1="${A.y.toFixed(1)}" x2="${B.x.toFixed(1)}" y2="${B.y.toFixed(1)}"
-          stroke="#f1c75e" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round"/>`;
-  });
-  pts.forEach((q,qi)=>{
-    const svag = q.rolle==='ikke';
-    if(q.rolle==='sur')
-      s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.r+6).toFixed(1)}"
-            fill="none" stroke="#e8533f" stroke-width="2.5"/>`;
-    if(q.rolle==='ohion'||q.rolle==='ohkov')
-      s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.r+5).toFixed(1)}"
-            fill="none" stroke="${q.rolle==='ohion'?'#5ad19a':'#8fa6c6'}" stroke-width="2.2"
-            ${q.rolle==='ohkov'?'stroke-dasharray="4 4"':''}/>`;
-    s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r.toFixed(1)}"
-          fill="${ATOM_COL[q.el]||'#b0b0b0'}" stroke="rgba(6,14,24,.7)" stroke-width="1.3"
-          opacity="${svag?0.42:1}"/>`;
-    s+=`<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-          font-family="Georgia,serif" font-weight="700" font-size="${(q.r*0.95).toFixed(1)}"
-          fill="${atomInk(q.el)}" opacity="${svag?0.5:1}">${q.el}</text>`;
-    if(ladning && ladning[qi]){
-      // brikken sidder skråt oppe til højre — medmindre en binding peger dén vej
-      const retn=[];
-      alle.forEach(([i,j])=>{ const n = i===qi ? j : j===qi ? i : null;
-        if(n!==null) retn.push(Math.atan2(pts[n].y-q.y, pts[n].x-q.x)); });
-      const [sx,sy]=[[1,-1],[-1,-1],[1,1],[-1,1]].find(([x,y])=>retn.every(w=>{
-        const d=Math.atan2(y,x)-w; return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))>0.6; })) || [1,-1];
-      const lx=q.x+sx*q.r*0.78, ly=q.y+sy*q.r*0.78;
-      s+=`<circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="8.5" fill="#0d1b2a"
-            stroke="${ladning[qi].includes('+')?'#ff9d83':'#9fd0ff'}" stroke-width="1.8"/>`;
-      s+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-            font-size="9.5" font-weight="700"
-            fill="${ladning[qi].includes('+')?'#ff9d83':'#9fd0ff'}">${ladning[qi]}</text>`;
-    }
-    if(q.rolle==='par'){
-      // pegende væk fra bindingerne — dér hvor der er plads
-      const idx=pts.indexOf(q);
-      let vx=0, vy=0;
-      (m.b||[]).forEach(([i,j])=>{
-        const n = i===idx ? j : j===idx ? i : null;
-        if(n===null) return;
-        const dx=pts[n].x-q.x, dy=pts[n].y-q.y, L=Math.hypot(dx,dy)||1;
-        vx-=dx/L; vy-=dy/L;
-      });
-      const L2=Math.hypot(vx,vy);
-      const a = L2>0.05 ? Math.atan2(vy,vx) : -Math.PI/2;
-      // vandets oxygen har to frie par, ammoniaks nitrogen ét
-      const nPar=(m.par&&m.par[qi])||1;
-      (nPar===2 ? [a-0.6, a+0.6] : [a]).forEach(v=>{
-        const bx=q.x+Math.cos(v)*(q.r+12), by=q.y+Math.sin(v)*(q.r+12);
-        const px=-Math.sin(v)*5, py=Math.cos(v)*5;
-        s+=`<circle cx="${(bx+px).toFixed(1)}" cy="${(by+py).toFixed(1)}" r="3.4" fill="#7be0c4"/>`;
-        s+=`<circle cx="${(bx-px).toFixed(1)}" cy="${(by-py).toFixed(1)}" r="3.4" fill="#7be0c4"/>`;
-      });
-    }
-  });
-  return `<svg class="sbm" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}">${s}</svg>`;
+/* figuren til "Syre eller base?": samme tegner som i reaktions-skemaerne. Atomerne står i samme
+   rækkefølge som i SB_MOL, så rolle, par og ladning passer til de samme numre (i propan er brint blot byttet
+   indbyrdes, derfor følger bindingerne med modellen) */
+const SB_FORM = {
+  HCl    :() => rxPar('H', 'Cl', 1.27, 1),
+  H2CO3  :() => ({at:rxCarbonat().map(a => rxAt(a.el, ...a.p)).concat(rxAt('H', -2.09, 0.01), rxAt('H', 2.09, 0.01))}),
+  CH3COOH:() => sbFraBind('CH3COOH', -152, 8),
+  C2H5OH :() => sbFraBind('C2H5OH', 140, 12)
+};
+function sbFraBind(id, ry, rx){
+  const m = SB_MOL.find(x => x.id === id);
+  return rxFra3D(kmMolekyle(m.el, m.b, mbRelax(m.el.map(e => ({el:e})), m.b, 3)), ry, rx);
+}
+function sbTegnMol(m, alt){
+  const f = (SB_FORM[m.f] || RX_MODEL[m.f])(), ladning = m.ladning || {};
+  if(!f.b || alt) f.b = m.b.map(b => [b[0], b[1], b[2] || 1]);       /* oktet-strukturen har sine egne bindinger */
+  f.at.forEach((a, i) => { a.q = (ladning[i] || '').replace('–', '−'); a.rolle = (m.rolle || {})[i]; a.par = m.par && m.par[i]; });
+  rxMaal(f);
+  const b = rxTegn(f, Math.min(92, 530/f.b0, 316/f.h0), Math.max(2, Math.min(3, window.devicePixelRatio || 1))), cv = b.cv;
+  cv.className = 'sbm'; cv.style.width = b.b + 'px'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Model af ' + m.navn.toLowerCase());
+  return cv;
 }
 
 function sbRenderMol(){
   const m=SB_MOL[sbMolValgt];
   const grupper=[['syre','Syrer'],['base','Baser'],['ingen','Hverken syre eller base'],['begge','Både og']];
-  document.getElementById('sbMolListe').innerHTML = grupper.map(([k,lbl])=>{
+  const lst = document.getElementById('sbMolListe'), skift = document.activeElement && document.activeElement.closest('.sbm-skift');
+  if(lst.children.length) lst.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === sbMolValgt));
+  else lst.innerHTML = grupper.map(([k,lbl])=>{
     const liste=SB_MOL.map((x,i)=>({x,i})).filter(o=>o.x.art===k);
     if(!liste.length) return '';
     return `<div class="sbm-gruppe"><span class="sbm-lbl">${lbl}</span>
-      ${liste.map(o=>`<button class="mb-task${o.i===sbMolValgt?' on':''}"
+      ${liste.map(o=>`<button data-i="${o.i}" class="mb-task${o.i===sbMolValgt?' on':''}"
         onclick="sbVaelgMol(${o.i})">${o.x.navn}</button>`).join('')}</div>`;
   }).join('');
 
@@ -16477,7 +16547,6 @@ function sbRenderMol(){
         <button class="${!sbAltVis?'on':''}" onclick="sbSaetAlt(false)">Som i lærebogen</button>
         <button class="${sbAltVis?'on':''}" onclick="sbSaetAlt(true)">${alt.navn}</button>
       </div>`:''}
-      ${sbMolSVG(vis, vis.ladning||null)}
     </div>
     <div class="sbm-info">
       <div class="sbm-head">
@@ -16494,6 +16563,8 @@ function sbRenderMol(){
             <span>${SB_ROLLE_TXT[r][1]}</span></div>`).join('')}
       </div>
     </div>`;
+  document.querySelector('#sbMolKort .sbm-fig').appendChild(sbTegnMol(vis, vis !== m));
+  if(skift) document.querySelectorAll('#sbMolKort .sbm-skift button')[sbAltVis ? 1 : 0].focus({preventScroll:true});
 }
 Object.assign(VAPT, {"R452A":[[183.3,0.1007,1.817],[176.5,0.06839,2.728],[169.2,0.04778,3.956],[161.3,0.03417,5.568],[152.7,0.02489,7.634],[143.1,0.01837,10.236],[132.3,0.01368,13.459]],"R507A":[[185.7,0.08865,2.128],[178.4,0.06094,3.144],[170.6,0.04301,4.493],[162.1,0.03101,6.24],[152.7,0.02271,8.453],[142.2,0.01683,11.209],[130.3,0.01253,14.587]]});
 Object.assign(PH, {"R452A":{"Tc":69.4,"dome":[[1.1123,143.2,338.4],[1.1929,145.0,339.3],[1.3267,147.8,340.6],[1.5023,151.1,342.3],[1.7211,154.9,344.1],[1.9875,159.1,346.0],[2.3076,163.5,348.1],[2.6888,168.3,350.3],[3.1396,173.4,352.6],[3.6698,178.8,354.9],[4.2902,184.4,357.3],[5.013,190.3,359.7],[5.8512,196.5,362.1],[6.8194,202.9,364.5],[7.9333,209.6,366.8],[9.2099,216.6,369.1],[10.6677,223.9,371.3],[12.3266,231.5,373.3],[14.2078,239.4,375.1],[16.3345,247.7,376.7],[18.7313,256.4,377.9],[21.425,265.6,378.7],[24.4446,275.5,378.8],[27.8219,286.0,378.0]],"cyc":{"-30|20":[344.8,380.4,227.5,0.10074,1.817,11.451,[353.4,362.2,371.3],31.6,66.7],"-30|30":[344.8,385.5,242.1,0.10074,1.817,14.885,[354.6,364.8,375.2],42.4,80.7],"-30|40":[344.8,390.3,257.4,0.10074,1.817,19.019,[355.8,367.2,378.8],53.2,93.8],"-30|50":[344.8,394.7,273.8,0.10074,1.817,23.938,[356.9,369.5,382.2],64.1,106.3],"-20|20":[350.5,378.2,227.5,0.06839,2.728,11.451,[357.3,364.2,371.2],29.5,56.6],"-20|30":[350.5,383.3,242.1,0.06839,2.728,14.885,[358.6,366.8,375.0],40.4,70.8],"-20|40":[350.5,388.0,257.4,0.06839,2.728,19.019,[359.7,369.1,378.6],51.3,84.2],"-20|50":[350.5,392.3,273.8,0.06839,2.728,23.938,[360.8,371.4,382.0],62.3,96.9],"-10|20":[356.1,376.5,227.5,0.04778,3.956,11.451,[361.1,366.2,371.4],27.9,47.7],"-10|30":[356.1,381.5,242.1,0.04778,3.956,14.885,[362.4,368.8,375.2],38.8,62.2],"-10|40":[356.1,386.1,257.4,0.04778,3.956,19.019,[363.6,371.1,378.7],49.8,75.8],"-10|50":[356.1,390.4,273.8,0.04778,3.956,23.938,[364.7,373.3,382.0],61.0,88.7],"0|20":[361.3,375.1,227.5,0.03417,5.568,11.451,[364.8,368.2,371.7],26.7,39.9],"0|30":[361.3,380.1,242.1,0.03417,5.568,14.885,[366.0,370.7,375.4],37.6,54.5],"0|40":[361.3,384.7,257.4,0.03417,5.568,19.019,[367.2,373.1,378.9],48.7,68.4],"0|50":[361.3,388.9,273.8,0.03417,5.568,23.938,[368.3,375.3,382.2],59.9,81.6],"10|20":[366.2,373.9,227.5,0.02489,7.634,11.451,[368.2,370.1,372.0],25.6,32.8],"10|30":[366.2,378.9,242.1,0.02489,7.634,14.885,[369.4,372.6,375.7],36.6,47.8],"10|40":[366.2,383.4,257.4,0.02489,7.634,19.019,[370.6,374.9,379.2],47.7,61.9],"10|50":[366.2,387.5,273.8,0.02489,7.634,23.938,[371.7,377.1,382.4],58.9,75.3],"20|30":[370.7,377.7,242.1,0.01837,10.236,14.885,[372.4,374.2,375.9],35.5,41.6],"20|40":[370.7,382.2,257.4,0.01837,10.236,19.019,[373.6,376.5,379.3],46.7,56.0],"20|50":[370.7,386.3,273.8,0.01837,10.236,23.938,[374.7,378.6,382.5],58.1,69.6],"30|40":[374.4,380.7,257.4,0.01368,13.459,19.019,[376.0,377.6,379.2],45.6,50.5],"30|50":[374.4,384.8,273.8,0.01368,13.459,23.938,[377.1,379.7,382.3],57.0,64.4]}},"R507A":{"Tc":65.1,"dome":[[1.1011,141.2,337.1],[1.1771,143.0,337.9],[1.303,145.8,339.2],[1.4675,149.1,340.8],[1.6715,152.8,342.5],[1.9189,157.0,344.4],[2.2147,161.4,346.4],[2.5656,166.2,348.5],[2.9788,171.2,350.7],[3.4629,176.6,353.0],[4.0275,182.1,355.3],[4.6831,188.0,357.6],[5.4413,194.1,359.9],[6.3151,200.5,362.3],[7.3183,207.1,364.5],[8.4665,214.1,366.8],[9.7763,221.3,368.9],[11.2661,228.8,370.9],[12.9557,236.7,372.7],[14.8671,245.0,374.3],[17.0245,253.6,375.6],[19.4547,262.8,376.4],[22.1882,272.5,376.7],[25.2605,283.0,376.1],[28.7153,294.7,374.0],[32.6119,308.4,368.9]],"cyc":{"-30|20":[345.9,378.6,228.6,0.08865,2.128,11.218,[353.8,362.0,370.3],26.8,57.4],"-30|30":[345.9,383.8,243.8,0.08865,2.128,14.6,[355.1,364.6,374.2],37.8,71.4],"-30|40":[345.9,388.6,260.0,0.08865,2.128,18.696,[356.3,367.1,377.9],48.9,84.7],"-30|50":[345.9,393.1,277.4,0.08865,2.128,23.612,[357.5,369.4,381.4],60.2,97.3],"-20|20":[351.5,376.5,228.6,0.06094,3.144,11.218,[357.7,363.9,370.2],24.9,48.0],"-20|30":[351.5,381.6,243.8,0.06094,3.144,14.6,[359.0,366.5,374.1],36.0,62.2],"-20|40":[351.5,386.3,260.0,0.06094,3.144,18.696,[360.2,369.0,377.7],47.2,75.7],"-20|50":[351.5,390.7,277.4,0.06094,3.144,23.612,[361.3,371.3,381.2],58.6,88.6],"-10|20":[357.0,374.8,228.6,0.04301,4.493,11.218,[361.4,365.9,370.3],23.5,39.7],"-10|30":[357.0,379.9,243.8,0.04301,4.493,14.6,[362.7,368.4,374.2],34.6,54.2],"-10|40":[357.0,384.6,260.0,0.04301,4.493,18.696,[363.9,370.9,377.8],45.9,68.0],"-10|50":[357.0,388.9,277.4,0.04301,4.493,23.612,[365.0,373.1,381.1],57.3,81.1],"0|20":[362.1,373.4,228.6,0.03101,6.24,11.218,[364.9,367.8,370.6],22.3,32.4],"0|30":[362.1,378.4,243.8,0.03101,6.24,14.6,[366.2,370.3,374.4],33.4,47.2],"0|40":[362.1,383.1,260.0,0.03101,6.24,18.696,[367.4,372.7,377.9],44.8,61.2],"0|50":[362.1,387.3,277.4,0.03101,6.24,23.612,[368.5,374.9,381.2],56.3,74.6],"10|20":[366.7,372.2,228.6,0.02271,8.453,11.218,[368.1,369.5,370.8],21.2,25.9],"10|30":[366.7,377.1,243.8,0.02271,8.453,14.6,[369.4,372.0,374.6],32.4,40.9],"10|40":[366.7,381.7,260.0,0.02271,8.453,18.696,[370.5,374.3,378.1],43.8,55.2],"10|50":[366.7,385.9,277.4,0.02271,8.453,23.612,[371.7,376.5,381.3],55.5,68.8],"20|30":[370.8,375.8,243.8,0.01683,11.209,14.6,[372.1,373.3,374.5],31.3,35.3],"20|40":[370.8,380.3,260.0,0.01683,11.209,18.696,[373.2,375.6,378.0],42.8,49.8],"20|50":[370.8,384.4,277.4,0.01683,11.209,23.612,[374.3,377.8,381.1],54.5,63.7],"30|40":[374.1,378.6,260.0,0.01253,14.587,18.696,[375.2,376.4,377.5],41.6,44.8],"30|50":[374.1,382.7,277.4,0.01253,14.587,23.612,[376.3,378.4,380.6],53.5,58.9]}}});
