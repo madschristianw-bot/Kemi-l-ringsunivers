@@ -34118,18 +34118,18 @@ function tegnSpektrum(){
                 fill:'#58AEEF', 'fill-opacity':.55}, svg);
     el('path', {d:d, fill:'none', stroke:'#8FD4FF', 'stroke-width':1.6}, svg);
     /* Båndenes tal står på en række under kurven, hver med en streg op til sit bånd.
-       Står to bånd tæt, skubbes tallene lige meget til hver sin side. */
+       Står to bånd tæt, skubbes tallene lige meget til hver sin side — med plads til en bred skrifttype. */
     const M = SPEK_KM[id].b.filter(b => b[2] >= 0.45).sort((a,b) => a[0]-b[0]).map(b => ({x:spekX(b[0]), l:spekX(b[0]), t:tal(b[0],1) + ' µm'}));
-    for(let n = 0; n < 40; n++) for(let i = 1; i < M.length; i++){
-      const o = 52 - (M[i].l - M[i-1].l);
+    for(let n = 0; n < 200; n++) for(let i = 1; i < M.length; i++){
+      const o = 60 - (M[i].l - M[i-1].l);
       if(o > 0){ M[i-1].l -= o/2; M[i].l += o/2; }
     }
     M.forEach(m => {
       el('path', {d:'M' + m.x.toFixed(1) + ' ' + SPEK.bBund + 'v8L' + m.l.toFixed(1) + ' ' + (SPEK.bBund+22), fill:'none', stroke:'#8FD4FF', 'stroke-width':1.2}, svg);
       tekst(m.l, SPEK.bBund+36, m.t, {'text-anchor':'middle', 'font-size':12, 'font-weight':650, fill:'#8FD4FF'}, svg);
     });
-    tekst(SPEK.x1, SPEK.bBund+36, KM[id].id + ' · ' + KM[id].formel,
-          {'text-anchor':'end', 'font-size':13, 'font-weight':650, fill:'#8FD4FF'}, svg);
+    tekst(SPEK.x0, SPEK.bBund+36, KM[id].id + ' · ' + KM[id].formel,
+          {'text-anchor':'start', 'font-size':13, 'font-weight':650, fill:'#8FD4FF'}, svg);
   }
 }
 

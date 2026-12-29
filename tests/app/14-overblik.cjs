@@ -100,9 +100,11 @@ const STR = [[1200, 760], [1366, 768], [1920, 950]];
     await ctx.close();
   };
 
-  /* ---------- spektret: ingen tekst dækker en anden, uanset kølemiddel ---------- */
-  const spektrum = async () => {
+  /* ---------- spektret: ingen tekst dækker en anden, uanset kølemiddel og skrifttype (bred: som en computer uden appens skrift) ---------- */
+  const spektrum = async bred => {
     const {page, ctx} = await aabn(1366, 900); await A.vis(page, ['gw', 'spek']);
+    if(bred) await page.addStyleTag({content:'#spektrum text{font-family:"DejaVu Sans",Verdana,sans-serif!important;letter-spacing:.25px}'});
+    const skrift = bred ? 'spektret i bred skrift, ' : 'spektret, ';
     const n = await page.evaluate(() => document.querySelectorAll('#sp-valg button').length);
     t.sand(n >= 10, 'spektret: antal valg ' + n);
     for(let i = 0; i < n; i++){
@@ -113,8 +115,8 @@ const STR = [[1200, 760], [1366, 768], [1920, 950]];
         const stik = T.filter(([, p]) => p.x < 0 || p.x + p.width > 900 || p.y + p.height > 570).map(x => x[0]);
         return {navn:k.textContent, ud, stik, baand:T.filter(x => /^\d+,\d µm$/.test(x[0])).length};
       }, i);
-      t.lig([s.ud, s.stik], [[], []], 'spektret, ' + s.navn + ': teksterne er fri af hinanden');
-      t.sand(i === 0 ? s.baand === 0 : s.baand > 0, 'spektret, ' + s.navn + ': båndenes tal vises');
+      t.lig([s.ud, s.stik], [[], []], skrift + s.navn + ': teksterne er fri af hinanden');
+      t.sand(i === 0 ? s.baand === 0 : s.baand > 0, skrift + s.navn + ': båndenes tal vises');
     }
     await ctx.close();
   };
@@ -138,7 +140,7 @@ const STR = [[1200, 760], [1366, 768], [1920, 950]];
     await ctx.close();
   };
 
-  await Promise.all([linje(), ...STR.map(samme), foelg(), spektrum(), kugler()]);
+  await Promise.all([linje(), ...STR.map(samme), foelg(), spektrum(false), spektrum(true), kugler()]);
   A.ingenFejl(t, fejl.flat());
   await b.close(); t.slut();
 })();
