@@ -3143,7 +3143,7 @@
   /* klammen: tegnene nederst, en streg op og ud til hver sin betydning */
   .rnr-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(196px,282px);
     gap:20px;align-items:start;margin-bottom:6px}
-  @media(max-width:880px){.rnr-top{grid-template-columns:1fr}}
+  @media(max-width:880px){.rnr-top{grid-template-columns:minmax(0,1fr)}}
   .rnr-comb{display:block;width:100%;max-width:566px;height:auto;margin:4px 0 2px}
   .rnr-c{font-family:var(--mono);font-size:33px;font-weight:700;fill:var(--ink);text-anchor:middle}
   .rnr-c.svag{fill:var(--muted);opacity:.45}
@@ -3170,6 +3170,13 @@
     padding:12px 16px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line)}
   .rnr-pil{font-size:23px;color:var(--gold);line-height:1}
   .rnr-brutto-lbl{font-size:calc(10.5px + var(--lille));letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .rnr-top>#rnrFacit{min-width:0} @media(min-width:881px){.rnr-top>#rnrFacit{grid-area:2/1} .rnr-top>.rnr-molkort{grid-area:1/2/span 2}}
+  .rnr-bland{padding:11px 16px 13px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);margin-top:14px}
+  .rnr-bland>div+div{display:grid;grid-template-columns:88px minmax(0,1fr) 54px;gap:10px;align-items:center;margin-top:8px;font-size:calc(13px + var(--tekst))}
+  .rnr-bland b{font-family:var(--mono);color:var(--ink)} .rnr-bland span{text-align:right;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+  .rnr-bland i{height:12px;border-radius:6px;background:#0e1d31;overflow:hidden} .rnr-bland u{display:block;height:100%;border-radius:6px;background:var(--electron)}
+  @media(prefers-reduced-motion:no-preference){ .rnr-comb.ny .rnr-rk{animation:rnrFrem .4s ease-out both;animation-delay:calc(var(--nr)*110ms)} }
+  @keyframes rnrFrem{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   .rnr-molkort{background:var(--panel-2);border:1px solid var(--line);border-radius:13px;
     padding:12px 12px 13px;text-align:center}
   .rnr-molhost{min-height:44px}
@@ -3442,7 +3449,17 @@
     .rg-ind{display:grid;grid-template-columns:minmax(0,230px) minmax(0,190px) minmax(0,1fr);gap:4px 24px;align-items:center}
     .rg-trin{align-items:center;padding-top:7px;padding-bottom:7px} .rg-ind>.rg-hjt{grid-column:2/-1;margin:2px 0 4px} .rg-svar{margin:0}
     .rg-form,.rg-reg{font-size:16px}
-    .rnr-comb{max-width:760px} .rnr-serier{grid-template-columns:repeat(3,minmax(0,1fr))}
+    /* R-nummeret: feltet på overskriftens linje, og cifre, facit og model side om side — så er svaret på skærmen.
+       Opgaverne står ved siden af regnestykket og ikke nederst på siden */
+    #ufp-fridge-rnr>.card{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,31%,430px);grid-template-rows:repeat(4,auto) auto auto;gap:0 26px;align-items:start;padding-top:14px}
+    #ufp-fridge-rnr>.card>*{grid-column:1/-1} #ufp-fridge-rnr>.card>h2{grid-area:1/1/auto/-1;margin:7px 0 8px} #ufp-fridge-rnr .rnr-vaelg{grid-area:1/1/auto/-1;justify-self:end;margin:0 0 6px}
+    #ufp-fridge-rnr>.card>.sub{grid-row:2;margin:0 0 9px!important;font-size:14px} #ufp-fridge-rnr #rnrHurtig{grid-row:3;gap:4px;margin-bottom:12px!important} #rnrHurtig .mb-task{padding:3px 8px;font-size:12px}
+    .rnr-top{grid-row:4;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) clamp(214px,21%,300px);gap:22px;min-height:301px}
+    .rnr-top>#rnrFacit{grid-area:1/2} .rnr-top>.rnr-molkort{grid-area:1/3}
+    .rnr-comb{max-width:640px} .rnr-hoved{margin-bottom:9px} #rnrFacit>:first-child{margin-top:0}
+    .rnr-brutto .rnr-pil{transform:rotate(-90deg)}
+    #ufp-fridge-rnr #rnrMere{grid-area:5/1} #rnrMere .rnr-h3{margin-top:20px} #ufp-fridge-rnr .rnr-opgfelt{grid-area:5/2;margin-top:20px} #ufp-fridge-rnr .rnr-opgfelt>.rnr-h3{margin-top:0}
+    #ufp-fridge-rnr>.card>.rnr-h3{grid-row:6} .rnr-serier{grid-row:7;grid-template-columns:repeat(3,minmax(0,1fr))}
     .qz-rows{display:flex;flex-wrap:wrap;gap:18px 34px}
     .quiz-card{max-width:860px}
     #view-gw p,#view-gw .note,#view-gw ul,#view-gw .forklaring{max-width:112ch}
@@ -5528,10 +5545,9 @@
 
     <div class="card" style="margin-top:22px">
       <h2>R-nummeret — hvad står der efter R'et?</h2>
-      <p class="sub" style="margin:0 0 16px">Tallet er ikke et lagernummer. For halocarbonerne kan du
-        regne formlen <b>direkte ud af cifrene</b>, og for resten fortæller serien, hvilken slags stof
-        det er. Kan du reglen, kan du se på en flaske uden mærkat, om der er <b>klor</b> i — og dermed
-        om den kan nedbryde ozonlaget — uden at slå noget op. De gamle med klor, CFC og HCFC, er forbudt.</p>
+      <p class="sub" style="margin:0 0 14px">Tallet er ikke et lagernummer. For halocarbonerne kan du regne formlen
+        <b>direkte ud af cifrene</b>, og for resten fortæller serien, hvilken slags stof det er. Så kan du se på nummeret alene,
+        om der er <b>klor</b> i — og dermed om stoffet kan nedbryde ozonlaget. De gamle med klor, CFC og HCFC, er forbudt.</p>
 
       <div class="rnr-vaelg">
         <label for="rnrFelt">Skriv et R-nummer</label>
@@ -5542,6 +5558,7 @@
       <div class="mb-tasks" id="rnrHurtig" style="margin-bottom:16px"></div>
       <div class="rnr-top">
         <div id="rnrSvar"></div>
+        <div id="rnrFacit"></div>
         <aside class="rnr-molkort">
           <div id="rnrMolHost" class="rnr-molhost"></div>
           <div class="rnr-molnavn" id="rnrMolNavn"></div>
@@ -5557,7 +5574,7 @@
       <div class="rnr-opgfelt">
       <div class="rnr-h3"><span class="opg-mrk" id="opgmrk-rnr">OPGAVER</span>Prøv selv</div>
       <p class="sub" style="margin:0 0 12px">Vælg et nummer, og svar uden at kigge. Kører du fast, kan du
-        læse det i aflæseren ovenfor — men prøv først.</p>
+        slå nummeret op i aflæseren — men prøv først.</p>
       <div class="mb-tasks" id="rnrOpgListe"></div>
       <div class="mb-taskbox" id="rnrOpgBoks"></div>
       </div>
@@ -23192,14 +23209,14 @@ function rnrComb(r){
   let s = '<svg class="rnr-comb" viewBox="0 0 ' + W + ' ' + H + '" ' +
           'role="img" aria-label="' + rnrEsc(r.nr) + ' laest tegn for tegn">';
   let y = 13;
-  raek.forEach(rw => {
+  raek.forEach((rw, nr) => {
     const q = rw.q;
     const x = (cx(q.i0) + cx(q.i1))/2;
     const f = (q.el && ATOM_COL[q.el]) ? ATOM_COL[q.el] : '#8fa6c6';
     const klik = q.el ? ' onclick="rnrSaetFrem(&quot;' + q.el + '&quot;)" tabindex="0"' +
       ' onkeydown="if(event.key===&quot;Enter&quot;){rnrSaetFrem(&quot;' + q.el + '&quot;)}"' : '';
     s += '<g class="rnr-rk' + (q.el ? ' klik' : '') +
-         (rnrFrem && q.el === rnrFrem ? ' on' : '') + '"' + klik + '>';
+         (rnrFrem && q.el === rnrFrem ? ' on' : '') + '" style="--nr:' + nr + '"' + klik + '>';
     s += '<rect x="0" y="' + (y-12) + '" width="' + W + '" height="' + rw.h + '" fill="transparent"/>';
     if(q.i1 > q.i0)
       s += '<path d="M' + (cx(q.i0)-CB/2+3) + ' ' + (yTal-6) + 'H' + (cx(q.i1)+CB/2-3) +
@@ -23294,7 +23311,7 @@ function rnr3dVis(r, st){
     '<button class="mb-task' + (s.valgt ? ' on' : '') + '" onclick="rnrSaet(\'' + s.nr + '\')">' +
     s.nr + ' <i>' + mbFmt(s.kort) + '</i></button>').join('');
   fod.textContent = st.sikker
-    ? 'Træk for at dreje, klik for at stoppe og starte.'
+    ? 'Træk for at dreje, klik for at stoppe.'
     : 'Uden det rigtige bogstav ved man ikke, hvilken isomer det er — her vises den mest symmetriske form.';
 
   if(RNR3D.nr === nrVis && RNR3D.v){ rnr3dFarv(); return; }
@@ -23303,7 +23320,7 @@ function rnr3dVis(r, st){
   if(bred < 60) return;            /* panelet er skjult — vi prøver igen, når det vises */
 
   const p = mbRelax(st.el.map(e => ({el:e})), st.bind, 3);
-  RNR3D.v = kmScene(vaert, kmMolekyle(st.el, st.bind, p), 340, 230);
+  RNR3D.v = kmScene(vaert, kmMolekyle(st.el, st.bind, p), 340, MB_BRED.matches ? 172 : 230);
   RNR3D.nr = nrVis;
   /* den fælles drejesløjfe kører først, når noget har startet den */
   if(typeof _raf !== 'undefined' && !_raf && typeof animateViewers === 'function')
@@ -23312,7 +23329,7 @@ function rnr3dVis(r, st){
 }
 
 /* ---------- visningen ---------- */
-let rnrNu = 'R134a';
+let rnrNu = 'R134a', rnrSidst = null;
 function rnrSaet(v){ rnrNu = v; rnrTegn(); }
 function rnrFraFelt(){
   const f = document.getElementById('rnrFelt');
@@ -23327,11 +23344,13 @@ function rnrTegn(){
   document.querySelectorAll('#rnrHurtig .mb-task').forEach(b =>
     b.classList.toggle('on', b.dataset.r.toLowerCase() === String(rnrNu).trim().toLowerCase()));
 
-  const mere = document.getElementById('rnrMere');
+  const mere = document.getElementById('rnrMere'), facit = document.getElementById('rnrFacit');
   const r = rnrLaes(rnrNu);
   if(r.fejl){
     ud.innerHTML = '<div class="rnr-fejl">' + rnrEsc(r.fejl) + '</div>';
     if(mere) mere.innerHTML = '';
+    if(facit) facit.innerHTML = '';
+    rnrSidst = null;
     rnr3dVis({nr:'', dele:''}, null);
     return;
   }
@@ -23350,7 +23369,9 @@ function rnrTegn(){
     (r.navn ? '<span class="rnr-navn">' + rnrEsc(r.navn) + '</span>' : '') +
     (kendt && !r.navn ? '<span class="rnr-navn">' + rnrEsc(kendt.name) + '</span>' : '') +
     '<span class="rnr-art">' + rnrEsc(r.art || '') + '</span></div>';
-  h += rnrComb(r);
+  /* et nyt nummer: linjerne kommer frem én for én, fra R'et og mod højre — men ikke, når man blot fremhæver et atom */
+  h += nrVis === rnrSidst ? rnrComb(r) : rnrComb(r).replace('class="rnr-comb"', 'class="rnr-comb ny"');
+  rnrSidst = nrVis;
 
   if(r.padded)
     h += '<p class="rnr-note">Der står kun to cifre, så der sættes et <b>0</b> foran: ' +
@@ -23370,6 +23391,10 @@ function rnrTegn(){
       (r.antal.Br ? ' − ' + r.antal.Br + ' Br' : '') +
       ' = <b style="color:' + (ATOM_COL.Cl || '#a8e063') + '">' + r.antal.Cl + ' Cl</b></div>';
 
+  ud.innerHTML = h;
+
+  /* ---- facit: formlen, hvad tallene er, og hvilken gruppe stoffet hører til ---- */
+  h = '';
   if(formel)
     h += '<div class="rnr-brutto"><div class="rnr-pil" aria-hidden="true">↓</div>' +
       '<div><div class="rnr-brutto-lbl">Bruttoformel</div>' +
@@ -23383,8 +23408,18 @@ function rnrTegn(){
                '<span>sikkerhed <b>' + kendt.safety + '</b></span>' : '') +
       '</div></div>';
 
-  if(r.dele) h += '<p class="rnr-note"><b>Blandingen er:</b> ' + rnrEsc(r.dele) + '</p>';
-  ud.innerHTML = h;
+  if(r.dele) h += '<div class="rnr-bland"><div class="rnr-brutto-lbl">Blandingen er</div>' + r.dele.split(' · ').map(x => {
+      const m = x.match(/^(\S+) ([\d,]+) %$/), p = m ? m[2].replace(',', '.') : 0;
+      return '<div><b>' + rnrEsc(m ? m[1] : x) + '</b><i><u style="width:' + p + '%"></u></i><span>' + (m ? m[2] + ' %' : '') + '</span></div>';
+    }).join('') + '</div>';
+  if(gr) h += '<div class="rnr-gruppe"><b>' + gr.navn + '.</b> ' + gr.txt + '</div>';
+  if(kendt && formel)
+    h += '<p class="rnr-tjek">Tabellen i <b>Vælg kølemiddel</b> siger ' + mbFmt(kendt.formula) +
+      ' — ' + (kendt.formula.replace(/[^A-Za-z0-9]/g,'') === formel ? 'det passer.' :
+               'bemærk forskellen: tabellen skriver formlen struktureret, reglen tæller kun atomerne.') +
+      '</p>';
+  if(r.bem) h += '<p class="rnr-tjek">' + rnrEsc(r.bem) + '</p>';
+  if(facit) facit.innerHTML = h; else ud.insertAdjacentHTML('beforeend', h);
 
   /* ---- begrundelserne, som klammen ikke har plads til ---- */
   if(mere){
@@ -23392,13 +23427,6 @@ function rnrTegn(){
     m += '<ol class="rnr-trin">' + r.trin.map(x =>
       '<li><span class="rnr-lbl">' + x[0] + '</span><span class="rnr-vaerdi">' + x[1] + '</span>' +
       '<span class="rnr-txt">' + x[2] + '</span></li>').join('') + '</ol>';
-    if(gr) m += '<div class="rnr-gruppe"><b>' + gr.navn + '.</b> ' + gr.txt + '</div>';
-    if(kendt && formel)
-      m += '<p class="rnr-tjek">Tabellen i <b>Vælg kølemiddel</b> siger ' + mbFmt(kendt.formula) +
-        ' — ' + (kendt.formula.replace(/[^A-Za-z0-9]/g,'') === formel ? 'det passer.' :
-                 'bemærk forskellen: tabellen skriver formlen struktureret, reglen tæller kun atomerne.') +
-        '</p>';
-    if(r.bem) m += '<p class="rnr-tjek">' + rnrEsc(r.bem) + '</p>';
     mere.innerHTML = m;
   }
 
@@ -23445,7 +23473,7 @@ function rnrTegnBoks(){
   if(!boks) return;
   if(rnrOpg === null){
     boks.className = 'mb-taskbox';
-    boks.innerHTML = 'Vælg et nummer — så stiller jeg et spørgsmål om det. Du må gerne slå det op i aflæseren ovenfor først.';
+    boks.innerHTML = 'Vælg et nummer — så stiller jeg et spørgsmål om det. Du må gerne slå det op i aflæseren først.';
     return;
   }
   const o = RNR_OPG[rnrOpg];

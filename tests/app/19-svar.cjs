@@ -1,6 +1,6 @@
 /* Computeren: svaret er på skærmen, mens man arbejder. Byg-bordet (dommen ved siden af tegningen, opgaven under den),
-   Flasken i praksis (trykket ved siden af skyderne), PFAS-tjekket (spørgsmålet fra starten) og Fordampningsvarme
-   (temperatur og enhed følger med ned gennem listen). */
+   Flasken i praksis (trykket ved siden af skyderne), PFAS-tjekket (spørgsmålet fra starten), Fordampningsvarme
+   (temperatur og enhed følger med ned gennem listen) og R-nummeret (cifre, formel og model side om side). */
 const A = require('./app.cjs');
 const SKAERME = [[1280, 640], [1366, 680], [1536, 730], [1920, 950]];
 const R = (page, sel) => page.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return {t:Math.round(r.top), b:Math.round(r.bottom), l:Math.round(r.left), r:Math.round(r.right)}; }, sel);
@@ -91,7 +91,43 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
     A.ingenFejl(t, fejl); await ctx.close();
   };
 
-  await Promise.all(SKAERME.map(async s => { await mol(...s); await flaske(...s); await pfas(...s); await varme(...s); }));
+  const rnr = async (w, h) => {
+    const {page, ctx, fejl} = await A.aaben(b, w, h), hvor = w + '×' + h + ', R-nummeret: ';
+    await A.vis(page, ['fridge', 'rnr']);
+    const ventet = {R22:['CHClF2', '1 Cl'], 'R1234ze(E)':['C3H2F4', '0 Cl'], R12:['CCl2F2', '2 Cl'], R717:['NH3', null], R134a:['C2H2F4', '0 Cl']};
+    for(const [n, [formel, klor]] of Object.entries(ventet)){
+      /* som en elev: skriv i feltet, og tryk Enter */
+      await page.evaluate(() => { const f = document.getElementById('rnrFelt'); f.focus({preventScroll:true}); f.select(); }); await page.keyboard.type(n); await page.keyboard.press('Enter'); await page.waitForTimeout(60);
+      const m = await page.evaluate(() => { const R = s => { const e = document.querySelector(s); return e && e.getClientRects().length ? e.getBoundingClientRect() : null; }, x = s => { const e = document.querySelector('#view-fridge ' + s); return e ? e.textContent.trim() : null; };
+        const k = R('.rnr-comb'), f = R('.rnr-brutto'), c = R('.rnr-rest'), mo = R('#rnrMolHost'); return {y:scrollY, k:k.bottom, f:f.bottom, c:c ? c.bottom : 0, mo:mo.bottom, side:k.right <= f.left + 1 && f.right <= mo.left + 1, top:R('.rnr-top').top, formel:x('.rnr-formel'), klor:x('.rnr-rest b')}; });
+      t.sand(m.y === 0 && Math.max(m.k, m.f, m.mo) <= h && m.c <= h + (w < 1300 ? 30 : 0), hvor + n + ': cifre, formel og model er på skærmen (' + [m.k, m.c, m.f, m.mo].map(Math.round) + ')');
+      t.sand(m.side, hvor + n + ': cifre, facit og model står side om side');
+      t.lig([m.formel, m.klor], [formel, klor], hvor + n + ': formel og klor');
+    }
+    /* en blanding: delene med procent, der giver 100 */
+    await page.evaluate(() => rnrSaet('R448A'));
+    const bl = await page.evaluate(() => { const e = document.querySelector('.rnr-bland'), p = [...e.querySelectorAll('span')].map(x => parseFloat(x.textContent.replace(',', '.'))), u = [...e.querySelectorAll('u')].map(x => x.getBoundingClientRect().width / x.parentNode.getBoundingClientRect().width * 100); return {b:e.getBoundingClientRect().bottom, sum:Math.round(p.reduce((a, c) => a + c, 0) * 10) / 10, skaev:p.filter((x, i) => Math.abs(x - u[i]) > 1).length, n:p.length, formel:document.querySelectorAll('#rnrFacit .rnr-formel').length}; });
+    t.lig([bl.sum, bl.n, bl.skaev, bl.formel], [100, 5, 0, 0], hvor + 'R448A: fem dele, der giver 100 %, og søjler, der passer'); t.sand(bl.b <= h, hvor + 'blandingen er på skærmen (' + Math.round(bl.b) + ')');
+    /* opgaverne ved siden af regnestykket, og et ulæseligt nummer efterlader ikke det gamle svar */
+    const op = await page.evaluate(() => { const o = document.querySelector('#ufp-fridge-rnr .rnr-opgfelt').getBoundingClientRect(), m = document.getElementById('rnrMere').getBoundingClientRect(); return o.left >= m.right && Math.abs(o.top - m.top) < 30; });
+    t.sand(op, hvor + 'opgaverne står ved siden af regnestykket');
+    await page.evaluate(() => rnrSaet('hej')); t.lig(await page.evaluate(() => [document.getElementById('rnrFacit').textContent, document.querySelectorAll('.rnr-fejl').length]), ['', 1], hvor + 'et ulæseligt nummer giver kun en forklaring');
+    A.ingenFejl(t, fejl); await ctx.close();
+  };
+
+  await Promise.all(SKAERME.map(async s => { await mol(...s); await flaske(...s); await pfas(...s); await varme(...s); await rnr(...s); }));
+
+  /* aflæseren og kølemiddel-listen er enige om formlen for hvert eneste rene stof */
+  {
+    const {page, ctx} = await A.aaben(b, 1366, 768); await A.vis(page, ['fridge', 'rnr']);
+    const u = await page.evaluate(() => { const ud = [], ene = REFR.filter(x => !x.blend); ene.forEach(x => { const r = rnrLaes(x.r); if(r.fejl){ if(x.r !== 'Cyclopentan') ud.push(x.r + ': ' + r.fejl); return; } const a = rnrAtomTal(r.vis || rnrFormel(r.atomer)), c = rnrAtomTal(x.formula.replace(/[^A-Za-z0-9₀-₉]/g, '')); if(!a || a !== c) ud.push(x.r + ' ' + a + ' / ' + x.formula); });
+      const bl = REFR.filter(x => x.blend).filter(x => { const d = (rnrLaes(x.r).dele || '').match(/R[\w]+(?:\([EZ]\))? [\d,]+/g) || []; return d.join('|') !== x.blend.map(k => k.r + ' ' + k.pct.replace(/\s*%/, '')).join('|') && d.sort().join('|') !== x.blend.map(k => k.r + ' ' + k.pct.replace(/\s*%/, '')).sort().join('|'); }).map(x => x.r + ': ' + rnrLaes(x.r).dele + ' / ' + x.blend.map(k => k.r + ' ' + k.pct).join(', ')); return {n:ene.length, ud, bl}; });
+    t.sand(u.n > 15, 'der er sammenlignet ' + u.n + ' rene stoffer'); t.lig(u.ud, [], 'R-nummeret og Vælg kølemiddel har samme formel'); t.lig(u.bl, [], 'og samme blandingsforhold');
+    /* linjerne kommer frem ved et nyt nummer, men ikke, når et atom fremhæves */
+    const ny = await page.evaluate(() => { rnrSaet('R32'); const a = document.querySelectorAll('.rnr-comb.ny').length; rnrSaetFrem('F'); const c = document.querySelectorAll('.rnr-comb.ny').length; rnrSaetFrem('F'); return [a, c]; });
+    t.lig(ny, [1, 0], 'R-nummeret: linjerne tegnes kun forfra ved et nyt nummer');
+    await ctx.close();
+  }
 
   /* vinduet trækkes smalt og bredt: dom, liste og opgavesvar følger med og findes kun ét sted */
   {
@@ -123,7 +159,8 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
   /* telefonen: ingen fast bjælke, tallene som bokse, og intet stikker ud */
   {
     const {page, ctx, fejl} = await A.aaben(b, 390, 800);
-    for(const x of [['mol', 'byg'], ['flaske', 'prak'], ['pfas', 'hvad'], ['fridge', 'fordamp']]){ await A.vis(page, x); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '390 px: ' + x + ' stikker ikke ud'); }
+    for(const x of [['mol', 'byg'], ['flaske', 'prak'], ['pfas', 'hvad'], ['fridge', 'fordamp'], ['fridge', 'rnr']]){ await A.vis(page, x); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '390 px: ' + x + ' stikker ikke ud'); }
+    t.lig(await page.evaluate(() => { const k = document.querySelector('.rnr-top').getBoundingClientRect(); return [...document.querySelectorAll('.rnr-top>*')].filter(e => e.getBoundingClientRect().right > k.right + 1).length; }), 0, '390 px: molekyle og formel holder sig inden for kortet');
     t.lig(await page.evaluate(() => getComputedStyle(document.querySelector('.vc-top')).position), 'static', '390 px: temperaturerne ruller med op');
     A.ingenFejl(t, fejl); await ctx.close();
   }
