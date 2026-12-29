@@ -1184,6 +1184,10 @@
   .gaet-igen{font-size:calc(11px + var(--lille));padding:4px 11px;border-radius:20px;border:1px solid var(--line);
     background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
   .gaet-igen:hover{border-color:var(--gold);color:var(--gold)}
+  .gaet-forkl{margin:0 0 14px;font-size:calc(14px + var(--tekst));line-height:1.6;color:var(--muted)} .gaet-forkl:focus{outline:none}
+  .gaet-forkl>p{margin:0 0 10px} .gaet-forkl>p:last-child{margin-bottom:0} .gaet-forkl b{color:var(--ink)}
+  .gaet-vent{margin:0 0 14px;font-size:calc(12.5px + var(--tekst));font-style:italic;color:var(--muted)} .gaet-vent .gaet-igen{margin-left:8px}
+  .gaet-forkl[hidden],.gaet-vent[hidden]{display:none}
   /* ===== idealgasloven ===== */
   /* Flasken i sin egen kolonne, så grafen får resten af bredden */
   .ig-grid{display:grid;grid-template-columns:272px minmax(340px,1fr);gap:18px;align-items:start}
@@ -3268,6 +3272,10 @@
     .nb .nb-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .nb .nb-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .gaet-svar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    /* over animationen: overskrift og forklaring til venstre, gættet til højre — så ligger scenen højere oppe */
+    .card:has(>.gaet-forkl~.nb){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);grid-template-rows:auto auto 1fr;column-gap:26px}
+    .card:has(>.gaet-forkl~.nb)>*{grid-column:1/-1;min-width:0} .card:has(>.gaet-forkl~.nb)>:is(h2,.sub,.gaet-forkl,.gaet-vent){grid-column:1}
+    .card:has(>.gaet-forkl~.nb)>:is(.gaet-forkl,.gaet-vent){grid-row:3} .card>[id^="gaet-"]:has(~.gaet-forkl~.nb){grid-column:2;grid-row:1/span 3}
     /* model og forklaring side om side, og opgavens billede ved siden af svarene */
     .kb-side:not(:has(.kb-alle)){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
     .kb-side .kb-note{grid-template-columns:1fr;grid-template-rows:1fr 1fr;margin-top:0;height:100%}
@@ -3443,16 +3451,23 @@
     .nb .nb-card{scroll-margin-top:84px}
     /* Byg molekyler: bordet er ikke højere, end at knapperne under det er på skærmen */
     .mb-stage{max-height:clamp(240px,calc(100vh - 400px),620px)}
-    #saltTasks,#mbTasks{gap:5px} :is(#saltTasks,#mbTasks) .mb-task{padding:4px 10px;font-size:12.5px}
+    #saltTasks,#mbTasks,#rxTasks{gap:5px} :is(#saltTasks,#mbTasks,#rxTasks) .mb-task{padding:4px 10px;font-size:12.5px}
     .mb-toolbar{gap:6px} .mb-toolbar .btn{padding:7px 11px;font-size:13px}
     #ufp-mol-byg .card{padding-top:13px} #ufp-mol-byg .card>h2{margin-bottom:7px} #ufp-mol-byg .mb-stairnote{margin:-44px 0 32px} #ufp-mol-byg .mb-opgplads{margin-top:0} #ufp-mol-byg .mb-opgind,#saltOpgPlads .mb-opgind{padding:9px 12px} #ufp-mol-byg .mb-opgind .mb-taskbox,#saltOpgPlads .mb-taskbox{margin-top:8px}
+    /* Afstem skemaet: atom-regnskabet ved siden af, så det kan ses, mens tallene ændres */
+    #ufp-rx-opg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px 18px;align-items:start}
+    #ufp-rx-opg>*{grid-column:1/-1;margin:0!important} #ufp-rx-opg>.card:nth-of-type(2){grid-column:1;grid-row:2/span 2} #ufp-rx-opg>.grid{display:contents}
+    #ufp-rx-opg>.grid>.card{grid-column:2}
+    #ufp-rx-opg .rx-tbl{grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr) 6.2em;gap:7px 9px} #ufp-rx-opg .rx-diff{display:block;line-height:1.3}
+    /* dommen står øverst og fylder altid to linjer: så er den på skærmen, og skemaet flytter sig ikke, mens man trykker */
+    #ufp-rx-opg>.card:nth-of-type(2){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:18px} #ufp-rx-opg>.card:nth-of-type(2)>:is(#rxVerdict,#rxEq){grid-column:1/-1}
+    #rxVerdict{grid-row:2;margin:0 0 14px;min-height:calc(26px + 3em)} #ufp-rx-opg .rx-bund{display:contents} .rx-bund>.row{grid-column:2;grid-row:1;margin-top:-5px!important} .rx-bund>.hint{grid-column:1/-1;margin-top:10px!important}
+    #ufp-rx-opg>.card:first-child{padding-top:14px;padding-bottom:12px} #ufp-rx-opg>.card:first-child>h2{margin-bottom:9px} #ufp-rx-opg>.card:first-child>.hint{margin-bottom:0}
+    @media(max-width:1499px){ .rx-eq{gap:10px 11px} .rx-coef,.rx-f{font-size:27px} .rx-coef{min-width:33px} .rx-op{margin-top:4px} .rx-step button{height:19px} }
+    .rx-eq.smal{gap:10px 8px} .rx-eq.smal :is(.rx-coef,.rx-f){font-size:23px} .rx-eq.smal .rx-coef{min-width:27px} .rx-eq.smal .rx-top{gap:5px} .rx-eq.smal .rx-op{font-size:22px;margin-top:5px} .rx-eq.smal .rx-arrow{font-size:28px;padding:0 3px;margin-top:0}
+    @media(min-width:1500px){ #ufp-rx-opg{grid-template-columns:minmax(0,1fr) clamp(400px,27vw,500px)} }
     @media(max-width:1499px){ .mb-cmasse{display:inline} }
     @media(min-width:1500px){
-      /* Afstem skemaet: atom-regnskabet ved siden af, så det kan ses, mens tallene ændres */
-      #ufp-rx-opg{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,27vw,500px);gap:16px 18px;align-items:start}
-      #ufp-rx-opg>*{grid-column:1/-1;margin:0!important} #ufp-rx-opg>.card:nth-of-type(2){grid-column:1;grid-row:2/span 2} #ufp-rx-opg>.grid{display:contents}
-      #ufp-rx-opg>.grid>.card{grid-column:2}
-      #ufp-rx-opg .rx-tbl{grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr) 6.2em;gap:7px 9px} #ufp-rx-opg .rx-diff{display:block;line-height:1.3}
       /* palet, bord og analyse ved siden af hinanden */
       #ufp-mol-byg{grid-template-columns:minmax(0,1.38fr) minmax(0,1fr) minmax(300px,.74fr);grid-template-rows:auto 1fr auto}
       #ufp-mol-byg>.grid>div:last-child{display:contents}
@@ -3690,13 +3705,9 @@
   <!-- ===================== QUIZ-FANE ===================== -->
   <!-- ============ BYG MOLEKYLER ============ -->
   <section id="view-mol" style="display:none">
-    <p class="sub">Paletten er sat op som det periodiske system bagerst i kompendiet — samme farver,
-      samme oplysninger. Det er ikke pynt: <b>hvor atomerne står, afgør hvilken slags binding de danner.</b>
-      To ikke-metaller deler elektroner og bliver til et <b>molekyle</b> — og det er dem, du bygger her.
-      Et metal og et ikke-metal overfører derimod elektroner — metallet afgiver, ikke-metallet optager — og bliver til et <b>salt</b>, som ikke er et
-      molekyle men et krystalgitter. Derfor er metallerne låst på dette bord; dem bygger du i fanen
-      <b>Ioner og salte</b>. Grundstof 1–20 er i øvrigt alt, hvad der skal til for at bygge stort set
-      alle vores kølemidler.</p>
+    <p class="sub"><b>Hvor atomerne står i det periodiske system, afgør, hvilken slags binding de danner.</b> To ikke-metaller
+      bliver til et <b>molekyle</b>, og det er dem, du bygger her. Et metal og et ikke-metal bliver til et <b>salt</b>; dem
+      bygger du i fanen <b>Ioner og salte</b>. Grundstof 1–20 er nok til stort set alle vores kølemidler.</p>
 
     <div class="card">
       <h2>Vælg et grundstof — de første 20 i det periodiske system</h2>
@@ -3771,13 +3782,16 @@
     <div id="kbAfsnit">
       <div class="card">
         <h2>Hvad er en kovalent binding?</h2>
-        <p class="sub" style="margin:0 0 14px">Når to ikke-metaller mødes, kan ingen af dem tage elektroner fra den anden —
-          de holder begge for godt fast. I stedet <b>deler</b> de. Et elektronpar, der ligger mellem to kerner og trækkes
-          af dem begge, er en <b>kovalent binding</b>; kompendiet kalder den også en molekylebinding. Ét delt par er en
-          enkeltbinding, to er en dobbeltbinding, tre en tripelbinding. Følg først, hvordan bindingen opstår. Se derefter
-          det samme molekyle i seks forskellige modeller, og træn til sidst i at skifte imellem dem — for ingen af
-          modellerne er "den rigtige". Man vælger den, der viser det, man vil tale om.</p>
+        <p class="sub" style="margin:0 0 14px">Følg først, hvordan bindingen opstår. Se derefter det samme molekyle i seks
+          forskellige modeller, og træn til sidst i at skifte imellem dem — for ingen af modellerne er "den rigtige".
+          Man vælger den, der viser det, man vil tale om.</p>
         <div id="gaet-kov"></div>
+        <div class="gaet-forkl" data-gaet="kov">
+          <p>Når to ikke-metaller mødes, kan ingen af dem tage elektroner fra den anden — de holder begge for godt fast.
+            I stedet <b>deler</b> de. Et elektronpar, der ligger mellem to kerner og trækkes af dem begge, er en
+            <b>kovalent binding</b>; kompendiet kalder den også en molekylebinding. Ét delt par er en enkeltbinding, to er
+            en dobbeltbinding, tre en tripelbinding.</p>
+        </div>
         <div class="nb">
 <div class="nb-controls">
   <span class="vt-lbl" style="margin:0 4px 0 2px">Molekyle</span>
@@ -4002,11 +4016,9 @@
 
   <!-- ============ IONER OG SALTE ============ -->
   <section id="view-salt" style="display:none">
-    <p class="sub">Når et <b>metal</b> møder et <b>ikke-metal</b>, overføres der elektroner fra metallet til
-      ikke-metallet, og der dannes <b>ioner</b>. De modsatte ladninger holder sammen og bygger et <b>salt</b> — men et salt er ikke et
-      molekyle: ionerne sidder i et krystalgitter, hvor hver ion er omgivet af naboer med modsat ladning.
-      Derfor skriver vi ikke en molekyle-formel, men en <b>formel-enhed</b>, altså det mindste hele forhold
-      mellem ionerne. Og den ene regel, der styrer det hele: <b>et salt er altid elektrisk neutralt udadtil</b>.</p>
+    <p class="sub">Et <b>metal</b> og et <b>ikke-metal</b> danner et <b>salt</b>, og et salt er bygget af <b>ioner</b>. Det er ikke
+      et molekyle, så vi skriver ikke en molekyle-formel, men en <b>formel-enhed</b>: det mindste hele forhold mellem
+      ionerne. Én regel styrer det hele: <b>et salt er altid elektrisk neutralt udadtil</b>.</p>
 
     <div class="card">
       <h2><span class="opg-mrk" id="opgmrk-ion">OPGAVER</span>Trin 1 — hvilken ion danner grundstoffet?</h2>
@@ -4070,13 +4082,16 @@
     <div id="ibAfsnit">
       <div class="card">
         <h2>Hvad er en ionbinding?</h2>
-        <p class="sub" style="margin:0 0 14px">Når et <b>metal</b> møder et <b>ikke-metal</b>, deler de ikke. Metallet holder
-          så løst på sine yderste elektroner, at det giver slip på dem — og ikke-metallet, der mangler nogle, tager imod.
-          Tilbage er to <b>ioner</b> med hver sin ladning, og den elektriske tiltrækning mellem + og − er
-          <b>ionbindingen</b>. Den peger ikke i én retning, som en kovalent binding gør. Ionen trækker i alle ioner med
-          modsat ladning omkring sig, og derfor bliver der aldrig et molekyle, men et <b>gitter</b>. Følg først, hvordan
-          bindingen opstår. Se derefter det samme salt i seks modeller, og træn til sidst i at skifte imellem dem.</p>
+        <p class="sub" style="margin:0 0 14px">Følg først, hvordan bindingen opstår. Se derefter det samme salt i seks
+          modeller, og træn til sidst i at skifte imellem dem.</p>
         <div id="gaet-ionb"></div>
+        <div class="gaet-forkl" data-gaet="ionb">
+          <p>Når et <b>metal</b> møder et <b>ikke-metal</b>, deler de ikke. Metallet holder så løst på sine yderste
+            elektroner, at det giver slip på dem — og ikke-metallet, der mangler nogle, tager imod. Tilbage er to
+            <b>ioner</b> med hver sin ladning, og den elektriske tiltrækning mellem + og − er <b>ionbindingen</b>.</p>
+          <p>Den peger ikke i én retning, som en kovalent binding gør. Ionen trækker i alle ioner med modsat ladning
+            omkring sig, og derfor bliver der aldrig et molekyle, men et <b>gitter</b>.</p>
+        </div>
         <div class="nb">
 <div class="nb-controls">
   <span class="vt-lbl" style="margin:0 4px 0 2px">Salt</span>
@@ -4411,35 +4426,38 @@
   <section id="view-korr" style="display:none">
     <p class="sub">Korrosion er en <b>redox-proces</b>: metallet afgiver elektroner og går i opløsning, og
       noget andet tager imod dem. Står to forskellige metaller i kontakt, kan du læse af
-      <b>spændingsrækken</b>, hvilket af dem der taber — det uædleste altid. Til dén slags tæring skal der
-      tre ting til: to forskellige metaller i kontakt, en <b>elektrolyt</b> imellem dem, og <b>ilt</b>.
-      Mangler bare én af dem, står den proces stille.<br><br>
-      <b>Men galvanisk tæring er ikke al tæring.</b> Jern ruster helt alene, når der er vand og ilt. Og de
-      fire øverste i rækken — lithium, kalium, calcium og natrium — er så uædle, at de river brint ud af
-      selve vandet, uden hverken ilt eller et andet metal.</p>
+      <b>spændingsrækken</b>, hvilket af dem der taber — det uædleste altid.</p>
 
     <div class="card">
       <h2>Spændingsrækken</h2>
-      <p class="hint" style="margin:0 0 10px">Klik to metaller. Det sidst valgte bliver <b>B</b>.
-        Nulpunktet er <b>brintelektroden</b> — alle potentialer måles i forhold til den, og den er
-        ikke et metal, så den står ikke i rækken. Metaller til <b>venstre</b> for stregen kan
-        fortrænge brint fra syre; det er derfor saltsyre æder jern, men ikke kobber.</p>
-      <p class="hint" style="margin:-4px 0 10px;border-left:3px solid rgba(241,199,94,.5);padding-left:10px">
+      <p class="hint" style="margin:0 0 10px">Klik to metaller. Det sidst valgte bliver <b>B</b>.</p>
+      <div id="korrSkala"></div>
+      <div id="korrResultat"></div>
+      <p class="hint" style="margin:0 0 10px">Nulpunktet er <b>brintelektroden</b> — alle potentialer måles i forhold til den, og den
+        er ikke et metal, så den står ikke i rækken. Metaller til <b>venstre</b> for stregen kan fortrænge brint fra syre; det
+        er derfor, saltsyre æder jern, men ikke kobber.</p>
+      <p class="hint" style="margin:0;border-left:3px solid rgba(241,199,94,.5);padding-left:10px">
         <b>Tallene gælder rent metal under standardbetingelser.</b> Et metal med et tæt oxidlag opfører sig
         i virkeligheden langt <b>ædlere</b> end sit tal: aluminium står på −1,66 V, men lameller kan sidde
         på kobberrør i årevis, og rustfrit stål tærer ikke, selv om chrom står på −0,74 V. Filmen er det,
         der afgør sagen — indtil klorid river hul i den. Rækken siger, <i>hvem</i> der taber. Den siger
         ikke, <i>hvor hurtigt</i> det går.</p>
-      <div id="korrSkala"></div>
     </div>
 
     <div class="card" style="margin-top:18px">
       <h2>Hvad sker der mellem dem?</h2>
       <p class="sub" style="margin:0 0 14px">Følg de samme to metalstykker gennem tre faser — før, under og
         efter. Til venstre ser du karret, til højre ét nærbillede ad gangen af, hvad der foregår på
-        overfladen. Skift metaller i spændingsrækken ovenfor, og skift miljø nedenfor: <b>uden elektrolyt
-        sker der ingenting</b>, uanset hvor stor spændingsforskellen er.</p>
+        overfladen. Skift metaller i spændingsrækken ovenfor, og skift miljø nedenfor.</p>
       <div id="gaet-korr"></div>
+      <div class="gaet-forkl" data-gaet="korr">
+        <p>Til galvanisk tæring skal der <b>tre ting</b> til: to forskellige metaller i kontakt, en <b>elektrolyt</b>
+          imellem dem, og <b>ilt</b>. Mangler bare én af dem, står processen stille, uanset hvor stor
+          spændingsforskellen er.</p>
+        <p><b>Men galvanisk tæring er ikke al tæring.</b> Jern ruster helt alene, når der er vand og ilt. Og de fire
+          længst til venstre i rækken — lithium, kalium, calcium og natrium — er så uædle, at de river brint ud af
+          selve vandet, uden hverken ilt eller et andet metal.</p>
+      </div>
       <div class="nb">
 <div class="nb-controls">
   <div class="nb-stages" role="group" aria-label="Vælg fase">
@@ -4545,11 +4563,14 @@
 
 
     <div class="card" style="margin-top:18px">
-      <h2>Galvanisering — hvorfor ridsen ikke ruster</h2>
-      <p class="sub" style="margin:0 0 14px">Et zinklag beskytter ikke kun ved at <i>dække</i>. Det beskytter også ved
-        at <b>tære i stålets sted</b> — og det er forskellen på zink og f.eks. tin eller almindelig maling.
-        Ridse pladen, vælg belægning, og se hvad der sker de næste ti år.</p>
+      <h2>Galvanisering — hvad sker der i en ridse?</h2>
+      <p class="sub" style="margin:0 0 14px">Pladen har fået en ridse helt ned til stålet. Vælg belægning, og se, hvad
+        der sker de næste ti år.</p>
       <div id="gaet-galv"></div>
+      <div class="gaet-forkl" data-gaet="galv">
+        <p>Et zinklag beskytter ikke kun ved at <i>dække</i>. Det beskytter også ved at <b>tære i stålets sted</b> — og det
+          er forskellen på zink og f.eks. tin eller almindelig maling.</p>
+      </div>
       <div class="nb">
         <div class="nb-controls">
           <span class="vt-lbl" style="margin:0 4px 0 2px">Belægning</span>
@@ -6077,7 +6098,7 @@
       <p class="sub">TFA er fundet hos stort set alle, der er undersøgt – i et dansk studie hos alle 134
         gravide, der fik målt deres urin. Betyder det, at det hober sig op i dig?</p>
       <div id="gaet-pfaskrop"></div>
-      <div class="ell-afsnit">
+      <div class="ell-afsnit gaet-forkl" data-gaet="pfaskrop">
       <div class="ell-blok-pointe"><div class="ell-h3">To slags »evig«</div>
         <p><b>I kroppen</b> er TFA ude igen på få dage. Når alle har lidt i sig, er det, fordi vi får lidt hver
         dag. <b>I naturen</b> nedbrydes TFA ikke, så mængden vokser, så længe der kommer mere til.</p></div>
@@ -8545,6 +8566,17 @@ function paaSkaerm(el){
   if(!PAA_SKAERM.has(el)){ PAA_SKAERM.set(el, true); skaermVagt.observe(el); }
   return PAA_SKAERM.get(el);
 }
+/* Et forløb begynder først, når scenen har været at se: halvdelen af lærredet på skærmen, eller lærredet over
+   halvdelen af skærmen. Ellers er filmen i gang, før eleven har rullet ned til den. */
+const SCENE_SET = new WeakMap();
+const sceneVagt = window.IntersectionObserver ? new IntersectionObserver(l => l.forEach(e => {
+  if(e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight/2){ SCENE_SET.set(e.target, true); sceneVagt.unobserve(e.target); }
+}), {threshold:[0.1, 0.2, 0.3, 0.4, 0.5]}) : null;
+function sceneSet(cv){
+  if(!sceneVagt || !cv) return true;
+  if(!SCENE_SET.has(cv)){ SCENE_SET.set(cv, false); sceneVagt.observe(cv); }
+  return SCENE_SET.get(cv);
+}
 /* Mange knapper bliver bygget om, når man bruger dem, og så mister tastaturet sin plads: næste Tab begynder forfra
    øverst på siden. Her får den nye udgave af knappen fokus igen. Er opgaven svaret, går fokus til den knap, der fører
    videre, og er eleven sendt til et andet afsnit, til afsnittets knap. Et klik med musen (e.detail > 0) rører den ikke:
@@ -10819,7 +10851,8 @@ function kbLoop(ts){
   const cv = document.getElementById('kb_cv');
   if(!cv || !cv.offsetParent){ kb.loop = false; kb.sidst = 0; return; }   /* afsnittet er skjult */
   if(kb.playing && paaSkaerm(cv.closest('.nb'))){   /* på pause står billedet stille; knapper, skyder og »Forstør« tegner selv om */
-    if(kb.sidst){ kb.t += Math.min(0.1, (ts - kb.sidst) / 1000) * kb.speed; if(kb.t >= KB_T) kb.t -= KB_T; }
+    if(!sceneSet(cv)) kb.t = Math.max(kb.t, 0.4);          /* står og venter: efter nedtoningen, så billedet er klart */
+    else if(kb.sidst){ kb.t += Math.min(0.1, (ts - kb.sidst) / 1000) * kb.speed; if(kb.t >= KB_T) kb.t -= KB_T; }
     kbTegnAlt();
   }
   kb.sidst = ts;
@@ -11653,7 +11686,8 @@ function ibLoop(ts){
   const cv = document.getElementById('ib_cv');
   if(!cv || !cv.offsetParent){ ib.loop = false; ib.sidst = 0; return; }
   if(ib.playing && paaSkaerm(cv.closest('.nb'))){   /* på pause står billedet stille; knapper, skyder og »Forstør« tegner selv om */
-    if(ib.sidst){ ib.t += Math.min(0.1, (ts - ib.sidst) / 1000) * ib.speed; if(ib.t >= IB_T) ib.t -= IB_T; }
+    if(!sceneSet(cv)) ib.t = Math.max(ib.t, 0.4);          /* står og venter: efter nedtoningen, så billedet er klart */
+    else if(ib.sidst){ ib.t += Math.min(0.1, (ts - ib.sidst) / 1000) * ib.speed; if(ib.t >= IB_T) ib.t -= IB_T; }
     ibTegnAlt();
   }
   ib.sidst = ts;
@@ -13568,16 +13602,22 @@ function rxByg(r){
       </div>
       <div class="rx-mods"></div>
     </div>`).join('');
-  const st = getComputedStyle(el), W = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight), luft = parseFloat(st.columnGap) || 0;
-  const top = [...el.querySelectorAll('.rx-top')].map(e => e.offsetWidth + 34);              /* 34: plads til et tocifret tal */
-  const tegn = [...el.querySelectorAll('.rx-op')].reduce((s, e) => s + e.offsetWidth, 0) + luft*(el.children.length - 1) + 4;
-  const p = rxPlads(r, W, top, tegn);
+  let W = 0;
+  const plads = () => {
+    const st = getComputedStyle(el), luft = parseFloat(st.columnGap) || 0; W = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+    const top = [...el.querySelectorAll('.rx-top')].map(e => e.offsetWidth + 34);              /* 34: plads til et tocifret tal */
+    const tegn = [...el.querySelectorAll('.rx-op')].reduce((s, e) => s + e.offsetWidth, 0) + luft*(el.children.length - 1) + 4;
+    return rxPlads(r, W, top, tegn);
+  };
+  /* fylder formlerne så meget, at modellerne bliver små, prøves en mindre skrift — den beholdes kun, hvis det hjælper */
+  el.classList.remove('smal'); let p = plads();
+  if(W >= 700 && p.s < 34){ el.classList.add('smal'); const q = plads(); if(q.s > p.s) p = q; else el.classList.remove('smal'); }
   [...el.querySelectorAll('.rx-mods')].forEach((e, i) => { e.style.maxWidth = Math.ceil(p.maks[i]) + 'px'; });
   rxBygget = {id:r.id, W:W, bred:el.clientWidth, s:p.s};
 }
 window.addEventListener('resize', () => {
   const el = document.getElementById('rxEq');
-  if(rxBygget.id && el.clientWidth && el.clientWidth !== rxBygget.bred) rxRender();
+  if(rxBygget.id && el.clientWidth > 60 && el.clientWidth !== rxBygget.bred) rxRender();   /* et vindue uden bredde er der ikke noget at måle på */
 });
 
 /* atom-regnskabets kugler: én for hvert atom, og en tom, stiplet ring for hvert, der mangler */
@@ -19315,14 +19355,15 @@ function renderKorr(){
   /* Er anoden selv ædel, går oxidationen praktisk talt ikke — samme gren som i kr_EQ. */
   const km = (typeof KORR_METAL !== 'undefined') ? KORR_METAL[anode.s] : null;
   const aedelAnode = !!km && (km.art === 'aedel' || km.art === 'anloeb');
-  document.getElementById('korrDom').innerHTML = `
+  document.getElementById('korrResultat').innerHTML = `
     <div class="korr-res">
       <div><span class="k">Tærer</span><span class="v lav">${anode.navn} (${anode.s})</span></div>
       <div><span class="k">Beskyttes</span><span class="v ok">${katode.navn} (${katode.s})</span></div>
       <div><span class="k">Drivkraft</span><span class="v">${mbNum(U,2)} V</span></div>
       <div><span class="k">Hastighed</span><span class="v ${fKl}">${fNavn}</span></div>
     </div>
-    <p class="korr-txt">${fTxt}</p>
+    <p class="korr-txt">${fTxt}</p>`;
+  document.getElementById('korrDom').innerHTML = `
     <div class="korr-rx">
       <div class="krx"><span class="kl lav">OXIDATION — anoden</span>
         <b>${anode.s} → ${anode.s}${IONLAD[n]} + ${n===1?'':n}e⁻${aedelAnode?' — går praktisk talt ikke':''}</b>
@@ -23769,13 +23810,29 @@ korr:{
 };
 
 const gaetSvaret = {};        // hvilke gæt eleven allerede har afgivet
+/* Den tekst, der ville røbe svaret, står i en .gaet-forkl med data-gaet: den kommer frem, når eleven har gættet —
+   eller med det samme, hvis man beder om det. Linjen »kommer her« bliver sat ind af sig selv. */
+const gaetVist = {};
+function gaetForklar(id){
+  document.querySelectorAll('.gaet-forkl[data-gaet="' + id + '"]').forEach(f => {
+    let v = f.previousElementSibling;
+    if(!v || !v.classList.contains('gaet-vent')){
+      v = document.createElement('p'); v.className = 'gaet-vent';
+      v.innerHTML = 'Forklaringen kommer her, når du har gættet. <button type="button" class="gaet-igen">Vis den nu</button>';
+      v.querySelector('button').addEventListener('click', e => { gaetVist[id] = true; gaetForklar(id); if(!e.detail){ f.tabIndex = -1; f.focus({preventScroll:true}); } });
+      f.before(v);
+    }
+    const klar = gaetSvaret[id] !== undefined || !!gaetVist[id];
+    f.hidden = !klar; v.hidden = klar;
+  });
+}
 
 function gaetVaelg(id, i){
   if(gaetSvaret[id]!==undefined) return;
   gaetSvaret[id]=i;
   gaetTegn(id);
 }
-function gaetNulstil(id){ delete gaetSvaret[id]; gaetTegn(id); }
+function gaetNulstil(id){ delete gaetSvaret[id]; delete gaetVist[id]; gaetTegn(id); }
 
 function gaetTegn(id){
   const host=document.getElementById('gaet-'+id);
@@ -23785,6 +23842,7 @@ function gaetTegn(id){
   const g=(typeof raa==='function') ? raa() : raa;
   if(!host || !g) return;
   const valgt=gaetSvaret[id];
+  gaetForklar(id);
   if(valgt===undefined){
     host.innerHTML = `
       <div class="gaet">
@@ -23807,7 +23865,7 @@ function gaetTegn(id){
              disabled>${x.t}${i===valgt?' ←':''}</button>`).join('')}
         </div>
         <p class="gaet-fb">${s.f}</p>
-        ${!s.ok?`<p class="gaet-fb facit-txt"><b>Det rigtige svar:</b> ${g.svar[rigtig].t}. ${g.svar[rigtig].f}</p>`:''}
+        ${!s.ok?`<p class="gaet-fb facit-txt"><b>Det rigtige svar:</b> ${g.svar[rigtig].t}. ${g.svar[rigtig].f.replace(/^Rigtigt\. /,'')}</p>`:''}
         <p class="gaet-efter"><span>${g.efter}</span>
           <button class="gaet-igen" onclick="gaetNulstil('${id}')">Prøv igen</button></p>
       </div>`;
@@ -27905,8 +27963,9 @@ function kr_loop(now){
   const bredde = kr_cvO.parentElement.clientWidth;
   if (!bredde || !paaSkaerm(kr_cvO.closest('.nb'))) return;
   if (bredde !== kr_maalt){ kr_maalt = bredde; kr_fitAll(); }
-  const time = now / 1000;
-  if (kr_playing){
+  const time = now / 1000, koerer = kr_playing && sceneSet(kr_cvO);
+  if (kr_playing && !koerer) kr_tz = Math.max(kr_tz, 0.40);   /* står og venter: efter nedtoningen, så billedet er klart */
+  if (koerer){
     kr_t += dt * kr_speed;
     kr_tz += dt * kr_speed;
     const d = kr_DUR[kr_stage];
@@ -27927,7 +27986,7 @@ function kr_loop(now){
     const zs = kr_SCENER[kr_stage][kr_zi];
     zs.fn(kr_ctxZ, kr_tz);
     /* kort nedtoning hen over sømmen, så løkken ikke ligner en fejl */
-    if (kr_playing){
+    if (koerer){
       const dae = Math.min(kr_seg(kr_tz, 0, 0.40), 1 - kr_seg(kr_tz, zs.dur - 0.40, zs.dur));
       if (dae < 1){
         kr_ctxZ.save(); kr_ctxZ.globalAlpha = 1 - dae;
@@ -28591,7 +28650,7 @@ function gv_loop(now){
   const bredde = gv_cv.parentElement.clientWidth;
   if (!bredde || !paaSkaerm(gv_cv.closest('.nb'))) return;
   if (bredde !== gv_maalt){ gv_maalt = bredde; gv_fit(); }
-  if (gv_play){
+  if (gv_play && sceneSet(gv_cv)){
     gv_t += dt;
     if (gv_t >= GV_DUR) gv_t = GV_DUR;
     if (gvScrub) gvScrub.value = Math.round(gv_t / GV_DUR * 1000);
@@ -30160,9 +30219,10 @@ function nb_loop(now){
   const bredde = nb_cvO.parentElement.clientWidth;
   if (!bredde || !paaSkaerm(nb_cvO.closest('.nb'))) return;
   if (bredde !== nb_maalt){ nb_maalt = bredde; nb_fitAll(); }
-  const time = now / 1000;
+  const time = now / 1000, koerer = nb_playing && sceneSet(nb_cvO);
 
-  if (nb_playing){
+  if (nb_playing && !koerer) nb_tz = Math.max(nb_tz, 0.40);   /* står og venter: efter nedtoningen, så billedet er klart */
+  if (koerer){
     nb_t += dt * nb_speed;
     nb_tz += dt * nb_speed;
     const d = nb_DUR[nb_stage];
@@ -30198,7 +30258,7 @@ function nb_loop(now){
        H₃O⁺ og OH⁻ igen, 50 px længere ude — og det ligner en fejl. En kort
        nedtoning i hver ende gør det til et klip, man kan se er med vilje.
        Kun mens den kører: står den på pause, skal billedet stå klart. */
-    if (nb_playing){
+    if (koerer){
       const dae = Math.min(seg(nb_tz, 0, 0.40), 1 - seg(nb_tz, zs.dur - 0.40, zs.dur));
       if (dae < 1){
         nb_ctxZ.save(); nb_ctxZ.globalAlpha = 1 - dae;
@@ -38512,6 +38572,24 @@ document.querySelectorAll('.nb .nb-grid').forEach(g => {
     return b;
   });
 });
+
+/* ---------- den, der trykker på »Afspil«, skal også kunne se scenen (kun computer) ----------
+   Ligger lærredet under skærmkanten, ruller siden, så knapperne står øverst og scenen lige under dem. Er det rullet
+   op over skærmen, læser eleven forklaringen med knapperne ved hånden, og så bliver siden stående. */
+function sceneFrem(e){
+  const styr = STOR.matches && e.target.closest && e.target.closest('.nb-controls'); if(!styr || !e.target.closest('button,input')) return;
+  const nb = styr.parentElement, ruld = d => window.scrollBy({top:d, behavior:ggRoligt() ? 'auto' : 'smooth'});
+  if(nb.closest('#rpAfsnit')){
+    const under = document.getElementById('rp_trin').getBoundingClientRect().bottom + 12 - window.innerHeight;
+    if(under > 0) ruld(Math.min(under, nb.getBoundingClientRect().top));
+    return;
+  }
+  const g = nb.querySelector('.nb-grid'), L = g ? [...g.querySelectorAll('.nb-canvas-shell')].map(s => s.getBoundingClientRect()) : [], under = r => r.bottom > window.innerHeight + 2;
+  /* side om side skal begge kunne ses; er de forstørret, står de under hinanden, og så er den ene nok */
+  if(L.length && L.every(r => r.top > 0) && (g.classList.contains('stor') ? L.every(under) : L.some(under))) ruld(nb.getBoundingClientRect().top);
+}
+document.addEventListener('click', sceneFrem);
+document.addEventListener('input', sceneFrem);
 
 /* ---------- delt link fra h log p: …#hlogp?refA=R717&… åbner fanen med de samme valg ---------- */
 const HLOGP_LINK = /^#hlogp\?/;

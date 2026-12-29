@@ -63,8 +63,7 @@ const A = require('./app.cjs');
     /* Afstem et reaktions-skema */
     await A.vis(page, ['rx', 'opg']); await page.evaluate(() => rxVaelg('r4'));
     const eq = await r('#rxEq'), regn = await r('#rxCount');
-    if(w >= 1500) t.sand(regn.l > eq.r && regn.b <= h && (await r('#rxVerdict')).t < h - 20, hvor + 'Afstem skemaet: atom-regnskab og dom er på skærmen sammen med skemaet (' + regn.b + ')');
-    else t.sand(regn.t > eq.b, hvor + 'Afstem skemaet: regnskabet står under skemaet');
+    t.sand(regn.l > eq.r && regn.b <= h && (await r('#rxVerdict')).t < h - 20, hvor + 'Afstem skemaet: atom-regnskab og dom er på skærmen sammen med skemaet (' + regn.b + ')');
 
     /* Idealgasloven */
     await A.vis(page, ['gas', 'formel']); await page.waitForTimeout(60);

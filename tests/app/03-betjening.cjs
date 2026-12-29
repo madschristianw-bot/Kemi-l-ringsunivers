@@ -14,6 +14,8 @@ const SKAEVE = ['', '0', '-5', '1000000000', '2,5', '0.0001', 'abc'];
     const d = await el.evaluate(e => { e.scrollIntoView({block:'center'}); e.__maerke = 1;
       const trin = e.step === 'any' ? 0 : +e.step || 1; return {id:e.id || e.getAttribute('oninput') || 'skyder', min:+e.min, max:+e.max || 100, trin}; });
     for(const [ende, maal] of [['højre', d.max], ['venstre', d.min]]){
+      /* skyderen må gerne hente sin scene frem på skærmen; siden skal bare stå stille igen, før der trækkes på ny */
+      await page.evaluate(() => new Promise(ok => { let y = scrollY, ens = 0; const f = () => { ens = scrollY === y ? ens + 1 : 0; y = scrollY; ens > 3 ? ok() : requestAnimationFrame(f); }; requestAnimationFrame(f); }));
       const k = await el.boundingBox();
       if(!k){ t.sand(false, `${hvor}: skyderen ${d.id} forsvandt`); return; }
       const v = +await el.evaluate(e => e.value), y = k.y + k.height / 2;
