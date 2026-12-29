@@ -2641,6 +2641,24 @@
     border:1px solid rgba(232,83,63,.4);background:rgba(232,83,63,.08);color:var(--muted)}
   .kb-fb.ok{border-color:rgba(90,209,154,.5);background:rgba(90,209,154,.1)}
   .kb-opg-fod{margin-top:12px}
+  .kb-ikon{width:12px;height:12px;flex:none} .nb .nb-dot.kb-ring{background:transparent;border:2px dashed #f1c75e}
+  /* trinene i filmen */
+  .kb-trin{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .kb-trin button{font:inherit;font-size:calc(12.5px + var(--tekst));padding:5px 12px;border-radius:20px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);cursor:pointer}
+  .kb-trin button b{color:#7be0c4;margin-right:3px} .kb-trin button:hover{color:var(--ink);border-color:#3a5f8f}
+  .kb-trin button[aria-current]{background:rgba(127,216,207,.16);border-color:#7be0c4;color:var(--ink);font-weight:600}
+  .kb-reaktion{line-height:0;margin:8px 0 9px}
+  /* tæl om et atom: ringen og det, man kan trykke på */
+  .kb-taelring{fill:rgba(241,199,94,.17);stroke:#a87a08;stroke-width:1.5;stroke-dasharray:5 4}
+  .kb-atomknap{fill:transparent;cursor:pointer} .kb-atomknap:hover{fill:rgba(26,58,92,.10)}
+  .kb-atomknap:focus,.kb-plads:focus{outline:none} .kb-atomknap:focus-visible,.kb-plads:focus-visible{stroke:#1d4ed8;stroke-width:2;stroke-dasharray:none}
+  .kb-taeltxt{margin:4px 0 0;font-size:calc(13.5px + var(--tekst));line-height:1.5;color:var(--muted);text-align:center;min-height:3em} .kb-taeltxt b{color:var(--ink)}
+  button.kb-model-hd{font-family:inherit;background:none;border:0;padding:2px 6px;cursor:pointer} button.kb-model-hd:hover{color:var(--gold)}
+  /* sæt elektronerne selv */
+  .kb-plads{fill:rgba(63,120,190,.07);stroke:#93a3b8;stroke-width:1;stroke-dasharray:3 3;cursor:pointer} .kb-plads.sat{stroke:rgba(147,163,184,.35)}
+  .kb-plads.atom{fill:rgba(63,120,190,.05);stroke:rgba(147,163,184,.55)} .kb-plads:hover{fill:rgba(63,120,190,.24)}
+  .kb-saadan{margin:0 0 12px;padding-left:18px;font-size:calc(13px + var(--tekst));line-height:1.6;color:var(--muted)} .kb-saadan b{color:var(--ink)}
+  #kb_opg .kb-opg-vis .kb-papir{max-width:420px} .kb-svar .btn.primary{background:var(--gold);color:#3a2c00;font-weight:700}
   @media(max-width:560px){ .kb-note{grid-template-columns:1fr} }
 
   /* ---- telefonbredde: tre steder sprænger indholdet siden ----
@@ -3301,6 +3319,19 @@
     .kb-opg:has(>.kb-opg-vis){display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:24px}
     .kb-opg:has(>.kb-opg-vis)>*{grid-column:2} .kb-opg:has(>.kb-opg-vis)>.kb-opg-hd{grid-column:1/-1}
     .kb-opg>.kb-opg-vis{grid-column:1!important;grid-row:2/span 4;margin:0;align-items:center;align-self:start}
+    /* Kovalent binding: film, energi, forklaring og reaktion på én skærm */
+    #kbAfsnit .nb-controls{padding:7px 12px;margin-bottom:11px} #kbAfsnit .nb-grid{gap:12px;margin-bottom:12px} #kbAfsnit .nb-grid:last-child{margin-bottom:0}
+    #kbAfsnit .nb .nb-card{padding:9px 14px 11px} #kbAfsnit .nb .nb-card h2{margin-bottom:7px}
+    #kbAfsnit .nb-grid:not(.stor) .nb-canvas-shell{max-width:max(400px,calc((100vh - 346px)*1.8));margin:0 auto}
+    #kbAfsnit .nb-legend{margin-top:7px;font-size:12.5px;gap:4px 14px} #kbAfsnit .nb-zoomcap{margin-top:7px;font-size:12.5px;line-height:1.45;min-height:0}
+    #kbAfsnit .nb .nb-card ul.nb-points li{font-size:13.5px;line-height:1.45;margin-bottom:4px} #kbAfsnit .nb-eqnote{font-size:12.5px;line-height:1.45}
+    #kbAfsnit .kb-reaktion .kb-svg{max-width:520px}
+    #kbAfsnit .kb-modelvis{padding:10px 14px} #kbAfsnit .kb-model.kb-stor{max-width:none} #kbAfsnit .kb-stor .kb-svg{max-height:clamp(250px,calc(100vh - 388px),400px)}
+    #kbAfsnit .kb-chips button{padding:4px 10px} #kbAfsnit .kb-molhd{margin-bottom:7px}
+    :is(#kbAfsnit,#ibAfsnit) .kb-alle{grid-template-columns:repeat(3,minmax(0,1fr))} #kbAfsnit .kb-alle .kb-svg{max-height:clamp(130px,calc(50vh - 198px),210px)}
+    #kbAfsnit .kb-alle .kb-model{padding:6px 8px 8px;gap:4px} #kbAfsnit .kb-alle .kb-sum{padding:14px 0 2px}
+    .kb-opg.kb-opg-tegn:has(>.kb-opg-vis){grid-template-columns:minmax(320px,1fr) minmax(0,1.15fr);grid-template-rows:auto auto auto auto auto 1fr} .kb-opg.kb-opg-tegn>.kb-opg-vis{grid-row:2/span 5}
+    #kb_opg .kb-opg-tegn .kb-papir{max-width:none;max-height:clamp(230px,calc(100vh - 300px),340px)}
     /* lange tekster i to spalter: linjerne bliver korte nok til at læse.
        ellFlet() giver hver blok sin højde, så den næste lægger sig i den spalte, der er kortest */
     #view-el .ell-afsnit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 34px;align-items:start}
@@ -3868,8 +3899,8 @@
       <div class="card">
         <h2>Hvad er en kovalent binding?</h2>
         <p class="sub" style="margin:0 0 14px">Følg først, hvordan bindingen opstår. Se derefter det samme molekyle i seks
-          forskellige modeller, og træn til sidst i at skifte imellem dem — for ingen af modellerne er "den rigtige".
-          Man vælger den, der viser det, man vil tale om.</p>
+          forskellige modeller — ingen af dem er "den rigtige", man vælger den, der viser det, man vil tale om. Til sidst
+          sætter du selv elektronerne.</p>
         <div id="gaet-kov"></div>
         <div class="gaet-forkl" data-gaet="kov">
           <p>Når to ikke-metaller mødes, kan ingen af dem tage elektroner fra den anden — de holder begge for godt fast.
@@ -3898,28 +3929,24 @@
 <div class="nb-grid">
   <section class="nb-card">
     <h2>To atomer mødes</h2>
-    <p class="nb-sub" id="kb_sub"></p>
     <div class="nb-canvas-shell"><canvas id="kb_cv" aria-label="Animation af to atomer, der deler et elektronpar"></canvas></div>
-    <div class="nb-legend">
-      <span><i class="nb-dot" style="background:#9fd0ff"></i> elektron i yderste skal</span>
-      <span><i class="nb-dot" style="background:#7be0c4"></i> delt elektronpar</span>
-      <span><i class="nb-dot" style="background:#f1c75e"></i> fuld skal — det delte par tæller med</span>
-      <span><i class="nb-dot" style="background:rgba(159,208,255,.35)"></i> elektronsky</span>
-    </div>
+    <div class="nb-legend" id="kb_legend"></div>
   </section>
   <section class="nb-card">
     <h2>Energien undervejs</h2>
-    <p class="nb-sub">Jo lavere energien ligger, jo bedre har de to atomer det sammen. Bunden af kurven er bindingen.</p>
     <div class="nb-canvas-shell"><canvas id="kb_cvE" aria-label="Energien som funktion af afstanden mellem kernerne"></canvas></div>
     <p class="nb-zoomcap" id="kb_cap"></p>
   </section>
 </div>
 
 <div class="nb-grid">
-  <section class="nb-card" id="kb_forkl"></section>
+  <section class="nb-card">
+    <div class="kb-trin" id="kb_trin" role="group" aria-label="Spring til et trin i filmen"></div>
+    <div id="kb_forkl"></div>
+  </section>
   <section class="nb-card">
     <h2>Skrevet med prikker og streger</h2>
-    <div class="nb-eqbox" id="kb_eq"></div>
+    <div class="kb-reaktion" id="kb_eq"></div>
     <p class="nb-eqnote" id="kb_eqnote"></p>
   </section>
 </div>
@@ -3945,8 +3972,8 @@
       <div class="card" style="margin-top:18px">
         <h2><span class="opg-mrk" id="opgmrk-kb">OPGAVER</span>Træn modelleringen</h2>
         <p class="sub" style="margin:0 0 14px">Otte små opgaver: genkend en model, tæl i den, oversæt fra streger til
-          prikker, og tag stilling til, hvad en model kan og ikke kan. Svarer du forkert, kan du prøve igen — men det er
-          det første svar, der tæller i din progression.</p>
+          prikker, og sæt selv elektronerne i to molekyler. Svarer du forkert, kan du prøve igen — men det er det første
+          svar, der tæller i din progression.</p>
         <div id="kb_opg"></div>
       </div>
     </div>
@@ -10547,14 +10574,14 @@ function mbDraw3D(){
    opgaverne med.
 ============================================================ */
 
-/* de fem par, man kan se blive dannet — bindingslængde i pm og
-   bindingsenergi i kJ/mol er tabelværdier */
+/* de fem par, man kan se blive dannet — bindingslængde i pm og bindingsenergi i kJ/mol er tabelværdier.
+   m er energibrøndens smalhed (Morse-kurvens a, pr. Å), regnet af molekylets svingningstal, masse og energi */
 const KB_PAR = {
-  H2:  {a:'H',  b:'H',  n:1, r0:74,  E:436, sum:'H₂',  prik:'H:H',    streg:'H–H'},
-  Cl2: {a:'Cl', b:'Cl', n:1, r0:199, E:243, sum:'Cl₂', prik:'Cl:Cl',  streg:'Cl–Cl'},
-  HCl: {a:'H',  b:'Cl', n:1, r0:127, E:431, sum:'HCl', prik:'H:Cl',   streg:'H–Cl'},
-  O2:  {a:'O',  b:'O',  n:2, r0:121, E:498, sum:'O₂',  prik:'O::O',   streg:'O=O'},
-  N2:  {a:'N',  b:'N',  n:3, r0:110, E:945, sum:'N₂',  prik:'N:::N',  streg:'N≡N'}
+  H2:  {a:'H',  b:'H',  n:1, r0:74,  E:436, m:1.94, sum:'H₂',  streg:'H–H'},
+  Cl2: {a:'Cl', b:'Cl', n:1, r0:199, E:243, m:1.99, sum:'Cl₂', streg:'Cl–Cl'},
+  HCl: {a:'H',  b:'Cl', n:1, r0:127, E:431, m:1.86, sum:'HCl', streg:'H–Cl', skaev:9},
+  O2:  {a:'O',  b:'O',  n:2, r0:121, E:498, m:2.64, sum:'O₂',  streg:'O=O'},
+  N2:  {a:'N',  b:'N',  n:3, r0:110, E:945, m:2.68, sum:'N₂',  streg:'N≡N'}
 };
 const KB_PAR_ORDEN = ['H2', 'Cl2', 'HCl', 'O2', 'N2'];
 /* ædelgassen, atomet kommer til at ligne, når skallen er fuld */
@@ -10568,7 +10595,7 @@ const KB_SKY   = {H:64, C:84, N:82, O:80, F:78, Cl:94};
 const KB_FRIE  = {H:[], C:[], N:[180], O:[128, 232], F:[90, 180, 270], Cl:[90, 180, 270]};
 /* de bindende elektroner: vinkler ind mod makkeren */
 const KB_BIND  = {1:[0], 2:[-24, 24], 3:[-34, 0, 34]};
-const KB_T = 12;                       /* hele forløbet i sekunder */
+const KB_T = 14;                       /* hele forløbet i sekunder */
 
 /* Molekylerne i modelgalleriet. lay er pladserne i den flade tegning
    (elektronprik og streg). Bindingerne peger vandret eller lodret, så
@@ -10599,7 +10626,7 @@ const KB_MOL = [
   {id:'CH2F2', navn:'R32',             sum:'CH<sub>2</sub>F<sub>2</sub>', r:'R32',
    els:['C','H','H','F','F'], bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],
    lay:[[150,110],[150,42],[150,178],[82,110],[218,110]]},
-  {id:'C3H8', navn:'Propan',           sum:'C<sub>3</sub>H<sub>8</sub>', r:'R290', vb:[340,220],
+  {id:'C3H8', navn:'Propan',           sum:'C<sub>3</sub>H<sub>8</sub>', r:'R290',
    els:['C','C','C','H','H','H','H','H','H','H','H'],
    bonds:[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1],[2,9,1],[2,10,1]],
    lay:[[100,110],[170,110],[240,110],[100,48],[100,172],[40,110],[170,48],[170,172],[240,48],[240,172],[300,110]]},
@@ -10607,7 +10634,7 @@ const KB_MOL = [
    els:['C','C','H','H','F','F','F','F'],
    bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]],
    lay:[[112,110],[188,110],[112,44],[112,176],[48,110],[188,44],[188,176],[252,110]]},
-  {id:'C3H2F4', navn:'R1234yf',        sum:'C<sub>3</sub>H<sub>2</sub>F<sub>4</sub>', r:'R1234yf', vb:[340,220],
+  {id:'C3H2F4', navn:'R1234yf',        sum:'C<sub>3</sub>H<sub>2</sub>F<sub>4</sub>', r:'R1234yf',
    els:['C','C','C','F','F','F','F','H','H'],
    bonds:[[0,1,1],[1,2,2],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[2,7,1],[2,8,1]],
    lay:[[92,110],[170,110],[248,110],[92,44],[92,176],[30,110],[170,44],[300,60],[300,160]]}
@@ -10673,7 +10700,7 @@ function kbOptael(m){
 
 /* ---------- tilstand ---------- */
 const kb = {par:'H2', t:0, playing:true, speed:1, sidst:0, loop:false, bygget:false, fase:'',
-            mol:'H2O', model:'prik', geom:{}, gal:null, gid:0, opg:null, runde:0, traek:false};
+            mol:'H2O', model:'prik', geom:{}, gal:null, gid:0, opg:null, runde:0, traek:false, stop:1, tael:null};
 
 /* ============================================================
    1 · Animationen: to atomer deler et elektronpar
@@ -10682,251 +10709,247 @@ function kbAtomInfo(el){
   const n = MB_OUTER[el], maal = KB_MAAL(el);
   return {n:n, maal:maal, mangler:maal - n, aedel:KB_AEDEL[el]};
 }
-/* hvor langt er de fra hinanden lige nu — samme regnestykke bruges af
-   begge lærreder, så kuglerne og energimærket altid følges ad */
+/* hvor langt er de fra hinanden lige nu — samme regnestykke bruges af begge lærreder, så kuglerne og
+   energimærket altid følges ad. D er på lærredet (ikke i målestok), pm er den rigtige afstand.
+   Tættest på er dér, hvor energien er steget omtrent halvvejs op ad væggen igen */
+const KB_PMFJERN = 390;
+const kbEnergi = (P, pm) => P.E * (Math.pow(1 - Math.exp(-P.m * (pm - P.r0) / 100), 2) - 1);   /* kJ/mol; P.m er brøndens smalhed, regnet af bindingens svingningstal */
 function kbAfstand(f, P){
-  const d0 = (KB_SKY[P.a] + KB_SKY[P.b]) * 0.62;
-  const naer = kbSeg(f, 0.20, 0.50), skub = kbSeg(f, 0.50, 0.60);
-  let D;
-  if(naer < 1) D = kbLerp(340, d0 * 0.80, kbSmooth(naer));
-  else D = kbLerp(d0 * 0.80, d0, kbSmooth(skub)) + 5 * Math.sin(skub * Math.PI * 3) * (1 - skub);
-  return {D:D, d0:d0, naer:naer, skub:skub};
+  const d0 = (KB_SKY[P.a] + KB_SKY[P.b]) * 0.62, taet = P.r0 - 55.5 / P.m;
+  /* ned i brønden til bunden, lidt for tæt på, og så tilbage til bunden */
+  const naer = kbSeg(f, 0.20, 0.44), ind = kbSmooth(kbSeg(f, 0.45, 0.50)), ud = kbSeg(f, 0.53, 0.60);
+  const sving = ud > 0 ? Math.sin(ud * Math.PI * 3) * (1 - ud) : 0, u = kbSmooth(naer), v = ind * (1 - kbSmooth(ud));
+  return {D:naer < 1 ? kbLerp(340, d0, u) : kbLerp(d0, d0 * 0.80, v) + 5 * sving,
+          pm:naer < 1 ? kbLerp(KB_PMFJERN, P.r0, u) : kbLerp(P.r0, taet, v) + 5 * sving, d0:d0};
 }
 function kbFaseAf(f){
-  return f < 0.20 ? 'foer' : f < 0.50 ? 'naer' : f < 0.60 ? 'taet' : 'bundet';
+  return f < 0.20 ? 'foer' : f < 0.45 ? 'naer' : f < 0.60 ? 'taet' : 'bundet';
 }
+/* trinene, eleven kan springe til: [fase, navn, filmen kører fra, og stopper ved] */
+const KB_TRIN = [['foer', 'Hver for sig', 0.03, 0.10], ['naer', 'De deler', 0.20, 0.445], ['taet', 'For tæt', 0.45, 0.515], ['bundet', 'Bundet', 0.53, 1]];
+/* svaret på »Gæt først« må ikke stå i filmen, før der er gættet */
+const kbGaettet = () => typeof gaetSvaret === 'undefined' || gaetSvaret.kov !== undefined || !!gaetVist.kov;
+/* tegnet for det første og det andet atoms elektroner — de samme som i elektronprikmodellen */
+function kbParTegn(P){
+  const m = {els:[P.a, P.b]};
+  return [0, 1].map(i => ({el:m.els[i], tegn:kbTegnFor(m, i), farve:ibElFarve(m.els[i])}));
+}
+/* så mange elektroner har atomet i frie par, når bindingen er dannet */
+const kbFrieEl = (el, n) => KB_MAAL(el) - 2 * n;
+const kbRgb = (hex, a) => 'rgba(' + [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(',') + ',' + a + ')';
 
 function kbTegnDannelse(ctx, t){
-  const W = 720, H = 400, cy = 206;
-  const P = KB_PAR[kb.par], A = P.a, B = P.b, n = P.n, f = t / KB_T;
+  const W = 720, H = 400, cy = 196;
+  const P = KB_PAR[kb.par], A = P.a, B = P.b, n = P.n, f = t / KB_T, fase = kbFaseAf(f);
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#0c2331'); bg.addColorStop(1, '#0a1a25');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-  const af = kbAfstand(f, P);
-  const xA = 360 - af.D / 2, xB = 360 + af.D / 2;
-  const samle = kbSmooth(kbSeg(f, 0.34, 0.50));        /* elektronerne går ind imellem */
-  const fast  = kbSmooth(kbSeg(f, 0.60, 0.70));        /* cirklerne om de fulde skaller */
-  const fase  = kbFaseAf(f);
+  const af = kbAfstand(f, P), gaettet = kbGaettet();
+  const samle = kbSmooth(kbSeg(f, 0.29, 0.41));        /* elektronerne går ind imellem */
+  const fast  = kbSmooth(kbSeg(f, 0.60, 0.68));        /* cirklerne om de fulde skaller */
+  /* kameraet går tættere på, mens atomerne nærmer sig, så molekylet fylder scenen */
+  const zoom = Math.min(1.95, 118 / (0.70 * Math.max(KB_SKY[A], KB_SKY[B]) + 12));
+  const k = kbLerp(1.12, zoom, kbSmooth(kbSeg(f, 0.20, 0.42))), kl = 1 + (k - 1) * 0.42;
+  const xA = 360 - af.D / 2 * k, xB = 360 + af.D / 2 * k;
+  /* det atom, der trækker hårdest, får parret tættest på sig */
+  const xP = 360 + (P.skaev || 0) * kbSmooth(kbSeg(f, 0.36, 0.44)) * k;
+  const [tA, tB] = kbParTegn(P), rE = 5.2 * kl;
+  const rK = el => (el === 'H' ? 15 : 19) * kl, ring = el => KB_SKY[el] * 0.70 * k;
+  const atomer = [[xA, A, 1, tA], [xB, B, -1, tB]];
 
-  /* skyerne — en blød radial gradient i atomets farve */
-  [[xA, A], [xB, B]].forEach(([x, el]) => {
-    const r = KB_SKY[el];
-    const g = ctx.createRadialGradient(x, cy, r * 0.15, x, cy, r);
-    g.addColorStop(0, 'rgba(159,208,255,.34)'); g.addColorStop(0.7, 'rgba(159,208,255,.14)'); g.addColorStop(1, 'rgba(159,208,255,0)');
+  /* skyerne i atomernes egen farve */
+  atomer.forEach(([x, el]) => {
+    const r = KB_SKY[el] * k, g = ctx.createRadialGradient(x, cy, r * 0.12, x, cy, r), c = atomLys(el);
+    g.addColorStop(0, kbRgb(c, 0.30)); g.addColorStop(0.65, kbRgb(c, 0.12)); g.addColorStop(1, kbRgb(c, 0));
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, cy, r, 0, 6.2832); ctx.fill();
   });
   /* der, hvor skyerne overlapper, bliver tættere */
-  if(af.D < KB_SKY[A] + KB_SKY[B]){
-    const ov = (KB_SKY[A] + KB_SKY[B] - af.D) / (KB_SKY[A] + KB_SKY[B]);
-    ctx.save(); ctx.globalAlpha = kbClamp(ov * 1.4, 0, 0.55);
-    const g = ctx.createRadialGradient(360, cy, 2, 360, cy, 40 + n * 10);
-    g.addColorStop(0, 'rgba(123,224,196,.9)'); g.addColorStop(1, 'rgba(123,224,196,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(360, cy, 34 + n * 8, 46 + n * 8, 0, 0, 6.2832); ctx.fill();
+  const sum = KB_SKY[A] + KB_SKY[B];
+  if(af.D < sum){
+    ctx.save(); ctx.globalAlpha = kbClamp((sum - af.D) / sum * 1.5, 0, 0.62);
+    const rx = (24 + n * 9) * k, ry = 46 * k;
+    ctx.translate(xP, cy); ctx.scale(rx / ry, 1);
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, ry);
+    g.addColorStop(0, 'rgba(123,224,196,.95)'); g.addColorStop(1, 'rgba(123,224,196,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, ry, 0, 6.2832); ctx.fill(); ctx.restore();
+  }
+
+  /* begge kerner tæller det delte par med: to stiplede cirkler, der overlapper */
+  const rG = [[xA, A], [xB, B]].map(([x, el]) => Math.max(Math.abs(xP - x) + (12 + (n - 1) * 5.5) * k, el === 'H' ? 0 : ring(el) + 11 * k));
+  if(fast > 0){
+    ctx.save(); ctx.globalAlpha = fast * 0.9; ctx.setLineDash([7, 6]); ctx.lineWidth = 1.8; ctx.strokeStyle = '#f1c75e';
+    [xA, xB].forEach((x, i) => { ctx.beginPath(); ctx.arc(x, cy, rG[i], 0, 6.2832); ctx.stroke(); });
     ctx.restore();
   }
 
-  /* kernerne — med de inderste elektroner tænkt med */
-  [[xA, A], [xB, B]].forEach(([x, el]) => {
-    const r = el === 'H' ? 15 : 21;
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 8;
-    kbPrik(ctx, x, cy, r, ATOM_COL[el] || '#bfc8d4'); ctx.restore();
-    kbTxt(ctx, x, cy + 1, el, {size:el === 'H' ? 14 : 16, weight:800, col:'#0b1a2b'});
+  /* kernerne — med de inderste elektroner tænkt med. Er de for tæt, står der +, for det er ladningerne, der skubber */
+  atomer.forEach(([x, el, side]) => {
+    const r = rK(el);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 9; kbPrik(ctx, x, cy, r, ATOM_COL[el] || '#bfc8d4'); ctx.restore();
+    kbTxt(ctx, x, cy + 1, el, {size:15.5 * kl, weight:800, col:atomInk(el)});
+    if(fase === 'taet') kbTxt(ctx, x - side * r * 0.95, cy - r * 0.95, '+', {size:24, weight:800, col:'#ffb648'});
   });
 
   /* de frie par: sidder stille, drejer aldrig ind mod makkeren */
-  const ring = el => KB_SKY[el] * 0.70;
-  [[xA, A, 1], [xB, B, -1]].forEach(([x, el, side]) => {
-    (KB_FRIE[el] || []).forEach(a => {
-      const v = (side === 1 ? a : 180 - a) * Math.PI / 180;
-      const cx = x + Math.cos(v) * ring(el), cyy = cy + Math.sin(v) * ring(el);
-      const tx = -Math.sin(v), ty = Math.cos(v);
-      kbPrik(ctx, cx + tx * 5, cyy + ty * 5, 4.6, '#9fd0ff');
-      kbPrik(ctx, cx - tx * 5, cyy + -ty * 5, 4.6, '#9fd0ff');
-    });
-  });
-
-  /* de bindende elektroner: fra ringen ind mellem kernerne */
-  const pulser = 0.75 + 0.25 * Math.sin(t * 5);
-  for(let k = 0; k < n; k++){
-    const kol = (k - (n - 1) / 2) * 11;          /* parrene står ved siden af hinanden, som prikkerne i O::O */
-    [[xA, A, 1, -6], [xB, B, -1, 6]].forEach(([x, el, side, dy]) => {
-      const a = KB_BIND[n][k] * Math.PI / 180;
-      const v = side === 1 ? a : Math.PI - a;
-      const rx = x + Math.cos(v) * ring(el), ry = cy + Math.sin(v) * ring(el);
-      const px = kbLerp(rx, 360 + kol, samle), py = kbLerp(ry, cy + dy, samle);
+  atomer.forEach(([x, el, side, s]) => (KB_FRIE[el] || []).forEach(a => {
+    const v = (side === 1 ? a : 180 - a) * Math.PI / 180, cx = x + Math.cos(v) * ring(el), cyy = cy + Math.sin(v) * ring(el);
+    const d = rE * 1.32, tx = -Math.sin(v) * d, ty = Math.cos(v) * d;
+    ibElektron(ctx, s.tegn, cx + tx, cyy + ty, rE, s.farve); ibElektron(ctx, s.tegn, cx - tx, cyy - ty, rE, s.farve);
+  }));
+  /* de bindende elektroner: fra skallen ind mellem kernerne. Én fra hvert atom i hvert par */
+  for(let j = 0; j < n; j++){
+    const kol = (j - (n - 1) / 2) * 13 * kl;          /* parrene står ved siden af hinanden, som prikkerne i O::O */
+    atomer.forEach(([x, el, side, s]) => {
+      const a = KB_BIND[n][j] * Math.PI / 180, v = side === 1 ? a : Math.PI - a;
+      const px = kbLerp(x + Math.cos(v) * ring(el), xP + kol, samle), py = kbLerp(cy + Math.sin(v) * ring(el), cy + side * rE * 1.32, samle);
       ctx.save();
-      if(fase === 'foer'){ ctx.shadowColor = 'rgba(123,224,196,.9)'; ctx.shadowBlur = 10 * pulser; }
-      kbPrik(ctx, px, py, 5.2, samle > 0.5 ? '#7be0c4' : '#9fd0ff');
-      ctx.restore();
+      if(samle < 1){ ctx.shadowColor = s.farve; ctx.shadowBlur = 6 + 5 * Math.sin(t * 5); }
+      ibElektron(ctx, s.tegn, px, py, rE * 1.06, s.farve); ctx.restore();
     });
   }
 
-  /* hver kerne tæller det delte par med — to stiplede cirkler, der overlapper */
-  if(fast > 0){
-    ctx.save(); ctx.globalAlpha = fast * 0.9; ctx.setLineDash([6, 5]); ctx.lineWidth = 1.6;
-    ctx.strokeStyle = '#f1c75e';
-    [[xA, 1], [xB, -1]].forEach(([x, side]) => {
-      const r = Math.abs(360 - x) + 14 + (n - 1) * 5;
-      ctx.beginPath(); ctx.arc(x, cy, r, 0, 6.2832); ctx.stroke();
-    });
-    ctx.restore();
-    /* atomerne står tæt nu — teksterne lægges til hver sin side af midten */
-    const iA = kbAtomInfo(A), iB = kbAtomInfo(B), yS = cy + Math.max(KB_SKY[A], KB_SKY[B]) + 30;
-    kbTxt(ctx, 360 - 14, yS, A + ': nu ' + iA.maal + ' — som ' + iA.aedel, {size:12.5, weight:700, col:'#f1c75e', alpha:fast, align:'right'});
-    kbTxt(ctx, 360 + 14, yS, B + ': nu ' + iB.maal + ' — som ' + iB.aedel, {size:12.5, weight:700, col:'#f1c75e', alpha:fast, align:'left'});
+  /* pilene: begge kerner trækker i parret — eller skubber hinanden væk */
+  const pil = (x1, x2, col, al) => {
+    const d = Math.sign(x2 - x1); if(Math.abs(x2 - x1) < 13 || al <= 0) return;
+    ctx.save(); ctx.globalAlpha = al; ctx.strokeStyle = ctx.fillStyle = col; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2 - d * 7, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, cy); ctx.lineTo(x2 - d * 9, cy - 5.5); ctx.lineTo(x2 - d * 9, cy + 5.5); ctx.closePath(); ctx.fill(); ctx.restore();
+  };
+  if(gaettet && fase !== 'taet'){
+    const kant = (n - 1) / 2 * 13 * kl + rE + 5, al = kbClamp((samle - 0.85) * 7, 0, 1);
+    pil(xA + rK(A) + 4, xP - kant, '#7be0c4', al); pil(xB - rK(B) - 4, xP + kant, '#7be0c4', al);
   }
+  if(fase === 'taet'){ pil(xA - rK(A) - 5, xA - rK(A) - 40, '#ffb648', 1); pil(xB + rK(B) + 5, xB + rK(B) + 40, '#ffb648', 1); }
 
-  /* mærkater */
+  /* teksterne */
+  const stor = (s, col, al) => kbTxt(ctx, 360, 28, s, {size:18, weight:800, col:col, alpha:al});
+  const yNed = cy + Math.max(rG[0], rG[1]) + 21;
   if(fase === 'foer'){
-    const iA = kbAtomInfo(A), iB = kbAtomInfo(B);
-    const lbl = (el, i) => el + ': ' + i.n + ' elektron' + (i.n === 1 ? '' : 'er') + ' yderst — mangler ' + i.mangler;
-    kbTxt(ctx, xA, cy + KB_SKY[A] + 30, lbl(A, iA), {size:12.5, col:'#9fd0ff'});
-    kbTxt(ctx, xB, cy + KB_SKY[B] + 30, lbl(B, iB), {size:12.5, col:'#9fd0ff'});
+    stor('To ikke-metaller', '#dff3f0');
+    atomer.forEach(([x, el]) => {
+      const i = kbAtomInfo(el), y = cy + KB_SKY[el] * k + 14;
+      kbTxt(ctx, x, y, el + ': ' + i.n + ' elektron' + (i.n === 1 ? '' : 'er') + ' yderst', {size:16, weight:700, col:atomLys(el)});
+      kbTxt(ctx, x, y + 21, 'mangler ' + i.mangler, {size:15, col:'#9fd6cf'});
+    });
   }
-  if(samle > 0.6){
-    const al = kbClamp((samle - 0.6) * 2.5, 0, 1);
-    ctx.save(); ctx.globalAlpha = al; ctx.strokeStyle = '#7be0c4'; ctx.lineWidth = 1.4;
-    const bw = 14 + (n - 1) * 6;
-    ctx.beginPath(); ctx.moveTo(360 - bw, cy - 22); ctx.lineTo(360 - bw, cy - 28); ctx.lineTo(360 + bw, cy - 28); ctx.lineTo(360 + bw, cy - 22); ctx.stroke();
-    ctx.restore();
-    /* mærkatet skal stå oven over de stiplede cirkler, og de vokser med afstanden */
-    const yL = cy - (af.D / 2 + 14 + (n - 1) * 5) - 16;
-    kbTxt(ctx, 360, yL, n === 1 ? 'ét delt elektronpar' : n === 2 ? 'to delte elektronpar' : 'tre delte elektronpar', {size:13.5, weight:800, col:'#7be0c4', alpha:al});
-    kbTxt(ctx, 360, yL - 18, 'begge kerner trækker i det', {size:12, col:'#9fd6cf', alpha:al * (fase === 'taet' ? 0.35 : 1)});
-  }
+  if(fase === 'naer') stor(samle < 0.6 ? 'Skyerne nærmer sig hinanden …' : 'De deler ' + (n === 1 ? 'ét elektronpar' : n === 2 ? 'to elektronpar' : 'tre elektronpar'), samle < 0.6 ? '#9fd0ff' : '#7be0c4');
   if(fase === 'taet'){
-    kbTxt(ctx, 360, 46, 'For tæt! Begge kerner er positive og skubber fra sig.', {size:14.5, weight:800, col:'#ffb648'});
-    kbTxt(ctx, 360, 68, 'Derfor stopper de ved én bestemt afstand: bindingslængden.', {size:12.5, col:'#ffd9a0'});
+    stor('For tæt! Begge kerner er positive og skubber fra sig', '#ffb648');
+    kbTxt(ctx, 360, H - 34, 'Derfor stopper de ved én bestemt afstand', {size:15.5, col:'#ffd9a0'});
   }
   if(fase === 'bundet'){
-    kbTxt(ctx, 360, 46, P.streg + '   ·   bindingslængde ' + P.r0 + ' pm', {size:15, weight:800, col:'#dff3f0', alpha:fast});
-    kbTxt(ctx, 360, 68, n === 1 ? 'enkeltbinding' : n === 2 ? 'dobbeltbinding' : 'tripelbinding', {size:12.5, col:'#9fd6cf', alpha:fast});
+    stor(P.streg + '   ·   ' + (n === 1 ? 'enkeltbinding' : n === 2 ? 'dobbeltbinding' : 'tripelbinding'), '#dff3f0', fast);
+    kbTxt(ctx, 360, cy - Math.max(rG[0], rG[1]) - 13, (n === 1 ? 'ét delt par' : n === 2 ? 'to delte par' : 'tre delte par') + (gaettet ? ' — begge kerner trækker i ' + (n === 1 ? 'det' : 'dem') : ''), {size:15, weight:700, col:'#7be0c4', alpha:fast});
+    [[A, -1], [B, 1]].forEach(([el, s]) => {
+      const fr = kbFrieEl(el, n);
+      kbTxt(ctx, 360 + s * 132, yNed, el + ': ' + (fr ? fr + ' frie + ' : '') + 2 * n + ' delte = ' + KB_MAAL(el), {size:16, weight:700, col:'#f1c75e', alpha:fast});
+      kbTxt(ctx, 360 + s * 132, yNed + 21, 'fuld skal som ' + KB_AEDEL[el], {size:15, col:'#d9c48a', alpha:fast});
+    });
+    if(P.skaev){
+      kbTxt(ctx, xA, cy - rK(A) - 14, 'δ+', {size:19, weight:800, col:'#ff9d83', alpha:fast});
+      kbTxt(ctx, xB, cy - rK(B) - 14, 'δ−', {size:19, weight:800, col:'#9fd0ff', alpha:fast});
+    }
   }
-  if(fase === 'naer' && samle < 0.6){
-    kbTxt(ctx, 360, 46, 'Skyerne nærmer sig hinanden …', {size:14, weight:700, col:'#9fd0ff'});
-  }
-  kbTxt(ctx, W - 12, H - 12, 'ikke i målestok', {size:11, col:'rgba(223,243,240,.45)', align:'right'});
-
-  /* løkkesøm: en kort nedtoning i hver ende, så springet tilbage er et klip */
-  const soem = Math.max(kbSeg(f, 0.965, 1), 1 - kbSeg(f, 0, 0.03));
-  if(soem > 0){ ctx.fillStyle = 'rgba(10,26,37,' + soem + ')'; ctx.fillRect(0, 0, W, H); }
+  kbTxt(ctx, W - 12, H - 11, 'ikke i målestok', {size:12, col:'rgba(223,243,240,.5)', align:'right'});
 }
 
-/* energikurven: nul er to frie atomer, bunden er bindingen */
+/* energikurverne i rigtig målestok: nul er to frie atomer, bunden er bindingen. De fire andre molekyler står
+   bagved, så man kan se, at flere delte par giver en dybere brønd */
 function kbTegnEnergi(ctx, t){
-  const W = 720, H = 400, f = t / KB_T;
-  const P = KB_PAR[kb.par];
+  const W = 720, H = 400, f = t / KB_T, P = KB_PAR[kb.par], fase = kbFaseAf(f);
   ctx.fillStyle = '#0a1a25'; ctx.fillRect(0, 0, W, H);
-  const x0 = 78, x1 = 690, yNul = 150, yBund = 330;      /* yBund = −E, yNul = 0 */
-  const rMin = 0.45, rMax = 3.2;                          /* i enheder af r0 */
-  const X = r => x0 + (r - rMin) / (rMax - rMin) * (x1 - x0);
-  const Y = e => yNul - e * (yBund - yNul);               /* e i enheder af E: 0 på nullinjen, −1 i bunden */
-  const eTop = (yNul - 40) / (yBund - yNul);              /* så højt kan væggen tegnes */
-  const morse = r => Math.pow(1 - Math.exp(-2.1 * (r - 1)), 2) - 1;
+  const x0 = 76, x1 = 700, yTop = 40, yNul = 104, yBund = 352;
+  const X = pm => x0 + (pm - 30) / 370 * (x1 - x0), Y = e => yNul - e / 1050 * (yBund - yNul);
+  ctx.strokeStyle = 'rgba(223,243,240,.10)'; ctx.lineWidth = 1;
+  [-250, -500, -750, -1000].forEach(e => {
+    ctx.beginPath(); ctx.moveTo(x0, Y(e)); ctx.lineTo(x1, Y(e)); ctx.stroke();
+    kbTxt(ctx, x0 - 8, Y(e), kbTal(e), {size:14, col:'#9fd6cf', align:'right'});
+  });
+  [100, 200, 300, 400].forEach(p => { ctx.beginPath(); ctx.moveTo(X(p), yBund); ctx.lineTo(X(p), yBund + 5); ctx.stroke(); kbTxt(ctx, X(p) - (p === 400 ? 12 : 0), yBund + 17, String(p), {size:14, col:'#9fd6cf'}); });
+  ctx.strokeStyle = 'rgba(223,243,240,.4)';
+  ctx.beginPath(); ctx.moveTo(x0, yTop); ctx.lineTo(x0, yBund); ctx.lineTo(x1, yBund); ctx.stroke();
+  ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, yNul); ctx.lineTo(x1, yNul); ctx.stroke(); ctx.setLineDash([]);
+  kbTxt(ctx, x0 - 8, yNul, '0', {size:14, col:'#9fd6cf', align:'right'});
+  kbTxt(ctx, 10, 20, 'Energi, kJ/mol', {size:14, col:'#9fd6cf', align:'left'});
+  kbTxt(ctx, x1, yBund + 36, 'afstand mellem kernerne, pm →', {size:14, col:'#9fd6cf', align:'right'});
+  kbTxt(ctx, x1, yNul - 13, 'to frie atomer', {size:13.5, col:'rgba(159,214,207,.8)', align:'right'});
 
-  /* akser */
-  ctx.strokeStyle = 'rgba(223,243,240,.35)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(x0, 40); ctx.lineTo(x0, 358); ctx.lineTo(x1 + 8, 358); ctx.stroke();
-  ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, yNul); ctx.lineTo(x1 + 8, yNul); ctx.stroke(); ctx.setLineDash([]);
-  kbTxt(ctx, x0 - 8, yNul, '0', {size:12, col:'#9fd6cf', align:'right'});
-  kbTxt(ctx, x0 - 8, 52, 'energi', {size:12, col:'#9fd6cf', align:'right'});
-  kbTxt(ctx, x1 + 6, 378, 'afstand mellem kernerne →', {size:12, col:'#9fd6cf', align:'right'});
-  kbTxt(ctx, x1 - 4, yNul + 20, 'to frie atomer', {size:11.5, col:'rgba(159,214,207,.7)', align:'right'});
-
-  /* kurven */
-  ctx.strokeStyle = '#7be0c4'; ctx.lineWidth = 2.6; ctx.beginPath();
-  let foerst = true;
-  for(let r = rMin; r <= rMax + 1e-6; r += 0.01){
-    const y = Y(Math.min(morse(r), eTop));
-    if(foerst){ ctx.moveTo(X(r), y); foerst = false; } else ctx.lineTo(X(r), y);
-  }
-  ctx.stroke();
+  const kurve = (Q, col, w) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, yTop, x1 - x0, yBund - yTop); ctx.clip();
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath();
+    for(let p = 31; p <= 400; p += 1.5){ const y = Math.max(yTop - 20, Y(kbEnergi(Q, p))); p === 31 ? ctx.moveTo(X(p), y) : ctx.lineTo(X(p), y); }
+    ctx.stroke(); ctx.restore();
+  };
+  KB_PAR_ORDEN.forEach(id => {
+    if(id === kb.par) return; const Q = KB_PAR[id], [dx, dy, al] = {H2:[-8, 12, 'right'], Cl2:[4, 14, 'center'], HCl:[56, -5, 'left'], O2:[-13, 11, 'right'], N2:[0, 14, 'center']}[id];
+    kurve(Q, 'rgba(159,190,214,.30)', 1.5); kbTxt(ctx, X(Q.r0) + dx, Y(-Q.E) + dy, Q.sum, {size:13, weight:600, col:'rgba(176,200,222,.75)', align:al});
+  });
+  kurve(P, '#7be0c4', 3);
 
   /* bindingslængden og bindingsenergien, når de er nået */
-  const vis = kbSmooth(kbSeg(f, 0.58, 0.68));
+  const vis = kbSmooth(kbSeg(f, 0.58, 0.66)), yB = Y(-P.E);
   if(vis > 0){
-    ctx.save(); ctx.globalAlpha = vis;
-    ctx.strokeStyle = '#f1c75e'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.moveTo(X(1), yBund); ctx.lineTo(X(1), 358); ctx.stroke();
-    ctx.setLineDash([]);
-    kbTxt(ctx, X(1), 372, 'bindingslængde ' + P.r0 + ' pm', {size:12.5, weight:700, col:'#f1c75e'});
-    ctx.strokeStyle = '#ffb648'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.moveTo(X(1) + 26, yBund); ctx.lineTo(X(1) + 26, yNul + 4); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(X(1) + 21, yNul + 12); ctx.lineTo(X(1) + 26, yNul + 3); ctx.lineTo(X(1) + 31, yNul + 12); ctx.stroke();
-    kbTxt(ctx, X(1) + 36, (yNul + yBund) / 2, 'bindingsenergi', {size:12.5, weight:700, col:'#ffb648', align:'left'});
-    kbTxt(ctx, X(1) + 36, (yNul + yBund) / 2 + 18, P.E + ' kJ/mol', {size:12.5, weight:700, col:'#ffb648', align:'left'});
+    ctx.save(); ctx.globalAlpha = vis; ctx.strokeStyle = '#f1c75e'; ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X(P.r0), yB + 9); ctx.lineTo(X(P.r0), yBund); ctx.stroke();
+    ctx.strokeStyle = '#ffb648'; ctx.beginPath(); ctx.moveTo(X(P.r0) + 10, yB); ctx.lineTo(X(338), yB); ctx.stroke(); ctx.setLineDash([]);
+    const xp = X(328); ctx.lineWidth = 2; ctx.fillStyle = '#ffb648';
+    ctx.beginPath(); ctx.moveTo(xp, yB); ctx.lineTo(xp, yNul + 8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xp, yNul + 1); ctx.lineTo(xp - 5.5, yNul + 11); ctx.lineTo(xp + 5.5, yNul + 11); ctx.closePath(); ctx.fill();
     ctx.restore();
+    kbTxt(ctx, X(P.r0) + 8, yBund - 11, 'bindingslængde ' + P.r0 + ' pm', {size:15, weight:700, col:'#f1c75e', align:'left', alpha:vis});
+    const ym = yB - yNul < 80 ? yB + 24 : (yNul + yB) / 2 + 4;          /* er brønden lav, står tallet under den */
+    kbTxt(ctx, xp - 10, ym - 10, 'bindingsenergi', {size:15, weight:700, col:'#ffb648', align:'right', alpha:vis});
+    kbTxt(ctx, xp - 10, ym + 10, P.E + ' kJ/mol', {size:15, weight:700, col:'#ffb648', align:'right', alpha:vis});
   }
 
   /* mærket: hvor de to atomer er lige nu */
-  const af = kbAfstand(f, P);
-  const r = kbClamp(af.D / af.d0, rMin, rMax);
-  const mx = X(r), my = Y(Math.min(morse(r), eTop - 0.02));
-  ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.6)'; ctx.shadowBlur = 10;
-  kbPrik(ctx, mx, my, 7, '#ffffff'); ctx.restore();
-  const fase = kbFaseAf(f);
-  const cap = fase === 'foer' ? 'langt fra hinanden: ingen påvirkning'
-            : fase === 'naer' ? 'jo nærmere, jo lavere energi'
-            : fase === 'taet' ? 'for tæt: energien stiger stejlt'
-            : 'i bunden: her bliver de';
-  kbTxt(ctx, kbClamp(mx, 150, 560), Math.max(58, my - 22), cap, {size:12.5, weight:700, col:'#ffffff'});
-  const soem = Math.max(kbSeg(f, 0.965, 1), 1 - kbSeg(f, 0, 0.03));
-  if(soem > 0){ ctx.fillStyle = 'rgba(10,26,37,' + soem + ')'; ctx.fillRect(0, 0, W, H); }
+  const af = kbAfstand(f, P), my = Y(Math.min(kbEnergi(P, af.pm), 180));
+  ctx.save(); ctx.shadowColor = 'rgba(255,255,255,.7)'; ctx.shadowBlur = 11; kbPrik(ctx, X(af.pm), my, 7.5, '#ffffff'); ctx.restore();
+  kbTxt(ctx, x1, 24, {foer:'langt fra hinanden: ingen påvirkning', naer:'jo nærmere, jo lavere energi', taet:'for tæt: energien stiger stejlt', bundet:'i bunden af brønden: her bliver de'}[fase],
+        {size:16, weight:700, col:fase === 'taet' ? '#ffb648' : '#ffffff', align:'right'});
 }
+const kbTal = v => String(v).replace('-', '−');
 
 /* teksterne omkring lærrederne — skrives kun om, når fasen skifter */
 function kbTekster(){
-  const P = KB_PAR[kb.par], A = P.a, B = P.b, n = P.n;
-  const fase = kbFaseAf(kb.t / KB_T);
-  const noegle = kb.par + ':' + fase;
+  const P = KB_PAR[kb.par], A = P.a, B = P.b, n = P.n, ens = A === B;
+  const fase = kbFaseAf(kb.t / KB_T), gaettet = kbGaettet();
+  const noegle = kb.par + ':' + fase + ':' + gaettet;
   if(noegle === kb.fase) return;
   kb.fase = noegle;
-  const iA = kbAtomInfo(A), iB = kbAtomInfo(B);
-  const ens = A === B;
-  const el = id => document.getElementById(id);
-  const parTxt = n === 1 ? 'ét fælles par' : n === 2 ? 'to fælles par' : 'tre fælles par';
-  const sub = {
-    foer:  'To atomer hver for sig. ' + A + ' har ' + iA.n + ' elektron' + (iA.n === 1 ? '' : 'er') + ' i yderste skal og mangler ' + iA.mangler +
-           (ens ? '.' : '; ' + B + ' har ' + iB.n + ' og mangler ' + iB.mangler + '.'),
-    naer:  'Skyerne overlapper, og ' + (n === 1 ? 'én elektron' : n + ' elektroner') + ' fra hver ender mellem kernerne som ' + parTxt + '. Begge kerner trækker i dem.',
-    taet:  'Kommer kernerne for tæt på hinanden, skubber de fra sig — begge er positive. Trækket i parret og skubbet mellem kernerne mødes ved én afstand.',
-    bundet:'Bundet. Det delte par tæller med hos begge: ' + A + ' har nu ' + iA.maal + ' som ' + iA.aedel + (ens ? '' : ', ' + B + ' har ' + iB.maal + ' som ' + iB.aedel) + '.'
+  const iA = kbAtomInfo(A), iB = kbAtomInfo(B), el = id => document.getElementById(id);
+  const fler = v => v + ' elektron' + (v === 1 ? '' : 'er'), parTxt = n === 1 ? 'ét fælles par' : n === 2 ? 'to fælles par' : 'tre fælles par';
+  const [tA, tB] = kbParTegn(P), tn = s => s.tegn === 'kryds' ? 'kryds' : 'prikker';
+  document.querySelectorAll('#kb_trin button').forEach(b => { if(b.dataset.fase === fase) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  if(el('kb_legend')) el('kb_legend').innerHTML = [tA, tB].map((s, i) => '<span>' + kbTegnIkon(s) + ' elektron fra ' + (ens ? (i ? 'det andet ' : 'det ene ') : '') + s.el + '</span>').join('') +
+      '<span><i class="nb-dot" style="background:rgba(123,224,196,.75)"></i> her deles de</span><span><i class="nb-dot kb-ring"></i> fuld skal</span>';
+  if(el('kb_cap')) el('kb_cap').textContent = {
+    foer:  'Langt fra hinanden påvirker atomerne ikke hinanden. Energien er nul: det er udgangspunktet.',
+    naer:  'Kuglen triller ned i brønden: jo nærmere de kommer, jo lavere er energien.',
+    taet:  'Til venstre for bunden stiger kurven stejlt. Kernerne skubber fra sig, og de kan ikke komme tættere.',
+    bundet:'Brøndens dybde er bindingsenergien: ' + P.E + ' kJ for at skille 1 mol ' + P.sum + ' ad. Grå: de andre molekyler.'
   }[fase];
-  if(el('kb_sub')) el('kb_sub').textContent = sub;
-  const cap = {
-    foer:  'Langt fra hinanden påvirker atomerne ikke hinanden. Energien er nul — det er udgangspunktet.',
-    naer:  'Jo nærmere de kommer, jo lavere ligger energien: det delte par trækker dem sammen.',
-    taet:  'Til venstre for bunden stiger kurven stejlt. Det er kernernes frastødning — de kan ikke komme tættere.',
-    bundet:'I bunden af kurven ligger bindingslængden, ' + P.r0 + ' pm. Dybden er bindingsenergien: ' + P.E + ' kJ skal der til for at skille 1 mol ' + P.sum + ' ad igen.'
-  }[fase];
-  if(el('kb_cap')) el('kb_cap').textContent = cap;
-
-  const tag = {foer:'Fase 1 · hver for sig', naer:'Fase 2 · de deler', taet:'Fase 2 · men ikke for tæt', bundet:'Fase 3 · bundet'}[fase];
-  let pts = '';
-  if(fase === 'foer'){
-    pts = '<li><b>Hvert atom mangler noget.</b> ' + A + ' har ' + iA.n + ' elektron' + (iA.n === 1 ? '' : 'er') + ' i yderste skal og mangler ' + iA.mangler +
-          ' for at have ' + iA.maal + ' som ' + iA.aedel + '.' + (ens ? '' : ' ' + B + ' har ' + iB.n + ' og mangler ' + iB.mangler + ' for at have ' + iB.maal + ' som ' + iB.aedel + '.') + '</li>' +
-          '<li><b>Ingen af dem kan tage fra den anden.</b> To ikke-metaller holder begge godt fast på deres elektroner — modsat et metal, der giver slip og bliver til en ion. Så er der kun én mulighed tilbage: at dele.</li>';
-  } else if(fase === 'naer' || fase === 'taet'){
-    pts = '<li><b>De deler.</b> ' + (n === 1 ? 'Én elektron' : n + ' elektroner') + ' fra hver ender mellem kernerne som ' + parTxt + '. Begge kerner trækker i parret — det træk er bindingen.</li>' +
-          '<li><b>Men ikke for tæt.</b> Kernerne er begge positive og skubber fra sig. Trækket i parret og skubbet mellem kernerne går op ved én bestemt afstand: <b>bindingslængden</b>, her ' + P.r0 + ' pm (billiontedele meter).</li>';
-  } else {
-    pts = '<li><b>Regnskabet går op.</b> Det delte par tæller med hos begge. ' + A + ' har nu ' + iA.maal + ' elektroner yderst som ' + iA.aedel +
-          (ens ? '' : ', og ' + B + ' har ' + iB.maal + ' som ' + iB.aedel) + '. Det er derfor, molekylet er stabilt.</li>' +
-          '<li><b>' + (n === 1 ? 'Ét delt par er en enkeltbinding' : n === 2 ? 'To delte par er en dobbeltbinding' : 'Tre delte par er en tripelbinding') + '</b> — skrevet ' + P.streg +
-          '. Skal atomerne skilles ad igen, koster det ' + P.E + ' kJ pr. mol: <b>bindingsenergien</b>. Jo flere delte par, jo stærkere binding.</li>' +
-          (ens ? '<li><b>Parret sidder midt imellem.</b> To ens atomer trækker lige hårdt, så bindingen er <b>upolær</b>.</li>'
-               : '<li><b>Parret sidder skævt.</b> Klor trækker hårdere i det delte par end hydrogen — det har større elektronegativitet. Bindingen er <b>polær</b>: δ− på Cl, δ+ på H. Se det på Byg-bordet med knappen <b>Vis δ+/δ−</b>.</li>');
-  }
-  if(el('kb_forkl')) el('kb_forkl').innerHTML = '<span class="nb-tag">' + tag + '</span><ul class="nb-points">' + pts + '</ul>';
-  if(el('kb_eq')) el('kb_eq').innerHTML = fase === 'foer'
-      ? A + (A === 'H' ? '·' : '') + '  +  ' + (B === 'H' ? '·' : '') + B + '   →   ?'
-      : A + (A === 'H' ? '·' : '') + '  +  ' + (B === 'H' ? '·' : '') + B + '   →   ' + P.prik + '   (' + P.streg + ')';
-  if(el('kb_eqnote')) el('kb_eqnote').innerHTML = fase === 'bundet'
-      ? 'Prikkerne mellem bogstaverne er det delte par' + (n > 1 ? ' — ' + n + ' par, ' + 2 * n + ' elektroner' : ' — to elektroner, én fra hver') + '. Stregen betyder det samme.'
-      : 'Prikken ved H er den ene elektron, atomet har. ' + (A === 'H' || B === 'H' ? '' : 'Klor, ilt og kvælstof har flere — dem tegnes kun de delte af her.');
+  let pts;
+  if(fase === 'foer') pts = '<li><b>' + (ens ? 'Begge mangler noget.' : 'De mangler noget begge to.') + '</b> ' + A + ' har ' + fler(iA.n) + ' yderst og mangler ' + iA.mangler + ' for at have ' + iA.maal + ' som ' + iA.aedel +
+        (ens ? '. Det samme gør det andet ' + A + '.' : '. ' + B + ' har ' + iB.n + ' og mangler ' + iB.mangler + ' for at have ' + iB.maal + ' som ' + iB.aedel + '.') + '</li>' +
+        '<li><b>Ingen af dem giver slip.</b> Ikke-metaller holder godt fast på deres elektroner, så der bliver ingen ioner. Der er kun én mulighed tilbage: at dele.</li>';
+  else if(fase === 'naer') pts = '<li><b>De deler.</b> ' + (n === 1 ? 'Én elektron' : (n === 2 ? 'To' : 'Tre') + ' elektroner') + ' fra hvert atom lægger sig mellem kernerne som ' + parTxt + '. ' +
+        (gaettet ? 'Begge kerner trækker i ' + (n === 1 ? 'parret' : 'parrene') + ' — det træk er bindingen.' : 'Hvad holder dem så sammen? Gæt øverst på siden.') + '</li>' +
+        '<li><b>Tæl efter.</b> I hvert delt par er der én elektron fra hvert atom: ' + (ens ? 'én prik og ét kryds.' : 'ét kryds fra H og én prik fra Cl.') + '</li>';
+  else if(fase === 'taet') pts = '<li><b>Kernerne skubber fra sig.</b> De er begge positive, så de kan ikke komme helt tæt på hinanden.</li>' +
+        '<li><b>Træk og skub går op ved én afstand:</b> bindingslængden. For ' + P.sum + ' er den ' + P.r0 + ' pm. Et pikometer er en billiontedel meter.</li>';
+  else pts = '<li><b>Regnskabet går op.</b> ' + (n === 1 ? 'Det delte par' : 'De delte par') + ' tæller med hos begge: ' + (ens ? 'hvert ' + A + ' har nu ' + iA.maal + ' som ' + iA.aedel : A + ' har nu ' + iA.maal + ' som ' + iA.aedel + ', og ' + B + ' har ' + iB.maal + ' som ' + iB.aedel) + '.</li>' +
+        '<li><b>' + (n === 1 ? 'Ét delt par er en enkeltbinding' : n === 2 ? 'To delte par er en dobbeltbinding' : 'Tre delte par er en tripelbinding') + '</b>, ' + P.streg + '. Bindingsenergien er ' + P.E + ' kJ pr. mol.</li>' +
+        (ens ? '<li><b>' + (n === 1 ? 'Parret' : 'Parrene') + ' sidder midt imellem.</b> ' + (gaettet ? 'To ens atomer trækker lige hårdt, så' : 'De to atomer er ens, så') + ' bindingen er <b>upolær</b>.</li>'
+             : '<li><b>Parret sidder skævt.</b> Klor trækker hårdest (størst elektronegativitet), så bindingen er <b>polær</b>: δ− på Cl og δ+ på H.</li>');
+  if(el('kb_forkl')) el('kb_forkl').innerHTML = '<ul class="nb-points">' + pts + '</ul>';
+  if(el('kb_eq')) el('kb_eq').innerHTML = kbReaktionSVG(P, fase !== 'foer');
+  if(el('kb_eqnote')) el('kb_eqnote').innerHTML = fase === 'foer'
+      ? 'Ét tegn for hver elektron i yderste skal: ' + (ens ? 'hvert ' + A + ' har ' + iA.n + '. ' : A + ' har ' + iA.n + ', og ' + B + ' har ' + iB.n + '. ') + 'Hvor mange par skal de dele?'
+      : 'Imellem: ' + (n === 1 ? 'det delte par.' : n === 2 ? 'de to delte par.' : 'de tre delte par.') + (kbFrieEl(A, n) + kbFrieEl(B, n) ? ' Udenom: de frie par.' : '') + ' Én streg betyder ét delt par.';
 }
+const kbTegnIkon = s => '<svg class="kb-ikon" viewBox="0 0 12 12" aria-hidden="true">' + (s.tegn === 'kryds' ? '<path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="' + s.farve + '" stroke-width="2.4" stroke-linecap="round"/>' : '<circle cx="6" cy="6" r="4.4" fill="' + s.farve + '"/>') + '</svg>';
 
 function kbPrep(cv, W, H){
   if(!cv) return null;
@@ -10950,12 +10973,27 @@ function kbTegnAlt(){
   const pb = document.getElementById('kb_btnPlay');
   if(pb) pb.textContent = kb.playing ? '⏸ Pause' : '▶ Fortsæt';
 }
+/* filmen bliver stående, når molekylet er dannet — eller når det trin, eleven har valgt, er nået.
+   Så er der tid til at læse, og »Afspil« begynder forfra */
+function kbSpil(fra, til){
+  if(fra != null) kb.t = fra * KB_T;
+  else if(kb.t > KB_T - 0.05) kb.t = 0;
+  kb.stop = til == null ? 1 : til; kb.playing = true;
+}
+function kbTrin(fase){
+  const [, , fra, til] = KB_TRIN.find(x => x[0] === fase);
+  kbSpil(fra, til);
+  if(ggRoligt()){ kb.t = Math.min(til, 0.9) * KB_T; kb.playing = false; }
+  kbTegnAlt();
+}
 function kbLoop(ts){
   const cv = document.getElementById('kb_cv');
   if(!cv || !cv.offsetParent){ kb.loop = false; kb.sidst = 0; return; }   /* afsnittet er skjult */
   if(kb.playing && paaSkaerm(cv.closest('.nb'))){   /* på pause står billedet stille; knapper, skyder og »Forstør« tegner selv om */
-    if(!sceneSet(cv)) kb.t = Math.max(kb.t, 0.4);          /* står og venter: efter nedtoningen, så billedet er klart */
-    else if(kb.sidst){ kb.t += Math.min(0.1, (ts - kb.sidst) / 1000) * kb.speed; if(kb.t >= KB_T) kb.t -= KB_T; }
+    if(sceneSet(cv) && kb.sidst){                   /* ellers står den og venter på, at scenen kan ses */
+      const slut = kb.stop * KB_T; kb.t += Math.min(0.1, (ts - kb.sidst) / 1000) * kb.speed;
+      if(kb.t >= slut){ kb.t = slut; kb.playing = false; }
+    }
     kbTegnAlt();
   }
   kb.sidst = ts;
@@ -10963,7 +11001,9 @@ function kbLoop(ts){
 }
 function kbVaelgPar(id){
   if(!KB_PAR[id]) return;
-  kb.par = id; kb.t = 0; kb.playing = true; kb.fase = '';
+  /* står filmen ved et trin, bliver man ved det samme trin, så to molekyler kan sammenlignes */
+  if(kb.playing || kb.t < 0.2 * KB_T) kbSpil(0);
+  kb.par = id; kb.fase = '';
   document.querySelectorAll('#kb_parValg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.par === id ? 'true' : 'false'));
   kbTegnAlt();
 }
@@ -10972,8 +11012,8 @@ function kbVaelgPar(id){
    2 · Det samme molekyle i seks modeller
    ============================================================ */
 /* de frie par lægges på de sider af atomet, hvor der ikke sidder en binding */
-function kbFriePladser(m, i){
-  const antal = kbFrie(m, i);
+function kbFriePladser(m, i, frie){
+  const antal = frie != null ? frie : kbFrie(m, i);
   if(!antal) return [];
   const [x, y] = m.lay[i];
   /* to bindinger, der ikke peger hver sin vej (O i vand): de frie par lægges
@@ -10984,7 +11024,7 @@ function kbFriePladser(m, i){
     const mellem = Math.abs(Math.atan2(Math.sin(v[0] - v[1]), Math.cos(v[0] - v[1])));
     if(mellem < 150 * Math.PI / 180){
       const mod = Math.atan2(Math.sin(v[0]) + Math.sin(v[1]), Math.cos(v[0]) + Math.cos(v[1])) * 180 / Math.PI + 180;
-      return (antal === 1 ? [mod] : [mod - 35, mod + 35]).slice(0, antal);
+      return antal === 1 ? [mod] : antal === 2 ? [mod - 35, mod + 35] : [mod - 64, mod, mod + 64];
     }
   }
   const retn = [];
@@ -10995,7 +11035,7 @@ function kbFriePladser(m, i){
     retn.push(((Math.round(a / 90) * 90) % 360 + 360) % 360);
   });
   let pref;
-  if(retn.length === 1){ const d = retn[0]; pref = [d + 90, d + 270, d + 180]; }
+  if(retn.length === 1){ const d = retn[0]; pref = antal === 1 ? [d + 180] : [d + 90, d + 270, d + 180]; }   /* ét frit par (N₂) sidder yderst */
   else pref = [90, 270, 180, 0];
   pref = pref.map(a => (a % 360 + 360) % 360).filter(a => !retn.includes(a));
   [45, 135, 225, 315].forEach(a => { if(pref.length < antal) pref.push(a); });
@@ -11005,8 +11045,7 @@ function kbSymbol(el, x, y){
   return '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="20" fill="' + atomLys(el) + '">' + el + '</text>';
 }
 function kbSvgHoved(m, klasse){
-  const vb = m.vb || [300, 220];
-  return '<svg class="kb-svg ' + (klasse || '') + '" viewBox="0 0 ' + vb[0] + ' ' + vb[1] + '" role="img">';
+  return '<svg class="kb-svg ' + (klasse || '') + '" viewBox="' + kbUdsnit(m, 44, 216, 118).join(' ') + '" role="img">';
 }
 /* elektronprikmodellen tegnes på lyst papir, som i bogen. Hvert grundstof har
    sin egen farve og sit eget tegn — O er altid røde prikker, H altid sorte kryds —
@@ -11041,13 +11080,17 @@ function kbTegnForklaring(poster, W, y){
          txt.replace(/(\S+)$/, '<tspan font-weight="700" fill="' + farve + '">$1</tspan>') + '</text>';
   }).join('');
 }
-function kbLewisSVG(m, o){
-  o = o || {};
-  const bonds = o.bonds || m.bonds;
-  const vb = m.vb || [300, 220], H = vb[1] + 26;
-  const farve = i => KB_PAPIR_FARVE[m.els[i]] || '#333';
-  let s = '<svg class="kb-svg kb-papir" viewBox="0 0 ' + vb[0] + ' ' + H + '" role="img">' +
-          '<rect x="1" y="1" width="' + (vb[0] - 2) + '" height="' + (H - 2) + '" rx="12" fill="' + KB_PAPIR + '" stroke="#d8d0bf"/>';
+/* det udsnit af tegningen, molekylet fylder — så små molekyler ikke bliver bittesmå midt i et tomt felt */
+function kbUdsnit(m, luft, minB, minH){
+  const xs = m.lay.map(p => p[0]), ys = m.lay.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const w = Math.max(minB, x1 - x0 + 2 * luft), h = Math.max(minH, y1 - y0 + 2 * luft);
+  return [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h];
+}
+/* elektronerne og bogstaverne i en elektronprikmodel. o.bonds og o.frie kan være elevens egne */
+function kbLewisInd(m, o){
+  const bonds = o.bonds || m.bonds, farve = i => KB_PAPIR_FARVE[m.els[i]] || '#333';
+  let s = '';
   /* hvert delt par: én elektron fra hvert af de to atomer */
   bonds.forEach(b => {
     const [x1, y1] = m.lay[b[0]], [x2, y2] = m.lay[b[1]];
@@ -11065,7 +11108,7 @@ function kbLewisSVG(m, o){
     const mm = o.bonds ? Object.assign({}, m, {bonds:bonds}) : m;
     m.els.forEach((el, i) => {
       const [x, y] = m.lay[i];
-      kbFriePladser(mm, i).forEach(a => {
+      kbFriePladser(mm, i, o.frie && o.frie[i]).forEach(a => {
         const v = a * Math.PI / 180, cx = x + Math.cos(v) * 20, cy = y - Math.sin(v) * 20;
         const tx = Math.sin(v), ty = Math.cos(v);
         s += kbElektron(kbTegnFor(m, i), cx + tx * 4.6, cy + ty * 4.6, farve(i)) +
@@ -11076,13 +11119,59 @@ function kbLewisSVG(m, o){
   m.els.forEach((el, i) => {
     s += '<text x="' + m.lay[i][0] + '" y="' + m.lay[i][1] + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="20" fill="' + farve(i) + '">' + el + '</text>';
   });
-  /* forklaringen nederst: hvilket tegn hører til hvilket atom */
-  const ens = m.els.every(e => e === m.els[0]);
+  return s;
+}
+/* papiret med forklaringen nederst: hvilket tegn hører til hvilket atom. lag er det, der ligger under og over tegningen */
+function kbPapirSVG(m, u, ind){
+  const [x, y, w, h] = u, H = h + 24, ens = m.els.every(e => e === m.els[0]);
   const poster = ens
     ? [[0, 'fra det ene ' + m.els[0]], [1, 'fra det andet ' + m.els[0]]]
     : [...new Set(m.els)].map(el => [m.els.indexOf(el), 'fra ' + el]);
-  s += kbTegnForklaring(poster.map(([i, txt]) => [kbTegnFor(m, i), farve(i), txt]), vb[0], H - 15);
-  return s + '</svg>';
+  return '<svg class="kb-svg kb-papir" viewBox="' + [x, y, w, H].join(' ') + '" role="img" aria-label="Elektronprikmodel af ' + m.navn.toLowerCase() + '">' +
+    '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (w - 2) + '" height="' + (H - 2) + '" rx="12" fill="' + KB_PAPIR + '" stroke="#d8d0bf"/>' + ind +
+    '<g transform="translate(' + x + ' ' + (y + h + 9) + ')">' + kbTegnForklaring(poster.map(([i, txt]) => [kbTegnFor(m, i), KB_PAPIR_FARVE[m.els[i]] || '#333', txt]), w, 0) + '</g></svg>';
+}
+/* ringen om et atom: den når ud om de delte par, for dem tæller atomet med */
+const kbRingR = (m, i) => 11 + Math.max(...m.bonds.filter(b => b[0] === i || b[1] === i).map(b => Math.hypot(m.lay[b[0]][0] - m.lay[b[1]][0], m.lay[b[0]][1] - m.lay[b[1]][1]) / 2));
+const kbRing = (m, i) => '<circle class="kb-taelring" cx="' + m.lay[i][0] + '" cy="' + m.lay[i][1] + '" r="' + kbRingR(m, i).toFixed(1) + '"/>';
+/* o.klik: atomerne kan trykkes på, og o.tael er det atom, der tælles om */
+function kbLewisSVG(m, o){
+  o = o || {};
+  let ind = o.tael != null ? kbRing(m, o.tael) : '';
+  ind += kbLewisInd(m, o);
+  if(o.klik) ind += m.els.map((el, i) => '<circle class="kb-atomknap" cx="' + m.lay[i][0] + '" cy="' + m.lay[i][1] + '" r="16" tabindex="0" role="button" data-kb="' + i + '" aria-pressed="' + (o.tael === i) +
+      '" aria-label="Tæl elektronerne om ' + el + '" onclick="kbTael(' + i + ')" onkeydown="kbTast(event)"/>').join('');
+  return kbPapirSVG(m, kbUdsnit(m, o.klik ? 3 + Math.max(...m.els.map((e, i) => kbRingR(m, i))) : 42, 236, 118), ind);          /* med plads til ringen */
+}
+/* Enter og mellemrum virker også på det, der er tegnet, og fokus bliver stående, når tegningen bygges om */
+function kbTast(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault();
+  const k = e.currentTarget, rod = k.closest('#kb_modelHost,#kb_opg'), nr = k.dataset.kb;
+  k.dispatchEvent(new MouseEvent('click', {bubbles:true}));
+  const ny = rod && rod.querySelector('[data-kb="' + nr + '"]'); if(ny) ny.focus({preventScroll:true});
+}
+/* et atom alene med sin yderste skal: de enlige elektroner vender mod makkeren og op og ned, parrene ligger på resten.
+   mod er 0, hvis makkeren står til højre, og 180, hvis den står til venstre */
+function kbEneAtom(P, i, x, y, mod){
+  const el = [P.a, P.b][i], tegn = kbTegnFor({els:[P.a, P.b]}, i), farve = KB_PAPIR_FARVE[el];
+  const enlige = KB_MAAL(el) - MB_OUTER[el], par = (MB_OUTER[el] - enlige) / 2;
+  const sider = [mod, 90, 270, mod + 180];
+  let s = '';
+  sider.slice(0, enlige + par).forEach((a, k) => {
+    const v = a * Math.PI / 180, cx = x + Math.cos(v) * 20, cy = y - Math.sin(v) * 20, tx = Math.sin(v) * 4.6, ty = Math.cos(v) * 4.6;
+    s += k < enlige ? kbElektron(tegn, cx, cy, farve) : kbElektron(tegn, cx + tx, cy + ty, farve) + kbElektron(tegn, cx - tx, cy - ty, farve);
+  });
+  return s + '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="20" fill="' + farve + '">' + el + '</text>';
+}
+/* reaktionen skrevet med prikker, med alle elektronerne i yderste skal: H× + ·Cl → H×·Cl */
+function kbReaktionSVG(P, klar){
+  const y = 40, tx = (x, t, st, f) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="' + (f || 400) + '" font-size="' + (st || 20) + '" fill="#3f4650">' + t + '</text>';
+  const m = {els:[P.a, P.b], bonds:[[0, 1, P.n]], lay:[[282, y], [350, y]]};
+  return '<svg class="kb-svg kb-papir" viewBox="0 0 480 80" role="img" aria-label="' + P.a + ' plus ' + P.b + (klar ? ' bliver til ' + P.sum : ' bliver til hvad?') + '">' +
+    '<rect x="1" y="1" width="478" height="78" rx="10" fill="' + KB_PAPIR + '" stroke="#d8d0bf"/>' +
+    kbEneAtom(P, 0, 42, y, 0) + tx(98, '+') + kbEneAtom(P, 1, 154, y, 180) + tx(216, '→', 24) +
+    (klar ? kbLewisInd(m, {}) + tx(432, P.streg, 21, 700) + '<path d="M388 18V62" stroke="#d8d0bf" stroke-width="1.5"/>' : tx(316, '?', 28, 700)) + '</svg>';
 }
 /* stregformlen: en streg pr. delt par, ingen frie par */
 function kbStregSVG(m){
@@ -11148,41 +11237,55 @@ function kbMonter3D(rod){
   if(!_raf) _raf = requestAnimationFrame(animateViewers);
   return ud;
 }
-function kbModelHTML(m, model, w, h){
+function kbModelHTML(m, model, w, h, o){
   w = w || 300; h = h || 230;
   if(model === 'sum') return '<div class="kb-sum">' + m.sum + '</div><div class="kb-sumtael">' + kbOptael(m) + '</div>';
-  if(model === 'prik') return kbLewisSVG(m);
+  if(model === 'prik') return kbLewisSVG(m, o);
   if(model === 'streg') return kbStregSVG(m);
   if(model === 'sky') return kbSkySVG(m);
   return '<div class="kb-3d" data-kb3d="' + m.id + ':' + model + '" data-w="' + w + '" data-h="' + h + '"></div>';
 }
+/* elektronprikmodellen: klik på et atom, og se, hvilke elektroner der hører til det */
+function kbTael(i){ kb.tael = kb.tael === i ? null : i; kbTegnModeller(); }
+function kbTaelTekst(m){
+  const i = kb.tael;
+  if(i == null) return 'Klik på et atom i tegningen, og se, hvilke elektroner det har omkring sig.';
+  const el = m.els[i], fr = kbFrie(m, i), de = m.bonds.reduce((s, b) => s + (b[0] === i || b[1] === i ? b[2] : 0), 0);
+  return '<b>' + el + '</b>: ' + (fr ? 2 * fr + ' elektroner i ' + (fr === 1 ? 'et frit par' : fr + ' frie par') + ' + ' : '') + 2 * de + ' i ' + (de === 1 ? 'et delt par' : de + ' delte par') +
+         ' = <b>' + (2 * fr + 2 * de) + '</b>. Det er en fuld skal som ' + KB_AEDEL[el] + '.';
+}
 function kbTegnModeller(){
   const host = document.getElementById('kb_modelHost');
   if(!host) return;
-  const m = kbMolAf(kb.mol);
+  const m = kbMolAf(kb.mol), bred = MB_BRED.matches;
   document.querySelectorAll('#kb_molChips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mol === kb.mol ? 'true' : 'false'));
   document.querySelectorAll('#kb_modelTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === kb.model ? 'true' : 'false'));
   const hd = document.getElementById('kb_molHd');
   if(hd) hd.innerHTML = '<b>' + m.navn + '</b> · ' + m.sum + (m.r ? ' · kølemidlet <b>' + m.r + '</b>' : '') +
        ' · ' + kbTaelPar(m) + ' delte par' + (kbTaelFrie(m) ? ', ' + kbTaelFrie(m) + ' frie par' : ', ingen frie par');
+  /* på en computer får modellen den plads, der er på skærmen under knapperne */
+  const luft = window.innerHeight - 300;
   if(kb.model === 'alle'){
+    const h = bred ? Math.round(kbClamp(luft / 2 - 48, 130, 210)) : 170;
     host.innerHTML = '<div class="kb-alle">' + KB_MODEL_ORDEN.map(k =>
-      '<div class="kb-model"><div class="kb-model-hd">' + KB_MODEL[k].navn + '</div>' + kbModelHTML(m, k, 220, 170) + '</div>').join('') + '</div>';
+      '<div class="kb-model"><button type="button" class="kb-model-hd" onclick="kbVaelgModel(\'' + k + '\')">' + KB_MODEL[k].navn + '</button>' + kbModelHTML(m, k, bred ? 320 : 220, h) + '</div>').join('') + '</div>';
   } else {
-    host.innerHTML = '<div class="kb-model kb-stor"><div class="kb-model-hd">' + KB_MODEL[kb.model].navn + '</div>' + kbModelHTML(m, kb.model, 420, 270) + '</div>';
+    host.innerHTML = '<div class="kb-model kb-stor"><div class="kb-model-hd">' + KB_MODEL[kb.model].navn + '</div>' +
+      kbModelHTML(m, kb.model, bred ? 560 : 420, bred ? Math.round(kbClamp(luft - 40, 250, 400)) : 270, {klik:true, tael:kb.tael}) +
+      (kb.model === 'prik' ? '<p class="kb-taeltxt" aria-live="polite">' + kbTaelTekst(m) + '</p>' : '') + '</div>';
   }
   const v = kbMonter3D(host);
   const note = document.getElementById('kb_modelNote');
   if(note){
     if(kb.model === 'alle')
-      note.innerHTML = '<div class="kb-note-en"><span class="h">Samme molekyle, seks modeller</span>Ingen af dem er "den rigtige". Hver model viser noget og skjuler noget andet — klik på én ad gangen ovenfor og se, hvad den kan.</div>';
+      note.innerHTML = '<div class="kb-note-en"><span class="h">Samme molekyle, seks modeller</span>Ingen af dem er "den rigtige". Hver model viser noget og skjuler noget andet — klik på én ad gangen, og se, hvad den kan.</div>';
     else
       note.innerHTML = '<div class="kb-note"><div><span class="h">Modellen viser</span>' + KB_NOTE[kb.model].viser + '</div>' +
                        '<div class="skjul"><span class="h">Modellen skjuler</span>' + KB_NOTE[kb.model].skjuler + '</div></div>';
   }
   kb.gal = {mol:kb.mol, model:kb.model, v:v};
 }
-function kbVaelgMol(id){ kb.mol = id; kbTegnModeller(); }
+function kbVaelgMol(id){ if(kb.mol !== id) kb.tael = null; kb.mol = id; kbTegnModeller(); }
 function kbVaelgModel(k){ kb.model = k; kbTegnModeller(); }
 function kbViewersLever(v){ return (v || []).every(x => viewers.includes(x) && x.cv.isConnected); }
 
@@ -11217,14 +11320,19 @@ const KB_UDSAGN = [
   {t:'I elektronprikmodellen kan man se, hvilket atom hver elektron i et delt par kommer fra.', ok:true,
    f:'Rigtigt. Hvert grundstof har sin egen farve og sit eget tegn. I vand er iltens elektroner røde prikker og brintens sorte kryds — og i hvert delt par er der én af hver.'}
 ];
-const KB_TYPENAVN = {model:'Hvilken model?', tael:'Tæl i modellen', oversaet:'Fra streg til prikker', udsagn:'Sandt eller falsk'};
+const KB_TYPENAVN = {tegn:'Sæt elektronerne', model:'Hvilken model?', tael:'Tæl i modellen', oversaet:'Fra streg til prikker', udsagn:'Sandt eller falsk'};
 
 function kbBland(liste, rng){
   const l = liste.slice();
   for(let i = l.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   return l;
 }
-function kbLavOpgave(type, rng, sidsteMol){
+function kbLavOpgave(type, rng, sidsteMol, nr){
+  if(type === 'tegn'){
+    const l = KB_TEGNMOL[nr].filter(id => id !== sidsteMol), m = kbMolAf(l[Math.floor(rng() * l.length)]);
+    return {type:type, mol:m.id, forsoeg:0, klaret:false, id:'tegn:' + m.id, par:m.bonds.map(() => 0), frie:m.els.map(() => 0), fb:'',
+            spm:'Tegn elektronprikmodellen af <b>' + m.navn.toLowerCase() + ', ' + m.sum + '</b>. Hvert atom skal bruge sine egne elektroner fra yderste skal, og alle skal ende med en fuld skal.'};
+  }
   /* oversættelsen kræver frie par — ellers ligner to af svarene hinanden */
   const kandidater = KB_MOL.filter(m => m.id !== sidsteMol && (type !== 'oversaet' || kbTaelFrie(m) > 0));
   const m = kandidater[Math.floor(rng() * kandidater.length)];
@@ -11245,27 +11353,38 @@ function kbLavOpgave(type, rng, sidsteMol){
     m.bonds.forEach(b => { const n = [m.els[b[0]], m.els[b[1]]].sort().join('–'); (parNavne[n] = parNavne[n] || new Set()).add(b[2]); });
     const entydige = Object.keys(parNavne).filter(n => parNavne[n].size === 1);
     const variant = Math.floor(rng() * (entydige.length ? 3 : 2));
-    let facit, spm, vis = 'prik', fb;
+    /* forkert: fortæl, hvad der er talt, og hvad man skal kigge efter — aldrig selve tallet */
+    let facit, spm, vis = 'prik', fb, andre, hjaelp;
     if(variant === 0){
       facit = par; spm = 'Hvor mange delte elektronpar (bindende par) er der i alt i ' + m.navn.toLowerCase() + '?';
-      fb = 'Tæl elektronparrene mellem atomerne: ' + m.bonds.map(b => m.els[b[0]] + '–' + m.els[b[1]] + ' ' + b[2]).join(', ') + ' — i alt ' + par + '.';
+      fb = 'Elektronparrene mellem atomerne: ' + m.bonds.map(b => m.els[b[0]] + '–' + m.els[b[1]] + ' ' + b[2]).join(', ') + ' — i alt ' + par + '.';
+      andre = [2 * par, m.bonds.length, frie, par + 1, par - 1, par + 2];
+      hjaelp = v => v === 2 * par ? 'Nej. Så mange elektroner er der i de delte par. Spørgsmålet er, hvor mange par det bliver til.'
+             : v === m.bonds.length ? 'Nej. Så mange steder sidder to atomer sammen, men der kan være mere end ét par det samme sted. Kig efter igen.'
+             : 'Nej. Et delt par ligger mellem to atomer. Tag ét sted ad gangen, og tæl parrene dér.';
     } else if(variant === 1){
       facit = frie; spm = 'Hvor mange frie elektronpar er der i alt i ' + m.navn.toLowerCase() + ' — dem, der ikke deltager i en binding?';
       fb = frie ? 'De frie par sidder ved siden af atomerne, ikke imellem dem: ' + m.els.map((e, i) => kbFrie(m, i) ? e + ' ' + kbFrie(m, i) : null).filter(Boolean).join(', ') + ' — i alt ' + frie + '.'
                 : 'Her er ingen frie par: alle elektronerne i yderste skal er med i bindingerne.';
+      andre = [par, 2 * frie, frie + 1, frie - 1, frie + 2, frie + 3];
+      hjaelp = v => v === par ? 'Nej. Det er de delte par, du har talt. De frie par ligger ved siden af ét atom, ikke mellem to.'
+             : v === 2 * frie ? 'Nej. Så mange elektroner er der i de frie par. Spørgsmålet er, hvor mange par det bliver til.'
+             : 'Nej. Tag ét atom ad gangen, og kig kun efter de par, der ikke ligger mellem to atomer.';
     } else {
       const navn = entydige[Math.floor(rng() * entydige.length)];
       const orden = [...parNavne[navn]][0];
       facit = 2 * orden; vis = 'streg';
       spm = 'Hvor mange elektroner deler ' + navn.split('–').join(' og ') + ' i bindingen mellem sig i ' + m.navn.toLowerCase() + '?';
       fb = (orden === 1 ? 'Én streg er ét delt par — to elektroner.' : orden === 2 ? 'To streger er to delte par — fire elektroner.' : 'Tre streger er tre delte par — seks elektroner.');
+      andre = [orden, 2, 4, 6, 8];
+      hjaelp = v => v === orden ? 'Nej. Så mange streger er der. Hvor mange elektroner står hver streg for?'
+             : 'Nej. Tæl stregerne mellem ' + navn.split('–').join(' og ') + '. Hver streg er ét delt par — og hvor mange elektroner er der i et par?';
     }
     o.id = 'tael:' + m.id + ':' + variant;
     o.spm = spm; o.vis = kbModelHTML(m, vis, 280, 210);
     const tal = new Set([facit]);
-    let k = 1;
-    while(tal.size < 4){ const c = facit + (k % 2 ? k : -k) * Math.ceil(k / 2); if(c >= 0) tal.add(c); k++; if(k > 12) break; }
-    o.svar = kbBland([...tal], rng).map(v => ({t:String(v), ok:v === facit, f:v === facit ? 'Rigtigt. ' + fb : 'Nej. ' + fb}));
+    andre.forEach(v => { if(v >= 0 && tal.size < 4) tal.add(v); });
+    o.svar = [...tal].sort((a, b) => a - b).map(v => ({t:String(v), ok:v === facit, f:v === facit ? 'Rigtigt. ' + fb : hjaelp(v)}));
   } else if(type === 'oversaet'){
     o.id = 'oversaet:' + m.id;
     o.spm = 'Her er stregformlen for ' + m.navn.toLowerCase() + '. Hvilken elektronprikmodel passer til den?';
@@ -11291,16 +11410,17 @@ function kbLavOpgave(type, rng, sidsteMol){
 function kbOpgNyRunde(){
   kb.runde++;
   const rng = kbRng(811 + kb.runde * 97);
-  const typer = kbBland(['model', 'tael', 'oversaet', 'udsagn', 'model', 'tael', 'oversaet', 'udsagn'], rng);
-  const liste = []; let sidste = null;
-  typer.forEach(t => { const o = kbLavOpgave(t, rng, sidste); sidste = o.mol; liste.push(o); });
+  /* først kender man modellerne, så tegner man selv: et let molekyle og et med dobbelt- eller tripelbinding eller fluor */
+  const typer = kbBland(['model', 'tael', 'oversaet', 'udsagn'], rng).concat(['tegn'], kbBland(['tael', 'udsagn'], rng), ['tegn']);
+  const liste = []; let sidste = null, nr = 0;
+  typer.forEach(t => { const o = kbLavOpgave(t, rng, sidste, t === 'tegn' ? nr++ : 0); sidste = o.mol; liste.push(o); });
   kb.opg = {liste:liste, i:0, loest:0, foerste:0};
   kbOpgTegn();
 }
 function kbOpgSvar(i){
   const R = kb.opg; if(!R || R.i >= R.liste.length) return;
   const o = R.liste[R.i];
-  if(o.klaret || !o.svar[i]) return;
+  if(o.type === 'tegn' || o.klaret || !o.svar[i]) return;
   o.forsoeg++; o.valgt = i;
   const ok = !!o.svar[i].ok;
   try{ window.kbSvar(o.id, ok, o.forsoeg); }catch(e){}
@@ -11314,6 +11434,64 @@ function kbOpgNaeste(){
 }
 /* det, læringslaget pakker ind — se pakInd() */
 function kbSvar(id, rigtigt, forsoeg){ return true; }
+/* ---- Sæt elektronerne selv ----
+   Eleven får atomerne og sætter de delte og de frie par. Der er kun én rigtig løsning: hvert atom skal bruge
+   netop sine egne elektroner fra yderste skal, og alle skal ende med en fuld skal. */
+const KB_TEGNMOL = [['HCl', 'Cl2', 'H2O', 'NH3', 'CH4'], ['O2', 'N2', 'CO2', 'C2H4', 'CH2F2']];
+function kbTegnStatus(m, o){
+  return m.els.map((el, i) => {
+    const de = m.bonds.reduce((s, b, k) => s + (b[0] === i || b[1] === i ? o.par[k] : 0), 0);
+    return {el:el, egne:de + 2 * o.frie[i], har:MB_OUTER[el], om:2 * de + 2 * o.frie[i], maal:KB_MAAL(el)};
+  });
+}
+const kbTegnOk = (m, o) => kbTegnStatus(m, o).every(a => a.egne === a.har && a.om === a.maal);
+function kbTegnFejl(m, o){
+  const los = m.bonds.findIndex((b, k) => !o.par[k]), fl = v => v + (v === 1 ? ' elektron' : ' elektroner');
+  if(los >= 0) return 'Ikke endnu. Mellem ' + m.els[m.bonds[los][0]] + ' og ' + m.els[m.bonds[los][1]] + ' er der ikke noget delt par, så intet holder dem sammen.';
+  const st = kbTegnStatus(m, o), mange = st.find(a => a.egne > a.har);
+  if(mange) return 'Ikke endnu. Tæl ' + mange.el + '’s egne tegn: du har brugt ' + mange.egne + ', men ' + mange.el + ' har kun ' + fl(mange.har) + ' i yderste skal.';
+  const tynd = st.find(a => a.egne < a.har);
+  if(tynd) return 'Ikke endnu. ' + tynd.el + ' har ' + fl(tynd.har) + ' i yderste skal, men du har kun brugt ' + tynd.egne + ' af dem.';
+  const tom = st.find(a => a.om !== a.maal);
+  return 'Næsten. Alle har brugt deres egne elektroner, men ' + tom.el + ' har kun ' + tom.om + ' omkring sig og skal have ' + tom.maal + '. Hvad kan atomerne gøre, når de mangler flere?';
+}
+function kbTegnKlik(slags, i){
+  const o = kb.opg && kb.opg.liste[kb.opg.i]; if(!o || o.type !== 'tegn' || o.klaret) return;
+  const l = slags === 'par' ? o.par : o.frie, m = kbMolAf(o.mol), top = slags === 'frie' && m.els[i] === 'H' ? 1 : 3;
+  l[i] = l[i] >= top ? 0 : l[i] + 1; o.fb = '';
+  kbOpgTegn();
+}
+function kbTegnRyd(){ const o = kb.opg.liste[kb.opg.i]; o.par.fill(0); o.frie.fill(0); o.fb = ''; kbOpgTegn(); }
+function kbTegnLoes(o){ const m = kbMolAf(o.mol); o.par = m.bonds.map(b => b[2]); o.frie = m.els.map((e, i) => kbFrie(m, i)); }
+function kbTegnTjek(){
+  const R = kb.opg, o = R.liste[R.i], m = kbMolAf(o.mol); if(o.klaret) return;
+  const ok = kbTegnOk(m, o);
+  o.forsoeg++;
+  try{ window.kbSvar(o.id, ok, o.forsoeg); }catch(e){}
+  if(ok){
+    o.klaret = true; R.loest++; if(o.forsoeg === 1) R.foerste++;
+    const de = kbTaelPar(m), fr = kbTaelFrie(m);
+    o.fb = 'Rigtigt. ' + de + (de === 1 ? ' delt par' : ' delte par') + (fr ? ' og ' + fr + (fr === 1 ? ' frit par' : ' frie par') : ' og ingen frie par') + ': hvert atom har brugt sine egne elektroner, og alle har fuld skal.';
+  } else o.fb = kbTegnFejl(m, o);
+  kbOpgTegn();
+}
+function kbTegnVis(){
+  const o = kb.opg.liste[kb.opg.i], m = kbMolAf(o.mol); kbTegnLoes(o); o.klaret = o.vist = true;
+  o.fb = 'Sådan ser det ud. Tæl efter: hvert atom har brugt sine egne elektroner, og alle har fuld skal' + (m.bonds.some(b => b[2] > 1) ? ', fordi nogle af atomerne deler mere end ét par.' : '.');
+  kbOpgTegn();
+}
+/* tegningen, eleven arbejder i: et felt mellem to atomer til de delte par og et om hvert atom til de frie */
+function kbTegnSVG(m, o){
+  let ind = '';
+  const knap = (slags, i, navn, figur) => o.klaret ? '' : figur + (' tabindex="0" role="button" data-kb="' + slags + i + '" aria-label="' + navn + '" onclick="kbTegnKlik(\'' + slags + '\',' + i + ')" onkeydown="kbTast(event)"/>');
+  m.bonds.forEach((b, k) => {
+    const [x1, y1] = m.lay[b[0]], [x2, y2] = m.lay[b[1]], x = (x1 + x2) / 2, y = (y1 + y2) / 2, v = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    ind += knap('par', k, 'Delt par mellem ' + m.els[b[0]] + ' og ' + m.els[b[1]] + ': ' + o.par[k], '<rect class="kb-plads' + (o.par[k] ? ' sat' : '') + '" x="' + (x - 14.5) + '" y="' + (y - 11.5) + '" width="29" height="23" rx="8" transform="rotate(' + v.toFixed(1) + ' ' + x + ' ' + y + ')"');
+  });
+  m.els.forEach((el, i) => { ind += knap('frie', i, 'Frie par på ' + el + ': ' + o.frie[i], '<circle class="kb-plads atom" cx="' + m.lay[i][0] + '" cy="' + m.lay[i][1] + '" r="13.5"'); });
+  ind += '<g pointer-events="none">' + kbLewisInd(m, {bonds:m.bonds.map((b, k) => [b[0], b[1], o.par[k]]), frie:o.frie}) + '</g>';
+  return kbPapirSVG(m, kbUdsnit(m, 42, 236, 132), ind);
+}
 function kbOpgTegn(){
   const host = document.getElementById('kb_opg');
   const R = kb.opg;
@@ -11328,22 +11506,26 @@ function kbOpgTegn(){
       '<div class="kb-opg-fod"><button class="btn primary" onclick="kbOpgNyRunde()">Ny runde →</button></div></div>';
     return;
   }
-  const o = R.liste[R.i];
+  const o = R.liste[R.i], tegn = o.type === 'tegn';
   const valgt = o.valgt;
-  const knapper = o.svar.map((s, i) => {
+  const knapper = tegn ? '' : o.svar.map((s, i) => {
     let kl = 'kb-valg' + (s.html ? ' kb-valg-tegn' : '');
     if(o.klaret && s.ok) kl += ' ok';
     else if(valgt === i && !s.ok) kl += ' lav';
     return '<button class="' + kl + '" onclick="kbOpgSvar(' + i + ')"' + (o.klaret ? ' disabled' : '') + '>' +
            (s.html ? s.html + '<span class="kb-valg-bogstav">' + s.t + '</span>' : s.t) + '</button>';
   }).join('');
-  const fb = valgt == null ? '' :
-    '<div class="kb-fb ' + (o.klaret ? 'ok' : 'lav') + '">' + o.svar[valgt].f + '</div>';
-  host.innerHTML = '<div class="kb-opg">' +
+  const besked = tegn ? o.fb : valgt == null ? '' : o.svar[valgt].f;
+  const fb = besked ? '<div class="kb-fb ' + (o.klaret && !o.vist ? 'ok' : 'lav') + '" role="status">' + besked + '</div>' : '';
+  const svar = tegn
+    ? '<ul class="kb-saadan"><li>Klik <b>mellem</b> to atomer for at sætte et delt par.</li><li>Klik <b>på</b> et atom for at sætte et frit par.</li><li>Hvert klik giver ét par mere. Efter det sidste begynder det forfra.</li></ul>' +
+      (o.klaret ? '' : '<div class="kb-svar"><button class="btn primary" onclick="kbTegnTjek()">Tjek</button><button onclick="kbTegnRyd()">Ryd</button>' + (o.forsoeg >= 3 ? '<button onclick="kbTegnVis()">Vis løsningen</button>' : '') + '</div>')
+    : '<div class="kb-svar' + (o.svar[0].html ? ' kb-svar-tegn' : '') + '">' + knapper + '</div>';
+  const vis = tegn ? kbTegnSVG(kbMolAf(o.mol), o) : o.vis;
+  host.innerHTML = '<div class="kb-opg' + (tegn ? ' kb-opg-tegn' : '') + '">' +
     '<div class="kb-opg-hd"><span class="kb-opg-nr">Opgave ' + (R.i + 1) + ' af ' + R.liste.length + '</span><span class="kb-opg-type">' + KB_TYPENAVN[o.type] + '</span></div>' +
     '<p class="kb-opg-spm">' + o.spm + '</p>' +
-    (o.vis ? '<div class="kb-opg-vis">' + o.vis + '</div>' : '') +
-    '<div class="kb-svar' + (o.svar[0].html ? ' kb-svar-tegn' : '') + '">' + knapper + '</div>' + fb +
+    (vis ? '<div class="kb-opg-vis">' + vis + '</div>' : '') + svar + fb +
     (o.klaret ? '<div class="kb-opg-fod"><button class="btn primary" onclick="kbOpgNaeste()">' + (R.i + 1 < R.liste.length ? 'Næste opgave →' : 'Se resultatet →') + '</button></div>' : '') +
     '</div>';
   kb.opgV = kbMonter3D(host);
@@ -11364,9 +11546,10 @@ function kbBygUI(){
     '<button type="button" data-model="' + k + '" onclick="kbVaelgModel(\'' + k + '\')">' + KB_MODEL[k].navn + '</button>').join('') +
     '<button type="button" data-model="alle" onclick="kbVaelgModel(\'alle\')">Alle seks</button>';
   const el = id => document.getElementById(id);
-  if(el('kb_btnAll'))    el('kb_btnAll').addEventListener('click', () => { if(kb.t > KB_T - 0.5) kb.t = 0; kb.playing = true; });
-  if(el('kb_btnPlay'))   el('kb_btnPlay').addEventListener('click', () => { kb.playing = !kb.playing; kbTegnAlt(); });
-  if(el('kb_btnReplay')) el('kb_btnReplay').addEventListener('click', () => { kb.t = 0; kb.playing = true; kb.fase = ''; });
+  if(el('kb_btnAll'))    el('kb_btnAll').addEventListener('click', () => kbSpil());
+  if(el('kb_btnPlay'))   el('kb_btnPlay').addEventListener('click', () => { if(kb.playing) kb.playing = false; else kbSpil(); kbTegnAlt(); });
+  if(el('kb_btnReplay')) el('kb_btnReplay').addEventListener('click', () => kbSpil(0));
+  if(el('kb_trin'))      el('kb_trin').innerHTML = KB_TRIN.map(([f, navn], i) => '<button type="button" data-fase="' + f + '" onclick="kbTrin(\'' + f + '\')"><b>' + (i + 1) + '</b> ' + navn + '</button>').join('');
   if(el('kb_speed'))     el('kb_speed').addEventListener('change', e => { kb.speed = +e.target.value || 1; });
   const sc = el('kb_scrub');
   if(sc){
@@ -11374,7 +11557,7 @@ function kbBygUI(){
     sc.addEventListener('change', () => { kb.traek = false; });
   }
   let vent = 0;
-  window.addEventListener('resize', () => { clearTimeout(vent); vent = setTimeout(() => { if(kb.loop) kbTegnAlt(); }, 120); });
+  window.addEventListener('resize', () => { clearTimeout(vent); vent = setTimeout(() => { if(kb.loop){ kbTegnAlt(); kbTegnModeller(); } }, 120); });
 }
 /* Kaldes fra showTab('mol') — også anden gang, når afsnittet er blevet
    synligt. Intet af det, eleven har valgt, nulstilles her. */
@@ -23951,6 +24134,7 @@ function gaetForklar(id){
     const klar = gaetSvaret[id] !== undefined || !!gaetVist[id];
     f.hidden = !klar; v.hidden = klar;
   });
+  if(id === 'kov' && kb.bygget) kbTegnAlt();          /* filmens tekst venter også på gættet */
 }
 
 function gaetVaelg(id, i){

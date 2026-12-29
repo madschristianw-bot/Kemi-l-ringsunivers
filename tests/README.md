@@ -26,6 +26,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/18-overblik` | Computeren: »Hvad skal du gøre nu?« ved siden af progressionen, »Fortsæt hvor du slap« åbner det rigtige afsnit, temperaturfelter, nøgletal og diagram på skærmen i h log p (nøgletallene er tabellens), og Fasediagrammer |
 | `app/19-svar` | Computeren: svaret er på skærmen, mens man arbejder — dommen ved siden af byg-bordet, trykket ved siden af skyderne i Flasken i praksis, spørgsmålet i PFAS-tjekket, og temperatur og enhed, der følger med ned gennem Fordampningsvarme, og cifre, formel og model side om side i R-nummeret. Også at R-nummeret og Vælg kølemiddel har samme formel og blandingsforhold for alle kølemidler, og at R1234yf og R1234ze kendes fra hinanden på byg-bordet |
 | `app/20-spil-og-olie` | Computeren: Atomspillets atom, felter, periodiske system og »Tjek« er på skærmen samtidig i alle slags opgaver, og begrundelsen og »Næste« er på skærmen bagefter; Olie: skyder, billede, tal og dom på samme skærm. 3D-modellerne bliver tegnet, også når siden er den første, eleven åbner |
+| `app/21-kovalent` | Kovalent binding: elektronerne bliver talt i selve tegningerne (alle i yderste skal er med, og ringen om hvert atom rammer netop en fuld skal), energikurverne mod tabelværdier, trinene i filmen, at teksten ikke røber »Gæt først«, at det hele er på skærmen, og opgaverne: hjælpen røber ikke tallet, og i »Sæt elektronerne« bliver netop én tegning godkendt |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv
