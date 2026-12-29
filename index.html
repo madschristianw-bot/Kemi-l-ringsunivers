@@ -1104,7 +1104,7 @@
     border-radius:20px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);
     cursor:pointer;font-family:inherit;transition:.12s}
   .rg-stige button span{display:inline-flex;width:17px;height:17px;border-radius:50%;
-    background:var(--line);color:var(--muted);align-items:center;justify-content:center;
+    background:var(--line);color:#c3d2e6;align-items:center;justify-content:center;
     font-size:calc(10px + var(--lille));font-weight:700}
   .rg-stige button:hover{border-color:var(--gold)}
   .rg-stige button.on{border-color:var(--gold);background:rgba(241,199,94,.12);color:var(--gold);font-weight:600}
@@ -1821,7 +1821,7 @@
   .gv-renh{font-size:calc(11px + var(--lille));color:var(--muted)}
 
   .gv-renh .brok{font-size:calc(10.5px + var(--lille));margin:0 2px}
-  .gv-renh .gv-lig{margin:0 2px;opacity:.7}
+  .gv-renh .gv-lig{margin:0 2px}
   .gv-omregn .brok{font-size:calc(11px + var(--lille));vertical-align:-2px}
   .gv-rnote{font-size:calc(12.5px + var(--tekst));line-height:1.6;color:var(--muted);margin:9px 0 0}
   .gv-rnote b{color:var(--ink)}
@@ -1926,12 +1926,12 @@
   .ig-dk span b{display:inline;font-size:inherit;color:var(--ink)}
   .ig-to{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
   .ig-to div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;
-    text-align:center;opacity:.85}
-  .ig-to div.binder{opacity:1;border-color:var(--gold);background:rgba(241,199,94,.1)}
-  .ig-to .lbl{display:block;font-size:calc(9.5px + var(--lille));letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+    text-align:center}
+  .ig-to div.binder{border-color:var(--gold);background:rgba(241,199,94,.1)}
+  .ig-to .lbl{display:block;font-size:calc(9.5px + var(--lille));letter-spacing:.05em;color:#a9bcd6;text-transform:uppercase}
   .ig-to .tal{display:block;font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin:2px 0}
   .ig-to div.binder .tal{color:var(--gold)}
-  .ig-to .txt{display:block;font-size:calc(10.5px + var(--lille));color:var(--muted)}
+  .ig-to .txt{display:block;font-size:calc(10.5px + var(--lille));color:#a9bcd6}
   .ig-binder{font-size:calc(12.5px + var(--tekst));line-height:1.6;color:var(--muted);margin:0 0 8px}
   .ig-binder b{color:var(--ink)}
   .ig-binder .ok{color:var(--ok);font-weight:700}
@@ -2419,9 +2419,10 @@
   .mbcell.ph-gas .mc-sym{color:#b91c1c}
   .mbcell.ph-liquid .mc-sym{color:#1d4ed8}
   .mbcell.mb-noble{border:1px dashed #0d111977}
-  .mbcell.mb-laast{opacity:.62;filter:grayscale(.35)}
+  .mbcell.mb-laast{opacity:.82;filter:grayscale(.75)}
   .mbcell.mb-laast:hover{outline:2px solid var(--proton);transform:none}
   .mbcell.mb-laast .mc-val{background:#ffffff55}
+  .mbcell.mb-laast :is(.mc-mass,.mc-eneg,.mc-name){color:#0d1119}
   .mbcell.mbstair-l{border-left:3px solid #0d1119}
   .mbcell.mbstair-b{border-bottom:3px solid #0d1119}
   .mbpt .mbempty{border:none;background:transparent;pointer-events:none;min-height:0}
@@ -2536,7 +2537,7 @@
     background:var(--panel-2);color:var(--muted);cursor:pointer}
   .kb-chips button small{font-size:calc(10px + var(--lille));color:var(--gold);margin-left:3px}
   .kb-chips button:hover{color:var(--ink);border-color:#3a5f8f}
-  .kb-chips button[aria-pressed="true"]{background:#14304d;border-color:#14304d;color:var(--ink);font-weight:600}
+  .kb-chips button[aria-pressed="true"]{background:rgba(241,199,94,.16);border-color:var(--gold);color:var(--ink);font-weight:600}
   .kb-molhd{font-size:calc(13px + var(--tekst));color:var(--muted);margin:0 0 10px}
   .kb-molhd b{color:var(--ink)}
   .kb-modelvis{background:var(--teal-900);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:240px;
@@ -2784,7 +2785,7 @@
   .pfas-trinrk .mb-task b{display:inline-block;min-width:1.2em;font-weight:700}
   .pfas-trinnav{display:flex;gap:6px;flex-wrap:wrap}
   .pfas-trinnav .btn{min-height:40px}
-  #view-pfas .btn[aria-disabled="true"]{opacity:.45;cursor:default}
+  #view-pfas .btn[aria-disabled="true"]{opacity:.6;cursor:default}
   #view-pfas .btn[aria-disabled="true"]:hover{background:#0e1d31;border-color:var(--line)}
   .pfas-scene{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;
     background:#0b1726;border:1px solid var(--line);border-radius:12px;padding:12px 8px;min-height:190px}
@@ -2950,7 +2951,7 @@
     background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:8px 11px;
     color:var(--muted);font-family:var(--sans);font-size:calc(12.5px + var(--tekst));line-height:1.35;transition:.15s}
   .sik-sds:hover{border-color:var(--gold);color:var(--ink)}
-  .sik-sds.laas{cursor:default;opacity:.72}
+  .sik-sds.laas{cursor:default;background:none}
   .sik-sds.laas:hover{border-color:var(--line);color:var(--muted)}
   .sik-sds-nr{font-family:var(--mono);font-size:calc(12px + var(--tekst));font-weight:700;color:var(--gold);
     flex:none;width:20px;text-align:right}
@@ -3063,11 +3064,10 @@
   /* ---- galvaniserings-kortet: den lille spændingsrække ---- */
   .gv-raekke{display:flex;flex-direction:column;gap:6px;margin:2px 0 10px}
   .gv-m{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:8px;
-    padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);opacity:.88}
-  .gv-m.gv-med{opacity:1}
+    padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2)}
   .gv-m .gv-sym{font-family:var(--serif);font-weight:700;font-size:15px}
-  .gv-m .gv-navn{font-size:calc(12.5px + var(--tekst));color:var(--muted)}
-  .gv-m .gv-e{font-size:calc(12.5px + var(--tekst));font-variant-numeric:tabular-nums;color:var(--muted)}
+  .gv-m .gv-navn{font-size:calc(12.5px + var(--tekst));color:#a9bcd6}
+  .gv-m .gv-e{font-size:calc(12.5px + var(--tekst));font-variant-numeric:tabular-nums;color:#a9bcd6}
   .gv-m .gv-rolle{font-size:calc(11px + var(--lille));font-weight:800;letter-spacing:.06em;text-transform:uppercase}
   .gv-m.gv-anode{border-color:rgba(255,138,92,.6);background:rgba(255,138,92,.10)}
   .gv-m.gv-anode .gv-rolle{color:#ff8a5c}
@@ -3208,8 +3208,18 @@
     .nb .nb-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
     .nb .nb-row3{grid-template-columns:repeat(3,minmax(0,1fr))}
     .gaet-svar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    /* lange tekster i to spalter: linjerne bliver korte nok til at læse */
+    /* model og forklaring side om side, og opgavens billede ved siden af svarene */
+    .kb-side:not(:has(.kb-alle)){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+    .kb-side .kb-note{grid-template-columns:1fr;grid-template-rows:1fr 1fr;margin-top:0;height:100%}
+    .kb-opg:has(>.kb-opg-vis){display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:24px}
+    .kb-opg:has(>.kb-opg-vis)>*{grid-column:2} .kb-opg:has(>.kb-opg-vis)>.kb-opg-hd{grid-column:1/-1}
+    .kb-opg>.kb-opg-vis{grid-column:1!important;grid-row:2/span 4;margin:0;align-items:center;align-self:start}
+    /* lange tekster i to spalter: linjerne bliver korte nok til at læse.
+       ellFlet() giver hver blok sin højde, så den næste lægger sig i den spalte, der er kortest */
     #view-el .ell-afsnit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 34px;align-items:start}
+    #view-el .ell-afsnit.flet{grid-auto-rows:1px;grid-auto-flow:row dense;row-gap:0}
+    #view-el .ell-afsnit.flet>*{margin:0}
+    #view-el .ell-blok-bred{grid-column:1/-1;columns:2;column-gap:34px} .ell-blok-bred .ell-h3{column-span:all} .ell-blok-bred p{break-inside:avoid}
     .ell-afsnit p,.ell-afsnit ul{max-width:118ch}
     /* periodiske systemer: skriften følger feltets størrelse (1366 px → ca. 1, 1768 px og op → 1,28) */
     :root{--u:clamp(.87px,.0725vw,1.28px)}
@@ -3671,8 +3681,10 @@
         <div class="kb-chips" id="kb_molChips" role="group" aria-label="Vælg molekyle"></div>
         <p class="kb-molhd" id="kb_molHd"></p>
         <div class="nb"><div class="nb-tabs" id="kb_modelTabs" role="group" aria-label="Vælg model"></div></div>
-        <div class="kb-modelvis" id="kb_modelHost"></div>
-        <div id="kb_modelNote"></div>
+        <div class="kb-side">
+          <div class="kb-modelvis" id="kb_modelHost"></div>
+          <div id="kb_modelNote"></div>
+        </div>
         <p class="hint" style="margin-top:12px">Vil du bygge molekylet selv? Det gør du på <b>Byg-bordet</b> i næste
           afsnit — dér kan du også dreje det i 3D og se δ+/δ−.</p>
       </div>
@@ -3972,8 +3984,10 @@
         <div class="kb-chips" id="ib_saltChips" role="group" aria-label="Vælg salt"></div>
         <p class="kb-molhd" id="ib_saltHd"></p>
         <div class="nb"><div class="nb-tabs" id="ib_modelTabs" role="group" aria-label="Vælg model"></div></div>
-        <div class="kb-modelvis" id="ib_modelHost"></div>
-        <div id="ib_modelNote"></div>
+        <div class="kb-side">
+          <div class="kb-modelvis" id="ib_modelHost"></div>
+          <div id="ib_modelNote"></div>
+        </div>
         <p class="hint" style="margin-top:12px">Vil du bygge saltet selv af ioner? Det gør du i næste afsnit,
           <b>Byg et salt</b> — dér kan du også dreje gitteret og skifte mellem kalot og kugle-pind.</p>
       </div>
@@ -5153,7 +5167,7 @@
       <div class="quiz-track"><div class="quiz-track-fill" id="quizTrackFill"></div></div>
 
       <div class="qz-meta" id="qzMeta"></div>
-      <p class="quiz-q" id="quizQ">…</p>
+      <p class="quiz-q" id="quizQ" tabindex="-1" style="outline:none">…</p>
       <div class="quiz-options" id="quizOptions"></div>
 
       <div class="row" id="quizSvarRow" style="display:none">
@@ -5531,7 +5545,7 @@
       <div class="ell-blok-fejl"><div class="ell-h3">Misforståelsen: at elektronerne farer af sted</div><p><b>Det, mange tror:</b> at elektronerne suser gennem ledningen med lysets hastighed, når du slår kontakten til.</p><p>Det gør de ikke. I en almindelig kobberledning kryber de af sted med en brøkdel af en millimeter i sekundet. Langsommere end en snegl.</p><p>Det, der forplanter sig lynhurtigt, er <b>det elektriske felt</b> — i et kabel omkring 200.000 km/s, altså cirka to tredjedele af lysets hastighed. Feltet er beskeden, der når ud til alle elektroner i hele ledningen næsten samtidig: begynd at bevæge jer.</p><p><b>Billedet, du kan bruge:</b> tænk på et vandrør, der allerede står fyldt med vand. Trykker du i den ene ende, kommer der vand ud i den anden med det samme — men det er ikke det vand, du lige har trykket på. Det enkelte vandmolekyle er kun sneget sig et lille stykke frem. Ledningen er røret, elektronerne er vandet, der allerede er der, og spændingen er trykket.</p><p>Modellen har en grænse, som er værd at kende: vand i et rør er ikke elektroner i et metal, og du kan ikke regne rigtige elektriske størrelser ud af den. Den forklarer én ting — hvorfor der sker noget med det samme i den anden ende — og den skal ikke strækkes længere end det.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Overslag: hvor langsomt kryber de?</div><p>Vi kan regne det efter. Kobber har omkring <b>8,5 · 10²⁸ frie elektroner pr. m³</b> (cirka én pr. kobberatom). Tag en almindelig ledning på <b>1,5 mm²</b> med <b>10 A</b>.</p><p>Kig på én millimeter af ledningen. Rumfanget er:</p><p>V = 1,5 mm² · 1 mm = 1,5 mm³ = 1,5 · 10⁻⁹ m³</p><p>Antal frie elektroner i den ene millimeter:</p><p>8,5 · 10²⁸ · 1,5 · 10⁻⁹ = 1,3 · 10²⁰ elektroner</p><p>Og der passerer 6,2 · 10¹⁹ elektroner pr. sekund (regnet ud før). Så på ét sekund rykker elektronskyen frem:</p><p>6,2 · 10¹⁹ / 1,3 · 10²⁰ = <b>0,5 mm</b></p><p>En halv millimeter i sekundet. Det er cirka 3 cm i minuttet og under 2 m i timen. Var det jævnstrøm, ville en bestemt elektron være næsten <b>6 timer</b> om at nå fra tavlen og ud til kompressoren 10 m væk. På vekselstrøm når den slet ikke frem — mere om det nedenfor. Lampen tænder alligevel i samme øjeblik, du trykker — fordi det er feltet, der har travlt, ikke elektronerne.</p></div>
       <div class="ell-blok-pointe"><div class="ell-h3">Der skal være et lukket kredsløb</div><p>Der løber ingen strøm, før kredsløbet er <b>lukket</b>. Der skal være en ubrudt vej fra spændingskildens ene pol, gennem det, der skal bruge strømmen, og hele vejen tilbage til den anden pol.</p><p>Et brud ét eneste sted — en sprunget sikring, en løs klemme, en pressostat, der har koblet ud — og hele kredsen står stille. Ikke svagere. Stille.</p><p>Og <b>ladningen bliver ikke brugt op undervejs</b>. Der kommer lige så mange coulomb ud af motoren, som der går ind. Måler du 5 A på den ene ledning til kompressoren, måler du 5 A på den anden. Det, der bliver brugt, er <b>energi</b> — elektronerne afleverer energi i motoren og kører videre.</p><p>Det er samme princip som kølemidlet i anlægget: der forsvinder ikke kølemiddel i fordamperen. Den samme mængde cirkulerer rundt og rundt. Det, der flyttes, er varme. I det elektriske kredsløb cirkulerer ladningen, og det, der flyttes, er energi.</p></div>
-      <div class="ell-blok-tekst"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i 24 V styrestrøm og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne ovenfor, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
+      <div class="ell-blok-tekst ell-blok-bred"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i 24 V styrestrøm og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne ovenfor, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
       </div>
       <div class="ell-vaerk">
         <div class="ell-vaerk-h">Hvor hurtigt løber elektronerne?</div>
@@ -8339,6 +8353,47 @@ function halo3D(a){
 const ATOM_R3 = {C:0.42, H:0.28, F:0.38, Cl:0.50, N:0.42, O:0.40, Br:0.56, S:0.52};
 const viewers = []; // aktive 3D-visninger
 
+/* Er elementet på skærmen lige nu? Det, der er rullet ud af syne, bliver ikke tegnet, og dets tid står stille.
+   Svaret kommer fra browseren selv, så det koster ingen opmåling, hver gang der spørges. */
+const PAA_SKAERM = new WeakMap();
+const skaermVagt = window.IntersectionObserver ? new IntersectionObserver(l => l.forEach(e => PAA_SKAERM.set(e.target, e.isIntersecting)), {rootMargin:'150px'}) : null;
+/* et lærred bliver tomt, når det får en ny størrelse — så lige efter tegnes alle, også dem uden for skærmen */
+let tegnAlleTil = 0;
+['resize', 'beforeprint'].forEach(n => window.addEventListener(n, () => { tegnAlleTil = performance.now() + 400; }));
+function paaSkaerm(el){
+  if(!skaermVagt || !el || performance.now() < tegnAlleTil) return true;
+  if(!PAA_SKAERM.has(el)){ PAA_SKAERM.set(el, true); skaermVagt.observe(el); }
+  return PAA_SKAERM.get(el);
+}
+/* Mange knapper bliver bygget om, når man bruger dem, og så mister tastaturet sin plads: næste Tab begynder forfra
+   øverst på siden. Her får den nye udgave af knappen fokus igen. Er opgaven svaret, går fokus til den knap, der fører
+   videre, og er eleven sendt til et andet afsnit, til afsnittets knap. Et klik med musen (e.detail > 0) rører den ikke:
+   dér skal mellemrumstasten stadig rulle siden. */
+document.addEventListener('click', e => {
+  const k = !e.detail && e.target.closest && e.target.closest('button'); if(!k) return;
+  const kald = k.getAttribute('onclick'), tekst = k.textContent, sted = [];
+  for(let n = k.parentElement; n && n !== document.body; n = n.parentElement) if(n.id) sted.push([n.id, [...n.querySelectorAll('button')].indexOf(k)]);
+  setTimeout(() => {
+    if(document.activeElement !== document.body && document.activeElement !== k) return;
+    const ses = b => b && b.getClientRects().length > 0, kan = b => ses(b) && !b.disabled;
+    const afsnit = () => ['#quizQ', '.uf-knap.on', '.tab.active', '.nv-spor-knap[aria-pressed="true"]'].map(q => [...document.querySelectorAll(q)].find(ses)).find(Boolean);   /* hvor eleven er nu */
+    if(kan(k)) return;
+    let maal = null;
+    if(k.isConnected && ses(k)){                                   /* svaret er låst: videre til »Næste« eller »Prøv igen« */
+      const alle = [...(k.closest('[id^="ufp-"], [id^="view-"]') || document).querySelectorAll('button')];
+      const kort = k.closest('.card'), efter = alle.slice(alle.indexOf(k) + 1).filter(kan);
+      maal = efter.find(b => b.classList.contains('primary') && b.closest('.card') === kort) || efter[0];
+    } else if(k.isConnected) maal = afsnit();
+    else {
+      const vaert = sted.map(([id, nr]) => [document.getElementById(id), nr]).find(q => ses(q[0])); if(!vaert) return;
+      const alle = [...vaert[0].querySelectorAll('button')], ny = alle[vaert[1]];
+      maal = [k.id && document.getElementById(k.id), kald && alle.find(b => b.getAttribute('onclick') === kald && kan(b)), ny && (!kald || ny.textContent === tekst) && ny, document.getElementById('quizQ'),
+              alle.find(b => b.classList.contains('primary') && kan(b)), alle.length < 15 && alle.find(kan)].find(kan) || afsnit();
+    }
+    if(maal) maal.focus({preventScroll:true});
+  }, 0);
+}, true);
+
 let _raf=null;
 function animateViewers(t){
   viewers.forEach(v=>v.tik(t));
@@ -8561,9 +8616,9 @@ function kmViewer(vaert, g, opts){
   }
 
   /* kaldes af animateViewers: tiden styrer farten, så den er ens på alle skærme.
-     Er fanen skjult, eller er intet i bevægelse, bliver der ikke tegnet */
+     Er modellen ude af syne, eller er intet i bevægelse, bliver der ikke tegnet */
   v.tik = t => {
-    if(!cv.offsetParent){ v.sidst = 0; return; }
+    if(!cv.offsetParent || !paaSkaerm(cv)){ v.sidst = 0; return; }
     const dt = v.sidst ? Math.min(0.05, (t - v.sidst) / 1000) : 0; v.sidst = t;
     let ny = vaert.clientWidth !== v.W;
     if(v.ind < 1){ v.ind = Math.min(1, v.ind + dt / 0.35); ny = true; }
@@ -10557,12 +10612,11 @@ function kbTegnAlt(){
 function kbLoop(ts){
   const cv = document.getElementById('kb_cv');
   if(!cv || !cv.offsetParent){ kb.loop = false; kb.sidst = 0; return; }   /* afsnittet er skjult */
-  if(kb.sidst){
-    const dt = Math.min(0.1, (ts - kb.sidst) / 1000);
-    if(kb.playing){ kb.t += dt * kb.speed; if(kb.t >= KB_T) kb.t -= KB_T; }
+  if(kb.playing && paaSkaerm(cv.closest('.nb'))){   /* på pause står billedet stille; knapper, skyder og »Forstør« tegner selv om */
+    if(kb.sidst){ kb.t += Math.min(0.1, (ts - kb.sidst) / 1000) * kb.speed; if(kb.t >= KB_T) kb.t -= KB_T; }
+    kbTegnAlt();
   }
   kb.sidst = ts;
-  kbTegnAlt();
   requestAnimationFrame(kbLoop);
 }
 function kbVaelgPar(id){
@@ -11392,12 +11446,11 @@ function ibTegnAlt(){
 function ibLoop(ts){
   const cv = document.getElementById('ib_cv');
   if(!cv || !cv.offsetParent){ ib.loop = false; ib.sidst = 0; return; }
-  if(ib.sidst){
-    const dt = Math.min(0.1, (ts - ib.sidst) / 1000);
-    if(ib.playing){ ib.t += dt * ib.speed; if(ib.t >= IB_T) ib.t -= IB_T; }
+  if(ib.playing && paaSkaerm(cv.closest('.nb'))){   /* på pause står billedet stille; knapper, skyder og »Forstør« tegner selv om */
+    if(ib.sidst){ ib.t += Math.min(0.1, (ts - ib.sidst) / 1000) * ib.speed; if(ib.t >= IB_T) ib.t -= IB_T; }
+    ibTegnAlt();
   }
   ib.sidst = ts;
-  ibTegnAlt();
   requestAnimationFrame(ibLoop);
 }
 function ibVaelgPar(id){
@@ -12625,12 +12678,12 @@ function drawVapChart(){
   const T=`${gradTegn(vcT)} °C`;
   const n=document.getElementById('vcNote');
   if(varm){
-    if(n) n.innerHTML = (vcT<100 ? vcKondNote() : vcVarmNote()) + `<br><span style="opacity:.75">Værdier ved mættet damp, ${T}. Beregnet med CoolProp
+    if(n) n.innerHTML = (vcT<100 ? vcKondNote() : vcVarmNote()) + `<br><span>Værdier ved mættet damp, ${T}. Beregnet med CoolProp
       (samme tilstandsligninger som REFPROP). For blandingerne er T<sub>c</sub> blandingens kritiske punkt.</span>`;
     return;
   }
   if(kold){
-    if(n) n.innerHTML = vcKoldNote() + `<br><span style="opacity:.75">Værdier ved mættet damp, ${T}. Beregnet med CoolProp
+    if(n) n.innerHTML = vcKoldNote() + `<br><span>Værdier ved mættet damp, ${T}. Beregnet med CoolProp
       (samme tilstandsligninger som REFPROP). Trykket er absolut — under 1,013 bar er der vakuum i fordamperen.
       For blandingerne er det trykket ved dugpunktet.</span>`;
     return;
@@ -12683,7 +12736,7 @@ function drawVapChart(){
   };
   if(n) n.innerHTML = noter[vapUnit] + (vapUnit!=='m3'
       ? ' Skift til <b>kJ pr. m³</b> og se, hvad kompressoren egentlig mærker.'
-      : '') + `<br><span style="opacity:.75">Værdier ved mættet damp, ${T}. Beregnet med CoolProp
+      : '') + `<br><span>Værdier ved mættet damp, ${T}. Beregnet med CoolProp
       (samme tilstandsligninger som REFPROP). R718 (vand) kan ikke fordampe under 0 °C${VAP_TC.R1150!==undefined
       ? `, og R1150 (ethylen) og R23 kan ikke fordampe over deres kritiske temperatur på ${mbNum(VAP_TC.R1150,1)} og ${mbNum(VAP_TC.R23,1)} °C` : ''}.</span>`;
 }
@@ -14543,6 +14596,8 @@ document.addEventListener('keydown', e=>{
   if(document.getElementById('view-quiz').style.display==='none') return;
   const k=e.key.toLowerCase();
   const type=(qz.liste[qz.i]||{}).type||'mc';
+  const paa=document.activeElement && document.activeElement.closest('button,a,select');
+  if(paa && !spiller.contains(paa)) return;                    // menuen og de andre knapper på siden
   if(!qz.svaret){
     if(document.activeElement && document.activeElement.tagName==='INPUT') return;
     if(['mc','sandt'].includes(type)){
@@ -14553,8 +14608,11 @@ document.addEventListener('keydown', e=>{
         if(b){ b.click(); e.preventDefault(); }
       }
     } else if(k==='enter'){ qzTjek(); e.preventDefault(); }
-  } else if(k==='enter'||k===' '){
-    qzNaeste(); e.preventDefault();
+  } else if((k==='enter'||k===' ') && !(paa && !paa.disabled)){
+    /* står fokus på en knap (»Prøv igen«, »Vis mig svaret«), virker den af sig selv — ellers trykkes der på den, der fører videre */
+    const videre=[...document.querySelectorAll('#quizNextBtn,#quizFeedback .btn.primary')].find(b=>b.getClientRects().length);
+    if(videre) videre.click();
+    e.preventDefault();
   }
 });
 Object.assign(VAPT, {"R1234yf":[[181.1,0.1711,0.989],[175.6,0.115,1.509],[169.7,0.07969,2.218],[163.5,0.05671,3.159],[156.7,0.04124,4.376],[149.4,0.03052,5.918],[141.4,0.02289,7.836]],"R513A":[[195.4,0.1813,0.983],[189.4,0.1205,1.516],[183.0,0.08276,2.251],[176.2,0.05843,3.232],[168.9,0.0422,4.509],[161.0,0.03105,6.136],[152.3,0.02318,8.169]],"R449A":[[224.2,0.1368,1.6],[216.4,0.09157,2.44],[208.1,0.06324,3.587],[199.2,0.04481,5.109],[189.5,0.03241,7.079],[178.8,0.02382,9.577],[167.0,0.01771,12.692]],"R407A":[[221.0,0.1395,1.521],[213.2,0.09251,2.343],[205.0,0.06336,3.474],[196.1,0.04456,4.983],[186.5,0.03202,6.948],[176.0,0.0234,9.452],[164.2,0.01731,12.586]],"R407F":[[241.0,0.1453,1.601],[232.7,0.09651,2.462],[223.7,0.06617,3.644],[214.1,0.04658,5.222],[203.7,0.0335,7.275],[192.3,0.02449,9.889],[179.6,0.01812,13.159]]});
@@ -18403,8 +18461,9 @@ function olieStartAnim(){
     // skjult fane eller afsnit: stop — beholderen bygges forfra, når den vises igen
     if(!A.cv || !document.body.contains(A.cv) || !A.cv.getClientRects().length){ A.raf=0; return; }
     A.raf=requestAnimationFrame(skridt);
+    const glas=document.getElementById('olieGlas'); if(!paaSkaerm(glas)){ sidst=0; return; }
     const dt=sidst?Math.min(0.05,(t-sidst)/1000):0.016; sidst=t;
-    const bredde=document.getElementById('olieGlas').clientWidth;
+    const bredde=glas.clientWidth;
     if(bredde && bredde!==A.W) olieMaal(A);
     olieFysik(A,dt);
     olieTegn(A,t);
@@ -19219,6 +19278,7 @@ function ggStart(A, skridt){
     const rolig=ggRoligt(), dt=A.sidst && !rolig ? Math.min(0.05,(t-A.sidst)/1000) : 0;
     A.sidst=t;
     A.raf=rolig ? 0 : requestAnimationFrame(f);
+    if(!rolig && !paaSkaerm(A.cv.closest('.card'))){ A.sidst=0; return; }
     skridt(dt, rolig ? 0 : t/1000, rolig ? 1 : 1-Math.exp(-dt*6));   // sidste tal: hvor langt der glides mod målet
   };
   A.raf=requestAnimationFrame(f);
@@ -20470,9 +20530,14 @@ function ellTegnStroem(){
    er større — det er dét, større strøm ER: flere ladninger forbi samme
    sted pr. sekund. Farten på skærmen er ikke i skala; det står under. */
 let ellLedFase = 0, ellLedSidst = 0, ellLedRaf = 0;
+/* pladsen inden for kortets egen margen — ellers stikker tegningen ud over kanten */
+function ellBredde(cv){
+  const p = cv.parentNode, st = getComputedStyle(p);
+  return (p.clientWidth || 320) - (parseFloat(st.paddingLeft) || 0) - (parseFloat(st.paddingRight) || 0);
+}
 function ellTegnLedning(cv, I){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const b = Math.max(240, cv.parentNode.clientWidth || 320), h = 62;
+  const b = Math.max(240, ellBredde(cv)), h = 62;
   if(cv.width !== Math.round(b*dpr)){
     cv.width = Math.round(b*dpr); cv.height = Math.round(h*dpr);
     cv.style.width = b + 'px'; cv.style.height = h + 'px';
@@ -20516,6 +20581,7 @@ function ellLedLoop(ts){
   const cv = document.getElementById('ellLedning');
   ellLedRaf = 0;
   if(!cv || !cv.offsetParent){ ellLedSidst = 0; return; }   /* fanen er skjult */
+  if(!paaSkaerm(cv)){ ellLedSidst = 0; ellLedRaf = requestAnimationFrame(ellLedLoop); return; }
   const dt = ellLedSidst ? Math.min(0.1, (ts - ellLedSidst)/1000) : 0;
   ellLedSidst = ts;
   ellLedFase += dt;
@@ -20564,7 +20630,7 @@ function ellDriftTal(){
 
 function ellTegnDrift(cv){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const b = Math.max(260, cv.parentNode.clientWidth || 320), h = 150;
+  const b = Math.max(260, ellBredde(cv)), h = 150;
   if(cv.width !== Math.round(b*dpr)){
     cv.width = Math.round(b*dpr); cv.height = Math.round(h*dpr);
     cv.style.width = b + 'px'; cv.style.height = h + 'px';
@@ -20633,10 +20699,23 @@ function ellTegnDrift(cv){
   g.fillText('3 m ledning · 1,5 mm² kobber', x0 - 34, h - 18);
 }
 
+/* Teksternes to spalter på en computer: hver blok fylder lige så mange 1 px-rækker, som den er høj,
+   så der ikke står tomme huller ved siden af de lange blokke. Skifter en blok højde, måles den om. */
+function ellFlet(){
+  if(!window.ResizeObserver) return;
+  const maal = b => { const h = b.getBoundingClientRect().height; if(h) b.style.gridRowEnd = 'span ' + Math.ceil(h + 22); };
+  const vagt = new ResizeObserver(l => l.forEach(e => maal(e.target)));
+  document.querySelectorAll('#view-el .ell-afsnit').forEach(a => {
+    [...a.children].forEach(b => { b.style.gridRowEnd = 'span 400'; vagt.observe(b); });
+    a.classList.add('flet');
+  });
+}
+
 function ellDriftLoop(ts){
   const cv = document.getElementById('ellDrift');
   ellDriftRaf = 0;
   if(!cv || !cv.offsetParent){ ellDriftSidst = 0; return; }
+  if(!paaSkaerm(cv)){ ellDriftSidst = 0; ellDriftRaf = requestAnimationFrame(ellDriftLoop); return; }
   const dt = ellDriftSidst ? Math.min(0.1, (ts - ellDriftSidst)/1000) : 0;
   ellDriftSidst = ts;
   if(ellDriftTaendt){ ellDriftUr += dt; ellDriftVej += dt*ellDriftFart(ellDriftI); }
@@ -20715,7 +20794,7 @@ function ellHavdeDenRigtig(){
 
 let ellHentet = false;
 function initEl(){
-  if(!ellHentet){ ellHentet = true; ellHent(); }
+  if(!ellHentet){ ellHentet = true; ellHent(); ellFlet(); }
   ellTegnLadning();
   ellTegnStroem();
   ellDriftTal();
@@ -27239,7 +27318,7 @@ function kr_loop(now){
   /* Er fanen skjult, står forløbet stille. Blev skærmen drejet imens, har
      lærredet målt sig efter et element uden bredde og skal måles om. */
   const bredde = kr_cvO.parentElement.clientWidth;
-  if (!bredde) return;
+  if (!bredde || !paaSkaerm(kr_cvO.closest('.nb'))) return;
   if (bredde !== kr_maalt){ kr_maalt = bredde; kr_fitAll(); }
   const time = now / 1000;
   if (kr_playing){
@@ -27843,7 +27922,7 @@ function gv_paneler(){
     p.innerHTML = '<span class="nb-tag">' + B.navn + ' · ' +
       (aar < 1 ? aar.toFixed(1).replace('.', ',') : Math.round(aar)) + ' år</span>' +
       '<ul class="nb-points">' +
-      B.trin.map(tr => '<li' + (tr === gv_aktueltTrin(B, aar) ? ' style="color:var(--ink)"' : ' style="opacity:.45"') +
+      B.trin.map(tr => '<li' + (tr === gv_aktueltTrin(B, aar) ? ' style="color:var(--ink)"' : ' style="opacity:.62"') +
         '><b>' + (tr[0] === 0 ? 'Fra start' : 'Efter ' + tr[0].toLocaleString('da-DK') + ' år') + '.</b> ' + tr[1] + '</li>').join('') +
       '</ul>';
 
@@ -27925,7 +28004,7 @@ function gv_loop(now){
   gv_sidst = now;
   /* står stille, når fanen er skjult — og måles om, hvis bredden er en anden bagefter */
   const bredde = gv_cv.parentElement.clientWidth;
-  if (!bredde) return;
+  if (!bredde || !paaSkaerm(gv_cv.closest('.nb'))) return;
   if (bredde !== gv_maalt){ gv_maalt = bredde; gv_fit(); }
   if (gv_play){
     gv_t += dt;
@@ -29494,7 +29573,7 @@ function nb_loop(now){
   /* Er fanen skjult, står forløbet stille. Blev skærmen drejet imens, har
      lærredet målt sig efter et element uden bredde og skal måles om. */
   const bredde = nb_cvO.parentElement.clientWidth;
-  if (!bredde) return;
+  if (!bredde || !paaSkaerm(nb_cvO.closest('.nb'))) return;
   if (bredde !== nb_maalt){ nb_maalt = bredde; nb_fitAll(); }
   const time = now / 1000;
 
@@ -33505,7 +33584,7 @@ function loop(nu){
      hverken tegnes eller taelles tid — og uret nulstilles, saa der ikke
      springes et stort tidsskridt, foerste gang man kommer tilbage. */
   /* Det samme gælder, når eleven står i et af fanens andre afsnit: kun det, der kan ses, tegnes. */
-  const seScene = fremme('scene'), seMol = fremme('mol3d');
+  let seScene = fremme('scene'), seMol = fremme('mol3d');
   if(!seScene && !seMol){ uret.sidste = 0; uret.skjult = true; return; }
   if(uret.skjult){
     /* Fanen var skjult — maaske mens vinduet skiftede stoerrelse. Maal op,
@@ -33514,6 +33593,9 @@ function loop(nu){
     if(LAERRED.el) laerredMaal();
     if(document.getElementById('mol3d')) mol3dMaal();
   }
+  /* rullet ud af skærmen: tiden står stille, til scenen er i syne igen */
+  seScene = seScene && paaSkaerm(document.getElementById('kort-scene')); seMol = seMol && paaSkaerm(document.getElementById('mol3d').closest('.kort'));
+  if(!seScene && !seMol){ uret.sidste = 0; return; }
   const dt = uret.sidste ? Math.min(0.05, (nu - uret.sidste)/1000) : 0.016;
   if(uret.sidste){
     uret.maalinger.push(nu - uret.sidste);
