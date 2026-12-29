@@ -37,7 +37,7 @@ const SOEJLER = sel => {
     t.sand(m.h[0] < m.v[2], hvor + 'molekyler: bordet står ved siden af paletten');
     t.sand(m.h[1] < m.v[2], hvor + 'molekyler: opgaven står ved siden af bordet');
     t.sand(/løst ✓/.test(await page.textContent('#mbTaskBox')), hvor + 'molekyler: vand er løst');
-    t.lig(await page.evaluate(() => document.getElementById('mbCount').textContent), 'H2O · 3 af 50 atomer', hvor + 'formlen står ved bordet');
+    t.lig(await page.evaluate(() => document.getElementById('mbCount').textContent), 'H2O · 18,0 u · 3 af 50 atomer', hvor + 'formlen står ved bordet');
     t.lig(await page.evaluate(SOEJLER, '#mbPalette'), {n:20, hg:8, fejl:[]}, hvor + 'molekyler: søjlerne');
     t.lig(await page.evaluate(() => [...document.querySelectorAll('#mbPalette .mc-bot')].filter(e => e.scrollWidth > e.clientWidth + 1).length), 0, hvor + 'molekyler: valens og elektronegativitet kan være i felterne');
 
@@ -50,7 +50,7 @@ const SOEJLER = sel => {
     t.sand(m.hoej <= h, hvor + 'salte: opgave, ioner og bord fylder ' + m.hoej + ' px');
     m = await page.evaluate(SPAEND, ['#ionPalette', '#saltBord', '#saltAni', '#saltMsg']);
     t.sand(m.h[0] < m.v[1], hvor + 'salte: bordet står ved siden af paletten');
-    t.sand(m.top[2] < m.top[3] && m.top[3] < m.top[1], hvor + 'salte: beskeden står mellem ionerne og bordet');
+    t.sand(m.h[2] < m.v[1] && m.top[3] < m.top[1] && m.v[3] >= m.h[2], hvor + 'salte: ionerne står ved siden af bordet, og beskeden lige over det');
     t.lig(await page.evaluate(SOEJLER, '#ionPalette'), {n:20, hg:8, fejl:[]}, hvor + 'salte: søjlerne');
 
     await A.vis(page, ['build', 'byg']);
