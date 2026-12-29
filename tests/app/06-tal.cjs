@@ -45,6 +45,26 @@ const facit = id => id in LOV ? LOV[id] : BLANDING[id] && Math.round(Object.entr
     t.sand(s.trim() === ton + ' t CO₂e', `${kg} kg ${id} giver »${s}« — ventede ${ton} t CO₂e`);
   }
 
+  /* Glid: tallet i erstatningskortet er det samme som kurven ved −10 °C, og teksterne siger det samme */
+  const glid = await page.evaluate(() => Object.keys(GLID_KURVE).map(id => {
+    const k = GLID_KURVE[id]['-10'], r = REFR.find(x => x.r === id), par = QZ.flatMap(q => q.par || []).find(p => p[0] === id && /glid/.test(p[1]));
+    return {id, kurve:k[k.length - 1] - k[0], kort:KOEL_GLID[id], tekst:[r.desc, par && par[1]].filter(Boolean)};
+  }));
+  t.sand(glid.length >= 11, 'fandt kun ' + glid.length + ' glid-kurver');
+  glid.forEach(g => {
+    t.sand(Math.abs(g.kurve - g.kort) <= 0.06, `${g.id}: glidet er ${g.kort} K i erstatningskortet, men ${g.kurve.toFixed(2)} K på kurven ved −10 °C`);
+    g.tekst.forEach(s => { const m = s.replace(/<[^>]+>/g, '').match(/glid(?:et)?[^.()]{0,40}?(?:ca\.|omkring) (\d+(?:,\d+)?) K/i);
+      if(m) t.sand(Math.abs(+m[1].replace(',', '.') - g.kurve) <= 0.5, `${g.id}: teksten siger et glid på ${m[1]} K, kurven ${g.kurve.toFixed(1)} K`); });
+  });
+
+  /* pH: EU's grænse står ved reglen og kun dér, med link til punktet */
+  await A.vis(page, ['sb', null]);
+  for(const p of [0, 2, 3, 7, 11, 12, 14]){
+    const n = await page.evaluate(p => { sbVaelgPH(p); const e = document.querySelector('#sbPHkort .ph-clp'); return e && {tekst:e.textContent, url:e.querySelector('a').href}; }, p);
+    if(p <= 2 || p >= 12) t.sand(n && /3\.2\.3\.1\.2/.test(n.tekst) && /pH 2 og derunder/.test(n.tekst) && /11,5 og derover/.test(n.tekst) && /32008R1272|02008R1272/.test(n.url), `pH ${p}: noten om EU's grænse mangler`);
+    else t.sand(!n, `pH ${p}: noten om EU's grænse skulle ikke stå her`);
+  }
+
   /* TEWI = GWP · m · (L · n + 1 − α) + n · E · β */
   await A.vis(page, ['tewi', null]);
   for(const id of ['R404A', 'R134a', 'R290']){

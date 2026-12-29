@@ -2209,11 +2209,15 @@
   .ph-aets.nogen b{color:var(--gold)}
   .ph-aets.stor{background:rgba(232,83,63,.12);border:1px solid rgba(232,83,63,.4)}
   .ph-aets.stor b{color:#ff9d83}
+  .ph-aets .ph-clp{margin-top:5px;font-size:calc(12px + var(--tekst));line-height:1.5}
+  .ph-aets .ph-clp b{color:var(--ink);text-transform:none;letter-spacing:0}
+  .ph-clp a{color:#9fd0ff}
   .ph-koel{margin-top:9px;font-size:calc(13px + var(--tekst));line-height:1.55;padding:9px 12px;border-radius:10px;
     background:rgba(241,199,94,.08);border:1px dashed rgba(241,199,94,.5);color:var(--muted)}
   .ph-koel b{color:var(--gold)}
   .ph-note{font-size:calc(12px + var(--tekst));line-height:1.55;color:var(--muted);margin:10px 0 0;
     padding-top:9px;border-top:1px solid var(--line)}
+  .ph-txt .ph-note{margin:12px 0 0}
   .ph-note b{color:var(--ink)}
   .fort-raekke{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
     padding:10px 0 4px;min-height:120px;align-items:flex-end}
@@ -5644,7 +5648,7 @@
       <div class="ell-blok-fejl"><div class="ell-h3">Misforståelsen: at elektronerne farer af sted</div><p><b>Det, mange tror:</b> at elektronerne suser gennem ledningen med lysets hastighed, når du slår kontakten til.</p><p>Det gør de ikke. I en almindelig kobberledning kryber de af sted med en brøkdel af en millimeter i sekundet. Langsommere end en snegl.</p><p>Det, der forplanter sig lynhurtigt, er <b>det elektriske felt</b> — i et kabel omkring 200.000 km/s, altså cirka to tredjedele af lysets hastighed. Feltet er beskeden, der når ud til alle elektroner i hele ledningen næsten samtidig: begynd at bevæge jer.</p><p><b>Billedet, du kan bruge:</b> tænk på et vandrør, der allerede står fyldt med vand. Trykker du i den ene ende, kommer der vand ud i den anden med det samme — men det er ikke det vand, du lige har trykket på. Det enkelte vandmolekyle er kun sneget sig et lille stykke frem. Ledningen er røret, elektronerne er vandet, der allerede er der, og spændingen er trykket.</p><p>Modellen har en grænse, som er værd at kende: vand i et rør er ikke elektroner i et metal, og du kan ikke regne rigtige elektriske størrelser ud af den. Den forklarer én ting — hvorfor der sker noget med det samme i den anden ende — og den skal ikke strækkes længere end det.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Overslag: hvor langsomt kryber de?</div><p>Vi kan regne det efter. Kobber har omkring <b>8,5 · 10²⁸ frie elektroner pr. m³</b> (cirka én pr. kobberatom). Tag en almindelig ledning på <b>1,5 mm²</b> med <b>10 A</b>.</p><p>Kig på én millimeter af ledningen. Rumfanget er:</p><p>V = 1,5 mm² · 1 mm = 1,5 mm³ = 1,5 · 10⁻⁹ m³</p><p>Antal frie elektroner i den ene millimeter:</p><p>8,5 · 10²⁸ · 1,5 · 10⁻⁹ = 1,3 · 10²⁰ elektroner</p><p>Og der passerer 6,2 · 10¹⁹ elektroner pr. sekund (regnet ud før). Så på ét sekund rykker elektronskyen frem:</p><p>6,2 · 10¹⁹ / 1,3 · 10²⁰ = <b>0,5 mm</b></p><p>En halv millimeter i sekundet. Det er cirka 3 cm i minuttet og under 2 m i timen. Var det jævnstrøm, ville en bestemt elektron være næsten <b>6 timer</b> om at nå fra tavlen og ud til kompressoren 10 m væk. På vekselstrøm når den slet ikke frem — mere om det nedenfor. Lampen tænder alligevel i samme øjeblik, du trykker — fordi det er feltet, der har travlt, ikke elektronerne.</p></div>
       <div class="ell-blok-pointe"><div class="ell-h3">Der skal være et lukket kredsløb</div><p>Der løber ingen strøm, før kredsløbet er <b>lukket</b>. Der skal være en ubrudt vej fra spændingskildens ene pol, gennem det, der skal bruge strømmen, og hele vejen tilbage til den anden pol.</p><p>Et brud ét eneste sted — en sprunget sikring, en løs klemme, en pressostat, der har koblet ud — og hele kredsen står stille. Ikke svagere. Stille.</p><p>Og <b>ladningen bliver ikke brugt op undervejs</b>. Der kommer lige så mange coulomb ud af motoren, som der går ind. Måler du 5 A på den ene ledning til kompressoren, måler du 5 A på den anden. Det, der bliver brugt, er <b>energi</b> — elektronerne afleverer energi i motoren og kører videre.</p><p>Det er samme princip som kølemidlet i anlægget: der forsvinder ikke kølemiddel i fordamperen. Den samme mængde cirkulerer rundt og rundt. Det, der flyttes, er varme. I det elektriske kredsløb cirkulerer ladningen, og det, der flyttes, er energi.</p></div>
-      <div class="ell-blok-tekst ell-blok-bred"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i 24 V styrestrøm og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne ovenfor, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
+      <div class="ell-blok-tekst ell-blok-bred"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i styrestrøm på 24 V DC og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne ovenfor, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
       </div>
       <div class="ell-vaerk">
         <div class="ell-vaerk-h">Hvor hurtigt løber elektronerne?</div>
@@ -6096,15 +6100,15 @@
     <!-- [8] tjek: Hvad er besluttet? -->
     <div class="card">
       <h2>Hvad er besluttet?</h2>
-      <p class="sub">Reglerne om PFAS og kølemidler er i bevægelse. Myte eller fakta? (Status oktober 2026.)</p>
+      <p class="sub">Reglerne om PFAS og kølemidler er i bevægelse. Myte eller fakta? (Status december 2026.)</p>
       <div class="pfas-v">
         <div id="pfasMyte"></div>
         <p class="pfas-tael" id="pfasMyteTal" aria-live="polite"></p>
       </div>
       <details class="pfas-mere pfas-kilde" style="margin-top:14px"><summary>Kilder</summary><div class="ig-kilde">ECHA:
-        PFAS-begrænsningen (RAC marts 2026; SEAC-udkast marts 2026). Forordning (EU) 2024/573, art. 5 og bilag II
+        PFAS-begrænsningen (RAC marts 2026; SEAC november 2026). Forordning (EU) 2024/573, art. 5 og bilag II
         og IV. Direktiv 2006/40/EF (MAC). ECHA RAC om TFA
-        (2026). A. C. Pachai, KGH 4/2026. Status oktober 2026 – reglerne ændrer sig, så tjek den nyeste version.</div></details>
+        (2026). A. C. Pachai, KGH 4/2026. Status december 2026 – reglerne ændrer sig, så tjek den nyeste version.</div></details>
     </div>
   </section>
 
@@ -13878,7 +13882,7 @@ const QZ = [
  e:"Syre + base → salt + vand. Fx HCl + NaOH → NaCl + H₂O — altså almindeligt køkkensalt og vand."},
 {t:'syre',d:2,k:'syre-praksis',q:"Ved hvilke pH-værdier ætses huden?",
  o:["Under 3 og over 11","Kun under 3","Kun over 11","Under 6 og over 8"],c:0,
- e:"Huden har selv en pH omkring 5. Baser er mindst lige så farlige som syrer — og ofte værre, fordi de trænger dybere ind i vævet."},
+ e:"Huden har selv en pH omkring 5. Baser er mindst lige så farlige som syrer — og ofte værre, fordi de trænger dybere ind i vævet. 3 og 11 er tommelfingerreglen. EU's grænse står i CLP-forordningen (EF) nr. 1272/2008, bilag I, punkt 3.2.3.1.2: hudætsende ved pH 2 og derunder og ved pH 11,5 og derover."},
 {t:'syre',d:3,k:'syre-praksis',q:"Du skal fortynde en koncentreret syre. Hvad gør du?",
  o:["Hælder syren i vandet i en tynd stråle","Hælder vandet i syren","Blander hurtigt i lige dele","Varmer syren op først"],c:0,
  e:"Altid syre i vand. Vandet kan optage den varme, der udvikles. Hælder du vand i syre, lægger vandet sig øverst og kan sprutkoge, så varm syre sprøjter ud."},
@@ -14804,7 +14808,7 @@ const NYE_REFR = [
      {r:"R134a", name:"tetrafluorethan", formula:"C2H2F4", pct:"25,7 %", atoms:{C:2,H:2,F:4}}
    ],
    tags:[["HFO/HFC-blanding",""],["Ikke brandbart","safe"],["Temperatur-glid","danger"]],
-   desc:"Fire komponenter blandet for at erstatte R404A i butikskøl uden at skifte anlæg. GWP falder fra 3.922 til 1.396 (før 1.397). Blandingen er zeotrop med et glid på ca. 5 K — kogepunktet ændrer sig undervejs gennem fordamperen, så den skal altid fyldes på som væske, og en lækage kan ændre sammensætningen."},
+   desc:"Fire komponenter blandet for at erstatte R404A i butikskøl uden at skifte anlæg. GWP falder fra 3.922 til 1.396 (før 1.397). Blandingen er zeotrop med et glid på ca. 6 K — kogepunktet ændrer sig undervejs gennem fordamperen, så den skal altid fyldes på som væske, og en lækage kan ændre sammensætningen."},
   {r:"R407A", name:"HFC-blanding", formula:"blanding", type:"hfc",
    atoms:{C:1,H:2,F:2}, gwp:2107, odp:0, bp:-45, safety:"A1", ped:2,
    blend:[
@@ -14822,7 +14826,7 @@ const NYE_REFR = [
      {r:"R134a", name:"tetrafluorethan", formula:"C2H2F4", pct:"40 %", atoms:{C:2,H:2,F:4}}
    ],
    tags:[["Syntetisk (HFC)","danger"],["Ikke brandbart","safe"],["Temperatur-glid","danger"]],
-   desc:"Samme tre komponenter som R407A, men med mere R32 og mindre R125. Det giver både lavere GWP (1825) og bedre køleydelse — til gengæld en højere afgangstemperatur fra kompressoren. Også her et glid på omkring 6–7 K."}
+   desc:"Samme tre komponenter som R407A, men med mere R32 og mindre R125. Det giver både lavere GWP (1825) og bedre køleydelse — til gengæld en højere afgangstemperatur fra kompressoren. Også her et glid på omkring 6 K."}
 ];
 
 /* indsæt de nye foran de gamle CFC/HCFC-kølemidler */
@@ -14832,8 +14836,8 @@ const NYE_REFR = [
 })();
 
 Object.assign(VAP, {
-  R407F  :{M: 82.10, h:214, pol:2, f:['d','l'], note:"Zeotrop blanding — kogepunktet glider ca. 6–7 K gennem fordamperen."},
-  R449A  :{M: 87.20, h:199, pol:2, f:['d','l'], note:"Zeotrop blanding — glid ca. 5 K. Skal fyldes på som væske."},
+  R407F  :{M: 82.10, h:214, pol:2, f:['d','l'], note:"Zeotrop blanding — kogepunktet glider ca. 6 K gennem fordamperen."},
+  R449A  :{M: 87.20, h:199, pol:2, f:['d','l'], note:"Zeotrop blanding — glid ca. 6 K. Skal fyldes på som væske."},
   R407A  :{M: 90.11, h:196, pol:2, f:['d','l'], note:"Zeotrop blanding — glid ca. 6 K."},
   R513A  :{M:108.40, h:176, pol:2, f:['d','l'], note:"Azeotrop — opfører sig som ét stof, uden glid."},
   R1234yf:{M:114.04, h:164, pol:2, f:['d','l'], note:"Dobbeltbindingen gør molekylet reaktivt, så det nedbrydes i atmosfæren på få uger."}
@@ -14873,7 +14877,8 @@ const KOEL_OLIE = {
   R290:"Mineralsk / POE", R600:"Mineralsk / POE", R600a:"Mineralsk / POE",
   R717:"Mineralsk (aldrig kobber)", R744:"POE", R718:"–"
 };
-const KOEL_GLID = {R404A:0.7, R410A:0.1, R407A:6.6, R407F:6.4, R449A:4.8, R513A:0};
+/* glid i K ved −10 °C fordampning (dugpunkt) — samme tal som kurverne i GLID_KURVE */
+const KOEL_GLID = {R404A:0.6, R410A:0.1, R407A:5.9, R407F:5.9, R449A:5.8, R513A:0};
 
 const ERSTAT = {
   R12:{note:"R12 er en CFC med <b>ODP = 1,0</b> — lige så højt som referencen R11 — og et GWP på 11.200 (før 10.900). Forbudt siden midten af 1990'erne. Et anlæg med R12 skal tømmes af en autoriseret virksomhed, og kølemidlet destrueres.",
@@ -14886,7 +14891,7 @@ const ERSTAT = {
          ["R410A","nyt","Kapaciteten stiger kraftigt, men det gør trykket også — ca. 60 % højere i både fordamper og kondensator. Et R22-anlæg er ikke dimensioneret til det, så kompressor, vekslere og sikkerhedsudstyr skal skiftes. Og GWP bliver højere end R22's, så det er ikke et fremtidssikret valg i dag."],
          ["R290","nat","Næsten samme tryk som R22 og GWP på 0,02 (før 3). Men A3: meget brandbart, så fyldningsgrænser, maskinrum og elinstallation skal opfylde kravene."]]},
   R404A:{note:"R404A har et GWP på <b>3.922</b> — et af de højeste i brug. Det er derfor under kraftig udfasning i F-gasforordningen, og prisen på nyt kølemiddel er tilsvarende høj.",
-    alt:[["R449A","retro","Det typiske drop-in i eksisterende butikskøl. Kapacitet og COP falder nogle procent, men bemærk især <b>afgangstemperaturen</b> — den stiger mærkbart, så kompressorens køling og olien skal holdes under opsyn. Zeotrop med ca. 5 K glid."],
+    alt:[["R449A","retro","Det typiske drop-in i eksisterende butikskøl. Kapacitet og COP falder nogle procent, men bemærk især <b>afgangstemperaturen</b> — den stiger mærkbart, så kompressorens køling og olien skal holdes under opsyn. Zeotrop med ca. 6 K glid."],
          ["R407F","retro","Ligner R449A, men med lidt højere kapacitet og endnu højere afgangstemperatur. Samme krav om POE-olie og påfyldning som væske."],
          ["R744","nyt","Naturligt med GWP = 1 og en volumetrisk ydelse mange gange højere — små kompressorer og tynde rør. Men trykket er i en helt anden liga, så det kræver et anlæg bygget til formålet."]]},
   R410A:{note:"R410A har et GWP på 2.088 og er på vej ud af nye varmepumper og aircondition-anlæg.",
@@ -14976,7 +14981,7 @@ function renderErstat(rcode){
                : gNy<1      ? 'næsten azeotrop'
                : gNy<5      ? 'fyldes som væske'
                             : 'stort glid — fyldes som væske';
-    raekker+=`<div class="rf-row"><span class="k">Temperatur-glid</span>
+    raekker+=`<div class="rf-row"><span class="k">Temperatur-glid ved −10 °C</span>
         <span class="v">${mbNum(KOEL_GLID[rcode]||0,1)} → <b>${mbNum(gNy,1)}</b> K</span>
         <span class="d ${(!nr.blend||gNy<0.2)?'ok':gNy<5?'mid':'lav'}">${gTxt}</span></div>
       <div class="rf-row"><span class="k">Sikkerhedsgruppe</span>
@@ -16450,6 +16455,9 @@ const PH_KOEL = {
   13:"Afløbsrens og industriel affedtning. En base ætser mindst lige så voldsomt som en syre."
 };
 
+/* EU's grænse for hudætsende blandinger. Reglen om 3 og 11 er tommelfingerreglen fra undervisningen */
+const CLP_PH = `EU's grænse står i CLP-forordningen (EF) nr. 1272/2008, bilag I, <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02008R1272-20260701#anx_I" target="_blank" rel="noopener">punkt 3.2.3.1.2</a>: uden andre oplysninger regnes en blanding for hudætsende ved <b>pH 2 og derunder</b> og ved <b>pH 11,5 og derover</b>.`;
+
 let sbPH = 1;
 function sbVaelgPH(p){ sbPH=p; sbRenderPH(); }
 
@@ -16478,7 +16486,7 @@ function sbRenderPH(){
       <p>${i.e}</p>
       <p>${txtH}</p>
       <div class="ph-aets ${aets}">Ætsningsfare: <b>${aets}</b>${
-        aets==='stor' ? ' — huden ætses ved pH under 3 og over 11'
+        aets==='stor' ? ` — huden ætses ved pH under 3 og over 11<div class="ph-clp">Det er tommelfingerreglen. ${CLP_PH}</div>`
         : aets==='nogen' ? ' — brug handsker og briller' : ''}</div>
       ${PH_KOEL[p]?`<div class="ph-koel"><b>KØL:</b> ${PH_KOEL[p]}</div>`:''}
       <p class="ph-note">pH fortæller, <b>hvor mange H⁺ der er i væsken</b> — ikke om syren er stærk eller
@@ -17071,7 +17079,7 @@ QZ.push(
 {t:'koel',d:3,k:'koel-egenskaber',type:'sandt',q:"En zeotrop blanding skal altid fyldes på anlægget som væske.", c:true,
  e:"Ja. Komponenterne fordamper ved forskellige temperaturer, så fylder man damp på, kommer der mest af den mest flygtige komponent i — og sammensætningen skrider. En azeotrop må gerne fyldes som damp."},
 {t:'koel',d:2,k:'koel-egenskaber',type:'par',q:"Sæt blandingen sammen med dens temperatur-glid.",
- par:[["R507A","Azeotrop — glid 0,0 K"],["R404A","Næsten azeotrop — glid 0,7 K"],["R452A","Zeotrop — glid ca. 4 K"],["R407F","Zeotrop — glid ca. 6 K"],["R455A","Zeotrop — glid ca. 13 K"]],
+ par:[["R507A","Azeotrop — glid 0,0 K"],["R404A","Næsten azeotrop — glid 0,6 K"],["R452A","Zeotrop — glid ca. 4 K"],["R407F","Zeotrop — glid ca. 6 K"],["R455A","Zeotrop — glid ca. 13 K"]],
  e:"Glidet vokser, jo mere komponenternes kogepunkter afviger fra hinanden. R455A topper listen: den rummer både CO₂, der er langt mere flygtig end resten, og R1234yf, der først koger ved −29 °C. Jo større glid, jo mere skal man tage hensyn til det ved påfyldning og ved indstilling af overhedningen."}
 );
 const GLID_KURVE = {"R404A":{"-30":[-30.66,-30.59,-30.5,-30.38,-30.23,-30.0],"-20":[-20.61,-20.54,-20.45,-20.34,-20.2,-20.0],"-10":[-10.56,-10.49,-10.41,-10.31,-10.17,-10.0],"0":[-0.51,-0.45,-0.37,-0.27,-0.15,-0.0],"10":[9.53,9.59,9.67,9.76,9.87,10.0],"20":[19.57,19.63,19.7,19.79,19.88,20.0],"30":[29.62,29.67,29.74,29.81,29.9,30.0]},"R407A":{"-30":[-36.26,-35.31,-34.17,-32.86,-31.44,-30.0],"-20":[-26.07,-25.12,-24.01,-22.75,-21.39,-20.0],"-10":[-15.87,-14.93,-13.84,-12.63,-11.33,-10.0],"0":[-5.65,-4.72,-3.67,-2.51,-1.27,0.0],"10":[4.59,5.5,6.51,7.62,8.8,10.0],"20":[14.86,15.74,16.71,17.76,18.87,20.0],"30":[25.16,26.01,26.93,27.91,28.95,30.0]},"R407F":{"-30":[-36.23,-35.35,-34.27,-32.99,-31.53,-30.0],"-20":[-26.04,-25.17,-24.11,-22.86,-21.47,-20.0],"-10":[-15.85,-14.98,-13.94,-12.74,-11.4,-10.0],"0":[-5.64,-4.77,-3.76,-2.61,-1.34,-0.0],"10":[4.59,5.44,6.42,7.53,8.73,10.0],"20":[14.85,15.68,16.62,17.67,18.81,20.0],"30":[25.14,25.95,26.84,27.83,28.89,30.0]},"R410A":{"-30":[-30.09,-30.07,-30.06,-30.04,-30.02,-30.0],"-20":[-20.09,-20.08,-20.06,-20.04,-20.02,-20.0],"-10":[-10.1,-10.08,-10.06,-10.04,-10.02,-10.0],"0":[-0.1,-0.09,-0.07,-0.05,-0.02,0.0],"10":[9.89,9.91,9.93,9.95,9.97,10.0],"20":[19.88,19.9,19.93,19.95,19.97,20.0],"30":[29.88,29.9,29.92,29.95,29.97,30.0]},"R449A":{"-30":[-35.97,-35.06,-33.96,-32.7,-31.35,-30.0],"-20":[-25.88,-24.96,-23.87,-22.63,-21.31,-20.0],"-10":[-15.78,-14.85,-13.77,-12.56,-11.28,-10.0],"0":[-5.66,-4.73,-3.66,-2.49,-1.24,0.0],"10":[4.48,5.41,6.46,7.6,8.8,10.0],"20":[14.66,15.58,16.6,17.7,18.85,20.0],"30":[24.89,25.78,26.77,27.81,28.9,30.0]},"R452A":{"-30":[-34.13,-33.52,-32.8,-31.98,-31.03,-30.0],"-20":[-24.18,-23.54,-22.81,-21.97,-21.03,-20.0],"-10":[-14.2,-13.55,-12.8,-11.96,-11.02,-10.0],"0":[-4.2,-3.53,-2.77,-1.93,-1.0,0.0],"10":[5.84,6.52,7.28,8.11,9.03,10.0],"20":[15.93,16.61,17.36,18.18,19.06,20.0],"30":[26.08,26.75,27.48,28.27,29.11,30.0]},"R507A":{"-30":[-30.01,-30.0,-30.0,-30.0,-30.0,-30.0],"-20":[-20.01,-20.01,-20.01,-20.0,-20.0,-20.0],"-10":[-10.02,-10.01,-10.01,-10.01,-10.0,-10.0],"0":[-0.02,-0.02,-0.01,-0.01,-0.0,-0.0],"10":[9.97,9.98,9.98,9.99,9.99,10.0],"20":[19.97,19.98,19.98,19.99,19.99,20.0],"30":[29.97,29.97,29.98,29.99,29.99,30.0]},"R513A":{"-30":[-30.11,-30.09,-30.07,-30.05,-30.03,-30.0],"-20":[-20.07,-20.06,-20.05,-20.03,-20.02,-20.0],"-10":[-10.04,-10.04,-10.03,-10.02,-10.01,-10.0],"0":[-0.02,-0.02,-0.01,-0.01,-0.01,-0.0],"10":[9.99,9.99,9.99,10.0,10.0,10.0],"20":[20.0,20.0,20.0,20.0,20.0,20.0],"30":[30.0,30.0,30.0,30.0,30.0,30.0]}};
@@ -17732,13 +17740,13 @@ const OLIE_KM = {
   R290:{navn:"R290", type:"HC · propan", formel:"C3H8", farve:"#60a5fa",
     el:['C','C','C','H','H','H','H','H','H','H','H'],
     b:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8],[2,9],[2,10]],
-    pol:"upolær (dipol 0,08 D)", rho:"493 kg/m³ ved 25 °C",
+    pol:"upolær (dipol 0,08 D)", rho:"492 kg/m³ ved 25 °C",
     anlaeg:"Varmepumper, køleskabe, mindre kompakte anlæg",
     std:"PAG", bitzer:"BSG 68K (PAG) · SHC 226E (PAO)",
     kerne:"Propan er selv en kulbrinte — <b>præcis samme stoftype som kulbrinte-olierne</b> (mineralsk olie, alkylbenzen og PAO). Her er problemet ikke, at de ikke kan blandes, men at de blander sig <b>alt for godt</b>."},
   R744:{navn:"R744", type:"CO₂", formel:"CO2", farve:"#f59e0b",
     el:['C','O','O'], b:[[0,1,2],[0,2,2]],
-    pol:"upolær, men kvadrupol", rho:"714 kg/m³ ved 25 °C (høj-tryk)",
+    pol:"upolær, men kvadrupol", rho:"711 kg/m³ ved 25 °C (høj-tryk)",
     anlaeg:"Supermarkeder, industri, transkritiske anlæg",
     std:"POE", bitzer:"BSE 60K (subkritisk) · BSE 85K (transkritisk)",
     kerne:"CO₂ er et lille, symmetrisk molekyle uden nettodipol — men de to C=O-bindinger giver en <b>kvadrupol</b>, som ester-oliens polære grupper kan gribe fat i. Molekylet er så småt, at det trænger ind overalt og opløses i store mængder."},
@@ -23525,7 +23533,7 @@ const PFAS_DOM = [   // visningsrækkefølge i puljen: PFAS_DOM_RK
 const PFAS_DOM_RK = ['n1','d1','u3','n3','h1','d2','d3','h2','n2','u1'];
 const PFAS_MYTE = [
  {t:'EU har forbudt PFAS-kølemidler.', fakta:false,
-  x:'Intet er besluttet. Danmark, Tyskland, Holland, Norge og Sverige foreslog i 2023 at begrænse PFAS i EU (opdateret i 2025). ECHA\'s eksperter er ved at vurdere forslaget og ventes færdige ved udgangen af 2026. Derefter skal EU-Kommissionen lave et lovforslag, og landene skal stemme. Om kølemidler bliver omfattet – og med hvilke undtagelser – er åbent.'},
+  x:'Intet er vedtaget. Danmark, Tyskland, Holland, Norge og Sverige foreslog i 2023 at begrænse PFAS i EU (opdateret i 2025). I 2026 blev ECHA\'s to ekspertudvalg færdige med at vurdere forslaget: RAC i marts og SEAC i november. Begge støtter en begrænsning i hele EU, og SEAC anbefaler målrettede undtagelser. Nu skal EU-Kommissionen lave et lovforslag, og landene skal stemme. Om kølemidler bliver omfattet – og med hvilke undtagelser – er åbent.'},
  {t:'F-gasforordningen gælder ikke for HFO\'er.', fakta:false,
   x:'Sætningen har fat i noget rigtigt: HFO\'er er ikke med i HFC-kvoterne og udfasningen. Men forordningen gælder også for dem. HFO\'er står i bilag II og er dermed F-gasser. Et anlæg med 1&nbsp;kg HFO eller mere skal fx lækagekontrolleres. Og nogle forbud gælder alle F-gasser, også HFO\'erne: nye køleskabe til husholdninger fra 2026 og nye split-anlæg op til 12&nbsp;kW fra 2035 (med undtagelser, hvis sikkerheden kræver det). Påstanden står i fagbladet KGH 4/2026: »this regulation does not handle the unsaturated HFC, often referred to as HFO«.'},
  {t:'Har en ny personbil i EU aircon, skal kølemidlet have GWP på højst 150.', fakta:true,
@@ -34815,7 +34823,7 @@ QZ.push(
  tekst:"En zeotrop blanding fordamper over et temperaturinterval, der kaldes ___. Derfor skal den fyldes på anlægget som ___ — ellers ændrer sammensætningen sig.",
  huller:[['glid','temperaturglid','temperatur-glid','glide','temperaturglidet','glidet','kogepunktsglid','glidning','temperaturglidning'],['væske','vaeske','flydende','væskefase','vaeskefase','væskeform','i væskeform','flydende form','vaeskeform']],
  hint:"Komponenterne koger ved hver sin temperatur.",
- e:"Glid — for R449A cirka 5 K. Tappes der damp af flasken, går de letteste komponenter først, og det, der er tilbage, er en anden blanding. Derfor væske, med flasken vendt eller med stigrør."},
+ e:"Glid — for R449A cirka 6 K. Tappes der damp af flasken, går de letteste komponenter først, og det, der er tilbage, er en anden blanding. Derfor væske, med flasken vendt eller med stigrør."},
 {t:'koel',d:2,k:'koel-miljoe',type:'udfyld',q:"Udfyld: de to miljøtal.",
  tekst:"ODP måler nedbrydning af ___ og skyldes ___ i molekylet. GWP måler drivhuseffekten i forhold til 1 kg ___.",
  huller:[['ozonlaget','ozon','ozonlag','ozonen'],['chlor','cl','klor','chloratomer','kloratomer','brom','kloret','chloret','et kloratom','klorindhold','chlorindhold'],['co2','kuldioxid','co₂','carbondioxid']],
