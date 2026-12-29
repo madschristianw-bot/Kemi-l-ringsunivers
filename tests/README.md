@@ -18,6 +18,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/10-byggeborde` | opgave, valg og bord i samme skærmbillede på fire computerskærme, grundstoffernes søjler, tastatur, e⁻ og pH, og solens og jordens strålingskurver |
 | `app/11-reaktioner` | modellerne i reaktions-skemaerne og »Syre eller base?«: rigtige atomer, bindinger, vinkler og ladninger, intet atom skjult, og at de 14 skemaer kan være på skærmen. Animationen i »Princippet«: hvert atom flytter ét sted hen, ladningerne går op hele vejen, og tallet bliver først vist, når eleven har haft chancen for at svare |
 | `app/12-komfort` | på en computer: tastaturet beholder sin plads, når en knap bygges om, quizzen kan tages med Enter, animationer uden for skærmen bliver ikke tegnet, Ellære har ingen huller, modellens forklaring står ved siden af, og tekst kan læses |
+| `app/13-plads` | på en computer: svaret står på samme skærm som det, man vælger (TEWI, PFAS, flasken, Regn med hjælp), og kloden i »Se det ske« bliver regnet i en baggrundstråd, uden at billedet ændrer sig |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv

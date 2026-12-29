@@ -377,7 +377,7 @@
     background:rgba(63,169,245,.08);border:1px solid rgba(63,169,245,.3);color:var(--ink)}
   .tewi-verdict b{color:var(--ink)}
 
-  .tewi-formula-card{margin-top:18px}
+  .tewi-formula-card{margin-top:-4px;grid-column:1/-1}
   .tewi-formula{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-bottom:16px}
   .tw-block{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:12px 16px;
     font-size:calc(13px + var(--tekst));text-align:center;font-variant-numeric:tabular-nums}
@@ -3219,7 +3219,7 @@
     #view-el .ell-afsnit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 34px;align-items:start}
     #view-el .ell-afsnit.flet{grid-auto-rows:1px;grid-auto-flow:row dense;row-gap:0}
     #view-el .ell-afsnit.flet>*{margin:0}
-    #view-el .ell-blok-bred{grid-column:1/-1;columns:2;column-gap:34px} .ell-blok-bred .ell-h3{column-span:all} .ell-blok-bred p{break-inside:avoid}
+    #view-el .ell-blok-bred{grid-column:1/-1;columns:2;column-gap:34px} .ell-blok-bred .ell-h3{column-span:all} .ell-blok-bred :is(p,li){break-inside:avoid}
     .ell-afsnit p,.ell-afsnit ul{max-width:118ch}
     /* periodiske systemer: skriften følger feltets størrelse (1366 px → ca. 1, 1768 px og op → 1,28) */
     :root{--u:clamp(.87px,.0725vw,1.28px)}
@@ -3318,6 +3318,38 @@
     #fridgeDetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 28px;align-items:start}
     #fridgeDetail>.fr-tal{grid-column:2;grid-row:1/span 2}
     .vc-row{grid-template-columns:250px 1fr 108px}
+    /* TEWI: tal og navn på samme linje, og resultatet bliver stående — så ses svaret, mens der trækkes i skyderne */
+    .tewi-field:has(output){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;margin-bottom:11px}
+    .tewi-field:has(output)>input{grid-column:1/-1;grid-row:2;margin:2px 0 0}
+    .tewi-field output{font-size:15px;margin:0}
+    .tewi-grid{grid-template-rows:auto 1fr;gap:18px}
+    .tewi-grid>:first-child{grid-row:1/span 2}
+    .tewi-grid>.tewi-formula-card{grid-column:2;margin:0}
+    .tewi-grid .tewi-total{padding:14px;margin-bottom:12px} .tewi-grid .tewi-bar-legend{margin:6px 0 12px} .tewi-grid .tewi-split{margin-bottom:10px}
+    .tewi-grid .tewi-formula{margin-bottom:12px}
+    /* PFAS og HFO: spørgsmål ved siden af hinanden, og resultatet ved siden af det, man vælger */
+    #pfasHvem,#pfasMyte,#pfasForudsig{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+    #pfasHvem{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #view-pfas .pfas-raekke{margin:0}
+    .pfas-tid{columns:2;column-gap:34px} .pfas-tid li{break-inside:avoid}
+    .pfas-v:has(>#pfasVejScene),.pfas-v:has(>#pfasRegnUd),.pfas-v:has(>#pfasAdiUd){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
+    .pfas-v:has(>#pfasVejScene)>:is(.ell-vaerk-h,.ell-vaerk-und,.mb-tasks,.pfas-trinrk),
+    .pfas-v:has(>:is(#pfasRegnUd,#pfasAdiUd))>:is(.ell-vaerk-h,.ell-vaerk-und,.pfas-note,.ell-fod){grid-column:1/-1}
+    #pfasVejScene{grid-row:5/span 2;min-height:250px;align-self:stretch}
+    #pfasVejTekst{margin:0} #pfasVejStat{grid-column:2;align-self:end}
+    #pfasRegnUd{grid-column:2;grid-row:3/span 5} #pfasAdiUd{grid-column:2;grid-row:3/span 4;align-self:center}
+    .pfas-ekspert{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start} .pfas-ekspert details{margin:0}
+    /* Sikkerhed, flasken: punkterne som en liste, og forklaringen i stor skrift ved siden af */
+    .sik-flaskegrid{grid-template-columns:236px 200px minmax(0,1fr);grid-template-rows:auto 1fr}
+    .sik-flaskegrid>div,.sik-foto{display:contents}
+    .sik-fotoramme,#sikFlaskeKnapper{grid-row:1/span 2} #sikFlaskeKort{grid-area:1/3;max-width:760px} .sik-fototxt{grid-area:2/3;align-self:end;max-width:760px}
+    #sikFlaskeKnapper{flex-direction:column;align-items:stretch} #sikFlaskeKnapper .mb-task{text-align:left;padding:9px 14px}
+    #sikFlaskeKort .sik-flaskekort{padding:18px 22px} #sikFlaskeKort b{font-size:19px} #sikFlaskeKort p{font-size:16.5px;line-height:1.6}
+    /* Regn med hjælp: navn, formel og udregning på samme linje, så hele regnestykket kan ses på én gang */
+    .rg-ind{display:grid;grid-template-columns:minmax(0,230px) minmax(0,190px) minmax(0,1fr);gap:4px 24px;align-items:center}
+    .rg-trin{align-items:center;padding-top:7px;padding-bottom:7px} .rg-ind>.rg-hjt{grid-column:2/-1;margin:2px 0 4px} .rg-svar{margin:0}
+    .rg-form,.rg-reg{font-size:16px}
+    .rnr-comb{max-width:760px} .rnr-serier{grid-template-columns:repeat(3,minmax(0,1fr))}
     .qz-rows{display:flex;flex-wrap:wrap;gap:18px 34px}
     .quiz-card{max-width:860px}
     #view-gw p,#view-gw .note,#view-gw ul,#view-gw .forklaring{max-width:112ch}
@@ -5458,7 +5490,6 @@
 
         <div class="tewi-verdict" id="tewiVerdict"></div>
       </div>
-    </div>
 
     <div class="card tewi-formula-card">
       <h2>Formlen bag TEWI</h2>
@@ -5478,6 +5509,7 @@
         <span><b>E</b> årligt energiforbrug (kWh)</span>
         <span><b>β</b> CO₂-udledning pr. kWh el</span>
       </div>
+    </div>
     </div>
   </section>
 
@@ -5503,7 +5535,7 @@
       <div class="ell-blok-pointe"><div class="ell-h3">Ladning kan ikke laves eller forsvinde — kun flyttes</div><p>Ladning kan hverken skabes eller ødelægges. Den kan kun <b>flyttes</b> fra ét sted til et andet. Det kaldes <b>ladningsbevarelse</b>.</p><p>Når du gnider en ballon mod dit hår, laver du ikke ladning. Du river elektroner løs fra håret og lægger dem over på ballonen. Ballonen bliver negativ, håret bliver lige så meget positivt. Lægger du de to regnskaber sammen, står der stadig nul.</p><p>Det samme gælder korrosionen: elektronerne, som zinken afgiver, bliver ikke til noget nyt. De ender hos et andet stof. Og det samme gælder et køleanlæg: der er ikke mere ladning i anlægget, når det kører, end når det står stille. Ladningen bliver flyttet rundt, ikke fremstillet.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Enheden coulomb (C) — og hvor stor 1 C er</div><p>Ladning måles i <b>coulomb</b>, forkortet <b>C</b>. En coulomb er defineret ud fra elementarladningen:</p><p>1 C ÷ 1,602·10<sup>−19</sup> C = <b>6,24·10<sup>18</sup> elementarladninger</b></p><p>Altså: der skal godt 6 trillioner elektroner til at udgøre 1 C. Om det er meget eller lidt afhænger fuldstændig af, hvad du snakker om:</p><ul><li><b>Som statisk ladning på en genstand er 1 C helt vildt meget.</b> En ballon, du har gnedet, har typisk omkring 1,0·10<sup>12</sup> elektroner i overskud — det er 1,602·10<sup>−7</sup> C, altså cirka <b>0,16 µC</b>. Under en milliontedel coulomb, og den kan allerede hænge på væggen og give dig et lille stød. To genstande med 1 C hver, en meter fra hinanden, ville skubbe til hinanden med omkring 9·10<sup>9</sup> N — svarende til tyngden af næsten en million ton. Så meget statisk ladning kan man i praksis slet ikke samle ét sted.</li><li><b>Gennem en ledning er 1 C ingenting.</b> 1 C er præcis, hvad der passerer på 1 sekund ved en strøm på 1 A. Kører kompressoren på 5 A, passerer der 5 C hvert sekund — det er 3,12·10<sup>19</sup> elektroner gennem hvert tværsnit af ledningen, hvert eneste sekund.</li></ul><p>Samme enhed, to helt forskellige verdener. Det er værd at holde fast i, når tallene senere ser små eller store ud.</p></div>
       <div class="ell-blok-fejl"><div class="ell-h3">Pas på: ladningen sidder ikke i ledningen og bliver brugt op</div><p>Det er nærliggende at forestille sig ladning som en slags brændstof, der løber gennem ledningen og bliver brugt op undervejs — som kølemiddel, der siver ud af et utæt anlæg. Sådan er det ikke.</p><p>Kobberet i ledningen er <b>allerede fuld</b> af elektroner, før du tænder for noget. De sidder der, fordi kobberatomerne har dem med. Når du tænder, begynder de bare at bevæge sig i samme retning.</p><p>Og de bliver ikke brugt op: der kommer nøjagtig lige så mange elektroner ind i den ene ende af ledningen, som der kommer ud af den anden. Ladningen bliver hverken forbrugt eller opsparet — den bliver flyttet.</p><p>Det, der bliver brugt, er <b>energi</b>, ikke ladning. Kompressoren bruger energi. Elektronerne, den arbejder med, kører videre rundt i kredsen. Hold de to ting adskilt, så bliver resten af ellæren langt lettere at holde styr på.</p></div>
-      <div class="ell-blok-pointe"><div class="ell-h3">Det skal du kunne herfra</div><ul><li>Ladning er en <b>egenskab</b> ved partikler — ikke et stof, du kan hælde op.</li><li>Protonen har <b>+e</b>, elektronen <b>−e</b>, neutronen ingenting. Samme talværdi, modsat fortegn: e = 1,602·10<sup>−19</sup> C.</li><li>Lige mange protoner og elektroner giver et neutralt atom. Passer det ikke, er det en <b>ion</b>.</li><li><b>Q = (antal protoner − antal elektroner) · e</b>, og fortegnet fortæller, hvad der er i overskud.</li><li>Ens ladninger skubber fra hinanden, modsatte trækker til.</li><li>Ladning kan kun <b>flyttes</b>, aldrig laves eller fjernes.</li><li>Enheden er <b>coulomb (C)</b>, og 1 C er 6,24·10<sup>18</sup> elementarladninger.</li></ul></div>
+      <div class="ell-blok-pointe ell-blok-bred"><div class="ell-h3">Det skal du kunne herfra</div><ul><li>Ladning er en <b>egenskab</b> ved partikler — ikke et stof, du kan hælde op.</li><li>Protonen har <b>+e</b>, elektronen <b>−e</b>, neutronen ingenting. Samme talværdi, modsat fortegn: e = 1,602·10<sup>−19</sup> C.</li><li>Lige mange protoner og elektroner giver et neutralt atom. Passer det ikke, er det en <b>ion</b>.</li><li><b>Q = (antal protoner − antal elektroner) · e</b>, og fortegnet fortæller, hvad der er i overskud.</li><li>Ens ladninger skubber fra hinanden, modsatte trækker til.</li><li>Ladning kan kun <b>flyttes</b>, aldrig laves eller fjernes.</li><li>Enheden er <b>coulomb (C)</b>, og 1 C er 6,24·10<sup>18</sup> elementarladninger.</li></ul></div>
       </div>
       <div class="ell-vaerk">
         <div class="ell-vaerk-h">Tag elektroner af og på</div>
@@ -5529,7 +5561,7 @@
       <div class="ell-blok-tabel"><div class="ell-h3">Den samme formel i tre former</div><table><thead><tr><th>Du søger</th><th>Formel</th><th>Enhederne bliver</th></tr></thead><tbody><tr><td>Strømmen</td><td>I = Q / t</td><td>C / s = A</td></tr><tr><td>Ladningen</td><td>Q = I · t</td><td>A · s = C</td></tr><tr><td>Tiden</td><td>t = Q / I</td><td>C / A = s</td></tr></tbody></table><p>Det er ikke tre formler, du skal lære udenad. Det er én formel, hvor du flytter det ukendte hen på den ene side af lighedstegnet.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Eksempel 1: find ladningen (Q = I · t)</div><p>En magnetventil i anlægget trækker <b>0,8 A</b> og står åben i <b>4 minutter</b>. Hvor meget ladning er der løbet gennem spolen?</p><p>Først tiden om til sekunder — formlen kender kun sekunder:</p><p>t = 4 min · 60 s/min = 240 s</p><p>Så ladningen:</p><p>Q = I · t = 0,8 A · 240 s = 192 A·s = <b>192 C</b></p><p>Læg mærke til enheden: A · s giver C, fordi A jo var C/s i forvejen. Sekunderne går ud mod hinanden.</p></div>
       <div class="ell-blok-tal"><div class="ell-h3">Eksempel 2: find tiden (t = Q / I)</div><p>Den anden vej. Der skal flyttes <b>1.500 C</b> gennem et varmelegeme, og det trækker <b>6 A</b>. Hvor længe tager det?</p><p>t = Q / I = 1.500 C / 6 A = <b>250 s</b></p><p>250 s er 4 minutter og 10 sekunder. Enhederne kontrollerer regnestykket for dig: C / A = C / (C/s) = s. Får du noget andet end sekunder ud, har du delt forkert vej.</p></div>
-      <div class="ell-blok-tal"><div class="ell-h3">Hvor mange elektroner er 10 A?</div><p>En enkelt elektron bærer <b>elementarladningen</b>:</p><p>e = 1,602 · 10⁻¹⁹ C</p><p>Det er et ufatteligt lille tal. Så lad os regne på, hvor mange elektroner der skal til for at give en helt almindelig strøm på <b>10 A</b>.</p><p>Ladningen på ét sekund:</p><p>Q = I · t = 10 A · 1 s = 10 C</p><p>Antal elektroner:</p><p>n = Q / e = 10 C / (1,602 · 10⁻¹⁹ C) = <b>6,2 · 10¹⁹ elektroner pr. sekund</b></p><p>Skrevet ud er det omkring 62.000.000.000.000.000.000 elektroner — hvert sekund, forbi ét punkt i ledningen.</p><p>Derfor tæller ingen elektroner i praksis. Coulomb og ampere er den grovkornede, brugbare måde at tale om nøjagtig det samme på.</p></div>
+      <div class="ell-blok-tal ell-blok-bred"><div class="ell-h3">Hvor mange elektroner er 10 A?</div><p>En enkelt elektron bærer <b>elementarladningen</b>:</p><p>e = 1,602 · 10⁻¹⁹ C</p><p>Det er et ufatteligt lille tal. Så lad os regne på, hvor mange elektroner der skal til for at give en helt almindelig strøm på <b>10 A</b>.</p><p>Ladningen på ét sekund:</p><p>Q = I · t = 10 A · 1 s = 10 C</p><p>Antal elektroner:</p><p>n = Q / e = 10 C / (1,602 · 10⁻¹⁹ C) = <b>6,2 · 10¹⁹ elektroner pr. sekund</b></p><p>Skrevet ud er det omkring 62.000.000.000.000.000.000 elektroner — hvert sekund, forbi ét punkt i ledningen.</p><p>Derfor tæller ingen elektroner i praksis. Coulomb og ampere er den grovkornede, brugbare måde at tale om nøjagtig det samme på.</p></div>
       </div>
       <div class="ell-vaerk">
         <div class="ell-vaerk-h">Q = I · t</div>
@@ -30645,6 +30677,12 @@ function laerredNy(w, h){
   cv.width = Math.max(1, Math.round(w)); cv.height = Math.max(1, Math.round(h));
   return cv;
 }
+/* Det sidst regnede billede af hver slags. Det regnes kun om, når noget i nøglen er ændret. */
+const GEMT = {};
+function gemt(navn, noegle, lav){
+  const n = noegle.join(), p = GEMT[navn];
+  return (p && p.n === n ? p : (GEMT[navn] = {n:n, cv:lav()})).cv;
+}
 const GLOED = {};
 function gloedBillede(farve){
   if(GLOED[farve]) return GLOED[farve];
@@ -30840,9 +30878,13 @@ function jordStoej(x, y){
    (kloden i 'Vejen ind', 1536×768) eller et udsnit i højere opløsning
    (jorden i 'Vejen ud'). Støjen regnes i grader, så skove og bjergrygge
    har samme størrelse i virkeligheden, uanset kortets opløsning.
-   Det tager omkring et sekund, så kortet regnes i små trin (yield): enten
-   i browserens pauser, før det skal bruges, eller på én gang, hvis det
-   haster — se kortKlar. */
+   Det tager omkring et sekund — på en langsom computer fire — så det sker i
+   en baggrundstråd (se kortTraad). Kan browseren ikke det, regnes kortet i
+   små trin (yield) i browserens pauser. */
+const kortLaerred = (w, h) => {
+  const cv = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : document.createElement('canvas');
+  cv.width = w; cv.height = h; return cv;
+};
 function* jordKortTrin(sp){
   const W = sp.W, H = sp.H, lon0 = sp.lon0, lon1 = sp.lon1, lat0 = sp.lat0, lat1 = sp.lat1;
   const ppd = W/(lon1 - lon0);                                 /* punkter pr. grad */
@@ -30853,8 +30895,7 @@ function* jordKortTrin(sp){
     m.closePath();
   };
   /* maske 1: rød = land (skarp), grøn = kystglød (blød), blå = bjerge (bløde streger) */
-  const mk = document.createElement('canvas'); mk.width = W; mk.height = H;
-  const m = mk.getContext('2d');
+  const m = kortLaerred(W, H).getContext('2d', {willReadFrequently:true});
   m.fillStyle = '#000'; m.fillRect(0, 0, W, H);
   m.globalCompositeOperation = 'lighter';
   m.save(); m.shadowColor = 'rgba(0,255,0,1)'; m.shadowBlur = ppd*1.6; m.fillStyle = 'rgba(0,255,0,1)';
@@ -30873,8 +30914,7 @@ function* jordKortTrin(sp){
   }
   m.restore();
   /* maske 2: rød = ørken, grøn = regnskov, blå = is — bløde kanter */
-  const ok = document.createElement('canvas'); ok.width = W; ok.height = H;
-  const o = ok.getContext('2d');
+  const o = kortLaerred(W, H).getContext('2d', {willReadFrequently:true});
   o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
   o.globalCompositeOperation = 'lighter';
   o.shadowBlur = ppd*5;
@@ -30963,42 +31003,85 @@ function* jordKortTrin(sp){
   for(let y = 0; y < H; y++){ raekke(y); if(y % 4 === 3) yield; }
   return {w:W, h:H, data:data, hav:hav, lon0:lon0, lon1:lon1, lat0:lat0, lat1:lat1};
 }
-/* De to kort, der skal bruges. Hvert regnes én gang. */
-const KORT_TRIN = {
-  /* Kortet til kloden. Kun den del, kamInd kan se (længde −144 til 35,
-     bredde 25 til 90 i det bredeste lærred): det er færre punkter end hele
-     verden, men dobbelt så skarpt. */
-  klode: function*(){
-    const K = yield* jordKortTrin({lon0:-180, lon1:45, lat0:22, lat1:90, W:1688, H:510});
-    /* Skyerne i deres eget grove kort. Støjen forskydes af en anden støj,
-       så de trækkes ud i hvirvler og bånd som på et satellitbillede. */
-    const w = K.sw = 420, h = K.sh = 127, s = K.sky = new Float32Array(w*h);
-    const raekke = y => { for(let x = 0; x < w; x++){
-      const lon = -180 + 225*(x + 0.5)/w, lat = 90 - 68*(y + 0.5)/h;
-      const a = lon*Math.max(0.25, Math.cos(lat*Math.PI/180)), v1 = jordStoej(a*0.055 + 7, lat*0.055 + 3), v2 = jordStoej(a*0.055 - 4, lat*0.055 + 11);
-      const n = 0.62*jordStoej(a*0.075 + v1*3.2, lat*0.12 + v2*3.2) + 0.38*jordStoej(a*0.40 + v2*5, lat*0.46 + v1*5);
-      const k = Math.max(0, Math.min(1, (n - 0.50)/0.20));
-      s[y*w + x] = k*k*(3 - 2*k);
-    } };
-    for(let y = 0; y < h; y++){ raekke(y); if(y % 8 === 7) yield; }
-    return K;
-  },
-  /* udsnittet til jorden i 'Vejen ud' */
-  ud: function*(){ return yield* jordKortTrin({lon0:-35, lon1:55, lat0:44, lat1:84, W:1800, H:800}); }
-};
+/* De to kort, der skal bruges. Hvert regnes én gang.
+   klode: kun den del, kamInd kan se (længde −144 til 35, bredde 25 til 90 i
+   det bredeste lærred): det er færre punkter end hele verden, men dobbelt så
+   skarpt. ud: udsnittet til jorden i 'Vejen ud'. */
+function* kortTrinTil(navn){
+  if(navn === 'ud') return yield* jordKortTrin({lon0:-35, lon1:55, lat0:44, lat1:84, W:1800, H:800});
+  const K = yield* jordKortTrin({lon0:-180, lon1:45, lat0:22, lat1:90, W:1688, H:510});
+  /* Skyerne i deres eget grove kort. Støjen forskydes af en anden støj,
+     så de trækkes ud i hvirvler og bånd som på et satellitbillede. */
+  const w = K.sw = 420, h = K.sh = 127, s = K.sky = new Float32Array(w*h);
+  const raekke = y => { for(let x = 0; x < w; x++){
+    const lon = -180 + 225*(x + 0.5)/w, lat = 90 - 68*(y + 0.5)/h;
+    const a = lon*Math.max(0.25, Math.cos(lat*Math.PI/180)), v1 = jordStoej(a*0.055 + 7, lat*0.055 + 3), v2 = jordStoej(a*0.055 - 4, lat*0.055 + 11);
+    const n = 0.62*jordStoej(a*0.075 + v1*3.2, lat*0.12 + v2*3.2) + 0.38*jordStoej(a*0.40 + v2*5, lat*0.46 + v1*5);
+    const k = Math.max(0, Math.min(1, (n - 0.50)/0.20));
+    s[y*w + x] = k*k*(3 - 2*k);
+  } };
+  for(let y = 0; y < h; y++){ raekke(y); if(y % 8 === 7) yield; }
+  return K;
+}
 const KORT = {};
-const kortPlads = navn => KORT[navn] || (KORT[navn] = {it:KORT_TRIN[navn](), kort:null});
+function kortPlads(navn){ return KORT[navn] || (KORT[navn] = {it:kortTrinTil(navn), kort:null}); }
 function kortTrin(k){ const r = k.it.next(); if(r.done) k.kort = r.value; }
 /* kortet, når det skal bruges nu: mangler der noget, regnes resten på én gang */
 function kortKlar(navn){ const k = kortPlads(navn); while(!k.kort) kortTrin(k); return k.kort; }
-/* Fanen er åbnet: regn kortene færdige i pauserne, så siden ikke står stille,
-   når eleven kommer til »Se det ske«. Før frøs den over et sekund to gange. */
+/* et billede af jorden: 'klode' er kuglen i 'Vejen ind', 'ud' er jorden set skråt oppefra */
+function jordPunkter(navn, p){ return (navn === 'ud' ? udPunkter : kuglePunkter)(kortKlar(navn), p); }
+
+/* Baggrundstråden. Den får de samme funktioner som siden — hver funktion findes kun ét sted. */
+let kortTraad = null;
+function kortStart(){
+  if(kortTraad !== null) return;
+  kortTraad = false;
+  try{
+    if(!window.Worker || typeof OffscreenCanvas === 'undefined') return;
+    const tal = {JORD_LAND, JORD_BJERGE, JORD_OMRAADER, JORD_TILT, JORD_DREJ, SOL, UD_SYN, KORT:{}};
+    const kode = Object.keys(tal).map(n => 'const ' + n + '=' + JSON.stringify(tal[n]) + ';').join('\n') + '\nconst kortLaerred=' + kortLaerred + ';\n'
+      + [jordHash, jordVn, jordStoej, jordKortTrin, kortTrinTil, kortPlads, kortTrin, kortKlar, jordSky, jordAflaes, udY, kuglePunkter, udPunkter, jordPunkter].join('\n')
+      + '\nonmessage=e=>{const q=e.data;if(!q.p){kortKlar(q.navn);postMessage({klar:q.navn});return;}const r=jordPunkter(q.navn,q.p);postMessage({navn:q.navn,noegle:q.noegle,w:r.w,h:r.h,d:r.d},[r.d.buffer]);};';
+    const adr = URL.createObjectURL(new Blob([kode], {type:'text/javascript'}));
+    kortTraad = new Worker(adr);
+    kortTraad.onmessage = e => {
+      const q = e.data;
+      if(q.klar){ if(q.klar === 'klode') kortTraad.postMessage({navn:'ud'}); return; }
+      const b = JORD_BILLEDE[q.navn];
+      b.cv = jordLaerred(q); b.noegle = q.noegle; b.igang = false; jordNyt++;
+    };
+    /* går den i stå, regner siden selv */
+    kortTraad.onerror = e => { e.preventDefault(); kortTraad = false; Object.values(JORD_BILLEDE).forEach(b => { b.igang = false; }); jordNyt++; };
+  }catch(e){ kortTraad = false; }
+}
+/* Billedet i den størrelse, der skal bruges. Er det ikke regnet endnu, fås det forrige — eller intet, og så
+   tegnes en enkel jord uden kort. jordNyt tæller op, når et nyt billede er klar, så stillbillederne tegnes om. */
+const JORD_BILLEDE = {klode:{}, ud:{}};
+let jordNyt = 0;
+function jordLaerred(r){
+  const cv = kortLaerred(r.w, r.h);
+  cv.getContext('2d').putImageData(new ImageData(r.d, r.w, r.h), 0, 0);
+  return cv;
+}
+function jordBillede(navn, p){
+  const b = JORD_BILLEDE[navn], noegle = JSON.stringify(p);
+  if(b.noegle === noegle) return b.cv;
+  if(kortTraad){
+    if(!b.igang){ b.igang = true; kortTraad.postMessage({navn:navn, noegle:noegle, p:p}); }
+    return b.cv;
+  }
+  b.cv = jordLaerred(jordPunkter(navn, p)); b.noegle = noegle;
+  return b.cv;
+}
+/* Fanen er åbnet: gør kortene klar, før eleven kommer til »Se det ske«. */
 function kortForud(){
+  kortStart();
+  if(kortTraad){ kortTraad.postMessage({navn:'klode'}); return; }
   const vent = window.requestIdleCallback ? f => window.requestIdleCallback(f, {timeout:400})
                                           : f => setTimeout(() => f({timeRemaining:() => 0}), 24);
   const lidt = frist => {
     do{
-      const navn = Object.keys(KORT_TRIN).find(n => !kortPlads(n).kort);
+      const navn = ['klode', 'ud'].find(n => !kortPlads(n).kort);
       if(!navn) return;
       kortTrin(kortPlads(navn));
     } while(frist.timeRemaining() > 6);
@@ -31036,16 +31119,9 @@ function jordAflaes(K, lon, lat, ud){
 
 /* Kuglen set gennem kamInd, med kortet lagt på og lys fra solen. Kun den
    del af skiven, der er inde i billedet, regnes. */
-const JORD_KUGLE = {w:0, h:0, dpr:0, cv:null};
-function jordKugle(c){
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if(JORD_KUGLE.cv && JORD_KUGLE.w === c.W && JORD_KUGLE.h === c.H && JORD_KUGLE.dpr === dpr) return JORD_KUGLE.cv;
-  const tex = kortKlar('klode'), AF = [0, 0, 0, 0];
-  const Wd = Math.round(c.W*dpr), Hd = Math.round(c.H*dpr);
-  const cv = document.createElement('canvas'); cv.width = Wd; cv.height = Hd;
-  const g = cv.getContext('2d');
-  const img = g.createImageData(Wd, Hd), d = img.data;
-  const Rs = klodeR(c, R3.R);
+function kuglePunkter(tex, c){
+  const dpr = c.dpr, Rs = c.Rs, AF = [0, 0, 0, 0];
+  const Wd = Math.round(c.W*dpr), Hd = Math.round(c.H*dpr), d = new Uint8ClampedArray(Wd*Hd*4);
   const x0 = Math.max(0, Math.floor((c.cx - Rs)*dpr)), y0 = Math.max(0, Math.floor((c.cy - Rs)*dpr));
   const x1 = Math.min(Wd, Math.ceil((c.cx + Rs)*dpr)), y1 = Math.min(Hd, Math.ceil((c.cy + Rs)*dpr));
   const Lx = SOL[0], Ly = SOL[1], Lz = SOL[2];
@@ -31098,9 +31174,7 @@ function jordKugle(c){
       d[o] = r; d[o+1] = gg; d[o+2] = b; d[o+3] = 255*kant;
     }
   }
-  g.putImageData(img, 0, 0);
-  JORD_KUGLE.w = c.W; JORD_KUGLE.h = c.H; JORD_KUGLE.dpr = dpr; JORD_KUGLE.cv = cv;
-  return cv;
+  return {w:Wd, h:Hd, d:d};
 }
 
 function tegnKlode(g, c, ozon){
@@ -31120,7 +31194,13 @@ function tegnKlode(g, c, ozon){
   tegnOzonlag(g, c, ozon);
 
   /* selve kloden: kortet lagt på kuglen, med lys fra solen */
-  g.drawImage(jordKugle(c), 0, 0, c.W, c.H);
+  const jord = jordBillede('klode', {W:c.W, H:c.H, cx:c.cx, cy:c.cy, f:c.f, d:c.d, Rs:Rs, dpr:Math.min(2, window.devicePixelRatio || 1)});
+  if(jord) g.drawImage(jord, 0, 0, c.W, c.H);
+  else {                                                       /* kortet er på vej: havet alene, med samme lys */
+    const hav = g.createRadialGradient(c.cx + SOL[0]*Rs, c.cy - SOL[1]*Rs, 0, c.cx + SOL[0]*Rs, c.cy - SOL[1]*Rs, Rs*1.9);
+    hav.addColorStop(0, '#5fa3c4'); hav.addColorStop(0.45, '#2c6a94'); hav.addColorStop(1, '#0b2038');
+    g.fillStyle = hav; g.beginPath(); g.arc(c.cx, c.cy, Rs, 0, 6.2832); g.fill();
+  }
 
   /* en tynd lysrand, så kanten ikke flyder ud i baggrunden */
   g.strokeStyle = 'rgba(206,238,255,.55)'; g.lineWidth = 1.4;
@@ -31135,8 +31215,9 @@ function tegnKlode(g, c, ozon){
    først ujævnt og så hullet — og tyndest dér, hvor UVB-båndet rammer, for
    det er dét sted, hele billedet handler om. Både det lysende bånd og de
    små molekyler i det spørger her, så de altid siger det samme. */
-function ozonTaet(v, km, ozon, vb){
-  const n = jordStoej(v*17 + 5, km*1.4 + v*3);
+const ozonStoej = (v, km) => jordStoej(v*17 + 5, km*1.4 + v*3);
+function ozonTaet(v, km, ozon, vb, n){
+  if(n === undefined) n = ozonStoej(v, km);
   if(ozon >= 1) return Math.min(1.3, ozon)*(0.86 + 0.28*n);
   const mgl = 1 - ozon, d = v - vb;
   return klem(ozon*(0.86 + 0.28*n) + (n - 0.52)*1.5*mgl*ozon - 0.30*mgl*Math.exp(-d*d/0.012), 0, 1.3);
@@ -31145,20 +31226,28 @@ function ozonTaet(v, km, ozon, vb){
 function ozonVinkel(c){ const s = solInd(c); return Math.atan2(s.L[1] - c.cy, s.L[0] - c.cx); }
 
 function tegnOzonlag(g, c, ozon){
-  const Rs = klodeR(c, R3.R), r0 = klodeR(c, R3.hoejde(17)), r1 = klodeR(c, R3.hoejde(33));
-  const vb = ozonVinkel(c), cv = laerredNy(c.W, c.H), g2 = cv.getContext('2d');
-  const img = g2.createImageData(cv.width, cv.height), d = img.data;
-  const x0 = Math.max(0, Math.floor(c.cx - r1)), y0 = Math.max(0, Math.floor(c.cy - r1));
-  for(let y = y0; y < cv.height; y++) for(let x = x0; x < cv.width; x++){
+  g.drawImage(gemt('ozon', [c.W, c.H, ozon], () => ozonPunkter(c, ozon)), 0, 0, c.W, c.H);
+}
+/* Ringens punkter: plads, vinkel, tykkelse og støj. De er ens for alle ozontal, så skyderen kan trækkes uden at hakke. */
+function ozonRing(c){
+  const r0 = klodeR(c, R3.hoejde(17)), r1 = klodeR(c, R3.hoejde(33)), W = Math.max(1, Math.round(c.W)), H = Math.max(1, Math.round(c.H)), l = [];
+  for(let y = Math.max(0, Math.floor(c.cy - r1)); y < H; y++) for(let x = Math.max(0, Math.floor(c.cx - r1)); x < W; x++){
     const dx = x + 0.5 - c.cx, dy = y + 0.5 - c.cy, r = Math.hypot(dx, dy);
     if(r < r0 || r > r1) continue;
-    const k = (r - r0)/(r1 - r0), prof = Math.pow(Math.sin(Math.PI*k), 1.35);
-    const t = ozonTaet(Math.atan2(dy, dx), k*4, ozon, vb);
-    const o = (y*cv.width + x)*4, a = prof*t;
+    const k = (r - r0)/(r1 - r0), v = Math.atan2(dy, dx);
+    l.push((y*W + x)*4, v, Math.pow(Math.sin(Math.PI*k), 1.35), ozonStoej(v, k*4));
+  }
+  return Float64Array.from(l);
+}
+function ozonPunkter(c, ozon){
+  const vb = ozonVinkel(c), cv = laerredNy(c.W, c.H), g2 = cv.getContext('2d');
+  const img = g2.createImageData(cv.width, cv.height), d = img.data, P = gemt('ozonring', [c.W, c.H], () => ozonRing(c));
+  for(let i = 0; i < P.length; i += 4){
+    const o = P[i], a = P[i+2]*ozonTaet(P[i+1], 0, ozon, vb, P[i+3]);
     d[o] = 60 + 70*a; d[o+1] = 206 + 34*a; d[o+2] = 236 + 16*a; d[o+3] = 255*Math.min(0.80, 0.60*a);
   }
   g2.putImageData(img, 0, 0);
-  g.drawImage(cv, 0, 0, c.W, c.H);
+  return cv;
 }
 
 /* Ozonmolekylerne i laget: rigtige små O₃ og ikke prikker. De ligger kun
@@ -31254,6 +31343,15 @@ function tegnSolInd(g, c){
    i billedet, regnes, og i halv opløsning: den er blød i forvejen. Kaldes
    kun, når stillbilledet tegnes om. */
 function solSkive(g, sx, sy, R, W, H){
+  const cv = gemt('sol', [sx, sy, R, W, H], () => solPunkter(sx, sy, R, W, H));
+  const q = g.imageSmoothingQuality; g.imageSmoothingQuality = 'high';
+  /* gløden først i fuld bredde, så skiven med skarp kant ovenpå */
+  g.drawImage(cv, 0, 0, W, H);
+  g.imageSmoothingQuality = q;
+  g.strokeStyle = 'rgba(255,248,218,.90)'; g.lineWidth = 2.2;
+  g.beginPath(); g.arc(sx, sy, R - 0.6, 0, 6.2832); g.stroke();
+}
+function solPunkter(sx, sy, R, W, H){
   const cv = laerredNy(W/2, H/2), g2 = cv.getContext('2d');
   const img = g2.createImageData(cv.width, cv.height), d = img.data;
   const mix = (a, b, k) => a + (b - a)*k;
@@ -31280,12 +31378,7 @@ function solSkive(g, sx, sy, R, W, H){
     if(r > 1){ d[o] = 255; d[o+1] = 214; d[o+2] = 120; d[o+3] = 255*a; }
   }
   g2.putImageData(img, 0, 0);
-  const q = g.imageSmoothingQuality; g.imageSmoothingQuality = 'high';
-  /* gløden først i fuld bredde, så skiven med skarp kant ovenpå */
-  g.drawImage(cv, 0, 0, W, H);
-  g.imageSmoothingQuality = q;
-  g.strokeStyle = 'rgba(255,248,218,.90)'; g.lineWidth = 2.2;
-  g.beginPath(); g.arc(sx, sy, R - 0.6, 0, 6.2832); g.stroke();
+  return cv;
 }
 
 /* Udspring, retning og tværretning i skærmens plan. Alt om båndene
@@ -31407,7 +31500,8 @@ V3.ind = {
      skyderen rører ozonen eller lærredet skifter størrelse. */
   stillebillede(cv, c){
     const st = this.st;
-    if(st.bagW === cv.w && st.bagH === cv.h && st.bagOzon === S.ozon) return st.bag;
+    if(st.bagW === cv.w && st.bagH === cv.h && st.bagOzon === S.ozon && st.bagJord === jordNyt) return st.bag;
+    st.bagJord = jordNyt;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     st.bag.width = Math.round(cv.w*dpr); st.bag.height = Math.round(cv.h*dpr);
     const g = st.bag.getContext('2d');
@@ -31666,17 +31760,11 @@ function udHimmel(g, cv, j){
    Danmark, og længst ude mod den buede horisont Norge og Sverige i dis.
    Afstanden vokser hyperbolsk op mod horisonten, som i et rigtigt
    perspektiv, og kortet er regnet i højere opløsning over netop det
-   udsnit. Billedet regnes én gang pr. lærredsstørrelse og gemmes. */
+   udsnit. Billedet regnes én gang pr. lærredsstørrelse (jordBillede). */
 const UD_SYN = {lonC:10, latB:52, dNear:300, wNear:900, eks:0.85, dis:1400};
-const UD_JORD = {w:0, h:0, dpr:0, cv:null};
-function udJordBillede(cv, j){
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if(UD_JORD.cv && UD_JORD.w === cv.w && UD_JORD.h === cv.h && UD_JORD.dpr === dpr) return UD_JORD.cv;
-  const K = kortKlar('ud'), S = UD_SYN, AF = [0, 0, 0, 0];
-  const Wd = Math.round(cv.w*dpr), Hd = Math.round(cv.h*dpr);
-  const ud = document.createElement('canvas'); ud.width = Wd; ud.height = Hd;
-  const g = ud.getContext('2d');
-  const img = g.createImageData(Wd, Hd), d = img.data;
+function udPunkter(K, cv){
+  const j = cv.j, dpr = cv.dpr, S = UD_SYN, AF = [0, 0, 0, 0];
+  const Wd = Math.round(cv.w*dpr), Hd = Math.round(cv.h*dpr), d = new Uint8ClampedArray(Wd*Hd*4);
   const HAZE = [150, 190, 206], DYB = [16, 52, 96], RAD = Math.PI/180;
   for(let px = 0; px < Wd; px++){
     const sx = (px + 0.5)/dpr, yh = udY(j, sx);
@@ -31707,14 +31795,11 @@ function udJordBillede(cv, j){
       d[o] = r; d[o+1] = gg; d[o+2] = b2; d[o+3] = 255*kant;
     }
   }
-  g.putImageData(img, 0, 0);
-  UD_JORD.w = cv.w; UD_JORD.h = cv.h; UD_JORD.dpr = dpr; UD_JORD.cv = ud;
-  return ud;
+  return {w:Wd, h:Hd, d:d};
 }
 
 /* selve jorden — kortet set skråt oppefra, under en blød horisont */
 function udTegnJord(g, cv, j, f){
-  g.drawImage(udJordBillede(cv, j), 0, 0, cv.w, cv.h);
   /* Jorden viser temperaturen. Uden drivhusgasser er middeltemperaturen
      −18,6 °C, og så ligger der is og rim over det hele; ved for meget
      bliver den tør og varm. Tallet står på termometeret. */
@@ -31725,6 +31810,13 @@ function udTegnJord(g, cv, j, f){
     for(let x = 0; x <= cv.w; x += 6) g.lineTo(x, udY(j, x));
     g.lineTo(cv.w, udY(j, cv.w)); g.lineTo(cv.w, cv.h); g.closePath(); g.fill();
   };
+  const jord = jordBillede('ud', {w:cv.w, h:cv.h, j:j, dpr:Math.min(2, window.devicePixelRatio || 1)});
+  if(jord) g.drawImage(jord, 0, 0, cv.w, cv.h);
+  else {                                                       /* kortet er på vej: land i dis */
+    const gr = g.createLinearGradient(0, j.y0, 0, cv.h);
+    gr.addColorStop(0, '#96bece'); gr.addColorStop(0.35, '#5f8f86'); gr.addColorStop(1, '#3f6b4c');
+    g.fillStyle = gr; flade();
+  }
   if(frost > 0.01){
     const gr = g.createLinearGradient(0, j.y0, 0, cv.h);
     gr.addColorStop(0, 'rgba(236,246,252,' + (0.86*frost) + ')'); gr.addColorStop(1, 'rgba(208,228,242,' + (0.66*frost) + ')');
@@ -31887,7 +31979,8 @@ V3.ud = {
      varmelaget følger skyderen og lægges ovenpå, når den rykkes. */
   stillebillede(cv, j){
     const st = this.st;
-    if(st.bagW === cv.w && st.bagH === cv.h && st.bagF === S.f) return st.bag;
+    if(st.bagW === cv.w && st.bagH === cv.h && st.bagF === S.f && st.bagJord === jordNyt) return st.bag;
+    st.bagJord = jordNyt;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const Wd = Math.round(cv.w*dpr), Hd = Math.round(cv.h*dpr);
     if(!st.luft || st.bagW !== cv.w || st.bagH !== cv.h){
@@ -34065,6 +34158,7 @@ window.__GW = {FYS:FYS, S:S, VIS:VIS, uret:uret, visVis:visVis, KOELE:KOELE,
                             if(aktiv && aktiv.frame) aktiv.frame(uret.t, 0.016, uret.frames);
                             if(molVis && molVis.frame) molVis.frame(uret.t, 0.016, uret.frames); },
               laerred:()=>LAERRED,
+              jordVenter:()=>Object.values(JORD_BILLEDE).some(b => b.igang),
               F_IDAG:F_IDAG, NM_O2:NM_O2, NM_O3:NM_O3, bygMolekyle:bygMolekyle,
               MOL3D:MOL3D, molSving:molSving, mol3dMaal:mol3dMaal, mol3dPil:mol3dPil,
               SPEK:SPEK, spekVaelg:spekVaelg, spekAtm:spekAtm, spekKmAbs:spekKmAbs,

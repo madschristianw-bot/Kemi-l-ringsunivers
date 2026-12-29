@@ -113,23 +113,30 @@ const HER = () => {
     await ctx.close();
   }
 
-  /* Stråling & drivhus: verdenskortene regnes i browserens pauser, mens eleven læser det første afsnit —
-     ellers fryser siden over et sekund, når »Se det ske« og »Vejen ud« åbnes */
-  {
-    const {page, ctx} = await aabn(A.SIDE);
-    await page.evaluate(() => {
-      window.__kort = [];
+  /* Stråling & drivhus: verdenskortene regnes i forvejen, mens eleven læser det første afsnit — i en baggrundstråd,
+     og i browserens pauser, hvis den ikke har en. Ellers fryser siden, når »Se det ske« og »Vejen ud« åbnes */
+  await Promise.all([true, false].map(async traad => {
+    const {page, ctx} = await aabn(A.SIDE), hvor = traad ? 'med tråd: ' : 'uden tråd: ';
+    await page.evaluate(traad => {
+      window.__kort = {side:[], traad:[]};
       const org = CanvasRenderingContext2D.prototype.getImageData;
-      CanvasRenderingContext2D.prototype.getImageData = function(x, y, w){ if(w >= 1600) window.__kort.push(w); return org.apply(this, arguments); };
-      showTab('gw');
-    });
-    const klar = await page.waitForFunction(() => window.__kort.length >= 4, null, {timeout:40000}).then(() => true, () => false);
-    t.sand(klar, 'verdenskortene bliver ikke regnet i forvejen');
+      CanvasRenderingContext2D.prototype.getImageData = function(x, y, w){ if(w >= 1600) __kort.side.push(w); return org.apply(this, arguments); };
+      if(!traad){ window.Worker = undefined; return; }
+      /* det samme målested inde i tråden: den melder hvert kort, og meldingen når ikke frem til appen */
+      const maal = '{const P=OffscreenCanvasRenderingContext2D.prototype,o=P.getImageData;P.getImageData=function(x,y,w){if(w>=1600)postMessage({__kort:w});return o.apply(this,arguments);};}\n';
+      const B = window.Blob, W = window.Worker;
+      window.Blob = class extends B { constructor(d, o){ super(o && o.type === 'text/javascript' ? [maal, ...d] : d, o); } };
+      window.Worker = class extends W { constructor(u){ super(u); this.addEventListener('message', e => { if(e.data.__kort){ __kort.traad.push(e.data.__kort); e.stopImmediatePropagation(); } }); } };
+    }, traad);
+    await page.evaluate(() => showTab('gw'));
+    const klar = await page.waitForFunction(() => __kort.side.length + __kort.traad.length >= 4, null, {timeout:40000}).then(() => true, () => false);
+    t.sand(klar, hvor + 'verdenskortene bliver ikke regnet i forvejen');
     await page.evaluate(() => visUnderfane('gw', 'scene')); await page.waitForTimeout(400);
     await page.evaluate(() => document.getElementById('v-ud').click()); await page.waitForTimeout(400);
-    t.lig(await page.evaluate(() => window.__kort), [1688, 1688, 1800, 1800], 'hvert verdenskort regnes præcis én gang');
+    const alle = [1688, 1688, 1800, 1800];
+    t.lig(await page.evaluate(() => __kort), traad ? {side:[], traad:alle} : {side:alle, traad:[]}, hvor + 'hvert verdenskort regnes præcis én gang, og det rigtige sted');
     await ctx.close();
-  }
+  }));
 
   /* periodisk system: mærkaterne må ikke dække felterne, og elektronegativiteten bliver i sit felt */
   await Promise.all([[1280, 720], [1366, 768], [1920, 1080]].map(async ([w, h]) => {
