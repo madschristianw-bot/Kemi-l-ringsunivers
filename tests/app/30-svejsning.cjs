@@ -92,12 +92,12 @@ const spol = async (page, id) => { await page.evaluate(id => { const s = LOD.sc[
     A.ingenFejl(t, fejl); await ctx.close();
   };
 
-  /* ---------- pladsen: opgaven, svarene og de ni afsnit ---------- */
+  /* ---------- pladsen: opgaven, svarene og de ti afsnit ---------- */
   const plads = async ([w, h]) => {
     const {page, ctx, fejl} = await A.aaben(b, w, h);
     for(const k of ['metode', 'svejs', 'lys']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
       const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), o = p.querySelector('.vak-opg'); return {uf:new Set([...document.querySelectorAll('#ufr-lod .uf-knap')].map(e => Math.round(r(e).top))).size, opg:o ? Math.round(r(o).bottom) : 0, h:Math.round(r(p.querySelector('canvas')).height), over:[...p.querySelectorAll('.lod-styr button,.lod-dom,.vak-opg button')].filter(e => e.scrollWidth > e.clientWidth + 1).length}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
-      t.lig(m.uf, 1, hvor + 'de ni afsnit står på én linje'); t.sand(m.opg <= h, hvor + 'opgaven er på skærmen (' + m.opg + ')'); t.sand(m.h >= 180, hvor + 'tegningen er stor nok (' + m.h + ')'); t.lig(m.over, 0, hvor + 'ingen tekst er klippet over'); }
+      t.lig(m.uf, 1, hvor + 'de ti afsnit står på én linje'); t.sand(m.opg <= h, hvor + 'opgaven er på skærmen (' + m.opg + ')'); t.sand(m.h >= 180, hvor + 'tegningen er stor nok (' + m.h + ')'); t.lig(m.over, 0, hvor + 'ingen tekst er klippet over'); }
     /* den længste forklaring (MAG, når der er gættet) skal holde sig over pladen */
     await A.vis(page, ['lod', 'metode']); await page.evaluate(() => { gaetVaelg('lodmetode', 2); LOD.met = 'MAG'; lodMetNy(false); }); const Y = await page.evaluate(() => { const g = CanvasRenderingContext2D.prototype, ft = g.fillText, ud = {}; g.fillText = function(s, x, y){ ud[s] = y; return ft.apply(this, arguments); }; lodTegn('lodMetCv'); g.fillText = ft; return ud; }); t.sand(Y['sort stål'] - Y['SiO₂'] > 25, w + '×' + h + ': forklaringen på tegningen står over pladen (' + Math.round(Y['sort stål'] - Y['SiO₂']) + ')');
     A.ingenFejl(t, fejl); await ctx.close();

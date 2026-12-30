@@ -1530,7 +1530,7 @@
   #view-gw .nyt-et h3{margin:0 0 .3em}
   #view-gw .nyt-et p{margin:0 0 .6em;color:var(--daemp);font-size:.93rem}
   #view-gw .nyt-et > :last-child{margin-bottom:0}
-  :is(#view-gw,#view-vak) button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
+  :is(#view-gw,#view-lod,#view-vak) button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
   #view-gw .nyt-valg{display:flex;flex-wrap:wrap;gap:8px}
   #view-gw .nyt-valg button[aria-pressed="true"]:disabled{opacity:1}
   #view-gw .nyt-valg button.ok{border-color:var(--groen);box-shadow:inset 0 -2px 0 var(--groen)}
@@ -3038,6 +3038,10 @@
   .lod-dom .sv-dom{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)} .sv-dom .god{color:var(--ok)} .sv-dom .skidt{color:#ffb39f}
   .sv-job{margin:10px 0 0} .sv-hoved{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-bottom:7px} .sv-hoved b{flex:1 1 260px;line-height:1.4} .sv-hoved span{display:flex;gap:5px} .sv-job .vak-svar span{align-self:center;margin-right:4px;color:var(--muted)} .sv-hoved button{min-width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);font:600 14px var(--sans);cursor:pointer} .sv-hoved button:hover{border-color:var(--gold)} .sv-hoved button.on{border-color:var(--gold);color:var(--ink)} .sv-hoved button.loest{color:var(--ok);border-color:rgba(90,209,154,.55)}
   .sv-job .vak-svar{display:flex;flex-wrap:wrap;margin-top:0} .sv-job .vak-svar button.nej{border-color:#ff9d83;color:#ffb39f} .sv-job .vak-svar button.ja{border-color:var(--ok);color:var(--ok)} .sv-job p:last-child{margin-bottom:0}
+  .sv-form{font-family:var(--serif,Georgia,serif);margin:2px 0;color:var(--ink)} .sv-job .vak-svar button{white-space:nowrap} #lodGasGo:disabled{opacity:.45;cursor:default}
+  @media(min-width:1180px){ #lodGasOpg .vak-svar{gap:6px} #lodGasOpg .vak-svar button{padding-left:9px;padding-right:9px;font-size:13.5px} }
+  @media(min-width:1180px) and (max-width:1279px){ #ufr-lod{gap:0} #ufr-lod .uf-knap{padding:7px 7px;gap:5px;font-size:13px} #ufr-lod .uf-nr{width:17px;height:17px} }
+  @media(min-width:1350px){ #ufr-lod .uf-knap{padding-left:9px;padding-right:9px} }
   .lod-dom .god>.lod-dh{color:var(--ok)} .lod-dom .skidt>.lod-dh{color:#ffb39f}
   /* ---- Tæthedsprøvning og evakuering (låner .lod-) ---- */
   .vak-lk{position:relative} .vak-lk button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer;padding:0} .vak-lk button:hover,.vak-lk button:focus-visible{border-color:var(--gold);outline:none}
@@ -5192,7 +5196,8 @@
           </div>
           <details class="pfas-mere"><summary>Røg og ozon</summary>
             <p>MMA, MIG og MAG giver meget røg. TIG giver næsten ingen, men lysbuens UV-lys laver <b>ozon</b> af luftens oxygen: 3&nbsp;O₂&nbsp;→&nbsp;2&nbsp;O₃.
-              Røg fra rustfrit stål kan indeholde chrom(VI), som giver kræft. Brug udsugning, hver gang.</p></details>
+              Røg fra rustfrit stål kan indeholde chrom(VI), som giver kræft. Brug udsugning, hver gang.
+              Se <button type="button" class="nyt-link" onclick="visUnderfane('lod','gas')">Farlige gasser</button>.</p></details>
           <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Numrene er fra EN ISO 4063 (gengivet hos TWI, Job Knowledge 1). Kalken i basiske elektroder: TWI, Job Knowledge 83. MMA i blæst: ESAB, »Stick Welding Guide«. Aktiv gas, silicium og mangan:
             The Fabricator, »The blends that bind«. Røg og ozon: BFA Industri, »Svejsning« (2023).</div></details>
         </div>
@@ -5277,7 +5282,58 @@
       </div>
     </div>
 
-    <!-- [9] Før du tænder -->
+    <!-- [9] Farlige gasser -->
+    <div class="card lod-kort">
+      <h2>Farlige gasser <span class="opg-mrk" id="opgmrk-lodgas"></span></h2>
+      <p class="sub">Der opstår gasser, som du hverken kan se eller være sikker på at lugte. Vælg et arbejde, og brug kemien til at finde den farlige.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="lod-valg"><span class="lod-lbl" id="lodGasVH">Arbejde</span><div class="mb-tasks" id="lodGasV" role="group" aria-labelledby="lodGasVH"></div></div>
+            <button type="button" class="btn" id="lodGasGo" disabled>▶ Se igen</button>
+          </div>
+          <div class="lod-scene"><canvas id="lodGasCv" role="img"></canvas></div>
+          <div class="vak-opg sv-job" id="lodGasOpg" aria-live="polite"></div>
+        </div>
+        <div class="lod-h">
+          <div class="lod-dom" id="lodGasUd" aria-live="polite"></div>
+          <div id="gaet-lodgas"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="lodgas">
+            <p><b>Lungerne.</b> Ozon, nitrøse gasser, HF og fosgen angriber de tynde vægge i lungerne. Så kan der sive væske ind, og du kan ikke
+              få luft. Med nitrøse gasser går der typisk 4–8 timer, med fosgen op til et døgn.</p>
+            <p><b>Blodet.</b> CO sætter sig på hæmoglobin, dér hvor O₂ skulle sidde, og holder ca. 240 gange bedre fast. Blodet løber
+              rundt, men det har for lidt oxygen med.</p>
+            <p><b>Luften.</b> Argon, nitrogen og CO₂ skubber oxygenet væk. Kroppen siger ikke til, for du puster stadig din egen CO₂ ud. I en
+              amerikansk opgørelse var hver tiende, der omkom i nitrogen, gået ind for at redde en anden.</p>
+          </div>
+          <details class="pfas-mere"><summary>Sådan beskytter du dig</summary>
+            <ol class="lod-raad">
+              <li><b>Fjern kilden.</b> Tøm og skyl anlægget, og brug aldrig affedter med klor.</li>
+              <li><b>Sug røgen væk</b> med punktudsug tæt på samlingen, og hold hovedet ude af røgen.</li>
+              <li><b>Mål oxygen</b> i brønde, kældre og små teknikrum, før du går ind, og luft ud hele tiden.</li>
+              <li><b>En støvmaske er ikke nok.</b> Et P3-filter stopper røgens partikler, men gasser er enkelte molekyler og går lige igennem. Ved for
+                lidt oxygen hjælper ingen filtermaske. Du skal have luft udefra.</li>
+            </ol></details>
+          <details class="pfas-mere"><summary>Hvis nogen har fået gas i lungerne</summary>
+            <ul class="lod-raad">
+              <li><b>Få dem ud i frisk luft,</b> men gå aldrig selv ind, hvor der kan mangle oxygen.</li>
+              <li><b>Ring 112,</b> hvis de har svært ved at få luft, er sløve eller besvimer.</li>
+              <li><b>Ellers ring til Giftlinjen,</b> 82&nbsp;12&nbsp;12&nbsp;12, også selv om det kun er lidt hoste. Sig, hvilket arbejde I var i gang med.</li>
+            </ul></details>
+          <details class="pfas-mere"><summary>Røg og flusmiddel</summary>
+            <p><b>Røg er ikke en gas,</b> men bittesmå partikler. Zink fra galvaniseret stål giver metalfeber, og røg fra rustfrit stål kan indeholde chrom(VI), som
+              giver kræft. <b>Flusmiddel</b> til sølvlod indeholder ofte fluorid og kan give HF, når det bliver varmt: KHF₂&nbsp;→&nbsp;KF&nbsp;+&nbsp;HF.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Grænseværdier: <a href="https://www.retsinformation.dk/eli/lta/2026/1129" target="_blank" rel="noopener">bekendtgørelse nr. 1129 af 01/12/2026</a>, bilag 2, afsnit A
+            (gælder fra 1. januar 2027). Gasserne og ventetiden ved nitrøse gasser: TWI, »What are the hazards from gases during welding and cutting« og Job Knowledge 30. Ozon: HSE, »Health risks from welding«. CO: sundhed.dk, »Kulilteforgiftning«, og lex.dk, som også har Giftlinjens nummer.
+            Fosgen: UK Health Security Agency. For lidt oxygen: HSE, »Asphyxiation hazards in welding«, og U.S. Chemical Safety Board, »Hazards of Nitrogen Asphyxiation« (2003). Fluorid i flusmiddel: American Welding Society.
+            Tegningerne er forenklede. Tid og mængder er ikke målt.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [10] Før du tænder -->
     <div class="card lod-kort">
       <h2>Før du tænder</h2>
       <p class="sub">En kollega vil lodde på et anlæg. Find de syv fejl på billedet, så brænderen kan blive tændt.</p>
@@ -5290,7 +5346,7 @@
       </div>
     </div>
 
-    <!-- [10] samme afsnit: kølemidlet i flammen og papirerne -->
+    <!-- [11] samme afsnit: kølemidlet i flammen og papirerne -->
     <div class="card lod-kort">
       <div class="lod-to lod-halv">
         <div class="lod-v">
@@ -25648,6 +25704,19 @@ const GAET = {
        f:"Flammen kan tage lidt oxygen fra et oxid, men slet ikke så meget. Der er kun en tynd hinde."}],
     efter:"Skru på oxygenet, og hold øje med regnskabet under flammen."
   },
+  lodgas:{
+    spm:"Du har varmet et tykt rør op i et lille rum og hostet lidt. En time efter har du det fint. Er faren ovre?",
+    svar:[
+      {t:"Ja, når hosten er væk, er gassen også væk", ok:false,
+       f:"Gassen er måske væk, men skaden på lungerne kan være sket. Den mærker du først senere."},
+      {t:"Nej, der kan komme væske i lungerne flere timer efter", ok:true,
+       f:"Rigtigt. Derfor skal du ringe til Giftlinjen eller en læge, også selv om du har det godt."},
+      {t:"Ja, hvis du drikker et glas mælk", ok:false,
+       f:"Det er en gammel myte. Mælken ender i maven, og gassen var i lungerne."},
+      {t:"Ja, gassen er for længst blevet til luft igen", ok:false,
+       f:"Det er lige meget, hvad der sker med gassen bagefter. Det er det, den nåede at gøre i lungerne, der tæller."}],
+    efter:"Vælg »flamme«, og se, hvad der sker i lungerne."
+  },
   lodmetode:{
     spm:"Hvorfor duer MAG-gas med CO₂ ikke til aluminium?",
     svar:[
@@ -31056,7 +31125,7 @@ const LOD = {klar:false, raf:0, sidst:0, sc:{}, ti:0,
   sp:40, varm:'hel', ren:'ren',
   par:0, stang:0, proevet:{}, spurgt:true,
   baggas:'stille', o2:75, gas:'argon', bag:'luft', ror:'sort', amp:40,
-  met:'TIG', vejr:'stille', job:0, jobSvar:{}, jobLoest:{}, lyM:'staal', lyP:'minus',
+  gasJob:'tig', gasSvar:{}, gasLoest:{}, met:'TIG', vejr:'stille', job:0, jobSvar:{}, jobLoest:{}, lyM:'staal', lyP:'minus',
   fundet:new Set(), sidstFejl:null, km:null, kmGaet:{}};
 const lodE = id => document.getElementById(id);
 const LOD_M = KORR_METFARVE;                       // metallerne har samme farve som i Oxidation og korrosion
@@ -31783,7 +31852,123 @@ function lodLyUd(){
 function lodLyNy(){ const s = LOD.sc.lodLyCv; s.koer = false; s.t = 0; lodLyUd(); lodTegn('lodLyCv'); }
 
 /* ============================================================
-   9. FØR DU TÆNDER
+   9. FARLIGE GASSER: HVILKEN OPSTÅR, HVORDAN, OG HVAD GØR DEN?
+============================================================ */
+/* at = atomerne: [grundstof, plads før, plads undervejs, plads efter]. De samme atomer hele vejen, så skemaet går altid op.
+   g = de atomer, der bliver til ét molekyle af den farlige gas. krop: 'vaeske' (straks eller sent), 'blod' eller 'ilt' */
+const LOD_GAS = {
+  O3:{n:'ozon', f:'O₃'}, NO2:{n:'nitrøse gasser', f:'NO₂'}, CO:{n:'kulilte', f:'CO'}, HF:{n:'hydrogenfluorid', f:'HF'}, COCl2:{n:'fosgen', f:'COCl₂'}, ilt:{n:'for lidt oxygen', f:''}
+};
+const LOD_GASJOB = {
+  tig:{knap:'TIG', gas:'O3', spm:'Lysbuen sender stærkt UV-lys ud i luften. Hvad laver det af luftens O₂?', foer:'O₂ fra luften', rx:['3 O₂', '2 O₃'], midt:'UV-lys',
+    at:[['O', -3.7, 0, -3.7, .2, -3.7, .5], ['O', -2.5, 0, -2.5, 0, -2.6, -.2], ['O', -.6, 0, -1.1, .3, -1.5, .5], ['O', .6, 0, 1.1, .3, 1.5, .5], ['O', 2.5, 0, 2.5, 0, 2.6, -.2], ['O', 3.7, 0, 3.7, .2, 3.7, .5]], g:[0, 1, 2], krop:'vaeske', lidt:.3, naar:'hoste og svie med det samme',
+    op:'UV-lyset deler O₂ i to løse O. Hver af dem sætter sig på et andet O₂.', form:'3&nbsp;O₂ → 2&nbsp;O₃', gor:'Irriterer hals og lunger. Meget ozon kan give væske i lungerne.', gr:.1, grt:'må aldrig overskrides', skyt:'Punktudsug tæt på. Ozonen forsvinder hurtigt, når lysbuen er slukket.'},
+  flamme:{knap:'flamme', gas:'NO2', spm:'En stor flamme varmer et tykt rør op i et lille rum. Hvad laver varmen af luftens N₂ og O₂?', foer:'N₂ og O₂ fra luften', rx:['N₂ + 2 O₂', '2 NO₂'],
+    at:[['O', -3.8, 0, -3.3, 0, -3.7, .5], ['N', -.6, 0, -2.1, 0, -2.6, -.15], ['O', 2.6, 0, -.6, 0, -1.5, .5], ['O', 3.8, 0, .6, 0, 1.5, .5], ['N', .6, 0, 2.1, 0, 2.6, -.15], ['O', -2.6, 0, 3.3, 0, 3.7, .5]], g:[0, 1, 2], midt:'2 NO + O₂', krop:'vaeske', naar:'væske i lungerne efter 4–8 timer',
+    op:'I varmen bliver N₂ og O₂ til NO. Ude i luften tager NO mere oxygen og bliver til NO₂.', form:'N₂ + O₂ → 2&nbsp;NO<br>2&nbsp;NO + O₂ → 2&nbsp;NO₂', gor:'Du hoster måske lidt. Væsken i lungerne kommer først flere timer efter.', gr:.5, grt:'i gennemsnit over 8 timer', skyt:'Luft ud, og sluk flammen, når du ikke bruger den.'},
+  mag:{knap:'MAG', gas:'CO', spm:'Dækgassen er argon med CO₂. Hvad bliver CO₂ til i lysbuen, når den mister oxygen?', foer:'CO₂ fra dækgassen', rx:['2 CO₂', '2 CO + O₂'], midt:'varmen i lysbuen',
+    at:[['O', -3.9, 0, -3.9, 0, -3.9, 0], ['C', -2.6, 0, -2.7, 0, -2.75, 0], ['O', -1.3, 0, -.9, -.4, -.6, 0], ['O', 1.3, 0, .9, .4, .6, 0], ['C', 2.6, 0, 2.7, 0, 2.75, 0], ['O', 3.9, 0, 3.9, 0, 3.9, 0]], g:[0, 1], krop:'blod', naar:'bevidstløs, når ca. halvdelen er taget',
+    op:'CO₂ går i stykker i lysbuen. En flamme med for lidt oxygen laver også CO.', form:'2&nbsp;CO₂ → 2&nbsp;CO + O₂', gor:'Tager oxygenets plads i blodet. Hovedpine, kvalme, bevidstløs. Du kan ikke lugte det.', gr:20, grt:'i gennemsnit over 8 timer', skyt:'Udsug, og luft ud. Får du hovedpine, så gå ud med det samme.'},
+  r32:{knap:'rest af R32', gas:'HF', spm:'Der er lidt R32, CH₂F₂, tilbage i røret, når du tænder brænderen. Hvad opstår?', foer:'CH₂F₂ og O₂', rx:['CH₂F₂ + O₂', 'CO₂ + 2 HF'], midt:'varmen i flammen',
+    at:[['C', -2.2, 0, 0, -.3, 0, 0], ['F', -3.1, .75, -2.4, .7, -3.1, 0], ['H', -3.0, -.7, -3.3, -.3, -4.1, 0], ['F', -1.3, .75, 2.2, .8, 3.1, 0], ['H', -1.4, -.7, 3.2, -.3, 4.1, 0], ['O', 2.0, 0, -1.4, -.8, -1.2, 0], ['O', 3.2, 0, 1.4, -.9, 1.2, 0]], g:[1, 2], krop:'vaeske', lidt:.3, naar:'ætser med det samme',
+    op:'Flammen river kølemidlet i stykker, og H går sammen med F. Det gælder alle kølemidler med fluor.', form:'CH₂F₂ + O₂ → CO₂ + 2&nbsp;HF', gor:'Bliver til flussyre i den fugtige hals og i lungerne og ætser dem.', gr:1.8, grt:'i gennemsnit over 8 timer', skyt:'Tøm anlægget, og skyl med nitrogen, før du tænder.'},
+  affedt:{knap:'affedter', gas:'COCl2', spm:'Stålet er lige tørret af med en affedter med klor, C₂Cl₄. Så tænder du lysbuen. Hvad opstår?', foer:'C₂Cl₄ og O₂', rx:['C₂Cl₄ + O₂', '2 COCl₂'], hoej:3.95, midt:'UV-lys og varme',
+    at:[['C', -2.7, 0, -2.2, .1, -2.6, 0], ['Cl', -3.6, .95, -3.3, 1, -3.6, .85], ['Cl', -3.6, -.95, -1.1, 1, -1.6, .85], ['O', 2.1, 0, -.6, -.7, -2.6, -1.2], ['C', -1.5, 0, 1.2, .1, 2.6, 0], ['Cl', -.6, .95, .6, 1.1, 1.6, .85], ['Cl', -.6, -.95, 2.6, .9, 3.6, .85], ['O', 3.3, 0, 1.8, -.9, 2.6, -1.2]], g:[0, 1, 2, 3], krop:'vaeske', naar:'væske i lungerne efter op til et døgn',
+    op:'UV-lys og varme deler affedteren, og hvert C får et O og to Cl.', form:'C₂Cl₄ + O₂ → 2&nbsp;COCl₂', gor:'Du mærker måske næsten ikke noget. Væsken i lungerne kan komme op til et døgn senere.', gr:.02, grt:'i gennemsnit over 8 timer', skyt:'Brug aldrig affedter med klor. Lad andre midler tørre helt væk først.'},
+  baggas:{knap:'baggas i en brønd', gas:'ilt', spm:'Du har skyllet et rør med argon nede i en brønd i en time. Hvad er faren?', foer:'argon fra røret', krop:'ilt', naar:'bevidstløs uden varsel',
+    op:'Argon reagerer ikke, så der opstår ikke noget nyt. Den er tungere end luft, lægger sig i bunden og skubber luften op.', form:'', gor:'Du mærker ikke, at du mangler oxygen. I ren argon besvimer du på sekunder.', skyt:'Mål oxygen, før du går ned, og luft ud hele tiden. Gå aldrig ned efter en, der er faldet om.'}
+};
+/* hvad der står, når svaret er forkert. Først det særlige for arbejdet, ellers det almindelige */
+const LOD_GASNEJ = {
+  O3:'Ozon skal have UV-lys fra en lysbue. Det er der ikke her.', NO2:'Nitrøse gasser skal have både N₂ og stærk varme.', CO:'Der skal være carbon for at lave CO, og det er der ikke i det, der spørges til.', HF:'Der skal være fluor for at lave HF, og det er der ikke her.', COCl2:'Der skal være klor for at lave fosgen, og det er der ikke her.', ilt:'Det kan ske i et lille rum, men her opstår der også en ny gas. Se på atomerne.',
+  'tig-NO2':'Lidt NO₂ kommer der også. Men her spørges der til O₂ alene, og der er ikke nitrogen i.', 'flamme-CO':'En flamme med for lidt oxygen laver CO. Men N₂ og O₂ har ikke noget carbon.', 'mag-O3':'Lysbuen laver også lidt ozon af luften. Men se på CO₂: Hvad er tilbage, når den mister et O?', 'mag-NO2':'Lidt NO₂ kommer der også fra luften. Men der er ikke nitrogen i CO₂.',
+  'r32-CO':'Lidt CO kan der godt komme. Men se på F: Hvad går det sammen med?', 'r32-NO2':'Flammen laver også lidt NO₂ af luften. Men se på F: Hvad går det sammen med?', 'affedt-CO':'Lidt CO kan der godt komme. Men se på Cl: Hvor bliver det af?', 'affedt-O3':'Lysbuen laver også ozon. Men se på Cl: Hvor bliver det af?', 'affedt-NO2':'Lidt NO₂ kommer der også fra luften. Men se på Cl: Hvor bliver det af?',
+  'baggas-NO2':'Argon reagerer ikke, og der er ingen flamme. Der opstår ikke en ny gas.', 'baggas-CO':'Argon reagerer ikke, og der er ingen flamme. Der opstår ikke en ny gas.'
+};
+const LOD_GASNOK = {O2:[['O', -.6, 0], ['O', .6, 0]], N2:[['N', -.56, 0], ['N', .56, 0]]};
+const lodGasR = {H:.62, C:.84, N:.82, O:.80, F:.78, Cl:.98};
+/* én af de farlige molekyler, lille og drejet v */
+function lodGasMol(g, job, x, y, r, v){ const J = LOD_GASJOB[job]; if(J.gas === 'ilt'){ korrKugle(g, x, y, r, ATOM_COL.Ar); return; } const A = J.g.map(i => J.at[i]), mx = A.reduce((q, a) => q + a[5], 0)/A.length, my = A.reduce((q, a) => q + a[6], 0)/A.length, c = Math.cos(v), s = Math.sin(v);
+  A.forEach(a => { const dx = (a[5] - mx)*r, dy = (a[6] - my)*r; korrKugle(g, x + dx*c - dy*s, y + dx*s + dy*c, lodGasR[a[0]]*r, ATOM_COL[a[0]]); }); }
+function lodGasTegn(g, s, B, H){
+  lodBag(g, B, H, '#0a1422', '#101f33'); const smal = B < 560, k = LOD.gasJob, J = LOD_GASJOB[k], fri = !!LOD.gasLoest[k], t = fri ? s.t : 0, ur = s.ur, A = smal ? {b:B, h:H*.56} : {b:Math.round(B*.62), h:H}, K = smal ? {x:0, y:H*.56, b:B, h:H*.44} : {x:A.b, y:0, b:B - A.b, h:H};
+  if(J.gas === 'ilt') lodGasBroend(g, t, ur, A, smal, fri); else lodGasArbejde(g, k, J, t, ur, A, smal, fri);
+  lodGasKrop(g, k, J, t, ur, K, smal, fri);
+}
+/* arbejdet nederst og reaktionen forstørret øverst */
+function lodGasArbejde(g, k, J, t, ur, A, smal, fri){
+  const yP = A.h - (smal ? 30 : 40), X = A.b*.2, bue = k !== 'flamme' && k !== 'r32', pl = {x:A.b*.05, y:smal ? 30 : A.h*.10, b:A.b*.9, h:Math.min(A.h*.46, 190)}, cx = pl.x + pl.b/2, cy = pl.y + pl.h/2 - 5, u = Math.min(pl.b/10.4, (pl.h - 14)/(J.hoej || 2.9));
+  g.save(); g.beginPath(); g.rect(0, 0, A.b, A.h); g.clip();
+  for(let i = 0; i < (smal ? 10 : 20); i++){ const x = (mtTal(i + 400)*A.b + Math.sin(ur*.4 + i)*9), y = pl.y + pl.h + 12 + mtTal(i + 430)*(yP - pl.y - pl.h - 24); if(Math.abs(x - X) < 46) continue; g.save(); g.globalAlpha = .6; (i % 5 ? lodN2 : lodO2m)(g, x, y, smal ? 3.4 : 4.2, ur + i); g.restore(); }
+  lodMetal(g, q => q.rect(-4, yP, A.b + 4, A.h - yP + 4), k === 'r32' ? LOD_M.Cu : k === 'tig' ? '#c3cbd3' : LOD_M.Fe, yP, A.h, {x0:0, x1:A.b}); mtSkrift(g, {tig:'rustfrit stål', flamme:'tykt rør', mag:'sort stål', r32:'kobberrør', affedt:'affedtet stål'}[k], A.b - 14, (yP + A.h)/2, smal ? 12 : 13, korrPaa(k === 'r32' ? LOD_M.Cu : LOD_M.Fe), 'right', 700);
+  if(k === 'affedt'){ g.fillStyle = 'rgba(168,224,99,.35)'; g.fillRect(0, yP - 3, A.b, 3); }
+  /* lyset eller varmen op til den forstørrede del */
+  const l = g.createLinearGradient(0, yP, 0, pl.y + pl.h); l.addColorStop(0, bue ? 'rgba(120,170,255,.34)' : 'rgba(255,170,80,.30)'); l.addColorStop(1, bue ? 'rgba(120,170,255,.07)' : 'rgba(255,170,80,.06)'); g.fillStyle = l; g.beginPath(); g.moveTo(X - 8, yP - 6); g.lineTo(pl.x + 12, pl.y + pl.h); g.lineTo(pl.x + pl.b - 12, pl.y + pl.h); g.lineTo(X + 8, yP - 6); g.closePath(); g.fill();
+  const z = smal ? .62 : mtKlem(A.h/420, .6, .95);
+  if(bue){ lodBue(g, X, yP - 20*z, yP, 78*z, 13*z, ur); g.save(); g.translate(X, yP - 20*z); g.scale(z, z); g.rotate(-.5); if(k === 'mag'){ g.fillStyle = '#c98f55'; g.fillRect(-14, -74, 28, 60); g.fillStyle = '#39424c'; g.fillRect(-11, -190, 22, 118); } else lodTigBraender(g); g.restore(); }
+  else { g.save(); lodFlamme(g, X - 46*z, yP - 52*z, .85, (k === 'flamme' ? 92 : 66)*z, 1, ur, {br:(k === 'flamme' ? 26 : 17)*z}); g.restore(); g.save(); g.translate(X - 46*z, yP - 52*z); g.rotate(.85); g.fillStyle = '#b87a45'; g.fillRect(-52*z, -6*z, 52*z, 12*z); g.fillStyle = '#39424c'; g.fillRect(-150*z, -9*z, 100*z, 18*z); g.restore(); }
+  /* forstørrelsen */
+  g.fillStyle = 'rgba(8,16,28,.93)'; g.strokeStyle = fri && t > 3.6 ? 'rgba(255,157,131,.75)' : 'rgba(140,175,220,.45)'; g.lineWidth = 1.5; korrRund(g, pl.x, pl.y, pl.b, pl.h, 14); g.fill(); g.stroke(); g.beginPath(); g.rect(pl.x, pl.y, pl.b, pl.h); g.clip();
+  const a = mtBlid((t - .5)/1.5), b = mtBlid((t - 2.2)/1.5), glod = Math.max(0, 1 - Math.abs(t - 2.1)/1.3)*(t > 0 ? 1 : 0);
+  if(glod > .02){ const q = g.createRadialGradient(cx, cy, 4, cx, cy, pl.b*.45); q.addColorStop(0, bue ? `rgba(150,190,255,${.55*glod})` : `rgba(255,180,90,${.55*glod})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(pl.x, pl.y, pl.b, pl.h); }
+  J.at.map((o, i) => { const x = o[1] + (o[3] - o[1])*a + (o[5] - o[3])*b, y = o[2] + (o[4] - o[2])*a + (o[6] - o[4])*b, ry = .035*Math.sin(ur*3 + i*2) + glod*.10*Math.sin(ur*17 + i*3); return [o[0], cx + (x + ry)*u, cy + (y + (k === 'affedt' ? .1*b : -.05))*u + ry*u*.6]; }).sort((p, q) => lodGasR[q[0]] - lodGasR[p[0]]).forEach(([el, x, y]) => lodAtom(g, x, y, lodGasR[el]*u, ATOM_COL[el], el));
+  g.restore(); const px = smal ? 13 : 15; lodMrk(g, t < 1 ? fri ? J.rx[0] : J.foer : t < 3.2 ? J.midt : J.rx[1], cx, pl.y + pl.h, {px, fed:700, farve:t >= 3.2 ? '#ffb39f' : '#dfeaf8', kant:t >= 3.2 ? '#ff9d83' : 'rgba(140,175,220,.45)', bag:'rgba(8,16,28,.96)'});
+}
+/* brønden, der fyldes med argon nedefra */
+function lodGasBroend(g, t, ur, A, smal, fri){
+  const x0 = A.b*.13, x1 = A.b*.87, y0 = smal ? 34 : A.h*.13, y1 = A.h - 18, fyld = mtBlid(t/5.5), yF = y1 - (y1 - y0)*(.10 + .82*fyld), r = smal ? 3.8 : 5; g.save(); g.beginPath(); g.rect(0, 0, A.b, A.h); g.clip();
+  g.fillStyle = '#1b2a3c'; g.fillRect(0, y0, x0, A.h); g.fillRect(x1, y0, A.b, A.h); g.fillRect(0, y1, A.b, A.h); g.strokeStyle = '#4d627c'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, y0); g.lineTo(x0, y0); g.lineTo(x0, y1); g.lineTo(x1, y1); g.lineTo(x1, y0); g.lineTo(A.b, y0); g.stroke();
+  /* mennesket: hovedet er dér, hvor luften bliver målt */
+  const mx = x0 + (x1 - x0)*.47, mh = Math.min((y1 - y0)*.74, (x1 - x0)*.44), my = y1 - mh, hr = mh*.105, sv = fri && t > 7 ? Math.min(1, (t - 7)/.9) : 0; g.save(); g.translate(mx, y1 - hr*1.25*mtBlid(sv)); g.rotate(-Math.PI/2*mtBlid(sv)); g.fillStyle = '#4a7fbf'; korrRund(g, -hr*1.25, -mh*.76, hr*2.5, mh*.40, hr*.6); g.fill(); g.fillRect(-hr*1.05, -mh*.40, hr*.95, mh*.40); g.fillRect(hr*.1, -mh*.40, hr*.95, mh*.40); g.beginPath(); g.arc(0, -mh + hr, hr, 0, 7); g.fillStyle = '#e8b996'; g.fill(); g.beginPath(); g.arc(0, -mh + hr*.86, hr*1.1, Math.PI, 0); g.fillStyle = '#f1c75e'; g.fill(); g.restore();
+  /* røret med baggas */
+  const yR = y1 - (smal ? 24 : 40), xR = x0 + (x1 - x0)*.68; lodMetal(g, q => q.rect(xR, yR - 9, x1 - xR + 2, 18), '#c3cbd3', yR - 9, yR + 9, {x0:xR, x1});
+  /* gasserne: hvert punkt er luft over fladen og argon under */
+  const n = smal ? 70 : 150; for(let i = 0; i < n; i++){ const x = x0 + 10 + ((i*.6180339) % 1)*(x1 - x0 - 20) + 3*Math.sin(ur*.9 + i), y = y0 + 8 + ((i + .5)/n)*(y1 - y0 - 18) + 3*Math.cos(ur*.8 + i*2), ar = y > yF + 34*(mtTal(i + 60) - .5); if((sv < .1 ? Math.abs(x - mx) < hr*1.35 && y > my - 6 : x > mx - mh - 4 && x < mx + 6 && y > y1 - hr*2.7) || (x > xR - 8 && y > yR - 32 && y < yR + 14)) continue; g.save(); g.globalAlpha = .9; if(ar) korrKugle(g, x, y, r, ATOM_COL.Ar); else (i % 5 ? lodN2 : lodO2m)(g, x, y, r*.86, ur*.7 + i); g.restore(); }
+  for(let i = 0; i < 7; i++){ const q = (ur*.5 + i/7) % 1; g.save(); g.globalAlpha = 1 - q; korrKugle(g, xR - 4 - 60*q, yR + 8*Math.sin(i*3)*q + 10*q, r, ATOM_COL.Ar); g.restore(); }
+  /* måleren ved hovedet */
+  const o2 = lodGasIlt(t), px = smal ? 13 : 15; lodMrk(g, 'oxygen: ' + (fri ? mbNum(o2, 0) + ' %' : '?'), mx + hr*1.8, my - 6 < y0 + 14 ? y0 + 16 : my - 6, {til:'left', px, fed:700, farve:!fri ? '#dfeaf8' : o2 < 10 ? '#ff9d83' : o2 < 18 ? '#ffd27a' : '#5ad19a', bag:'rgba(8,16,28,.94)', kant:'rgba(140,175,220,.45)'});
+  mtSkrift(g, 'argon', xR + (x1 - xR)/2, yR - 20, 13, '#80d1e3', 'center', 700); g.restore();
+}
+const lodGasIlt = t => 21 - 17*mtBlid((t - 1.6)/4.2);
+/* hvad der sker i kroppen */
+function lodGasKrop(g, k, J, t, ur, K, smal, fri){
+  const cx = K.x + K.b/2, blod = J.krop !== 'vaeske', v = mtBlid((t - 6.2)/3)*(J.lidt || 1), r0 = smal ? 4 : 5; g.save(); g.beginPath(); g.rect(K.x, K.y, K.b, K.h); g.clip(); g.fillStyle = 'rgba(255,255,255,.028)'; g.fillRect(K.x, K.y, K.b, K.h); g.fillStyle = 'rgba(140,175,220,.25)'; smal ? g.fillRect(K.x, K.y, K.b, 1) : g.fillRect(K.x, K.y, 1, K.h);
+  mtSkrift(g, !fri ? 'Hvor rammer gassen?' : blod ? 'I blodet' : 'I lungen', smal ? K.x + 14 : cx, K.y + 20, 14, '#f4f8fb', smal ? 'left' : 'center', 700);
+  if(!blod || !fri){ /* en alveole med luftvejen øverst og et blodkar nedenunder */
+    const R = Math.min(K.b*.34, K.h*(smal ? .235 : .255)), cy = K.y + K.h*(smal ? .49 : .445), skad = fri && t > 4.6 ? mtBlid((t - 4.6)/1.4) : 0, vaeg = korrBland('#e9a197', 0, 0), kar = cy + R + 18;
+    g.strokeStyle = skad > .1 ? '#ff6b4d' : vaeg; g.lineWidth = 5; g.beginPath(); g.arc(cx, cy, R, -Math.PI/2 + .28, -Math.PI/2 - .28 + 2*Math.PI); g.stroke(); g.lineWidth = 4; [-1, 1].forEach(q => { g.beginPath(); g.moveTo(cx + q*R*.276, cy - R*.96); g.lineTo(cx + q*R*.24, K.y + (smal ? 30 : 38)); g.stroke(); });
+    if(v > 0){ g.save(); g.beginPath(); g.arc(cx, cy, R - 3, 0, 7); g.clip(); const y = cy + R - 1.35*R*v; g.fillStyle = 'rgba(255,190,170,.62)'; g.beginPath(); g.moveTo(cx - R, y); for(let x = -R; x <= R; x += 8) g.lineTo(cx + x, y + 2*Math.sin(ur*2 + x*.09)); g.lineTo(cx + R, cy + R); g.lineTo(cx - R, cy + R); g.fill(); g.restore(); }
+    for(let i = 0; i < 9; i++){ const w = i*2.4 + ur*.25, q = R*.72*Math.sqrt(mtTal(i + 520)), x = cx + Math.cos(w)*q, y = cy + Math.sin(w)*q; if(v > 0 && y > cy + R - 1.35*R*v - 8) continue; (i % 4 ? lodN2 : lodO2m)(g, x, y, r0, ur + i); }
+    if(fri && t > 3.7) for(let i = 0; i < 8; i++){ const q = (t - 3.7 - i*.28)/1.5; if(q <= 0) continue; const w = i*2.1 + .6, e = Math.min(1, q), sx = smal ? cx - 60 : K.x - 6, tx = cx + Math.cos(w)*(R - 9), ty = cy + Math.abs(Math.sin(w))*(R - 9)*(i % 2 ? 1 : .5), top = K.y + (smal ? 30 : 38), x = e < .45 ? sx + (cx - sx)*(e/.45) : cx + (tx - cx)*((e - .45)/.55), y = e < .45 ? top + (smal ? 0 : 24*(1 - e/.45)) : top + (ty - top)*((e - .45)/.55); g.save(); g.globalAlpha = 1; lodGasMol(g, k, x, y, r0*1.15, ur + i); g.restore(); }
+    g.fillStyle = 'rgba(190,40,45,.55)'; korrRund(g, K.x + 14, kar - 9, K.b - 28, 20, 10); g.fill(); for(let i = 0; i < 5; i++){ const x = K.x + 22 + ((ur*22 + i*(K.b - 44)/5) % (K.b - 44)); g.beginPath(); g.ellipse(x, kar + 1, 9, 6, 0, 0, 7); g.fillStyle = '#d8463f'; g.fill(); g.beginPath(); g.ellipse(x, kar + 1, 4.5, 2.6, 0, 0, 7); g.fillStyle = '#a92c2b'; g.fill(); }
+    if(t < 7.4 && (!smal || !fri)) mtSkrift(g, 'blodet henter O₂ her', cx, kar + 23, 12.5, '#c9d9ee', 'center', 600); if(fri && v > .35) lodMrk(g, 'væske', cx, cy + R*.62, {px:12.5, farve:'#ffd9cd'});
+  } else { /* ét rødt blodlegeme med de fire pladser i hæmoglobin */
+    const cy = K.y + K.h*(smal ? .47 : .455), R = Math.min(K.b*.40, K.h*(smal ? .31 : .33)), l = g.createRadialGradient(cx, cy, R*.1, cx, cy, R); l.addColorStop(0, '#9c2b2b'); l.addColorStop(.6, '#cf4640'); l.addColorStop(1, '#8a2222'); g.fillStyle = l; g.beginPath(); g.ellipse(cx, cy, R, R*.88, 0, 0, 7); g.fill();
+    const co = k === 'mag', skift = [5, 6.4], tom = [3.4, 4.6, 5.8]; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b], i) => { const x = cx + a*R*.40, y = cy + b*R*.36, w = i*.8 + .12*Math.sin(ur*2 + i), rr = R*.115; g.beginPath(); g.arc(x, y, R*.27, 0, 7); g.fillStyle = 'rgba(40,6,10,.55)'; g.fill(); g.strokeStyle = 'rgba(255,210,200,.4)'; g.lineWidth = 1.2; g.stroke();
+      const T = co ? skift[i] : tom[i], q = T === undefined ? 0 : mtBlid((t - T)/1.1); if(q < 1){ g.save(); g.globalAlpha = 1 - q; lodO2m(g, x + a*q*R*.7, y + b*q*R*.6, rr, w); g.restore(); } if(co && q > 0){ g.save(); g.globalAlpha = q; lodCO(g, x + (1 - q)*(K.x - 6 - x)*.6, y - (1 - q)*R*.5, rr, w); g.restore(); } });
+    const n = co ? skift.filter(T => t > T + .8).length : 4 - tom.filter(T => t > T + .8).length; mtSkrift(g, co ? n + ' af 4 pladser er taget af CO' : 'O₂ på ' + n + ' af 4 pladser', cx, cy + R*.88 + 18, 13, '#dfeaf8', 'center', 600);
+  }
+  if(fri && t > 7.4) lodMrk(g, J.naar, cx, K.y + K.h - (smal ? 16 : 20), {px:smal ? 12.5 : 13, fed:700, farve:'#ff9d83', kant:'#ff9d83', bag:'rgba(8,16,28,.94)'}); g.restore();
+}
+/* 0,1 ppm = 1 ud af 10 millioner molekyler */
+function lodGasGr(p){ const n = Math.round(1e6/p); return mbNum(p, p < .1 ? 2 : p < 10 ? 1 : 0) + ' ppm: 1 ud af ' + (n >= 1e6 ? (n/1e6).toLocaleString('da-DK') + ' millioner' : (Math.round(n/1e4)*1e4).toLocaleString('da-DK')) + ' molekyler'; }
+function lodGasUd(){
+  const k = LOD.gasJob, J = LOD_GASJOB[k], G = LOD_GAS[J.gas], fri = !!LOD.gasLoest[k], u = lodE('lodGasUd'); lodVaelgKnap('lodGasV', k); lodE('lodGasGo').disabled = !fri; u.className = 'lod-dom' + (fri ? ' skidt' : '');
+  const h = !fri ? '<p>Her kommer, hvordan gassen opstår, hvad den gør ved dig, og hvad du gør ved den.</p>' : `<p><b class="lod-dh">${G.f ? G.f + ', ' + G.n : 'For lidt oxygen'}</b></p><dl class="sv-fakta"><dt>Opstår</dt><dd>${J.op}${J.form ? `<div class="sv-form">${J.form}</div>` : ''}</dd><dt>Gør</dt><dd>${J.gor}</dd><dt>Grænse</dt><dd>${J.gr ? lodGasGr(J.gr) + (J.gas === 'O3' ? ', og det ' + J.grt : ', ' + J.grt) : 'Luft har 21&nbsp;% oxygen. Under 10&nbsp;% kan det dræbe'}.</dd><dt>Husk</dt><dd>${J.skyt}</dd></dl>`;
+  if(u.dataset.h !== h){ u.dataset.h = h; u.innerHTML = h; }
+  lodE('lodGasCv').setAttribute('aria-label', (J.gas === 'ilt' ? 'En brønd med et rør, der bliver skyllet med argon. ' : `${J.knap}: ${J.foer}, forstørret. `) + (fri ? `${G.f ? 'Der opstår ' + G.n + ', ' + G.f : 'Argonen skubber luften op'}. ${J.naar[0].toUpperCase() + J.naar.slice(1)}.` : 'Svaret er ikke givet endnu.'));
+}
+function lodGasOpgUd(){
+  const k = LOD.gasJob, J = LOD_GASJOB[k], sv = LOD.gasSvar[k], ok = sv === J.gas, n = Object.keys(LOD.gasLoest).length, i = Object.keys(LOD_GASJOB).indexOf(k), naeste = Object.keys(LOD_GASJOB).find(q => !LOD.gasLoest[q]);
+  lodE('lodGasOpg').innerHTML = `<div class="sv-hoved"><b>${J.spm}</b></div><div class="vak-svar">${Object.entries(LOD_GAS).map(([v, G]) => `<button type="button" data-v="${v}" class="${sv === v ? ok ? 'ja' : 'nej' : ''}">${G.n}${G.f ? ' ' + G.f : ''}</button>`).join('')}</div>`
+    + (sv ? `<p style="margin-top:8px"><b class="${ok ? 'god' : 'skidt'}">${ok ? 'Rigtigt' : 'Nej'}.</b> ${ok ? 'Se, hvad der sker.' + (naeste ? ` <button type="button" class="nyt-link" data-naeste="${naeste}">Næste arbejde</button>` : ' Du har fundet alle seks.') : LOD_GASNEJ[k + '-' + sv] || LOD_GASNEJ[sv]}</p>` : '');
+  opgMrk('lodgas', Object.keys(LOD_GASJOB).length, n);
+}
+function lodGasNy(k){ LOD.gasJob = k; const s = LOD.sc.lodGasCv; s.koer = false; s.t = LOD.gasLoest[k] ? s.slut : 0; lodGasOpgUd(); lodGasUd(); lodTegn('lodGasCv'); lodStart(); }
+function lodGasSvar(v){ const k = LOD.gasJob, ny = v === LOD_GASJOB[k].gas && !LOD.gasLoest[k]; LOD.gasSvar[k] = v; if(ny) LOD.gasLoest[k] = true; lodGasOpgUd(); lodGasUd(); if(ny) lodForfra('lodGasCv'); }
+
+/* ============================================================
+   10. FØR DU TÆNDER
 ============================================================ */
 const LOD_FEJL = [
   {id:'mano', n:'Manometeret', h:'Der var stadig kølemiddel i røret', t:'Viseren stod på 4,7 bar, så anlægget var ikke tømt. I flammen bliver kølemidlet til giftig røg, og trykket blæser det smeltede lod ud. Kølemidlet skal opsamles af en med certifikat.',
@@ -31894,7 +32079,7 @@ function lodKnapper(id, liste, paa){
   h.addEventListener('click', e => { const b = e.target.closest('button'); if(b) paa(b.dataset.v); });
 }
 function lodVaelgKnap(id, v){ lodE(id).querySelectorAll('button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-const LOD_GAET = ['lodmaal', 'lodfuge', 'lodnitro', 'lodflamme', 'lodmetode', 'lodsvejs', 'lodlys'];
+const LOD_GAET = ['lodmaal', 'lodfuge', 'lodnitro', 'lodflamme', 'lodmetode', 'lodsvejs', 'lodlys', 'lodgas'];
 function lodByg(){
   lodScene('lodMaalCv', {hoejde:lodHoej(480, 330, 520), tegn:lodMaalTegn});
   lodScene('lodFugeCv', {hoejde:lodHoej(300, 340, 440), tegn:lodFugeTegn, slut:8, koer:false, paaTid:lodFugeUd});
@@ -31938,6 +32123,10 @@ function lodByg(){
   lodKnapper('lodLyM', [['staal', 'stål'], ['alu', 'aluminium']], v => { LOD.lyM = v; lodLyNy(); });
   lodKnapper('lodLyP', [['minus', 'minus'], ['plus', 'plus'], ['veksel', 'vekselstrøm']], v => { LOD.lyP = v; lodLyNy(); });
   lodE('lodLyGo').addEventListener('click', () => lodForfra('lodLyCv'));
+  lodScene('lodGasCv', {hoejde:B => B < 560 ? 520 : mtKlem(window.innerHeight - 440, 230, 460), tegn:lodGasTegn, slut:10, koer:false, paaTid:lodGasUd});
+  lodKnapper('lodGasV', Object.entries(LOD_GASJOB).map(([k, J]) => [k, J.knap]), lodGasNy);
+  lodE('lodGasGo').addEventListener('click', () => lodForfra('lodGasCv'));
+  lodE('lodGasOpg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.naeste){ lodGasNy(b.dataset.naeste); const n = lodE('lodGasOpg').querySelector('.vak-svar button'); if(n) n.focus({preventScroll:true}); return; } lodGasSvar(b.dataset.v); });
 
   lodRumByg();
   lodKnapper('lodKm', LOD_KM.map(k => [k.r, k.r]), v => { LOD.km = v; lodKmUd(); });
@@ -31947,7 +32136,7 @@ function initLod(){
   if(!LOD.klar){
     if(!lodE('view-lod')) return;
     LOD.klar = true; lodByg(); LOD_GAET.forEach(pfasGaetFokus);
-    lodSaetT(20); lodFugeUd(); lodValgUd(); lodNiUd(); lodFlamUd(); lodMetUd(); lodOpgUd(); lodSvUd(); lodLyUd(); lodFindUd(); lodKmUd();
+    lodSaetT(20); lodFugeUd(); lodValgUd(); lodNiUd(); lodFlamUd(); lodMetUd(); lodOpgUd(); lodSvUd(); lodLyUd(); lodGasUd(); lodGasOpgUd(); lodFindUd(); lodKmUd();
     lodE('view-lod').addEventListener('click', e => { /* gætteboksen bliver tegnet om af klikket, så e.target er ikke længere på siden: brug vejen, klikket kom ad */ if(e.composedPath().some(q => q.matches && q.matches('#gaet-lodflamme,#gaet-lodmetode,.gaet-vent'))){ lodFlamUd(); lodMetUd(); } });
     window.addEventListener('resize', () => { clearTimeout(LOD.str); LOD.str = setTimeout(() => { if(LOD.klar) lodStart(); }, 120); });
   }
@@ -42094,9 +42283,10 @@ const UNDERFANER = {
     ['nitro',  'Baggas',                   [4]],
     ['flamme', 'Flammen',                  [5]],
     ['metode', 'Svejsemetoder',            [6]],
-    ['svejs',  'TIG-svejsning',            [7]],
+    ['svejs',  'TIG',                      [7]],
     ['lys',    'Lysbuen',                  [8]],
-    ['foer',   'Før du tænder',            [9, 10]]
+    ['gas',    'Farlige gasser',           [9]],
+    ['foer',   'Før du tænder',            [10, 11]]
   ],
   vak: [
     ['gas',    'Hvilken gas?',             [1]],
