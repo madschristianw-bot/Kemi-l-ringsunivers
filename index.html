@@ -2704,21 +2704,33 @@
   /* ladningsbyggeren: protoner og elektroner stillet op parvis */
   .ell-vaeg{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
     padding:13px 15px}
-  .ell-raekke{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:5px 0}
-  .ell-navn{font-size:calc(12.5px + var(--tekst));color:var(--muted);min-width:104px}
-  .ell-prikker{display:flex;flex-wrap:wrap;gap:4px}
-  .ell-prik{width:15px;height:15px;border-radius:50%;flex:none;position:relative;opacity:.42}
-  .ell-prik.plus{background:#e8533f}
-  .ell-prik.minus{background:#9fd0ff}
+  .ell-navn{font-size:calc(12.5px + var(--tekst));color:var(--muted)} .ell-navn b{color:var(--ink);font-size:1.15em}
+  .ell-prikker{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:9px}
+  .ell-par{display:grid;gap:3px;opacity:.5}
+  .ell-prik{width:16px;height:16px;border-radius:50%;box-sizing:border-box;font:700 13px/15px var(--sans);text-align:center;color:#0b1a2b}
+  .ell-prik.plus{background:#e8533f;color:#fff}
+  .ell-prik.minus{background:#8ccaff}
+  .ell-prik.hul{border:1.5px dashed var(--muted);color:transparent}
   /* dem uden makker er hele pointen — de lyser */
-  .ell-prik.alene{opacity:1;box-shadow:0 0 0 2px rgba(241,199,94,.85)}
+  .ell-par.alene{opacity:1} .ell-par.alene>:not(.hul){box-shadow:0 0 0 2px rgba(241,199,94,.85)}
+  /* atomet: skallerne, elektronerne og feltet, hvor de løse bliver liggende */
+  .ell-atom svg{display:block;width:100%;max-width:470px;margin:0 auto}
+  .ell-atom text{font-family:var(--sans);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .ell-skal{fill:none;stroke:#3d5f8a;stroke-width:1.3} .ell-skal.tom{stroke-dasharray:4 5;opacity:.75}
+  .ell-atom .ell-ksym{font-family:var(--serif);font-size:23px;font-weight:700;fill:#fff} .ell-atom .ell-kz{font-size:13px;font-weight:700;fill:#fff}
+  .ell-el{cursor:pointer} .ell-el text{font-size:13px;font-weight:700;fill:#0b1a2b} .ell-el circle{stroke:#0d1b2a;stroke-width:1} .ell-el:hover circle{stroke:#fff;stroke-width:2} .ell-el.ekstra circle,.ell-el.loes circle{stroke:var(--gold);stroke-width:2}
+  .ell-loesfelt{fill:rgba(13,27,42,.45);stroke:var(--line);stroke-dasharray:5 5} .ell-atom .ell-loestxt{font-size:12.5px;font-weight:600;fill:var(--ink)} .ell-atom .ell-loestxt.svag{font-weight:400;fill:var(--muted)}
+  .ell-arb{display:grid;gap:16px} .ell-arb>*{min-width:0} .ell-styr{display:flex;flex-wrap:wrap;gap:8px} .ell-styr>.mb-tasks{flex:1 0 100%}
+  .ell-urrk{align-items:center;margin-top:10px} .ell-urrk .ell-fod{flex:1 1 260px;margin:0}
+  .ell-hop{align-items:center;margin:0 0 18px} .ell-hop span{font-size:calc(12.5px + var(--tekst));color:var(--muted);margin-right:4px}
+  .ell-fundet{animation:ell-fundet 1.8s ease-out} @keyframes ell-fundet{0%,55%{box-shadow:0 0 0 8px rgba(241,199,94,.13),0 0 0 9px rgba(241,199,94,.5)} 100%{box-shadow:0 0 0 8px transparent,0 0 0 9px transparent}}
   .ell-note{font-size:calc(12.5px + var(--tekst));line-height:1.6;color:var(--muted);margin:11px 0 0}
   .ell-note b{color:var(--ink)}
   .ell-status{font-size:calc(12.5px + var(--tekst));color:var(--muted);margin:9px 0 0}
   .ell-regne{font-family:var(--mono);font-size:calc(12.5px + var(--tekst));line-height:1.65;color:var(--muted);
     margin:11px 0 0;overflow-x:auto}
-  .ell-svar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;
-    margin-top:14px}
+  .ell-svar{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;
+    margin-top:12px}
   .ell-svar-blok{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;
     padding:9px 12px}
   .ell-svar-blok span{display:block;font-size:calc(10.5px + var(--lille));letter-spacing:.06em;
@@ -2739,7 +2751,7 @@
   .ell-resultat span{font-family:var(--mono);font-size:15px;color:var(--muted)}
   .ell-resultat b{font-family:var(--mono);font-size:27px;font-weight:700;color:var(--gold)}
   .ell-resultat i{font-style:normal;font-size:15px;color:var(--muted)}
-  .ell-lerred{display:block;margin-top:14px;border-radius:10px;overflow:hidden}
+  .ell-lerred{display:block}
   .ell-fod{font-size:calc(11.5px + var(--lille));color:var(--muted);margin:7px 0 0;line-height:1.5}
   /* felterne i »Regn selv« */
   .ell-rfelter{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px}
@@ -3342,6 +3354,13 @@
     #view-el .ell-afsnit.flet>*{margin:0}
     #view-el .ell-blok-bred{grid-column:1/-1;columns:2;column-gap:34px} .ell-blok-bred .ell-h3{column-span:all} .ell-blok-bred :is(p,li){break-inside:avoid}
     .ell-afsnit p,.ell-afsnit ul{max-width:118ch}
+    /* værktøjet øverst på siden: knapperne til venstre, tegningen ved siden af og teksten under */
+    #view-el>.sub,#view-el .uf-panel>.sub{max-width:none} #view-el .card{padding-top:14px} #view-el .card>h2{margin-bottom:3px} #view-el .card>.sub{margin-bottom:12px} #view-el .ell-vaerk{padding:13px 17px 15px;margin:0 0 20px} #view-el .ell-vaerk-und{margin-bottom:12px}
+    .ell-arb{align-items:start;gap:0 26px} .ell-arb-lad{grid-template-columns:232px minmax(0,1fr) minmax(0,1.12fr)} .ell-arb-to{grid-template-columns:minmax(0,.5fr) minmax(0,1fr)}
+    .ell-svar-lad{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,.9fr)} .ell-svar-lad b{white-space:nowrap}
+    .ell-arb-lad .ell-styr{flex-direction:column;align-items:stretch} .ell-arb-lad .ell-styr>.mb-tasks{flex:none;gap:5px;margin-bottom:4px} .ell-arb-lad .ell-styr .mb-task{padding:5px 9px}
+    .ell-atom svg{max-height:clamp(236px,calc(100vh - 398px),350px)}
+    @media(max-height:660px){#view-el .card{padding-top:9px} #view-el .card>.sub{margin-bottom:7px} #view-el .ell-vaerk{padding-top:9px} #view-el .ell-vaerk-und{margin-bottom:7px} #view-el .ell-svar{margin-top:8px} #view-el .ell-vaerk .ell-note{margin:6px 0}}
     /* periodiske systemer: skriften følger feltets størrelse (1366 px → ca. 1, 1768 px og op → 1,28) */
     :root{--u:clamp(.87px,.0725vw,1.28px)}
     body{background-position:0 0;background-image:radial-gradient(1200px 700px at 70% -110px, #18335a 0%, transparent 55%)}
@@ -5812,6 +5831,21 @@
     <div class="card">
       <h2>Hvad ladning er</h2>
       <p class="sub">Ladning er en egenskab ved de samme tre partikler, du byggede atomer af — og det er den, der driver alt det elektriske i et køleanlæg.</p>
+      <div class="ell-vaerk">
+        <div class="ell-vaerk-h">Tag elektroner af og på</div>
+        <div class="ell-vaerk-und">Vælg et grundstof, og flyt elektroner med knapperne eller ved at klikke på dem. Protonerne rører sig ikke, og det er forskellen, der bliver til en ladning.</div>
+        <div class="ell-arb ell-arb-lad">
+          <div class="ell-styr">
+            <div class="mb-tasks" id="ellStofRk"></div>
+            <button class="btn" id="ellAf" onclick="ellSkift(1)">Tag en elektron af</button>
+            <button class="btn" id="ellPaa" onclick="ellSkift(-1)">Sæt en elektron på</button>
+            <button class="btn" onclick="ellTypisk()">Den ion, stoffet plejer at danne</button>
+            <button class="btn" onclick="ellNulstil()">Neutralt atom</button>
+          </div>
+          <div class="ell-atom" id="ellAtom"></div>
+          <div id="ellLadningUd"></div>
+        </div>
+      </div>
       <div class="ell-afsnit">
       <div class="ell-blok-tekst"><div class="ell-h3">Du har allerede arbejdet med ladning</div><p>Du har bygget atomer op af tre partikler: <b>protoner</b>, <b>neutroner</b> og <b>elektroner</b>. Du har set, at et atom bliver til en <b>ion</b>, så snart antallet af elektroner ikke passer med antallet af protoner — det er derfor natrium bliver Na<sup>+</sup> og klor bliver Cl<sup>−</sup>. Og i korrosionsafsnittet så du elektroner vandre fra det ene metal til det andet, så der løb en strøm helt uden ydre spændingskilde.</p><p>Ellære er ikke et nyt fag med nye partikler. Det er den samme ladning og de samme elektroner. Forskellen er, at vi nu følger dem gennem en ledning i stedet for gennem et stykke rør, der tærer.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Ladning er en egenskab, ikke et stof</div><p><b>Ladning</b> er ikke noget, du kan hælde op i en spand eller tappe af en flaske. Det er en <b>egenskab</b> ved en partikel — på samme måde som masse er det. En proton <i>har</i> ladning, ligesom den <i>har</i> masse. Du kan ikke skille de to ting ad og gemme ladningen for sig.</p><p>Der findes kun to slags ladning: den, vi kalder <b>positiv (+)</b>, og den, vi kalder <b>negativ (−)</b>. Plus og minus er ikke mere end navne, som fysikerne valgte for et par hundrede år siden. Det vigtige er, at de to slags opfører sig modsat over for hinanden.</p></div>
@@ -5825,23 +5859,27 @@
       <div class="ell-blok-fejl"><div class="ell-h3">Pas på: ladningen sidder ikke i ledningen og bliver brugt op</div><p>Det er nærliggende at forestille sig ladning som en slags brændstof, der løber gennem ledningen og bliver brugt op undervejs — som kølemiddel, der siver ud af et utæt anlæg. Sådan er det ikke.</p><p>Kobberet i ledningen er <b>allerede fuld</b> af elektroner, før du tænder for noget. De sidder der, fordi kobberatomerne har dem med. Når du tænder, begynder de bare at bevæge sig i samme retning.</p><p>Og de bliver ikke brugt op: der kommer nøjagtig lige så mange elektroner ind i den ene ende af ledningen, som der kommer ud af den anden. Ladningen bliver hverken forbrugt eller opsparet — den bliver flyttet.</p><p>Det, der bliver brugt, er <b>energi</b>, ikke ladning. Kompressoren bruger energi. Elektronerne, den arbejder med, kører videre rundt i kredsen. Hold de to ting adskilt, så bliver resten af ellæren langt lettere at holde styr på.</p></div>
       <div class="ell-blok-pointe ell-blok-bred"><div class="ell-h3">Det skal du kunne herfra</div><ul><li>Ladning er en <b>egenskab</b> ved partikler — ikke et stof, du kan hælde op.</li><li>Protonen har <b>+e</b>, elektronen <b>−e</b>, neutronen ingenting. Samme talværdi, modsat fortegn: e = 1,602·10<sup>−19</sup> C.</li><li>Lige mange protoner og elektroner giver et neutralt atom. Passer det ikke, er det en <b>ion</b>.</li><li><b>Q = (antal protoner − antal elektroner) · e</b>, og fortegnet fortæller, hvad der er i overskud.</li><li>Ens ladninger skubber fra hinanden, modsatte trækker til.</li><li>Ladning kan kun <b>flyttes</b>, aldrig laves eller fjernes.</li><li>Enheden er <b>coulomb (C)</b>, og 1 C er 6,24·10<sup>18</sup> elementarladninger.</li></ul></div>
       </div>
-      <div class="ell-vaerk">
-        <div class="ell-vaerk-h">Tag elektroner af og på</div>
-        <div class="ell-vaerk-und">Vælg et grundstof og flyt elektroner. Læg mærke til, at protonerne ikke rører sig — det er kun elektronerne, der kan flyttes, og det er forskellen, der bliver til en ladning.</div>
-        <div class="mb-tasks" id="ellStofRk"></div>
-        <div class="row" style="margin:11px 0 2px">
-          <button class="btn" onclick="ellSkift(1)">Tag en elektron af</button>
-          <button class="btn" onclick="ellSkift(-1)">Sæt en elektron på</button>
-          <button class="btn" onclick="ellTypisk()">Den ion, stoffet plejer at danne</button>
-          <button class="btn" onclick="ellNulstil()">Neutralt atom</button>
-        </div>
-        <div id="ellLadningUd" style="margin-top:13px"></div>
-      </div>
     </div>
 
     <div class="card">
       <h2>Hvad strøm er</h2>
       <p class="sub">Strøm er ladning pr. tid — de samme elektroner, du byggede atomer med, talt op på vej gennem en ledning.</p>
+      <div class="ell-vaerk">
+        <div class="ell-vaerk-h">Q = I · t</div>
+        <div class="ell-vaerk-und">Vælg hvad du vil finde, og sæt de to andre. Prikkerne i lederen løber hurtigere, når strømmen er større — det er dét, større strøm er: flere ladninger forbi det samme sted pr. sekund.</div>
+        <div class="ell-arb ell-arb-to">
+          <div>
+            <div class="mb-tasks" id="ellFinderRk"></div>
+            <div id="ellStroemUd" style="margin-top:13px"></div>
+          </div>
+          <div>
+            <canvas id="ellLedning" class="ell-lerred" role="img"
+                aria-label="En ledning med elektroner. Et tangamperemeter måler strømmen, et stopur måler tiden, og en tæller viser ladningen"></canvas>
+            <div class="row ell-urrk"><button class="btn primary" id="ellUrKnap" onclick="ellUrStart()">Start uret</button>
+              <p class="ell-fod">Prikkerne er ikke i skala — hverken i antal eller i fart. Under <b>I ledningen</b> ser du, hvor langsomt de i virkeligheden bevæger sig. Værktøjet regner på <b>jævnstrøm</b>, altså en strøm, der er konstant og løber samme vej.</p></div>
+          </div>
+        </div>
+      </div>
       <div class="ell-afsnit">
       <div class="ell-blok-tekst"><div class="ell-h3">Det er den samme ladning som før</div><p>Du har allerede bygget ladning. I <b>Byg et atom</b> satte du protoner, neutroner og elektroner sammen og så, hvad der skete, når der var flere protoner end elektroner: atomet fik en ladning. I <b>Ioner og salte</b> blev det til Na<sup>+</sup> og Cl<sup>−</sup>. I <b>Oxidation og korrosion</b> vandrede elektronerne fra det ene metal til det andet, og der løb en strøm, uden at nogen havde sat en spændingskilde til.</p><p>Det er den samme ladning, vi taler om nu. Ellære er ikke en ny slags fysik. Det er de elektroner, du kender, sat på arbejde: i stedet for at sidde fast i en skal bevæger de sig gennem kobberet i en ledning. Resten af afsnittet handler om at holde styr på hvor mange, hvor hurtigt og hvilken vej.</p></div>
       <div class="ell-blok-pointe"><div class="ell-h3">Definitionen</div><p><b>Strøm er ladning pr. tid.</b></p><p>I = Q / t</p><p>Tæl den ladning Q, der passerer et bestemt sted i ledningen, del med den tid t, det tog, og du har strømmen I. Enheden hedder <b>ampere</b> (A), og en ampere er præcis én coulomb pr. sekund:</p><p>1 A = 1 C/s</p><p>Går der 5 A i ledningen ud til kompressoren, passerer der 5 C ladning forbi det samme punkt hvert eneste sekund. Står der 5 A på et amperetang-display, er det dét, tangen fortæller dig: en tælling af ladning, delt med tid.</p></div>
@@ -5851,38 +5889,44 @@
       <div class="ell-blok-tal"><div class="ell-h3">Eksempel 2: find tiden (t = Q / I)</div><p>Den anden vej. Der skal flyttes <b>1.500 C</b> gennem et varmelegeme, og det trækker <b>6 A</b>. Hvor længe tager det?</p><p>t = Q / I = 1.500 C / 6 A = <b>250 s</b></p><p>250 s er 4 minutter og 10 sekunder. Enhederne kontrollerer regnestykket for dig: C / A = C / (C/s) = s. Får du noget andet end sekunder ud, har du delt forkert vej.</p></div>
       <div class="ell-blok-tal ell-blok-bred"><div class="ell-h3">Hvor mange elektroner er 10 A?</div><p>En enkelt elektron bærer <b>elementarladningen</b>:</p><p>e = 1,602 · 10⁻¹⁹ C</p><p>Det er et ufatteligt lille tal. Så lad os regne på, hvor mange elektroner der skal til for at give en helt almindelig strøm på <b>10 A</b>.</p><p>Ladningen på ét sekund:</p><p>Q = I · t = 10 A · 1 s = 10 C</p><p>Antal elektroner:</p><p>n = Q / e = 10 C / (1,602 · 10⁻¹⁹ C) = <b>6,2 · 10¹⁹ elektroner pr. sekund</b></p><p>Skrevet ud er det omkring 62.000.000.000.000.000.000 elektroner — hvert sekund, forbi ét punkt i ledningen.</p><p>Derfor tæller ingen elektroner i praksis. Coulomb og ampere er den grovkornede, brugbare måde at tale om nøjagtig det samme på.</p></div>
       </div>
-      <div class="ell-vaerk">
-        <div class="ell-vaerk-h">Q = I · t</div>
-        <div class="ell-vaerk-und">Vælg hvad du vil finde, og sæt de to andre. Prikkerne i lederen løber hurtigere, når strømmen er større — det er dét, større strøm er: flere ladninger forbi det samme sted pr. sekund.</div>
-        <div class="mb-tasks" id="ellFinderRk"></div>
-        <div id="ellStroemUd" style="margin-top:13px"></div>
-        <canvas id="ellLedning" class="ell-lerred" role="img"
-                aria-label="Elektroner der løber gennem en leder"></canvas>
-        <p class="ell-fod">Prikkerne er ikke i skala — hverken i antal eller i fart. Se det næste værktøj for, hvor langsomt de i virkeligheden bevæger sig. Værktøjet regner på <b>jævnstrøm</b>, altså en strøm, der er konstant og løber samme vej; læs afsnittet om vekselstrøm nedenfor.</p>
-      </div>
-      <div class="ell-afsnit" style="margin-top:20px">
-      <div class="ell-blok-tekst"><div class="ell-h3">Hvilken vej løber strømmen?</div><p>På et diagram tegnes strømmen fra <b>plus til minus</b>. Det hedder den <b>konventionelle strømretning</b>. Elektronerne løber den modsatte vej: fra <b>minus til plus</b>.</p><p>Grunden er historisk. Man blev enige om retningen i 1700-tallet, længe før nogen vidste, at det var elektroner, der bevægede sig — og man gættede forkert på fortegnet. Da elektronen blev fundet i 1897, sad den valgte retning allerede i alle bøger, tegninger og måleinstrumenter, og man beholdt den.</p><p>Det gør ingen forskel for beregningerne. En positiv ladning, der løber den ene vej, giver nøjagtig samme strøm som en negativ ladning, der løber den anden vej. Tallene, formlerne og målingerne bliver de samme. <b>Brug den konventionelle retning på dine diagrammer</b> — det gør alle andre i branchen.</p><p>Husk bare forskellen, når du skal forklare, hvad der fysisk sker inde i kobberet. Der vandrer elektronerne mod plus. Det er også den vej, de vandrede i den galvaniske celle: væk fra det uædle metal, der tæres, hen mod det ædle.</p></div>
-      <div class="ell-blok-fejl"><div class="ell-h3">Misforståelsen: at elektronerne farer af sted</div><p><b>Det, mange tror:</b> at elektronerne suser gennem ledningen med lysets hastighed, når du slår kontakten til.</p><p>Det gør de ikke. I en almindelig kobberledning kryber de af sted med en brøkdel af en millimeter i sekundet. Langsommere end en snegl.</p><p>Det, der forplanter sig lynhurtigt, er <b>det elektriske felt</b> — i et kabel omkring 200.000 km/s, altså cirka to tredjedele af lysets hastighed. Feltet er beskeden, der når ud til alle elektroner i hele ledningen næsten samtidig: begynd at bevæge jer.</p><p><b>Billedet, du kan bruge:</b> tænk på et vandrør, der allerede står fyldt med vand. Trykker du i den ene ende, kommer der vand ud i den anden med det samme — men det er ikke det vand, du lige har trykket på. Det enkelte vandmolekyle er kun sneget sig et lille stykke frem. Ledningen er røret, elektronerne er vandet, der allerede er der, og spændingen er trykket.</p><p>Modellen har en grænse, som er værd at kende: vand i et rør er ikke elektroner i et metal, og du kan ikke regne rigtige elektriske størrelser ud af den. Den forklarer én ting — hvorfor der sker noget med det samme i den anden ende — og den skal ikke strækkes længere end det.</p></div>
-      <div class="ell-blok-tal"><div class="ell-h3">Overslag: hvor langsomt kryber de?</div><p>Vi kan regne det efter. Kobber har omkring <b>8,5 · 10²⁸ frie elektroner pr. m³</b> (cirka én pr. kobberatom). Tag en almindelig ledning på <b>1,5 mm²</b> med <b>10 A</b>.</p><p>Kig på én millimeter af ledningen. Rumfanget er:</p><p>V = 1,5 mm² · 1 mm = 1,5 mm³ = 1,5 · 10⁻⁹ m³</p><p>Antal frie elektroner i den ene millimeter:</p><p>8,5 · 10²⁸ · 1,5 · 10⁻⁹ = 1,3 · 10²⁰ elektroner</p><p>Og der passerer 6,2 · 10¹⁹ elektroner pr. sekund (regnet ud før). Så på ét sekund rykker elektronskyen frem:</p><p>6,2 · 10¹⁹ / 1,3 · 10²⁰ = <b>0,5 mm</b></p><p>En halv millimeter i sekundet. Det er cirka 3 cm i minuttet og under 2 m i timen. Var det jævnstrøm, ville en bestemt elektron være næsten <b>6 timer</b> om at nå fra tavlen og ud til kompressoren 10 m væk. På vekselstrøm når den slet ikke frem — mere om det nedenfor. Lampen tænder alligevel i samme øjeblik, du trykker — fordi det er feltet, der har travlt, ikke elektronerne.</p></div>
-      <div class="ell-blok-pointe"><div class="ell-h3">Der skal være et lukket kredsløb</div><p>Der løber ingen strøm, før kredsløbet er <b>lukket</b>. Der skal være en ubrudt vej fra spændingskildens ene pol, gennem det, der skal bruge strømmen, og hele vejen tilbage til den anden pol.</p><p>Et brud ét eneste sted — en sprunget sikring, en løs klemme, en pressostat, der har koblet ud — og hele kredsen står stille. Ikke svagere. Stille.</p><p>Og <b>ladningen bliver ikke brugt op undervejs</b>. Der kommer lige så mange coulomb ud af motoren, som der går ind. Måler du 5 A på den ene ledning til kompressoren, måler du 5 A på den anden. Det, der bliver brugt, er <b>energi</b> — elektronerne afleverer energi i motoren og kører videre.</p><p>Det er samme princip som kølemidlet i anlægget: der forsvinder ikke kølemiddel i fordamperen. Den samme mængde cirkulerer rundt og rundt. Det, der flyttes, er varme. I det elektriske kredsløb cirkulerer ladningen, og det, der flyttes, er energi.</p></div>
-      <div class="ell-blok-tekst ell-blok-bred"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i styrestrøm på 24 V DC og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne ovenfor, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
-      </div>
+    </div>
+
+    <div class="card">
+      <h2>Inde i ledningen</h2>
+      <p class="sub">Hvilken vej elektronerne går, hvor hurtigt de kommer frem, og hvorfor lampen alligevel tænder med det samme.</p>
       <div class="ell-vaerk">
         <div class="ell-vaerk-h">Hvor hurtigt løber elektronerne?</div>
-        <div class="ell-vaerk-und">Tænd for kontakten og hold øje med elektronen med guldkant. Værktøjet regner på <b>jævnstrøm</b>, som fra et batteri. Lampen tænder med det samme — elektronen er timer om at nå derhen. (På 230 V vekselstrøm når den aldrig frem: den svinger nogle få µm frem og tilbage.)</div>
-        <label class="ell-skyd" style="max-width:340px"><span>Strøm I <b id="ellDriftIval">5,0 A</b></span><input type="range" min="0.5" max="16" step="0.1" value="5" oninput="ellSaetDriftI(this.value)"></label>
-        <div class="row" style="margin:11px 0 2px">
-          <button class="btn primary" id="ellDriftKnap" onclick="ellDriftStart()">Tænd</button>
+        <div class="ell-vaerk-und">Tænd for kontakten, og hold øje med elektronen med guldkant. Lampen tænder med det samme — men hvornår når elektronen derhen? Værktøjet regner på <b>jævnstrøm</b>, som fra et batteri. (På 230 V vekselstrøm når den aldrig frem: den svinger nogle få µm frem og tilbage.)</div>
+        <div class="ell-arb ell-arb-to">
+          <div>
+            <label class="ell-skyd"><span>Strøm I <b id="ellDriftIval">5,0 A</b></span><input type="range" min="0.5" max="16" step="0.1" value="5" oninput="ellSaetDriftI(this.value)"></label>
+            <div class="row" style="margin:11px 0 2px">
+              <button class="btn primary" id="ellDriftKnap" onclick="ellDriftStart()">Tænd</button>
+              <button class="btn ell-spol" onclick="ellDriftSpol(600)" disabled>Spol 10 min frem</button>
+              <button class="btn ell-spol" onclick="ellDriftSpol(3600)" disabled>Spol 1 time frem</button>
+            </div>
+            <div id="ellDriftNote"></div>
+          </div>
+          <div>
+            <canvas id="ellDrift" class="ell-lerred" role="img"
+                aria-label="Et lukket kredsløb med batteri, kontakt og lampe, hvor én elektron bliver fulgt, og en lup, der viser 10 millimeter af ledningen"></canvas>
+            <div id="ellDriftTal"></div>
+          </div>
         </div>
-        <canvas id="ellDrift" class="ell-lerred" role="img"
-                aria-label="Kontakt, ledning og lampe med en enkelt elektron, der følges"></canvas>
-        <div id="ellDriftTal" style="margin-top:11px"></div>
+      </div>
+      <div class="ell-afsnit">
+      <div class="ell-blok-tekst"><div class="ell-h3">Hvilken vej løber strømmen?</div><p>På et diagram tegnes strømmen fra <b>plus til minus</b>. Det hedder den <b>konventionelle strømretning</b>. Elektronerne løber den modsatte vej: fra <b>minus til plus</b>.</p><p>Grunden er historisk. Man blev enige om retningen i 1700-tallet, længe før nogen vidste, at det var elektroner, der bevægede sig — og man gættede forkert på fortegnet. Da elektronen blev fundet i 1897, sad den valgte retning allerede i alle bøger, tegninger og måleinstrumenter, og man beholdt den.</p><p>Det gør ingen forskel for beregningerne. En positiv ladning, der løber den ene vej, giver nøjagtig samme strøm som en negativ ladning, der løber den anden vej. Tallene, formlerne og målingerne bliver de samme. <b>Brug den konventionelle retning på dine diagrammer</b> — det gør alle andre i branchen.</p><p>Husk bare forskellen, når du skal forklare, hvad der fysisk sker inde i kobberet. Der vandrer elektronerne mod plus. Det er også den vej, de vandrede i den galvaniske celle: væk fra det uædle metal, der tæres, hen mod det ædle.</p></div>
+      <div class="ell-blok-fejl"><div class="ell-h3">Misforståelsen: at elektronerne farer af sted</div><p><b>Det, mange tror:</b> at elektronerne suser gennem ledningen med lysets hastighed, når du slår kontakten til.</p><p>Det gør de ikke. I en almindelig kobberledning kryber de af sted med en brøkdel af en millimeter i sekundet. Langsommere end en snegl.</p><p>Det, der forplanter sig lynhurtigt, er <b>det elektriske felt</b> — i et kabel omkring 200.000 km/s, altså cirka to tredjedele af lysets hastighed. Feltet er beskeden, der når ud til alle elektroner i hele ledningen næsten samtidig: begynd at bevæge jer.</p><p><b>Billedet, du kan bruge:</b> tænk på et vandrør, der allerede står fyldt med vand. Trykker du i den ene ende, kommer der vand ud i den anden med det samme — men det er ikke det vand, du lige har trykket på. Det enkelte vandmolekyle er kun sneget sig et lille stykke frem. Ledningen er røret, elektronerne er vandet, der allerede er der, og spændingen er trykket.</p><p>Modellen har en grænse, som er værd at kende: vand i et rør er ikke elektroner i et metal, og du kan ikke regne rigtige elektriske størrelser ud af den. Den forklarer én ting — hvorfor der sker noget med det samme i den anden ende — og den skal ikke strækkes længere end det.</p></div>
+      <div class="ell-blok-tal"><div class="ell-h3">Overslag: hvor langsomt kryber de?</div><p>Vi kan regne det efter. Kobber har omkring <b>8,5 · 10²⁸ frie elektroner pr. m³</b> (cirka én pr. kobberatom). Tag en almindelig ledning på <b>1,5 mm²</b> med <b>10 A</b>.</p><p>Kig på én millimeter af ledningen. Rumfanget er:</p><p>V = 1,5 mm² · 1 mm = 1,5 mm³ = 1,5 · 10⁻⁹ m³</p><p>Antal frie elektroner i den ene millimeter:</p><p>8,5 · 10²⁸ · 1,5 · 10⁻⁹ = 1,3 · 10²⁰ elektroner</p><p>Og der passerer 6,2 · 10¹⁹ elektroner pr. sekund (regnet ud under Strøm). Så på ét sekund rykker elektronskyen frem:</p><p>6,2 · 10¹⁹ / 1,3 · 10²⁰ = <b>0,5 mm</b></p><p>En halv millimeter i sekundet. Det er cirka 3 cm i minuttet og under 2 m i timen. Var det jævnstrøm, ville en bestemt elektron være næsten <b>6 timer</b> om at nå fra tavlen og ud til kompressoren 10 m væk. På vekselstrøm når den slet ikke frem — mere om det nedenfor. Lampen tænder alligevel i samme øjeblik, du trykker — fordi det er feltet, der har travlt, ikke elektronerne.</p></div>
+      <div class="ell-blok-pointe"><div class="ell-h3">Der skal være et lukket kredsløb</div><p>Der løber ingen strøm, før kredsløbet er <b>lukket</b>. Der skal være en ubrudt vej fra spændingskildens ene pol, gennem det, der skal bruge strømmen, og hele vejen tilbage til den anden pol.</p><p>Et brud ét eneste sted — en sprunget sikring, en løs klemme, en pressostat, der har koblet ud — og hele kredsen står stille. Ikke svagere. Stille.</p><p>Og <b>ladningen bliver ikke brugt op undervejs</b>. Der kommer lige så mange coulomb ud af motoren, som der går ind. Måler du 5 A på den ene ledning til kompressoren, måler du 5 A på den anden. Det, der bliver brugt, er <b>energi</b> — elektronerne afleverer energi i motoren og kører videre.</p><p>Det er samme princip som kølemidlet i anlægget: der forsvinder ikke kølemiddel i fordamperen. Den samme mængde cirkulerer rundt og rundt. Det, der flyttes, er varme. I det elektriske kredsløb cirkulerer ladningen, og det, der flyttes, er energi.</p></div>
+      <div class="ell-blok-tekst ell-blok-bred"><div class="ell-h3">Jævnstrøm og vekselstrøm</div><p><b>Jævnstrøm (DC)</b> løber samme vej hele tiden. Det har du i et batteri, i styrestrøm på 24 V DC og i mellemkredsen på en frekvensomformer.</p><p><b>Vekselstrøm (AC)</b> skifter retning hele tiden. Nettet kører på <b>50 Hz</b>: 50 hele svingninger i sekundet. Hver svingning har en vej frem og en vej tilbage, så <b>retningen skifter 100 gange i sekundet</b>.</p><p>Det betyder, at elektronerne slet ikke vandrer nogen steder hen. De <b>vibrerer frem og tilbage om det samme sted</b>. Med driftshastigheden fra før når de kun et par tusindedele af en millimeter — nogle få µm — ud, før det hele vender igen.</p><p>Energien kommer alligevel frem. Feltet skubber lige effektivt begge veje, og motoren er ligeglad med, hvilken vej elektronerne bevæger sig lige nu. Den skal bare have dem til at bevæge sig.</p><p><b>Vær opmærksom:</b> Q = I · t forudsætter, at strømmen er <b>konstant og løber samme vej</b> — altså jævnstrøm. På vekselstrøm er den samlede ladning over en hel svingning nul, fordi det, der løb frem, løb tilbage igen. Vil man tælle ladning dér, tæller man den, der passerer den ene vej i en halv svingning.<br><br>Når vi alligevel regner Q = I · t på en kompressor i opgaverne og i værktøjerne, regner vi på <b>strømmens størrelse, som var den jævnstrøm</b>. Det er en model, der viser mængdeforholdene — hvor meget ladning der er i spil, og hvor mange elektroner det svarer til — ikke en påstand om, at de samme elektroner vandrer hele vejen ud til motoren. De ampere, der står på mærkepladen på en 400 V-kompressor, er desuden en <b>effektivværdi</b>, en anden måde at måle på, som et senere afsnit tager sig af.</p></div>
       </div>
     </div>
 
     <div class="card">
       <h2>Hvor du møder det i anlægget</h2>
       <p class="sub">Ladning og strøm er ikke bogstoffer — det er kompressorens mærkestrøm, startstrømmen, sikringen, en burnout og den gnist, du ikke selv kan mærke.</p>
+      <div class="mb-tasks ell-hop"><span>Gå til</span><button class="mb-task" onclick="ellHop(this,'Typiske mærkestrømme')">Mærkestrømme</button><button class="mb-task" onclick="ellHop(this,'Mærkepladen er facit')">Mærkepladen</button><button class="mb-task" onclick="ellHop(this,'Startstrømmen')">Startstrøm</button><button class="mb-task" onclick="ellHop(this,'Sikring og motorværn')">Sikring og motorværn</button><button class="mb-task" onclick="ellHop(this,'Burnout')">Burnout</button><button class="mb-task" onclick="ellHop(this,'Statisk elektricitet')">Statisk elektricitet</button><button class="mb-task" onclick="ellHop(this,'Hvorfor jording')">Jording</button><button class="mb-task" onclick="ellHop(this,'Ledere og isolatorer')">Ledere og isolatorer</button><button class="mb-task" onclick="ellHop(this,'Kort sagt')">Kort sagt</button></div>
       <div class="ell-afsnit">
       <div class="ell-blok-tekst"><div class="ell-h3">Det er den samme ladning</div><p>Da du byggede et atom, flyttede du elektroner. Da du så på ioner, talte du ladninger: Na bliver Na<sup>+</sup>, fordi den mangler én elektron. Da du så på korrosion, vandrede elektronerne fra det ene metal til det andet, og der løb en strøm uden nogen ydre spændingskilde.</p><p>Det er præcis den samme ladning, der løber i kompressorens motorkabel. Forskellen er kun, hvor mange og hvor hurtigt.</p><p>Én elektron bærer <b>elementarladningen</b> 1,602 · 10<sup>−19</sup> C. Én ampere betyder, at der passerer 1 C forbi et sted i lederen pr. sekund. Ved 5 A svarer det til omkring 3 · 10<sup>19</sup> elektroner i sekundet gennem tværsnittet. Du kan ikke se dem, men det er dem, der gør arbejdet — og det er dem, der laver varmen, når noget går galt.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Kompressorens motor</div><p>Det første sted du møder strøm i praksis, er kompressoren. Den er langt den største elektriske forbruger i et normalt anlæg — ventilatorer, magnetventiler og styring fylder lidt ved siden af.</p><p>Størrelsesordenerne herunder er grove pejlemærker, så du kan mærke, om noget stikker af. De er ikke facit for dit anlæg.</p></div>
@@ -21503,9 +21547,11 @@ const ELL_OPG = [
    Tre værktøjer:
      1. Ladningsbyggeren — tag elektroner af og på, se nettoladningen
         både i elementarladninger og i coulomb.
-     2. Q = I · t — vælg hvad du vil finde, sæt de to andre.
+     2. Q = I · t — vælg hvad du vil finde, sæt de to andre. Tangen,
+        stopuret og tælleren står som formlen.
      3. Drift og felt — den misforståelse, der sidder hårdest:
-        elektronerne kryber, feltet farer af sted.
+        elektronerne kryber, feltet farer af sted. Kredsen er i skala,
+        og en lup viser 10 mm af den.
 ============================================================ */
 
 /* esc() bor inde i læringslagets IIFE, så modulet her har sin egen */
@@ -21541,10 +21587,17 @@ const ELL_ATOM = [
 let ellStof = 2, ellFjernet = 0;      /* ellFjernet: hvor mange elektroner der er taget af */
 
 function ellVaelgStof(i){ ellStof = i; ellFjernet = 0; ellTegnLadning(); }
+/* d = 1 tager en elektron af, d = −1 sætter en på. Den, der flytter sig, glider fra sin gamle plads til den nye */
 function ellSkift(d){
-  const a = ELL_ATOM[ellStof];
-  ellFjernet = Math.max(-3, Math.min(a.Z, ellFjernet + d));
+  const a = ELL_ATOM[ellStof], ny = Math.max(-3, Math.min(a.Z, ellFjernet + d));
+  if(ny === ellFjernet) return;
+  const sted = q => { const l = document.querySelectorAll('#ellAtom ' + q), e = l[l.length - 1]; return e ? [+e.dataset.x, +e.dataset.y] : null; };
+  const fra = sted(d > 0 ? '.i-atom' : '.loes') || [408, 262];
+  ellFjernet = ny;
   ellTegnLadning();
+  const l = document.querySelectorAll('#ellAtom ' + (d > 0 ? '.loes' : '.i-atom')), e = l[l.length - 1];
+  if(e && e.animate && !ggRoligt())
+    e.animate([{transform:'translate(' + (fra[0] - e.dataset.x) + 'px,' + (fra[1] - e.dataset.y) + 'px)'}, {transform:'none'}], {duration:420, easing:'ease-in-out'});
 }
 function ellTypisk(){
   ellFjernet = ELL_ATOM[ellStof].typisk;
@@ -21559,11 +21612,38 @@ function ellIon(sym, n){
   return sym + tal + (n > 0 ? '⁺' : '⁻');
 }
 
-function ellPrikker(antal, klasse, parret){
+/* hver proton står over sin elektron. Mangler den ene, er pladsen tom — og så er der en ladning til overs */
+function ellPar(p, e){
   let s = '';
-  for(let i = 0; i < antal; i++)
-    s += '<i class="ell-prik ' + klasse + (i >= parret ? ' alene' : '') + '"></i>';
+  for(let i = 0; i < Math.max(p, e); i++)
+    s += '<span class="ell-par' + (i >= Math.min(p, e) ? ' alene' : '') + '"><i class="ell-prik ' + (i < p ? 'plus">+' : 'hul">') +
+         '</i><i class="ell-prik ' + (i < e ? 'minus">−' : 'hul">') + '</i></span>';
   return s;
+}
+
+/* Atomet med skaller. De elektroner, der er taget af, bliver liggende ved siden af: ladning kan
+   kun flyttes. Skallerne har samme plads hele tiden, så en tømt skal kan ses som en stiplet ring. */
+function ellAtomSVG(a, e){
+  const cx = 140, cy = 140, neutral = shellFill(a.Z, a.Z), alle = neutral.length, sk = e > 0 ? shellFill(e, a.Z) : [], n = a.Z - e;
+  const trin = 26, antal = Math.max(alle, sk.length);
+  const elek = (x, y, kl, d, tip) => '<g class="ell-el ' + kl + '" data-x="' + x.toFixed(1) + '" data-y="' + y.toFixed(1) + '" onclick="ellSkift(' + d + ')"><title>' + tip + '</title>' +
+    '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7.5" fill="url(#ellE)"/><text x="' + x.toFixed(1) + '" y="' + (y + 0.4).toFixed(1) + '">−</text></g>';
+  let s = '<defs><radialGradient id="ellE" cx="35%" cy="30%"><stop offset="0" stop-color="#bfe2ff"/><stop offset="1" stop-color="#5eb4f5"/></radialGradient>' +
+          '<radialGradient id="ellK" cx="35%" cy="30%"><stop offset="0" stop-color="#ff8a76"/><stop offset="1" stop-color="#d9432f"/></radialGradient></defs>';
+  for(let i = 0; i < antal; i++)
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (50 + i*trin) + '" class="ell-skal' + (sk[i] ? '' : ' tom') + '"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="29" fill="url(#ellK)"/>' +
+       '<text x="' + cx + '" y="' + (cy - 5) + '" class="ell-ksym">' + a.sym + '</text><text x="' + cx + '" y="' + (cy + 15) + '" class="ell-kz">+' + a.Z + '</text>';
+  sk.forEach((m, i) => { for(let k = 0; k < m; k++){
+    const v = 2*Math.PI*k/m - Math.PI/2 + i*0.4, r = 50 + i*trin, ekstra = n < 0 && k >= (neutral[i] || 0);
+    s += elek(cx + r*Math.cos(v), cy + r*Math.sin(v), 'i-atom' + (ekstra ? ' ekstra' : ''), 1, 'Klik for at tage en elektron af');
+  } });
+  s += '<rect x="296" y="14" width="118" height="252" rx="12" class="ell-loesfelt"/>' +
+       '<text x="355" y="36" class="ell-loestxt">' + (n < 0 ? 'kom udefra' : n > 0 ? 'flyttet hertil' : 'uden for atomet') + '</text>';
+  if(n > 0) for(let k = 0; k < n; k++) s += elek(319 + (k % 4)*24, 58 + Math.floor(k/4)*25, 'loes', -1, 'Klik for at sætte den på igen');
+  else s += '<text x="355" y="' + (n < 0 ? 62 : 134) + '" class="ell-loestxt svag">' + (n < 0 ? (-n) + ' elektron' + (n < -1 ? 'er' : '') + '</text><text x="355" y="80" class="ell-loestxt svag">med guldkant' :
+         'her lander dem,</text><text x="355" y="152" class="ell-loestxt svag">du tager af') + '</text>';
+  return '<svg viewBox="0 0 420 280" role="img" aria-label="' + a.navn + ' med ' + a.Z + ' protoner og ' + e + ' elektroner">' + s + '</svg>';
 }
 
 function ellTegnLadning(){
@@ -21575,24 +21655,23 @@ function ellTegnLadning(){
 
   const rk = document.getElementById('ellStofRk');
   if(rk) rk.innerHTML = ELL_ATOM.map((x,i) =>
-    '<button class="mb-task' + (i === ellStof ? ' on' : '') + '" onclick="ellVaelgStof(' + i + ')">' +
+    '<button class="mb-task' + (i === ellStof ? ' on' : '') + '" onclick="ellVaelgStof(' + i + ')" title="' + x.navn + '">' +
     x.sym + '</button>').join('');
+  document.getElementById('ellAtom').innerHTML = ellAtomSVG(a, e);
+  document.getElementById('ellAf').disabled = e === 0;
+  document.getElementById('ellPaa').disabled = ellFjernet === -3;
 
   const Q = n * ELL_E;
   const navn = n === 0 ? 'neutralt atom'
              : (n > 0 ? 'positiv ion — der mangler ' + n + ' elektron' + (n>1?'er':'')
                       : 'negativ ion — der er ' + (-n) + ' elektron' + (n<-1?'er':'') + ' for meget');
+  /* regnestykket passer altid, men ikke alle ioner findes i praksis. Kobber danner både Cu⁺ og Cu²⁺ */
+  const uvant = n !== 0 && n !== a.typisk && !(a.sym === 'Cu' && n === 1);
 
   ud.innerHTML =
-    '<div class="ell-vaeg">' +
-      '<div class="ell-raekke"><span class="ell-navn">' + p + ' protoner</span>' +
-        '<span class="ell-prikker">' + ellPrikker(p, 'plus', par) + '</span></div>' +
-      '<div class="ell-raekke"><span class="ell-navn">' + e + ' elektron' + (e===1?'':'er') + '</span>' +
-        '<span class="ell-prikker">' + ellPrikker(e, 'minus', par) + '</span></div>' +
-    '</div>' +
-    '<p class="ell-note">De ' + par + ' par ophæver hinanden. Det er kun dem, der <b>ikke</b> har en makker, ' +
-      'der giver partiklen en ladning.</p>' +
-    '<div class="ell-svar">' +
+    '<div class="ell-vaeg"><div class="ell-navn"><b>' + p + '</b> proton' + (p === 1 ? '' : 'er') + ' og <b>' + e + '</b> elektron' + (e === 1 ? '' : 'er') + '</div>' +
+      '<div class="ell-prikker">' + ellPar(p, e) + '</div></div>' +
+    '<div class="ell-svar ell-svar-lad">' +
       '<div class="ell-svar-blok"><span>Nettoladning</span><b class="' + (n>0?'pos':n<0?'neg':'') + '">' +
         (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + ' e</b></div>' +
       '<div class="ell-svar-blok"><span>i coulomb</span><b class="' + (n>0?'pos':n<0?'neg':'') + '">' +
@@ -21601,7 +21680,9 @@ function ellTegnLadning(){
     '</div>' +
     '<p class="ell-regne">Q = (' + p + ' − ' + e + ') · 1,602·10⁻¹⁹ C = ' +
       (n === 0 ? '0 C' : ellPot(Q) + ' C') + '</p>' +
-    '<p class="ell-status">' + a.navn + ' · ' + navn + '</p>';
+    '<p class="ell-status">' + a.navn + ' · ' + navn + (uvant ? '. Regnestykket passer, men ' + a.navn.toLowerCase() + ' danner normalt ' + ellIon(a.sym, a.typisk) + '.' : '') + '</p>' +
+    '<p class="ell-note">' + (n === 0 ? 'Alle par ophæver hinanden. Der er ingen til overs, så atomet har ingen ladning.' :
+      (par ? (par === 1 ? 'Det ene par ophæver' : 'De ' + par + ' par ophæver') + ' hinanden. ' : '') + 'Det er kun dem, der <b>ikke</b> har en makker, der giver partiklen en ladning.') + '</p>';
 }
 
 /* ---------- 2. Q = I · t ---------- */
@@ -21644,10 +21725,29 @@ function ellBygStroem(ud, rk){
     '<p class="ell-regne"></p><p class="ell-note"></p>';
 }
 
+/* det hele udregnet: to er sat på skyderne, og den tredje er svaret */
+function ellStroemTal(){
+  const Q = ellFinder === 'Q' ? ellI*ellT : ellQ;
+  return {Q:Q, I:ellFinder === 'I' ? ellQ/ellT : ellI, t:ellFinder === 't' ? ellQ/ellI : ellT};
+}
+/* ellUr: hvor langt stopuret er nået, i sekunder. null = uret kører ikke, og målerne viser slutresultatet.
+   Lange tider køres på 8 sekunder — så står der på tegningen, hvor meget hurtigere uret går. */
+let ellUr = null;
+const ELL_URMAX = 8;
+function ellUrStart(){
+  ellUr = ellUr === null && !ggRoligt() ? 0 : null;
+  ellUrKnap();
+}
+function ellUrKnap(){
+  const k = document.getElementById('ellUrKnap');
+  if(k) k.textContent = ellUr === null ? 'Start uret' : 'Stop uret';
+}
+
 function ellTegnStroem(){
   const ud = document.getElementById('ellStroemUd');
   if(!ud) return;
   if(ud.dataset.finder !== ellFinder) ellBygStroem(ud, document.getElementById('ellFinderRk'));
+  ellUr = null; ellUrKnap();
 
   let svar, formel;
   if(ellFinder === 'Q'){
@@ -21663,69 +21763,117 @@ function ellTegnStroem(){
 
   /* Ladningen omregnet til partikler. Det er dét tal, der gør indtryk:
      en helt almindelig strøm flytter et ufatteligt antal elektroner. */
-  const Q = ellFinder === 'Q' ? ellI*ellT : ellQ;
-  const N = Q/ELL_E;
+  const T = ellStroemTal();
+  const N = T.Q/ELL_E;
 
   ud.querySelectorAll('[data-tal]').forEach(b => { b.textContent = ELL_SKYD[b.dataset.tal].vis(); });
   ud.querySelector('.ell-resultat b').textContent = svar;
   ud.querySelector('.ell-regne').textContent = formel;
   ud.querySelector('.ell-note').innerHTML =
-    'De ' + ellTal(Q,0) + ' C svarer til <b>' + ellPot(N) + ' elektroner</b> ' +
+    'De ' + ellTal(T.Q,0) + ' C svarer til <b>' + ellPot(N) + ' elektroner</b> ' +
       'forbi det samme punkt. Hver af dem bærer 1,602·10⁻¹⁹ C.';
 
   const c = document.getElementById('ellLedning');
-  if(c) ellTegnLedning(c, ellFinder === 'I' ? ellQ/ellT : ellI);
+  if(c) ellTegnLedning(c, T);
 }
 
-/* En stump ledning set indefra. Prikkerne løber hurtigere, når strømmen
-   er større — det er dét, større strøm ER: flere ladninger forbi samme
-   sted pr. sekund. Farten på skærmen er ikke i skala; det står under. */
-let ellLedFase = 0, ellLedSidst = 0, ellLedRaf = 0;
 /* pladsen inden for kortets egen margen — ellers stikker tegningen ud over kanten */
+let ellLedFase = 0, ellLedSidst = 0, ellLedRaf = 0;
 function ellBredde(cv){
   const p = cv.parentNode, st = getComputedStyle(p);
   return (p.clientWidth || 320) - (parseFloat(st.paddingLeft) || 0) - (parseFloat(st.paddingRight) || 0);
 }
-function ellTegnLedning(cv, I){
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const b = Math.max(240, ellBredde(cv)), h = 62;
-  if(cv.width !== Math.round(b*dpr)){
+/* lærredet i skærmens egen opløsning; giver tegneren tilbage, klar og tom */
+function ellLaerred(cv, b, h){
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  if(cv.width !== Math.round(b*dpr) || cv.height !== Math.round(h*dpr)){
     cv.width = Math.round(b*dpr); cv.height = Math.round(h*dpr);
     cv.style.width = b + 'px'; cv.style.height = h + 'px';
   }
   const g = cv.getContext('2d');
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, b, h);
+  return g;
+}
+const ELL_SKRIFT = 'px Inter, system-ui, "Segoe UI", sans-serif';
+function ellSkriv(g, tekst, x, y, px, farve, o){
+  o = o || {};
+  g.font = (o.fed || 600) + ' ' + px + (o.mono ? 'px ui-monospace, Consolas, monospace' : ELL_SKRIFT);
+  g.textAlign = o.til || 'center'; g.textBaseline = o.lodret || 'middle';
+  g.fillStyle = farve; g.fillText(tekst, x, y);
+}
+function ellElek(g, x, y, r, guld){
+  const l = g.createRadialGradient(x - r*.3, y - r*.4, r*.1, x, y, r);
+  l.addColorStop(0, '#bfe2ff'); l.addColorStop(1, '#5eb4f5');
+  g.fillStyle = l; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+  g.strokeStyle = 'rgba(10,20,32,.75)'; g.lineWidth = guld ? 4 : 1; g.stroke();
+  if(guld){ g.strokeStyle = '#f1c75e'; g.lineWidth = 2.4; g.stroke(); }
+  if(r > 4.5){ g.strokeStyle = '#0b1a2b'; g.lineWidth = Math.max(1.3, r*.24); g.lineCap = 'butt';
+    g.beginPath(); g.moveTo(x - r*.45, y); g.lineTo(x + r*.45, y); g.stroke(); }
+}
+function ellKobber(g, x, y, b, h, r){
+  const l = g.createLinearGradient(0, y, 0, y + h);
+  l.addColorStop(0, '#7a5230'); l.addColorStop(0.42, '#c98a4b'); l.addColorStop(1, '#6d4526');
+  g.fillStyle = l; g.beginPath(); g.roundRect(x, y, b, h, r); g.fill();
+}
+/* et instruments display. Det, der bliver fundet, får guldkant */
+function ellVisning(g, x, y, b, h, tekst, guld){
+  g.fillStyle = '#c3d0ad'; g.beginPath(); g.roundRect(x - b/2, y - h/2, b, h, 5); g.fill();
+  g.strokeStyle = guld ? '#f1c75e' : '#3c4a3a'; g.lineWidth = guld ? 3 : 1.5; g.stroke();
+  let px = h*.62; g.font = '700 ' + px + 'px ui-monospace, Consolas, monospace';
+  const br = g.measureText(tekst).width; if(br > b - 10) px *= (b - 10)/br;
+  ellSkriv(g, tekst, x, y + 1, px, '#17241a', {fed:700, mono:true});
+}
 
-  /* selve lederen */
-  const y = h/2, tyk = 26;
-  const gr = g.createLinearGradient(0, y-tyk/2, 0, y+tyk/2);
-  gr.addColorStop(0, '#7a5230'); gr.addColorStop(0.45, '#c98a4b'); gr.addColorStop(1, '#6d4526');
-  g.fillStyle = gr;
-  g.beginPath(); g.roundRect(0, y-tyk/2, b, tyk, 5); g.fill();
+/* Formlen som tre instrumenter: tangen om ledningen måler I, stopuret måler t, og tælleren viser Q.
+   Prikkernes fart følger strømmen lige: dobbelt så mange ampere, dobbelt så hurtigt. Farten er ikke
+   i skala; det står under. Over 40 A holdes den fast, så prikkerne ikke ser ud til at løbe baglæns. */
+function ellTegnLedning(cv, T){
+  const b = Math.max(240, ellBredde(cv)), w = Math.max(74, Math.min(168, b/3*.72)), ly = 48, tyk = 26, h = Math.round(ly + 58 + w*.92);
+  const g = ellLaerred(cv, b, h), X = [b/6, b/2, b*5/6], my = ly + 40 + w*.42;
+  const andel = ellUr === null ? 1 : Math.min(1, ellUr/T.t);
 
-  /* elektronerne. Afstanden mellem dem er fast — det er FARTEN, der
-     ændrer sig, ikke hvor mange der er plads til. */
-  const afst = 26, fart = 8 + 30*Math.log10(1 + I);   /* dæmpet, så store strømme ikke ser ud til at løbe baglæns */
-  g.fillStyle = '#9fd0ff';
-  g.strokeStyle = 'rgba(10,20,32,.75)'; g.lineWidth = 1;
-  for(let x = -afst; x < b + afst; x += afst){
-    const px = ((x - ellLedFase*fart) % (b + afst*2) + b + afst*2) % (b + afst*2) - afst;
-    g.beginPath(); g.arc(px, y, 5.4, 0, 6.2832); g.fill(); g.stroke();
-    g.fillStyle = '#0b1a2b';
-    g.font = '700 8px system-ui, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('−', px, y + 0.5);
-    g.fillStyle = '#9fd0ff';
-  }
-  /* strømretningen — den modsatte vej af elektronerne */
-  g.fillStyle = 'rgba(241,199,94,.95)';
-  g.font = '600 11px system-ui, sans-serif';
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.fillText('strømretning  →', 4, 13);
-  g.fillStyle = 'rgba(159,208,255,.95)';
-  g.textAlign = 'right';
-  g.fillText('←  elektronerne', b - 4, h - 5);
+  /* tangens bageste kæbe, ledningen med elektronerne og så den forreste kæbe */
+  const kaebe = (fra, til) => { g.strokeStyle = '#5a4312'; g.lineWidth = 13; g.lineCap = 'butt'; g.beginPath(); g.ellipse(X[0], ly, w*.2 + 6, 33, 0, fra, til); g.stroke(); g.strokeStyle = '#e0b040'; g.lineWidth = 9; g.stroke(); };
+  kaebe(Math.PI/2, Math.PI*1.5);
+  ellKobber(g, 0, ly - tyk/2, b, tyk, 5);
+  const afst = 28, kor = Math.min(40, T.I)*7*ellLedFase, n = Math.ceil(b/afst) + 2;
+  for(let i = 0; i < n; i++) ellElek(g, ((i*afst - kor) % (n*afst) + n*afst) % (n*afst) - afst, ly, 6.5);
+  kaebe(-Math.PI/2, Math.PI/2);
+  ellSkriv(g, 'strømretning  →', b - 2, 12, 12, '#f1c75e', {til:'right'});
+  ellSkriv(g, '←  elektronerne', b - 2, ly + tyk/2 + 13, 12, '#9fd0ff', {til:'right'});
+
+  /* tangamperemetret */
+  g.fillStyle = '#2b3442'; g.strokeStyle = '#e0b040'; g.lineWidth = 2.5;
+  g.beginPath(); g.roundRect(X[0] - w*.36, ly + 36, w*.72, w*.84, 12); g.fill(); g.stroke();
+  ellVisning(g, X[0], ly + 36 + w*.24, w*.6, w*.27, ellTal(T.I, T.I >= 100 ? 0 : ellFinder === 'I' ? 2 : 1) + ' A', ellFinder === 'I');
+  g.fillStyle = '#1a212c'; g.beginPath(); g.arc(X[0], ly + 36 + w*.6, w*.13, 0, 6.2832); g.fill(); g.lineWidth = 1.5; g.stroke();
+  ellSkriv(g, 'A', X[0], ly + 37 + w*.6, w*.12, '#f1c75e');
+
+  /* stopuret: viseren når hele vejen rundt på den tid, der er sat */
+  const R = w*.42;
+  g.fillStyle = '#8fa6c6'; g.fillRect(X[1] - 5, my - R - 9, 10, 9);
+  g.fillStyle = '#0e1d31'; g.strokeStyle = '#8fa6c6'; g.lineWidth = 4; g.beginPath(); g.arc(X[1], my, R, 0, 6.2832); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(241,199,94,.26)'; g.beginPath(); g.moveTo(X[1], my); g.arc(X[1], my, R - 4, -Math.PI/2, -Math.PI/2 + 6.2832*andel); g.fill();
+  g.strokeStyle = '#8fa6c6'; g.lineWidth = 1.5;
+  for(let i = 0; i < 12; i++){ const v = i*Math.PI/6; g.beginPath(); g.moveTo(X[1] + (R - 5)*Math.sin(v), my - (R - 5)*Math.cos(v)); g.lineTo(X[1] + (R - 11)*Math.sin(v), my - (R - 11)*Math.cos(v)); g.stroke(); }
+  const v = 6.2832*andel; g.strokeStyle = '#f1c75e'; g.lineWidth = 2.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(X[1], my); g.lineTo(X[1] + (R - 13)*Math.sin(v), my - (R - 13)*Math.cos(v)); g.stroke();
+  ellVisning(g, X[1], my + R*.42, R*1.22, w*.2, ellTal(T.t*andel, ellFinder === 't' && ellUr === null ? 1 : 0) + ' s', ellFinder === 't');
+
+  /* tælleren */
+  g.fillStyle = '#2b3442'; g.strokeStyle = '#8fa6c6'; g.lineWidth = 2;
+  g.beginPath(); g.roundRect(X[2] - w*.5, my - w*.24, w, w*.54, 12); g.fill(); g.stroke();
+  ellVisning(g, X[2], my - w*.03, w*.86, w*.27, ellTal(T.Q*andel, 0) + ' C', ellFinder === 'Q');
+  g.fillStyle = '#0e1d31'; g.beginPath(); g.roundRect(X[2] - w*.43, my + w*.17, w*.86, 6, 3); g.fill();
+  g.fillStyle = '#5eb4f5'; g.beginPath(); g.roundRect(X[2] - w*.43, my + w*.17, Math.max(6, w*.86*andel), 6, 3); g.fill();
+
+  /* så rækken læses som formlen */
+  const s = Math.max(18, w*.2);
+  ellSkriv(g, '·', (X[0] + X[1])/2, my, s*1.5, '#eaf2ff', {fed:700}); ellSkriv(g, '=', (X[1] + X[2])/2, my, s, '#eaf2ff', {fed:700});
+  const fod = h - 9, px = b < 420 ? 11.5 : 13;
+  ellSkriv(g, 'strøm I', X[0], fod, px, '#c8d6e0'); ellSkriv(g, 'ladning Q', X[2], fod, px, '#c8d6e0');
+  const gange = T.t/ELL_URMAX;
+  ellSkriv(g, ellUr !== null && gange > 1.05 ? (b < 480 ? '' : 'uret går ') + ellTal(gange, gange < 10 ? 1 : 0) + (b < 480 ? ' × fart' : ' × for hurtigt') : 'tid t', X[1], fod, px, ellUr !== null && gange > 1.05 ? '#f1c75e' : '#c8d6e0');
 }
 
 function ellLedLoop(ts){
@@ -21733,17 +21881,23 @@ function ellLedLoop(ts){
   ellLedRaf = 0;
   if(!cv || !cv.offsetParent){ ellLedSidst = 0; return; }   /* fanen er skjult */
   if(!paaSkaerm(cv)){ ellLedSidst = 0; ellLedRaf = requestAnimationFrame(ellLedLoop); return; }
-  const dt = ellLedSidst ? Math.min(0.1, (ts - ellLedSidst)/1000) : 0;
+  const dt = ellLedSidst ? Math.min(0.1, (ts - ellLedSidst)/1000) : 0, T = ellStroemTal();
   ellLedSidst = ts;
-  ellLedFase += dt;
-  ellTegnLedning(cv, ellFinder === 'I' ? ellQ/ellT : ellI);
+  if(!ggRoligt()) ellLedFase += dt;
+  if(ellUr !== null){
+    ellUr += dt*Math.max(1, T.t/ELL_URMAX);
+    if(ellUr >= T.t){ ellUr = null; ellUrKnap(); }
+  }
+  ellTegnLedning(cv, T);
   ellLedRaf = requestAnimationFrame(ellLedLoop);
 }
 
 /* ---------- 3. drift og felt ---------- */
 let ellDriftI = 5, ellDriftUr = 0, ellDriftVej = 0, ellDriftSidst = 0, ellDriftRaf = 0, ellDriftTaendt = false;
+let ellSpol = 0, ellSpolFart = 0;     /* sekunder, der mangler at blive spolet, og hvor hurtigt */
+let ellFremme = false;                /* om elektronen er nået hen til lampen mindst én gang */
 const ELL_TVAER = 1.5e-6;             /* 1,5 mm² — den almindeligste installationsledning */
-const ELL_LED_M = 3.0;                /* 3 m fra afbryder til lampe */
+const ELL_LED_M = 3.0;                /* 3 m fra batteriet til lampen, og 3 m tilbage */
 const ELL_FELT  = 2.0e8;              /* signalet i et kabel: ca. 2/3 af lysets fart */
 
 function ellDriftFart(I){ return I / (ELL_N_CU * ELL_TVAER * ELL_E); }   /* m/s */
@@ -21756,8 +21910,25 @@ function ellSaetDriftI(v){
 }
 function ellDriftStart(){
   ellDriftTaendt = !ellDriftTaendt;
+  ellSpol = 0;
   if(ellDriftTaendt){ ellDriftUr = 0; ellDriftVej = 0; }
   ellDriftTal();
+}
+/* spol tiden frem. Turen vises på ét sekund, så man ser elektronen flytte sig */
+function ellDriftSpol(s){
+  if(!ellDriftTaendt) return;
+  if(ggRoligt()){ ellDriftGaa(s); return; }
+  ellSpol += s; ellSpolFart = ellSpol;
+}
+function ellDriftGaa(s){
+  const helt = 2*ELL_LED_M, v = ellDriftFart(ellDriftI), kan = Math.max(0, (helt - ellDriftVej)/v);
+  s = Math.min(s, kan);
+  ellDriftUr += s; ellDriftVej += s*v;
+  if(!ellFremme && ellDriftVej >= ELL_LED_M){ ellFremme = true; ellDriftTal(); }
+}
+function ellVarighed(s){
+  const t = Math.floor(s/3600), m = Math.floor(s/60) % 60;
+  return t ? t + ' t ' + m + ' min' : m ? m + ' min ' + Math.floor(s % 60) + ' s' : ellTal(s, 1) + ' s';
 }
 function ellDriftTal(){
   const v = ellDriftFart(ellDriftI);
@@ -21765,89 +21936,87 @@ function ellDriftTal(){
   if(!s) return;
   const k = document.getElementById('ellDriftKnap');
   if(k) k.textContent = ellDriftTaendt ? 'Sluk' : 'Tænd';
+  document.querySelectorAll('.ell-spol').forEach(b => { b.disabled = !ellDriftTaendt; });
   s.innerHTML =
     '<div class="ell-svar">' +
       '<div class="ell-svar-blok"><span>Elektronernes fart</span><b>' + ellTal(v*1000, 2) + ' mm/s</b></div>' +
       '<div class="ell-svar-blok"><span>Signalet i ledningen</span><b>' + ellPot(ELL_FELT, 1) + ' m/s</b></div>' +
       '<div class="ell-svar-blok"><span>Lampen tænder efter</span><b>' + ellTal(ELL_LED_M/ELL_FELT*1e9, 0) + ' ns</b></div>' +
-    '</div>' +
+    '</div>';
+  document.getElementById('ellDriftNote').innerHTML =
     '<p class="ell-regne">v = I / (n · A · e) = ' + ellTal(ellDriftI,1) + ' A / (8,5·10²⁸ m⁻³ · 1,5·10⁻⁶ m² · 1,602·10⁻¹⁹ C) = ' +
       ellPot(v, 2) + ' m/s</p>' +
-    '<p class="ell-note">Ved jævnstrøm er den samme elektron ' + ellTal(ELL_LED_M/v/3600, 0) + ' timer om at nå de 3 m hen til lampen. ' +
+    '<p class="ell-note">' + (!ellFremme ? 'Hvor længe er elektronen om de 3 m hen til lampen? Regn det ud af farten, eller tænd og spol frem.' :
+      'Ved jævnstrøm er den samme elektron ' + ellTal(ELL_LED_M/v/3600, 1) + ' timer om at nå de 3 m hen til lampen. ' +
       'Lampen tænder efter ' + ellTal(ELL_LED_M/ELL_FELT*1e9, 0) + ' nanosekunder. ' +
-      '<b>Det er ikke de samme elektroner, der kom fra kontakten, der lyser i pæren</b> — ' +
-      'de var der i forvejen, hele vejen rundt.</p>';
+      '<b>Pæren venter ikke på elektroner fra batteriet</b> — ' +
+      'ledningen var fuld af dem i forvejen, hele vejen rundt.') + '</p>';
 }
 
+/* Et lukket kredsløb: elektronerne går fra minus gennem den nederste ledning til lampen og tilbage til plus.
+   Ledningen er i skala (3 m hver vej), så elektronen ser ud til at stå stille. Luppen viser 10 mm af den. */
 function ellTegnDrift(cv){
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  const b = Math.max(260, ellBredde(cv)), h = 150;
-  if(cv.width !== Math.round(b*dpr)){
-    cv.width = Math.round(b*dpr); cv.height = Math.round(h*dpr);
-    cv.style.width = b + 'px'; cv.style.height = h + 'px';
-  }
-  const g = cv.getContext('2d');
-  g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.clearRect(0, 0, b, h);
+  const b = Math.max(260, ellBredde(cv)), h = 246, g = ellLaerred(cv, b, h);
+  const x0 = 30, x1 = b - 34, yT = 30, yB = 124, my = (yT + yB)/2, smal = b < 480, px = smal ? 11 : 13;
+  const v = ellDriftFart(ellDriftI), on = ellDriftTaendt, L = (x1 - x0) + (yB - yT)/2;
+  /* et sted på vejen, s meter fra batteriets minuspol */
+  const sted = s => { const d = (s <= ELL_LED_M ? s : 2*ELL_LED_M - s)/ELL_LED_M*L, y = s <= ELL_LED_M ? yB : yT, r = d - (x1 - x0);
+    return r <= 0 ? [x0 + d, y] : [x1, y + (y === yB ? -r : r)]; };
 
-  const x0 = 44, x1 = b - 52, y = 84, L = x1 - x0;
+  g.strokeStyle = '#6d4526'; g.lineWidth = 12; g.lineJoin = 'round'; g.lineCap = 'round';
+  const kreds = () => { g.beginPath(); g.moveTo(x0, yB); g.lineTo(x1, yB); g.lineTo(x1, yT); g.lineTo(x0, yT); g.stroke(); };
+  kreds(); g.strokeStyle = '#c98a4b'; g.lineWidth = 7; kreds();
+  for(let i = 0; i < 46; i++){ const s = (i*6/46 + ellDriftVej) % 6, p = sted(s); ellElek(g, p[0], p[1], 3.2); }
 
-  /* ledningen */
-  g.strokeStyle = '#c98a4b'; g.lineWidth = 13; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+  /* kontakten sidder i ledningen fra plus. Åben: et brud, og hele kredsen står stille */
+  const kx = x0 + 46;
+  g.fillStyle = '#1b3150'; g.fillRect(kx - 3, yT - 9, 44, 18);
+  g.strokeStyle = on ? '#5ad19a' : '#c8d6e0'; g.lineWidth = 5; g.beginPath(); g.moveTo(kx, yT); g.lineTo(kx + 36, on ? yT : yT - 20); g.stroke();
+  g.fillStyle = '#eaf2ff'; [kx, kx + 38].forEach(x => { g.beginPath(); g.arc(x, yT, 4.5, 0, 6.2832); g.fill(); });
 
-  /* kontakten til venstre, lampen til højre */
-  g.fillStyle = ellDriftTaendt ? '#5ad19a' : '#5b6b7d';
-  g.beginPath(); g.roundRect(x0-34, y-13, 26, 26, 6); g.fill();
-  g.fillStyle = '#0b1a2b'; g.font = '700 10px system-ui, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(ellDriftTaendt ? 'ON' : 'OFF', x0-21, y+1);
+  /* batteriet: plus øverst, minus nederst */
+  g.fillStyle = '#2b3442'; g.strokeStyle = '#8fa6c6'; g.lineWidth = 2; g.beginPath(); g.roundRect(x0 - 20, yT + 12, 40, yB - yT - 24, 6); g.fill(); g.stroke();
+  g.strokeStyle = '#c98a4b'; g.lineWidth = 7; g.beginPath(); g.moveTo(x0, yT); g.lineTo(x0, yT + 11); g.moveTo(x0, yB); g.lineTo(x0, yB - 11); g.stroke();
+  ellSkriv(g, '+', x0, yT + 25, 19, '#ff9d83', {fed:700}); ellSkriv(g, '−', x0, yB - 25, 19, '#9fd0ff', {fed:700});
 
-  const lys = ellDriftTaendt ? 1 : 0;
-  if(lys){
-    const gl = g.createRadialGradient(x1+22, y, 3, x1+22, y, 34);
-    gl.addColorStop(0, 'rgba(255,226,122,.85)'); gl.addColorStop(1, 'rgba(255,226,122,0)');
-    g.fillStyle = gl; g.beginPath(); g.arc(x1+22, y, 34, 0, 6.2832); g.fill();
-  }
-  g.fillStyle = lys ? '#ffe27a' : '#44525f';
-  g.beginPath(); g.arc(x1+22, y, 12, 0, 6.2832); g.fill();
-  g.strokeStyle = 'rgba(10,20,32,.6)'; g.lineWidth = 1.4; g.stroke();
+  /* lampen */
+  if(on){ const l = g.createRadialGradient(x1, my, 3, x1, my, 40); l.addColorStop(0, 'rgba(255,226,122,.9)'); l.addColorStop(1, 'rgba(255,226,122,0)'); g.fillStyle = l; g.beginPath(); g.arc(x1, my, 40, 0, 6.2832); g.fill(); }
+  g.fillStyle = on ? '#ffe27a' : '#44525f'; g.strokeStyle = 'rgba(10,20,32,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(x1, my, 16, 0, 6.2832); g.fill(); g.stroke();
+  g.strokeStyle = on ? '#8a6412' : '#8fa6c6'; g.lineWidth = 2; g.beginPath(); g.moveTo(x1 - 11, my - 11); g.lineTo(x1 + 11, my + 11); g.moveTo(x1 + 11, my - 11); g.lineTo(x1 - 11, my + 11); g.stroke();
 
-  /* de mange elektroner, der allerede ER i ledningen hele vejen */
-  const v = ellDriftFart(ellDriftI);
-  const skala = L/ELL_LED_M;                    /* px pr. meter */
-  g.fillStyle = 'rgba(159,208,255,.55)';
-  for(let i = 0; i < 26; i++){
-    const px = x0 + ((i*0.0385 + ellDriftVej/ELL_LED_M)*L) % L;
-    g.beginPath(); g.arc(px, y, 3.1, 0, 6.2832); g.fill();
-  }
+  ellSkriv(g, 'strømretning  →', (x0 + x1)/2 + 30, yT - 17, 12, '#f1c75e');
+  ellSkriv(g, 'elektronerne  →', x1 - 30, yB + 16, 12, '#9fd0ff', {til:'right'});
 
-  /* den ene, vi følger */
-  const naaet = Math.min(ELL_LED_M, ellDriftVej);   /* står stille, når der slukkes */
-  const mx = x0 + naaet*skala;
-  g.fillStyle = '#9fd0ff';                     /* elektronfarve med guldkant, ikke plus-farven */
-  g.beginPath(); g.arc(mx, y, 6.2, 0, 6.2832); g.fill();
-  g.strokeStyle = 'rgba(10,20,32,.75)'; g.lineWidth = 3.6; g.stroke();
-  g.strokeStyle = 'rgba(241,199,94,.95)'; g.lineWidth = 2.2; g.stroke();
-  g.fillStyle = '#0b1a2b'; g.font = '700 9px system-ui, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('−', mx, y + 0.5);
-  g.fillStyle = 'rgba(241,199,94,.95)';
-  g.font = '600 10.5px system-ui, sans-serif';
-  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillText('den, vi følger', mx, y - 15);
+  /* ur og tilbagelagt vej, midt i kredsen */
+  const mm = ellDriftVej*1000, tx = x0 + 36, fremme = ellDriftVej >= ELL_LED_M;
+  if(on || ellDriftVej){
+    ellSkriv(g, (!on ? 'Slukket efter ' : smal ? 'Tændt i ' : 'Lampen har lyst i ') + ellVarighed(ellDriftUr), tx, my - 18, px + 2, '#eaf2ff', {til:'left'});
+    ellSkriv(g, (smal ? 'Elektronen er nået ' : 'Elektronen med guldkant er nået ') + (mm < 100 ? ellTal(mm, 1) + ' mm' : ellTal(ellDriftVej, 2) + ' m') + (smal ? '' : fremme ? ' og er forbi lampen' : ' af de 3 m'), tx, my + 3, px, '#c8d6e0', {til:'left', fed:500});
+    ellSkriv(g, (smal ? 'Lampen: efter ' : 'Lampen tændte efter ') + ellTal(ELL_LED_M/ELL_FELT*1e9, 0) + ' ns', tx, my + 22, px, '#8fa6c6', {til:'left', fed:500});
+  } else ellSkriv(g, smal ? 'Kredsen er brudt' : 'Kontakten er åben: kredsen er brudt', tx, my, px + 1, '#c8d6e0', {til:'left', fed:500});
 
-  /* ur og tilbagelagt vej */
-  g.textAlign = 'left'; g.textBaseline = 'top';
-  g.fillStyle = 'rgba(200,214,224,.95)';
-  g.font = '600 12px system-ui, sans-serif';
-  g.fillText('efter ' + ellTal(ellDriftUr, 1) + ' s er den nået ' +
-             (naaet*1000 < 10 ? ellTal(naaet*1000, 2) + ' mm' : ellTal(naaet, 2) + ' m'),
-             x0 - 34, 14);
-  g.fillStyle = 'rgba(143,166,198,.9)';
-  g.font = '11px system-ui, sans-serif';
-  g.fillText('lampen tændte efter ' + ellTal(ELL_LED_M/ELL_FELT*1e9, 0) + ' ns', x0 - 34, 32);
-  g.fillText('3 m ledning · 1,5 mm² kobber', x0 - 34, h - 18);
+  /* luppen: 10 mm af ledningen med en lineal. Kobber-ionerne sidder fast, elektronerne kryber forbi */
+  const fra = Math.floor(mm/10 + 1e-9)*10, lx = x0 - 14, lb = b - 2*lx, ly = 158, lh = 52, k = lb/10.6, X = m => lx + (m - fra + .5)*k, p = sted(Math.min(ellDriftVej, 5.999));
+  ellElek(g, p[0], p[1], 6.5, true);
+  if(!fremme){ g.fillStyle = 'rgba(241,199,94,.10)'; g.beginPath(); g.moveTo(p[0] - 5, p[1] + 7); g.lineTo(p[0] + 5, p[1] + 7); g.lineTo(lx + lb, ly); g.lineTo(lx, ly); g.fill(); }
+  g.save(); g.beginPath(); g.roundRect(lx, ly, lb, lh, 9); g.clip();
+  ellKobber(g, lx, ly, lb, lh, 0);
+  for(let i = 0; i <= 20; i++) [0, 1].forEach(r => { const x = lx + (i + r*.5)/20*lb, y = ly + (r ? 40 : 12); g.fillStyle = 'rgba(70,40,16,.55)'; g.beginPath(); g.arc(x, y, 8, 0, 6.2832); g.fill(); ellSkriv(g, '+', x, y + .5, 11, 'rgba(255,214,170,.75)', {fed:700}); });
+  if(ellSpol > 0) ellSkriv(g, 'spoler frem …', lx + lb/2, ly + lh/2, 15, '#fff', {fed:700});
+  else { for(let j = -9; j <= 9; j++) if(j) ellElek(g, X(mm + j*1.13), ly + lh/2 + ((j*j*7) % 13) - 6, 7); ellElek(g, X(mm), ly + lh/2, 9, true); }
+  g.restore(); g.strokeStyle = '#f1c75e'; g.lineWidth = 2; g.beginPath(); g.roundRect(lx, ly, lb, lh, 9); g.stroke();
+  g.strokeStyle = '#8fa6c6'; g.lineWidth = 1;
+  for(let i = 0; i <= 10; i++){ const x = X(fra + i); g.beginPath(); g.moveTo(x, ly + lh + 3); g.lineTo(x, ly + lh + (i % 5 ? 8 : 12)); g.stroke();
+    if(i % 5 === 0) ellSkriv(g, ellTal(fra + i, 0) + (i === 10 ? ' mm' : ''), x, ly + lh + 22, 11.5, '#c8d6e0', {til:fra + i < 1000 && i < 10 ? 'center' : i ? 'right' : 'left', fed:500}); }
+  ellSkriv(g, smal ? 'lup: 10 mm' : 'lup: 10 mm af ledningen', lx, ly - 11, 12, '#f1c75e', {til:'left'});
+}
+
+/* I anlægget: genvej til et af tekstens afsnit */
+function ellHop(knap, start){
+  const h = [...knap.closest('.card').querySelectorAll('.ell-h3')].find(e => e.textContent.startsWith(start)), b = h && h.parentNode;
+  if(!b) return;
+  b.scrollIntoView({block:b.offsetHeight < innerHeight - 40 ? 'center' : 'start', behavior:ggRoligt() ? 'auto' : 'smooth'});
+  b.classList.remove('ell-fundet'); void b.offsetWidth; b.classList.add('ell-fundet');
 }
 
 /* Teksternes to spalter på en computer: hver blok fylder lige så mange 1 px-rækker, som den er høj,
@@ -21869,7 +22038,11 @@ function ellDriftLoop(ts){
   if(!paaSkaerm(cv)){ ellDriftSidst = 0; ellDriftRaf = requestAnimationFrame(ellDriftLoop); return; }
   const dt = ellDriftSidst ? Math.min(0.1, (ts - ellDriftSidst)/1000) : 0;
   ellDriftSidst = ts;
-  if(ellDriftTaendt){ ellDriftUr += dt; ellDriftVej += dt*ellDriftFart(ellDriftI); }
+  if(ellDriftTaendt){
+    const hop = Math.min(ellSpol, dt*ellSpolFart);
+    ellSpol = ellSpol - hop < 1 ? 0 : ellSpol - hop;
+    ellDriftGaa(dt + hop);
+  }
   ellTegnDrift(cv);
   ellDriftRaf = requestAnimationFrame(ellDriftLoop);
 }
@@ -38989,8 +39162,9 @@ const UNDERFANER = {
   el: [
     ['ladning', 'Ladning',      [1]],
     ['stroem',  'Strøm',        [2]],
-    ['anlaeg',  'I anlægget',   [3]],
-    ['opg',     'Regn selv',    [4]]
+    ['ledning', 'I ledningen',  [3]],
+    ['anlaeg',  'I anlægget',   [4]],
+    ['opg',     'Regn selv',    [5]]
   ],
   /* PFAS og HFO: [0] er introteksten, [1]–[8] kortene i HTML'ens rækkefølge.
      Kommer der et kort til eller fra, skal numrene rykke med. I »Tjek påstanden«

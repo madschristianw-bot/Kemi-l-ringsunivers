@@ -152,7 +152,7 @@ const TAELLER = () => {
   /* ---------- 3 · Ellære uden huller, og modellen ved siden af sin forklaring ---------- */
   await Promise.all([[1280, 720], [1366, 768], [1920, 950]].map(async ([w, h]) => {
     const {page, ctx} = await aabn(w, h), hvor = w + ' px, ';
-    for(const k of ['ladning', 'stroem', 'anlaeg']){
+    for(const k of ['ladning', 'stroem', 'ledning', 'anlaeg']){
       await A.vis(page, ['el', k]); await page.waitForTimeout(150);
       const r = await page.evaluate(k => {
         const a = document.querySelector('#ufp-el-' + k + ' .ell-afsnit'), q = [...a.children].map(e => e.getBoundingClientRect()).filter(r => r.height);
