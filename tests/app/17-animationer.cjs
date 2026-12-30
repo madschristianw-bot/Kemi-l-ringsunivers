@@ -20,8 +20,7 @@ const ROEBER = {
 (async () => {
   const t = A.test('17 animationer'), b = await A.browser(), fejl = [];
   const aabn = async (w, h, o) => { const x = await A.aaben(b, w, h, o); fejl.push(x.fejl); return x; };
-  /* venter, til siden har stået stille i en tredjedel sekund — rulningen kan være lidt om at komme i gang */
-  const ro = async page => { let y = -1, ens = 0; for(let i = 0; i < 60 && ens < 4; i++){ const n = await page.evaluate(() => scrollY); ens = n === y ? ens + 1 : 0; y = n; await page.waitForTimeout(85); } return y; };
+  const ro = A.rolig;
 
   /* ---------- filmen venter på eleven, og »Afspil« henter scenen ---------- */
   const film = async ([w, h]) => {

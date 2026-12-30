@@ -105,7 +105,7 @@ const OPTAG = () => { window.__t = []; window.__c = []; window.__ryd = () => { _
     await A.vis(page, ['el', 'ledning']); await page.waitForTimeout(100); B = await bund(['#ellDrift', '#ellDriftNote', '#ellDriftKnap']); t.sand(Math.max(...B) <= h, hv + 'I ledningen: kredsen, luppen og knapperne er på skærmen (' + B + ')');
     await A.vis(page, ['el', 'anlaeg']); const n = await page.evaluate(() => document.querySelectorAll('.ell-hop button').length); t.lig(n, 9, hv + 'ni genveje');
     for(let i = 1; i <= n; i += w === 1366 ? 1 : 4){ await page.evaluate(() => scrollTo({top:0, behavior:'instant'})); await page.evaluate(i => document.querySelectorAll('.ell-hop button')[i - 1].click(), i);
-      await page.waitForFunction(() => new Promise(o => { let y = -1, k = 0; const f = () => { k = scrollY === y ? k + 1 : 0; y = scrollY; k > 8 ? o(true) : requestAnimationFrame(f); }; f(); })); const r = await page.evaluate(() => { const e = document.querySelector('.ell-fundet .ell-h3'), r = e.getBoundingClientRect(); return {t:r.top, tekst:e.textContent, n:document.querySelectorAll('.ell-fundet').length}; });
+      await A.rolig(page); const r = await page.evaluate(() => { const e = document.querySelector('.ell-fundet .ell-h3'), r = e.getBoundingClientRect(); return {t:r.top, tekst:e.textContent, n:document.querySelectorAll('.ell-fundet').length}; });
       t.sand(r.t >= 0 && r.t < h - 60, hv + 'genvej ' + i + ' viser »' + r.tekst + '« (' + Math.round(r.t) + ')'); await page.evaluate(() => document.querySelectorAll('.ell-fundet').forEach(e => e.classList.remove('ell-fundet'))); }
     t.lig(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, hv + 'ingen vandret rulning'); A.ingenFejl(t, fejl); await ctx.close();
   };

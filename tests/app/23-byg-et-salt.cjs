@@ -62,7 +62,7 @@ const SKAERME = [[1366, 680], [1536, 730], [1920, 950], [1280, 640]];
   const skaerm = async ([w, h]) => {
     const {page, ctx, fejl} = await aabn(w, h), hvor = w + '×' + h + ': ';
     const R = () => page.evaluate(() => Object.fromEntries(['saltTasks', 'saltTaskBox', 'saltKat', 'saltAni', 'saltBord', 'saltVerdict', 'saltKnapper', 'gmHost', 'ionPalette', 'ionSpg', 'saltFakta'].map(i => { const e = document.getElementById(i), r = e && e.getBoundingClientRect(); return [i, r ? {t:Math.round(r.top), b:Math.round(r.bottom), l:Math.round(r.left), r:Math.round(r.right)} : null]; })));
-    const ro = () => page.waitForFunction(() => new Promise(o => { let y = scrollY, n = 0; const f = () => { n = scrollY === y ? n + 1 : 0; y = scrollY; n > 12 ? o(true) : requestAnimationFrame(f); }; f(); }), null, {timeout:9000});
+    const ro = () => A.rolig(page);
     /* trin 1: spørgsmålet, et forkert svar og det rigtige */
     await page.click('#ionPalette .mbcell:has-text("Calcium")'); await ro(); let r = await R(); t.sand(r.ionSpg.b <= h && r.ionPalette.b > 60, hvor + 'spørgsmålet i trin 1 er på skærmen (' + r.ionSpg.b + ')');
     await page.click('#ionSpg .ic-valg:has-text("Ca⁺")'); await ro(); r = await R(); t.sand(r.ionSpg.b <= h, hvor + 'hjælpen efter et forkert svar er på skærmen (' + r.ionSpg.b + ')');

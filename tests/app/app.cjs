@@ -8,12 +8,24 @@ const DAARLIG = /undefined|\bNaN\b|\bInfinity\b|\[object |\$\{/;
 /* Samme tilfældige tal hver gang, så en fejl kan genskabes */
 const FAST = () => { let x = 20270101; Math.random = () => { x = (x * 16807) % 2147483647; return x / 2147483647; }; };
 
+/* husker, hvor siden er på vej hen, når appen eller testen ruller den. Se rolig() */
+const FOELG = () => {
+  window.__maal = null; const G = {scrollBy:window.scrollBy, scrollTo:window.scrollTo}, ind = Element.prototype.scrollIntoView;
+  ['scrollBy', 'scrollTo'].forEach(n => { window[n] = function(p, q){ window.__maal = (n === 'scrollBy' ? scrollY : 0) + ((p !== null && typeof p === 'object' ? p.top : q) || 0); return G[n].apply(window, arguments); }; });
+  /* målet findes ved at springe derhen og tilbage igen, før skærmen tegnes */
+  Element.prototype.scrollIntoView = function(o){
+    if(o && o.behavior === 'smooth'){ const y = scrollY; ind.call(this, Object.assign({}, o, {behavior:'instant'})); window.__maal = scrollY; G.scrollTo.call(window, {top:y, behavior:'instant'}); }
+    return ind.apply(this, arguments);
+  };
+};
+
 /* åbner appen med faste tilfældige tal; netkald samles, for appen skal virke uden internet */
 async function aaben(b, bredde, hoejde, ekstra){
   const net = [];
   /* vinduets størrelse gælder også, når der gives andre indstillinger med i ctx */
   const r = await L.aaben(b, Object.assign({init:FAST}, ekstra, {ctx:Object.assign({viewport:{width:bredde, height:hoejde}}, ekstra && ekstra.ctx)}));
   r.page.on('request', q => { if(!/^(file|data|blob|about):/.test(q.url())) net.push(q.url()); });
+  await r.page.evaluate(FOELG);
   return Object.assign(r, {net});
 }
 
@@ -76,4 +88,15 @@ async function rulFrem(page, knap, scene){
   await page.evaluate(() => removeEventListener('scrollend', window.__rulLyt));
 }
 
-module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts, mus, rulFrem});
+/* Venter, til siden er nået hen, hvor den var på vej, og har stået stille i en tredjedel sekund. Tid alene er ikke nok:
+   på en travl maskine kan rulningen være længe om at komme i gang eller gå i stå undervejs. Svarer med sidens plads. */
+const rolig = page => page.evaluate(() => new Promise(faerdig => {
+  const start = performance.now(); let y = scrollY, fra = start;
+  const se = () => { const nu = performance.now(), bund = document.documentElement.scrollHeight - innerHeight;
+    if(window.__maal != null && Math.abs(scrollY - Math.max(0, Math.min(bund, window.__maal))) < 1.5) window.__maal = null;
+    if(scrollY !== y || window.__maal != null){ y = scrollY; fra = nu; }
+    if(nu - fra >= 340 || nu - start > 8000){ window.__maal = null; faerdig(scrollY); } else requestAnimationFrame(se); };
+  requestAnimationFrame(se);
+}));
+
+module.exports = Object.assign({}, L, {DAARLIG, FAST, aaben, faner, vis, navn, hlogp, scripts, mus, rulFrem, rolig});
