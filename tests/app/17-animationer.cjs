@@ -71,7 +71,7 @@ const ROEBER = {
   /* ---------- »Gæt først«: svaret står ikke i teksten, før der er gættet ---------- */
   const gaet = async () => {
     const {page, ctx} = await aabn(1366, 680);
-    for(const [id, s] of [['kov', ['mol', 'kov']], ['ionb', ['salt', 'ion']], ['korr', ['korr', 'par']], ['galv', ['korr', 'galv']], ['pfaskrop', ['pfas', 'vand']]]){
+    for(const [id, s] of [['kov', ['mol', 'kov']], ['ionb', ['salt', 'ion']], ['korr', ['korr', 'par']], ['galv', ['korr', 'galv']], ['pfaskrop', ['pfas', 'krop']]]){
       await A.vis(page, s);
       const se = () => page.evaluate(id => {
         const g = document.getElementById('gaet-' + id), kort = g.closest('.card'), f = kort.querySelector('.gaet-forkl'), v = kort.querySelector('.gaet-vent'), set = e => !!e && e.getClientRects().length > 0;

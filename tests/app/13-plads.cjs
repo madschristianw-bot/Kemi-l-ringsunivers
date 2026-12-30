@@ -34,18 +34,19 @@ const R = q => { const r = document.querySelector(q).getBoundingClientRect(); re
     t.sand(await page.evaluate(() => { const a = [...document.querySelectorAll('.rg-hjt')].map(e => [e.getBoundingClientRect(), e.closest('.rg-trin').getBoundingClientRect()]); return a.length === 2 && a.every(([x, y]) => x.bottom <= y.bottom && x.right <= y.right); }), hvor + 'Regn med hjælp: hjælpen bliver inde i sit trin');
 
     /* PFAS: resultatet ved siden af det, man vælger, og spørgsmålene ved siden af hinanden */
-    await gaa(['pfas', 'luft']);
+    await gaa(['pfas', 'regn']);
     t.sand(ved(await r('#pfasRegnRk1'), await r('#pfasRegnUd')) || (await r('#pfasRegnUd')).l > (await r('.pfas-kg')).l + w * 0.3, hvor + 'Lækage-regneren: resultatet står ved siden af');
-    t.sand(ved(await r('#pfasVejScene'), await r('#pfasVejTekst')) && ved(await r('#pfasVejScene'), await r('#pfasVejStat')), hvor + 'Følg molekylet: tekst og tal ved siden af billedet');
+    await gaa(['pfas', 'luft']);
+    t.sand(ved(await r('#pfasVejScene'), await r('#pfasVejTekst')) && (await r('#pfasVejStat')).t - (await r('#pfasVejScene')).b < 20, hvor + 'Følg molekylet: teksten ved siden af billedet og tallene lige under det');
     const stik = await page.evaluate(() => { let max = 0; const s = document.getElementById('pfasVejScene');
       for(let k = 0; k < document.querySelectorAll('#pfasVejKm button').length; k++){ document.querySelectorAll('#pfasVejKm button')[k].click();
         for(let i = 0; i < document.querySelectorAll('#pfasVejTrin .mb-task').length; i++){ document.querySelectorAll('#pfasVejTrin .mb-task')[i].click(); const q = s.getBoundingClientRect(); s.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); max = Math.max(max, r.right - q.right, q.left - r.left, r.bottom - q.bottom); }); } } return max; });
     t.sand(stik <= 1, hvor + 'Følg molekylet: alle molekyler er inde i billedet (' + Math.round(stik) + ')');
     const raekke = async (id, n) => { const q = await page.evaluate(id => [...document.querySelectorAll('#' + id + ' .pfas-raekke')].map(e => Math.round(e.getBoundingClientRect().top)), id); t.lig(new Set(q.slice(0, n)).size, 1, hvor + id + ': ' + n + ' spørgsmål på samme linje'); };
     await raekke('pfasForudsig', 2);
-    await gaa(['pfas', 'vand']); await raekke('pfasHvem', 3);
+    await gaa(['pfas', 'kilde']); await raekke('pfasHvem', 3); await gaa(['pfas', 'krop']);
     t.sand((await r('#pfasAdiUd')).l > (await r('#pfasAdiVaegt')).l + w * 0.3, hvor + 'Regn på din egen dag: resultatet står ved siden af');
-    await gaa(['pfas', 'tjek']); await raekke('pfasMyte', 2);
+    await gaa(['pfas', 'regler']); await raekke('pfasMyte', 2);
 
     /* flasken: et tryk på et punkt giver en forklaring på samme skærm */
     await gaa(['sik', 'flaske']);

@@ -3013,6 +3013,17 @@
   .pfas-domfb:empty{background:none;border-style:dashed}
   .pfas-domfb b{color:var(--ink)}
   .pfas-domfb .btn{margin-left:6px}
+  /* tegningerne */
+  .pfas-luft{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:#0c1c36} .pfas-luft canvas,.pfas-arkiv canvas,.pfas-flasker canvas{display:block}
+  .pfas-vent{color:var(--muted);font-family:var(--sans)!important;font-weight:600;font-size:15px!important}
+  @keyframes pfasTraek{0%,100%{opacity:.35}50%{opacity:1}} .pfas-traek{animation:pfasTraek 1.8s ease-in-out infinite} @media(prefers-reduced-motion:reduce){.pfas-traek{animation:none}}
+  .pfas-af100{display:flex;gap:16px;align-items:center;margin-top:14px} .pfas-af100 svg{flex:0 0 auto;width:min(202px,44%);height:auto}
+  .pfas-af100-t p{text-wrap:balance;margin:0 0 9px;font-size:calc(13.5px + var(--tekst));line-height:1.45;color:var(--muted)} .pfas-af100-t p b{color:var(--gold)}
+  .pfas-af100-t ul{list-style:none;margin:0;padding:0;font-size:calc(12.5px + var(--tekst));color:var(--muted)} .pfas-af100-t li{display:flex;align-items:center;gap:8px;padding:2px 0} .pfas-af100-t i{flex:none;width:13px;height:13px;border-radius:50%} .pfas-af100-t i.tfa{background:#f1c75e} .pfas-af100-t i.maaske{border:2px dashed #f1c75e}
+  .pfas-arkiv{position:relative;margin:0 0 10px} .ell-afsnit .pfas-arkiv p{margin:4px 0 0;font-size:calc(11.5px + var(--lille));line-height:1.4;color:var(--muted)}
+  .pfas-hvemfig{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 26px;margin-top:14px} .pfas-hvemfig figure{margin:0} .pfas-hvemfig svg{display:block;width:100%;max-width:330px;height:auto;margin:0 auto} .pfas-hvemfig svg text{font:700 17px Inter,system-ui,sans-serif;fill:#e8eef8}
+  .pfas-hvemfig figcaption{text-align:center;font-size:calc(12.5px + var(--tekst));line-height:1.45;margin-top:7px} .pfas-hvemfig .g{color:var(--gold)} .pfas-hvemfig .r{color:#8fb4dc} .pfas-hvemfig .s{color:#8bd07a}
+  .pfas-flasker{margin-top:12px} .pfas-flasker p{margin:7px 0 0;font-size:calc(12.5px + var(--tekst));line-height:1.45;color:var(--muted)}
 
   /* ---- sikkerhed ---- */
   .sik-ikon{display:block;flex:none;height:auto;user-select:none;
@@ -3485,22 +3496,49 @@
     .tewi-grid .tewi-total{padding:14px;margin-bottom:12px} .tewi-grid .tewi-bar-legend{margin:6px 0 12px} .tewi-grid .tewi-split{margin-bottom:10px}
     .tewi-grid .tewi-formula{margin-bottom:12px}
     /* PFAS og HFO: spørgsmål ved siden af hinanden, og resultatet ved siden af det, man vælger */
+    #ufr-pfas .uf-knap{padding:7px 9px;gap:6px;font-size:14px} #ufr-pfas{gap:3px} @media(max-width:1279px){#ufr-pfas .uf-knap{padding:7px 6px;gap:5px;font-size:12.5px} #ufr-pfas{gap:0} #ufr-pfas .uf-nr{width:17px;height:17px}}
     #pfasHvem,#pfasMyte,#pfasForudsig{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
     #pfasHvem{grid-template-columns:repeat(3,minmax(0,1fr))}
-    #view-pfas .pfas-raekke{margin:0}
-    .pfas-tid{columns:2;column-gap:34px} .pfas-tid li{break-inside:avoid}
+    #view-pfas .pfas-raekke{margin:0} #view-pfas .card{padding-top:14px} #view-pfas .card>h2{margin-bottom:4px} #view-pfas .card>.sub{max-width:none;margin-bottom:12px} #view-pfas .ell-vaerk{margin-top:0;padding-top:13px}
     /* Er det PFAS?: reglen til venstre og tjekket ved siden af, så spørgsmålet er på skærmen fra starten */
     #ufp-pfas-hvad>.card{display:grid;grid-template-columns:minmax(290px,350px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 24px;align-items:start;padding-top:14px}
     #ufp-pfas-hvad>.card>*{grid-column:1/-1} #ufp-pfas-hvad>.card>.sub{grid-area:2/1;margin:0 0 14px} #ufp-pfas-hvad>.card>.sub+.ell-afsnit{grid-area:3/1}
     #ufp-pfas-hvad>.card>.ell-vaerk{grid-area:2/2/span 2;margin-top:0}
     .pfas-v:has(>#pfasTjekRk){position:relative} #pfasTjekUd>.row:first-child{position:absolute;top:12px;right:16px;margin:0!important} #pfasTjekRk{gap:5px} #pfasTjekRk .mb-task{padding:4px 11px 4px 7px}
-    .pfas-v:has(>#pfasVejScene),.pfas-v:has(>#pfasRegnUd),.pfas-v:has(>#pfasAdiUd){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;align-items:start}
-    .pfas-v:has(>#pfasVejScene)>:is(.ell-vaerk-h,.ell-vaerk-und,.mb-tasks,.pfas-trinrk),
-    .pfas-v:has(>:is(#pfasRegnUd,#pfasAdiUd))>:is(.ell-vaerk-h,.ell-vaerk-und,.pfas-note,.ell-fod){grid-column:1/-1}
-    #pfasVejScene{grid-row:5/span 2;min-height:250px;align-self:stretch}
-    #pfasVejTekst{margin:0} #pfasVejStat{grid-column:2;align-self:end}
-    #pfasRegnUd{grid-column:2;grid-row:3/span 5} #pfasAdiUd{grid-column:2;grid-row:3/span 4;align-self:center}
+    #ufp-pfas-hvad .pfas-to{align-items:stretch;grid-template-columns:1fr 1fr} #ufp-pfas-hvad .ell-afsnit:has(>.pfas-to){display:grid;grid-template-columns:1fr 1fr;gap:0 14px} #ufp-pfas-hvad .ell-afsnit:has(>.pfas-to)>:is(.pfas-to,details){grid-column:1/-1} #pfasTjekMol .pfas-mol svg{max-width:310px} #pfasTjekMol .pfas-mol.lille svg{max-width:230px}
+    /* Fra lækage til regn: gættet til venstre, molekylet ved siden af. Landskabet får den højde, der er tilbage */
+    #ufp-pfas-luft>.card{display:grid;grid-template-columns:minmax(286px,318px) minmax(0,1fr);gap:0 20px;align-items:start}
+    #ufp-pfas-luft>.card>*{grid-column:1/-1;min-width:0} #ufp-pfas-luft>.card>h2{grid-area:1/1;margin:0} #ufp-pfas-luft>.card{padding-top:11px} #ufp-pfas-luft>.card>.sub{grid-area:1/2;margin:0 0 8px;font-size:14px;line-height:1.45}
+    #ufp-pfas-luft>.card>#gaet-pfasyf{grid-area:2/1} #ufp-pfas-luft>.card>.pfas-v:has(#pfasVejScene){grid-area:2/2;margin-bottom:16px}
+    #ufp-pfas-luft>.card>.ell-afsnit{grid-area:3/1} #ufp-pfas-luft>.card>.pfas-v:has(>#pfasForudsig){grid-area:3/2}
+    #gaet-pfasyf .gaet{margin:0;padding:10px 13px 11px} #gaet-pfasyf .gaet-svar,#gaet-pfaskrop .gaet-svar{grid-template-columns:minmax(0,1fr);gap:6px} #gaet-pfasyf .gaet-svar button{padding:8px 11px;line-height:1.4} #gaet-pfasyf .gaet-spm{line-height:1.5} #gaet-pfasyf .gaet-und{display:none}
+    .pfas-v:has(#pfasVejScene){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 16px 10px} :where(.pfas-v:has(#pfasVejScene)>*){grid-column:1/-1}
+    .pfas-v:has(#pfasVejScene)>.ell-vaerk-h{grid-area:1/1;margin:0} #pfasVejKm{grid-area:1/2;margin:0;gap:5px} #pfasVejKm .mb-task{padding:5px 10px} #pfasVejTrin{display:contents} #pfasVejTrin>.pfas-trinnav{grid-area:1/3;flex-wrap:nowrap} #pfasVejTrin>.pfas-trinnav .btn{padding:7px 11px;min-height:36px}
+    .pfas-v:has(#pfasVejScene)>.ell-vaerk-und{grid-row:2;margin:5px 0 7px} .pfas-luft{grid-row:3;margin:0;border-radius:12px 12px 0 0}
+    #pfasVejTrin>.mb-tasks{grid-row:4;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:5px 8px;margin:0 0 8px;background:#0b1726;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px} #pfasVejTrin .mb-task{padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pfas-vejned{grid-row:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);grid-template-rows:1fr auto;gap:0 18px} #pfasVejScene{grid-area:1/1;min-height:0;height:174px;padding:4px 8px;flex-wrap:nowrap;gap:0 5px} .pfas-scene .pfas-mol{flex:0 1 138px;min-width:0} .pfas-scene .pfas-mol svg{height:118px} .pfas-scene .pfas-tok{padding:0} .pfas-vejned .pfas-molnavn{margin-top:0}
+    #pfasVejStat{grid-area:2/1;margin-top:7px;gap:0;grid-template-columns:auto auto auto;justify-content:space-between} #pfasVejStat .stat{padding:0 2px;background:none;border:0;min-width:0} #pfasVejStat .k{letter-spacing:0;text-transform:none;font-size:12px} #pfasVejStat .v{font-size:16.5px;margin-top:1px}
+    #pfasVejTekst{grid-area:1/2/span 2;margin:0;font-size:14px;line-height:1.48} .pfas-vejtekst .pfas-chip{margin-top:5px}
+    @media(max-width:1349px){#pfasVejKm .mb-task{padding:5px 7px;font-size:12.5px} #pfasVejTrin>.pfas-trinnav .btn{padding:6px 8px;font-size:13px} .pfas-v:has(#pfasVejScene){column-gap:8px} #ufp-pfas-luft>.card{column-gap:14px}}
+    @media(max-height:660px){#ufp-pfas-luft>.card{padding-top:7px;grid-template-columns:292px minmax(0,1fr)} #ufp-pfas-luft>.card>.sub{font-size:13px;line-height:1.35;margin-bottom:5px} .pfas-v:has(#pfasVejScene){padding-top:6px} .pfas-vejned{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)} #pfasVejScene{height:134px} .pfas-scene .pfas-mol svg{height:92px} #pfasVejTekst{font-size:13px;line-height:1.42} .pfas-v:has(#pfasVejScene)>.ell-vaerk-und{margin:3px 0 5px} #gaet-pfasyf .gaet-svar button{padding:5px 11px} #gaet-pfasyf .gaet-spm{font-size:13px;margin-bottom:7px}}
+    /* Regn på lækagen: valg, 100 molekyler og resultat ved siden af hinanden */
+    .pfas-v:has(>#pfasRegnUd){display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.62fr) minmax(0,1.42fr);grid-template-rows:repeat(7,auto) 1fr;gap:0 18px;align-items:start} .pfas-v:has(>#pfasRegnUd)>:is(.ell-vaerk-h,.ell-vaerk-und,.pfas-note,.ell-fod){grid-column:1/-1} .pfas-v:has(>#pfasRegnUd)>.ell-vaerk-und{margin-bottom:9px}
+    #pfasAf100{grid-area:3/2/span 6;flex-direction:column;align-items:center;gap:9px;margin:0} #pfasAf100 svg{width:min(190px,100%)} .pfas-af100-t{width:100%} .pfas-af100-t p{text-align:center;margin-bottom:6px} .pfas-af100-t ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}
+    #pfasRegnUd{grid-area:3/3/span 6;align-self:stretch} :is(#pfasRegnRk1,#pfasRegnRk2){gap:5px} :is(#pfasRegnRk1,#pfasRegnRk2) .mb-task{padding:5px 9px}
+    #ufp-pfas-regn>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 20px;align-items:start} #ufp-pfas-regn>.card>*{grid-column:1/-1;min-width:0} #ufp-pfas-regn>.card>.ell-afsnit:has(>.ell-blok-fejl){grid-area:4/1} #ufp-pfas-regn>.card>.pfas-v:has(>#pfasRegnSelv){grid-area:4/2} #ufp-pfas-regn>.card>.pfas-v:has(>#pfasRegnUd){margin-bottom:16px}
+    /* Mød TFA: borekernerne har ét felt over hvert punkt på listen */
+    #ufp-pfas-vand>.card>.grid{grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);gap:26px;align-items:center} #ufp-pfas-vand>.card{position:relative} #ufp-pfas-vand .pfas-mol svg{max-width:232px;margin:-16px auto -22px} #ufp-pfas-vand .ell-blok-pointe p{line-height:1.5} #ufp-pfas-vand>.card>.ell-afsnit>.ell-h3{display:inline;margin-right:10px;font-size:16px} #ufp-pfas-vand>.card>.ell-afsnit>.ell-h3+p{display:inline;font-size:13.5px} #ufp-pfas-vand .pfas-arkiv{margin:8px 0 9px} .ell-afsnit .pfas-arkiv p{position:absolute;left:10px;bottom:20px;margin:0} #ufp-pfas-vand .pfas-tfafig .btn{padding:6px 13px} #ufp-pfas-vand>.card>.grid+.ell-afsnit{margin-top:12px!important} #ufp-pfas-vand .pfas-tfatxt{margin:0 0 7px}
+    #ufp-pfas-vand .ell-afsnit>.pfas-tid{max-width:none} .pfas-tid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))} .pfas-tid li,.pfas-tid li:last-child{flex-direction:column;align-items:stretch;gap:5px;padding:0 9px;border:0;font-size:14px;line-height:1.45} .pfas-aar{flex:none} #ufp-pfas-vand .pfas-arkiv+.pfas-tid{margin-bottom:14px}
+    /* Er det farligt?: gættet og regneren ved siden af hinanden, eksperterne på to linjer under */
+    #ufp-pfas-krop>.card{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 20px;align-items:start} #ufp-pfas-krop>.card>*{grid-column:1/-1;min-width:0}
+    #ufp-pfas-krop>.card>#gaet-pfaskrop{grid-area:3/1} #ufp-pfas-krop>.card>:is(.gaet-forkl,.gaet-vent){grid-area:4/1} #ufp-pfas-krop>.card>.pfas-v{grid-area:3/2/span 2;margin-bottom:16px} #gaet-pfaskrop .gaet{margin:0 0 12px}
+    .pfas-v:has(>#pfasAdiUd){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start} .pfas-v:has(>#pfasAdiUd)>:is(.ell-vaerk-h,.ell-vaerk-und,.pfas-note,.ell-fod,.pfas-flasker){grid-column:1/-1} .pfas-v:has(>#pfasAdiUd)>.ell-vaerk-und{margin-bottom:9px}
+    #pfasAdiUd{grid-area:3/2/span 4} .pfas-flasker{margin-top:4px}
+    @media(max-height:660px){#ufp-pfas-krop .pfas-v{padding:9px 16px 11px} #ufp-pfas-krop .pfas-v>.ell-vaerk-und{margin-bottom:5px;line-height:1.4} #ufp-pfas-krop .pfas-v .mb-tasks{margin-bottom:6px} #ufp-pfas-krop .pfas-v .mb-task{padding:4px 10px} .pfas-flasker{margin-top:0}}
     .pfas-ekspert{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start} .pfas-ekspert details{margin:0}
+    /* Tjek påstanden: puljen, de fire stempler og svaret på samme skærm */
+    .pfas-pulje{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px} .pfas-pulje .qo-brik{padding:6px 10px;font-size:13.5px;line-height:1.36} .pfas-pulje .pfas-hvem{margin-top:2px;line-height:1.3} .pfas-pulje .qo-brik[hidden]{display:none} .pfas-pulje .qs-tip{grid-column:1/-1}
+    #view-pfas .pfas-kasser{gap:9px;margin-top:9px} .pfas-kasser .qs-kasse{padding:8px 9px} .pfas-kasser button.pfas-stempel{min-height:34px} .pfas-bunke-forkl{margin:5px 0 4px} .pfas-domfb{margin-top:9px;min-height:4.4em}
     /* Sikkerhed, flasken: punkterne som en liste, og forklaringen i stor skrift ved siden af */
     .sik-flaskegrid{grid-template-columns:236px 200px minmax(0,1fr);grid-template-rows:auto 1fr}
     .sik-flaskegrid>div,.sik-foto{display:contents}
@@ -6110,9 +6148,12 @@
           CF₃-gruppen. Den <b>blå ring</b> er atomet på carbonet ved siden af.</div>
         <div class="mb-tasks" id="pfasVejKm" role="group" aria-label="Vælg kølemiddel"></div>
         <div class="pfas-trinrk" id="pfasVejTrin"></div>
+        <div class="pfas-luft"><canvas id="pfasLuft" role="img"></canvas></div>
+        <div class="pfas-vejned">
         <div class="pfas-scene" id="pfasVejScene" role="img"></div>
         <div class="pfas-stak pfas-vejtekst" id="pfasVejTekst" aria-live="polite"></div>
         <div class="pfas-fliser" id="pfasVejStat"></div>
+        </div>
       </div>
       <div class="ell-afsnit">
       <div class="ol-kerne" style="margin-bottom:14px"><b>KERNEN I DET:</b> Kort levetid giver lav GWP – men nedbrudt er
@@ -6137,7 +6178,7 @@
         øvre grænse for TFA fra R1234ze(E).</div></details>
     </div>
 
-    <!-- [3] luft: Regn på din egen lækage -->
+    <!-- [3] regn: Regn på din egen lækage -->
     <div class="card">
       <h2>Regn på din egen lækage</h2>
       <p class="sub">Find fyldningen på typeskiltet – eller på mærkaten under motorhjelmen på en bil.
@@ -6158,6 +6199,7 @@
           </div>
         </div>
         <div class="pfas-regnud" id="pfasRegnUd"></div>
+        <div class="pfas-af100" id="pfasAf100"></div>
         <p class="pfas-sr" id="pfasRegnSt" aria-live="polite"></p>
         <p class="pfas-note">0,6&nbsp;µg/l (mikrogram pr. liter – 1&nbsp;µg er en milliontedel gram) er langt under den danske grænse for drikkevand (9&nbsp;µg/l). Pointen er
           ikke, at ét udslip er farligt. Pointen er, at TFA ikke forsvinder igen – og at der kommer mere til
@@ -6214,6 +6256,7 @@
       <div class="ell-h3">Kan man se, at der kommer mere? Ja – naturen har gemt prøver.</div>
       <p>Grundvand er gammel regn, der er sivet ned. Forskerne kan måle, hvornår vandet faldt som regn. Is har
         også et årstal på.</p>
+      <div class="pfas-arkiv"><canvas id="pfasArkiv" role="img" aria-label="To borekerner. Det ældste grundvand har ingen TFA, og der bliver mere og mere, jo yngre vandet er. I arktisk is stiger mængden fra omkring 1990."></canvas><p>Prikkerne viser retningen, ikke målte tal.</p></div>
       <ul class="pfas-tid">
         <li><span class="pfas-aar">Før 1960</span><span>Dansk grundvand, der faldt som regn før 1960: ingen målbar TFA.</span></li>
         <li><span class="pfas-aar">1960–80</span><span>De første spor, men lave værdier.</span></li>
@@ -6237,7 +6280,7 @@
       </div>
     </div>
 
-    <!-- [5] vand: Hvor kommer TFA'en fra? -->
+    <!-- [5] kilde: Hvor kommer TFA'en fra? -->
     <div class="card">
       <h2>Hvor kommer TFA'en fra?</h2>
       <p class="sub">Ikke kun fra kølemidler. Tre afsendere siger hver sit. Gæt, hvem der står bag hvert
@@ -6249,7 +6292,8 @@
           Alle tre har fat i en del af sandheden. I regnen over Schweiz kommer ca. halvdelen (48&nbsp;%) af
           TFA'en fra HFO'er. Men på marker giver sprøjtemidler 2,5–3 gange så meget TFA som regnen. Om der er
           naturlig TFA i havet, er forskerne uenige om – men i ferskvand er den menneskeskabt: dansk grundvand
-          fra før 1960 har ingen målbar TFA.</div>
+          fra før 1960 har ingen målbar TFA.
+          <div class="pfas-hvemfig" id="pfasHvemFig"></div></div>
       </div>
       <div class="ell-afsnit">
       <details class="pfas-mere"><summary>For de nysgerrige: Giver R1234yf allerede mere TFA over Europa end R134a?</summary>
@@ -6267,7 +6311,7 @@
       </div>
     </div>
 
-    <!-- [6] vand: Er det farligt for mig? -->
+    <!-- [6] krop: Er det farligt for mig? -->
     <div class="card">
       <h2>Er det farligt for mig?</h2>
       <p class="sub">TFA er fundet hos stort set alle, der er undersøgt – i et dansk studie hos alle 134
@@ -6288,6 +6332,7 @@
         <div class="pfas-rkh" id="pfasAdiDrikH">Du drikker 2 liter vand med …</div>
         <div class="mb-tasks" id="pfasAdiDrik" role="group" aria-labelledby="pfasAdiDrikH"></div>
         <div class="pfas-adiud" id="pfasAdiUd" aria-live="polite"></div>
+        <div class="pfas-flasker"><canvas id="pfasFlasker" role="img"></canvas><p id="pfasFlaskeTxt"></p></div>
         <p class="pfas-note">Det er et regneeksempel, ikke en risikovurdering. Mad og andre drikke giver også
           TFA, og dem har vi ikke gode tal for. Ingen af de 496 danske boringer, der blev undersøgt i 2024–25,
           var over grænsen på 9&nbsp;µg/l.</p>
@@ -6370,7 +6415,7 @@
         (2025); ECHA's PFAS-forslag (2023, opdateret 2025). Status oktober 2026.</div></details>
     </div>
 
-    <!-- [8] tjek: Hvad er besluttet? -->
+    <!-- [8] regler: Hvad er besluttet? -->
     <div class="card">
       <h2>Hvad er besluttet?</h2>
       <p class="sub">Reglerne om PFAS og kølemidler er i bevægelse. Myte eller fakta? (Status december 2026.)</p>
@@ -25054,17 +25099,17 @@ const PFAS_STEMPEL_FORKL = {
 const PFAS_DOM = [   // visningsrækkefølge i puljen: PFAS_DOM_RK
  {id:'d1', b:'d', hvem:'EU\'s PFAS-forslag', t:'R1234yf er et PFAS.', tip:'Find CF₃-gruppen.', link:'hvad',
   x:'Den har en CF₃-gruppe. Efter OECD\'s definition, som EU\'s forslag også bruger, er den PFAS. Det er ikke det samme som, at den er farlig.'},
- {id:'d2', b:'d', hvem:'Regnet ud fra FN-panelets tal', t:'1&nbsp;kg R1234yf, der slipper ud, bliver til ca. 1&nbsp;kg TFA.', tip:'Udbytte og molmasse.', link:'luft',
+ {id:'d2', b:'d', hvem:'Regnet ud fra FN-panelets tal', t:'1&nbsp;kg R1234yf, der slipper ud, bliver til ca. 1&nbsp;kg TFA.', tip:'Udbytte og molmasse.', link:'regn',
   x:'Udbyttet er ca. 100&nbsp;% (EEAP 2022, WMO 2022), og molmasserne er næsten ens: 114,04 og 114,02&nbsp;g/mol.'},
  {id:'d3', b:'d', hvem:'Forskere fra GEUS og Bremens Universitet (fagfællebedømt, 2024)', t:'Dansk grundvand, der faldt som regn før 1960, har ingen målbar TFA.', tip:'Husk naturens arkiv.', link:'vand',
   x:'Målt i 113 danske boringer, hvor vandets alder er bestemt med tritium og helium. I vand fra før 1960 kunne der ikke påvises TFA.'},
- {id:'u1', b:'u', hvem:'Hørt i debatten', t:'TFA er ufarligt ved de mængder, vi får i dag.', tip:'Fare eller risiko?', link:'vand',
+ {id:'u1', b:'u', hvem:'Hørt i debatten', t:'TFA er ufarligt ved de mængder, vi får i dag.', tip:'Fare eller risiko?', link:'krop',
   x:'Det ved man ikke. FN-panelet kalder risikoen i dag ubetydelig, og man har ikke fundet sygdom hos mennesker, der kan føres tilbage til TFA. Men EFSA og RAC har strammet vurderingen ud fra dyreforsøg, og der mangler data om små mængder over mange år.'},
- {id:'u3', b:'u', hvem:'Fagbladsartikel (Pachai, KGH 4/2026)', t:'»TFA er 100&nbsp;% menneskeskabt.«', tip:'Ferskvand og havvand er ikke det samme.', link:'vand',
+ {id:'u3', b:'u', hvem:'Fagbladsartikel (Pachai, KGH 4/2026)', t:'»TFA er 100&nbsp;% menneskeskabt.«', tip:'Ferskvand og havvand er ikke det samme.', link:'kilde',
   x:'Halvdelen holder – og den er vigtig. I ferskvand passer det: gammelt grundvand og is, der er flere tusind år gammel, har ingen målbar TFA. Men om havet har en naturlig pulje, er forskerne uenige om (Frank m.fl. 2002 mod Joudan m.fl. 2021). Så »TFA is 100% a human made product« er sagt skarpere, end kilderne kan bære. I samme afsnit skriver Pachai selv mere forsigtigt, at den nyeste viden peger på, at den største kilde er menneskeskabt (»the dominant global source of TFA is anthropogenic«). For regn og ferskvand passer det med målingerne.'},
  {id:'n1', b:'n', hvem:'Hørt i branchen', t:'Lav GWP betyder, at et kølemiddel er grønt.', tip:'Hvad måler GWP egentlig?', link:'luft',
   x:'GWP måler kun klimaeffekten. R1234yf har GWP 0,501 (før 4) og bliver alligevel til ca. 1&nbsp;kg TFA pr. kg. Om noget er »grønt«, afhænger af, hvilket miljøproblem du ser på.'},
- {id:'n2', b:'n', hvem:'Hørt i debatten', t:'TFA findes også naturligt, så det er ligegyldigt.', tip:'Der er to fejl i én sætning.', link:'vand',
+ {id:'n2', b:'n', hvem:'Hørt i debatten', t:'TFA findes også naturligt, så det er ligegyldigt.', tip:'Der er to fejl i én sætning.', link:'kilde',
   x:'To fejl. TFA i regn og grundvand er menneskeskabt og stiger. Og selv om noget findes naturligt, siger det intet om, om mere er ufarligt. Det er især fluorkemi-industriens komité EFCTC, der fremhæver naturlig TFA i havet.'},
  {id:'n3', b:'n', hvem:'Arbejdspapir om TFA (Pachai 2026, ikke fagfællebedømt)',
   t:'R1234ze(E) bliver lige så meget til TFA som R1234yf.', tip:'Husk den blå ring i »Følg molekylet«.', link:'luft',
@@ -25098,7 +25143,7 @@ Object.assign(GAET, {
       f:'Nedbrudt er ikke det samme som forsvundet. Atomerne bliver til nye stoffer, og ét af dem kan være TFA.'},
      {t:'R1234ze(E) giver mest, fordi den lever længst', ok:false,
       f:'Den lever lidt længere (ca. 19 mod ca. 12 dage), men det afgør ikke, hvad den bliver til. Det gør strukturen.'}],
-    efter:'Følg de to molekyler trin for trin nedenfor, og se, hvor vejene skilles.'
+    efter:'Følg de to molekyler trin for trin, og se, hvor vejene skilles.'
   },
   pfaskrop:{
     spm:'Du får lidt TFA i dig hver dag med vand og mad. Hvor længe tror du, det bliver i kroppen?',
@@ -25191,7 +25236,30 @@ function pfasFlad(spec){
   return {atoms:m.el.map((e, i) => ({el:e, x:150+p[i][0]*k, y:110-p[i][1]*k})),
           bonds:m.bind.map(b => [b[0], b[1], b[2]||1])};
 }
-/* lewisSVG med guld-ramme om CF₃/CF₂, blå ring om naboatomet og stiplet grå ring
+/* molekylet som kugler i appens faste farver, med symbolet i. Radius i tegningens 300 × 220 */
+const PFAS_KUGLE_R = {H:10.5, C:14, F:13, O:13.5, Cl:16};
+const pfasR = el => PFAS_KUGLE_R[el] || 14;
+function pfasKugler(g, o){
+  const p = v => (+v).toFixed(1); let s = '';
+  g.bonds.forEach(b => {
+    const a = g.atoms[b[0]], c = g.atoms[b[1]], L = Math.hypot(c.x - a.x, c.y - a.y) || 1, nx = -(c.y - a.y)/L, ny = (c.x - a.x)/L, to = (b[2] || 1) === 2;
+    const loes = o.traek && (a.el === 'H' || c.el === 'H');       // TFA: H⁺ sidder løst
+    (to ? [-4, 4] : [0]).forEach(d => { s += `<line x1="${p(a.x + nx*d)}" y1="${p(a.y + ny*d)}" x2="${p(c.x + nx*d)}" y2="${p(c.y + ny*d)}" stroke="#8fa6c6" stroke-width="${to ? 3.2 : 4.4}"${loes ? ' stroke-dasharray="4 4"' : ' stroke-linecap="round"'}/>`; });
+  });
+  if(o.traek) o.traek.forEach(b => {                               // elektronerne trækkes mod CF₃
+    const a = g.atoms[b[0]], c = g.atoms[b[1]], x = (a.x + c.x)/2, y = (a.y + c.y)/2;
+    s += `<path class="pfas-traek" d="M${p(x + 4)} ${p(y - 8)}l-8 8l8 8" fill="none" style="stroke:var(--electron)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  g.atoms.forEach(a => {
+    const R = pfasR(a.el), f = ATOM_COL[a.el] || '#cdd6e2';
+    s += `<g class="pfas-atom"><circle cx="${p(a.x)}" cy="${p(a.y)}" r="${R}" fill="${f}" stroke="rgba(6,14,26,.75)" stroke-width="1.4"/>` +
+      `<path d="M${p(a.x - R*.86)} ${p(a.y + R*.34)}a${p(R*.93)} ${p(R*.93)} 0 0 0 ${p(R*1.72)} 0a${p(R*1.25)} ${p(R*1.1)} 0 0 1 ${p(-R*1.72)} 0z" fill="rgba(6,14,26,.22)"/>` +
+      `<ellipse cx="${p(a.x - R*.34)}" cy="${p(a.y - R*.5)}" rx="${p(R*.36)}" ry="${p(R*.22)}" transform="rotate(-32 ${p(a.x - R*.34)} ${p(a.y - R*.5)})" fill="rgba(255,255,255,.5)"/>` +
+      `<text x="${p(a.x)}" y="${p(a.y + .5)}" text-anchor="middle" dominant-baseline="central" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${p(R*1.12)}" fill="${atomInk(a.el)}">${a.el}</text></g>`;
+  });
+  return s;
+}
+/* tegningen med guld-ramme om CF₃/CF₂, blå ring om naboatomet og stiplet grå ring
    om dem, der bryder reglen. Lagt ind lige efter <svg>, så det ligger bag bogstaverne. */
 function pfasTegnMol(g, o){
   o = o || {};
@@ -25202,26 +25270,25 @@ function pfasTegnMol(g, o){
   let ekstra = '';
   if(o.halo) gr.forEach(x => {
     const ids = [x.c].concat(x.f), xs = ids.map(i => A[i].x), ys = ids.map(i => A[i].y);
-    const x0 = Math.min(...xs) - 17, y0 = Math.min(...ys) - 17, x1 = Math.max(...xs) + 17, y1 = Math.max(...ys) + 17;
+    const x0 = Math.min(...xs) - 20, y0 = Math.min(...ys) - 20, x1 = Math.max(...xs) + 20, y1 = Math.max(...ys) + 20;
     ekstra += `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(y1-y0).toFixed(1)}" rx="16" fill="rgba(241,199,94,.13)" stroke="#f1c75e" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   });
   if(o.nabo) gr.forEach(x => {
     const i = pfasNabo(el, g.bonds, x.c);
-    if(i >= 0) ekstra += `<circle cx="${(+A[i].x).toFixed(1)}" cy="${(+A[i].y).toFixed(1)}" r="15" fill="none" style="stroke:var(--electron)" stroke-width="2"/>`;
+    if(i >= 0) ekstra += `<circle cx="${(+A[i].x).toFixed(1)}" cy="${(+A[i].y).toFixed(1)}" r="${pfasR(el[i]) + 5}" fill="none" style="stroke:var(--electron)" stroke-width="2.6"/>`;
   });
   if(o.bryder) pfasBryder(el, g.bonds).forEach(i => {
-    ekstra += `<circle cx="${(+A[i].x).toFixed(1)}" cy="${(+A[i].y).toFixed(1)}" r="14" fill="none" style="stroke:var(--muted)" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+    ekstra += `<circle cx="${(+A[i].x).toFixed(1)}" cy="${(+A[i].y).toFixed(1)}" r="${pfasR(el[i]) + 4.5}" fill="none" style="stroke:var(--ink)" stroke-width="1.8" stroke-dasharray="3 3"/>`;
   });
   let vb = '0 0 300 220';
   if(o.tet){   /* skåret til om molekylet, så det fylder i en lille boks — men aldrig under 170 × 150 */
     const xs = A.map(a => a.x), ys = A.map(a => a.y);
-    let x0 = Math.min(...xs) - 22, x1 = Math.max(...xs) + 22, y0 = Math.min(...ys) - 22, y1 = Math.max(...ys) + 22;
+    let x0 = Math.min(...xs) - 24, x1 = Math.max(...xs) + 24, y0 = Math.min(...ys) - 24, y1 = Math.max(...ys) + 24;
     if(x1 - x0 < 170){ const c = (x0 + x1) / 2; x0 = c - 85; x1 = c + 85; }
     if(y1 - y0 < 150){ const c = (y0 + y1) / 2; y0 = c - 75; y1 = c + 75; }
     vb = [x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(1)).join(' ');
   }
-  const svg = lewisSVG(g).replace('<svg viewBox="0 0 300 220">',
-    `<svg viewBox="${vb}" role="img" aria-label="${pfasEsc(o.label || '')}">` + ekstra);
+  const svg = `<svg viewBox="${vb}" role="img" aria-label="${pfasEsc(o.label || '')}">${ekstra}${pfasKugler(g, o)}</svg>`;
   if(nkl) pfasMolCache.set(nkl, svg);
   return svg;
 }
@@ -25445,6 +25512,256 @@ function pfasTegnTjek(){
   document.getElementById('pfasTjekSlut').hidden = n < PFAS_TJEK.length;
 }
 
+/* ---------- rejsen: 100 molekyler fra utætheden til regnen ----------
+   Et landskab med fire stationer, ét for hvert trin. De 100 prikker følger med, når eleven går videre.
+   Guld er CF₃-gruppen (som den gule ramme), blåt er resten af molekylet. På trin 4 er det kun så mange
+   prikker, der bliver til TFA, som udbyttet i PFAS_UDB siger. */
+const pfasKlem = (v, a, b) => Math.max(a, Math.min(b, v));
+const PFAS_LUFT = {raf:0, sidst:0, t:0, s:0, km:null, B:0, H:0};
+const PFAS_LUFT_KILDE = {'R1234yf':'bil', 'R1234ze(E)':'chiller', 'R134a':'gammelbil'};
+const pfasVejNaaet = new Set();     // kølemidler, der er fulgt til trin 4 — først da vises udbyttet i flisen
+const PFAS_LUFT_ANTAL = 100;
+const pfasLuftTfa = km => Math.round(PFAS_UDB[km][1] * PFAS_LUFT_ANTAL);
+/* »ca. 100«, »ca. 2«, »7–20« — samme tal som i teksten til trin 4 */
+function pfasLuftTal(km){
+  const u = PFAS_UDB[km].map(x => Math.round(x * 100));
+  return km === 'R134a' ? u[0] + '–' + u[2] : 'ca. ' + u[1];
+}
+/* prik nr. i: to tal mellem 0 og 1. De første 100 har hver sin plads i et 10 × 10-net og ligger tilfældigt i den,
+   så skyen er lige tæt overalt uden at danne et mønster */
+const pfasTilf = x => { const v = Math.sin(x)*43758.5453; return v - Math.floor(v); };
+const pfasPrik = i => [(i*7 % 10 + pfasTilf(i*12.9898 + 1))/10, (Math.floor(i/10) % 10 + pfasTilf(i*78.233 + 2))/10];
+function pfasLuftSted(km, trin, i, t, B, H){
+  const [a, b] = pfasPrik(i), jord = H - 20, x0 = B * (trin + .5) / 4, tfa = i < pfasLuftTfa(km);
+  const vug = [Math.sin(t*.9 + a*40)*3, Math.cos(t*.7 + b*40)*3];
+  if(trin === 0){
+    const u = (b + t*.085) % 1, bred = 5 + u*B*.05, lx = pfasLaek(km, B, H);
+    return {x:lx[0] + u*B*.055 + (a - .5)*2*bred, y:lx[1] - u*(lx[1] - 14), alfa:Math.min(1, u*7, (1 - u)*7)};
+  }
+  if(trin < 3){
+    const v = a*6.2832 + t*.10, r = Math.sqrt(b);
+    return {x:x0 + Math.cos(v)*r*B*.098 + vug[0], y:(jord - 6)*.5 + Math.sin(v)*r*(jord*.5 - 12) + vug[1], alfa:1};
+  }
+  if(!tfa){                                 // bliver til andet: spredes og forsvinder ud af billedet
+    const u = (b + t*.09) % 1, v = a*6.2832;
+    return {x:x0 + Math.cos(v)*(8 + u*B*.105), y:jord*.45 + Math.sin(v)*(4 + u*jord*.42), alfa:Math.max(0, 1 - u)*.85};
+  }
+  const u = (b + t*.17) % 1;
+  if(km === 'R134a'){                       // lander hele vejen rundt om kloden
+    const R = pfasKlode(H), v = (i/pfasLuftTfa(km))*6.2832 + .5, d = R + 3 + (1 - u)*R*.38;
+    return {x:x0 + Math.cos(v)*d*1.15, y:jord*.5 + Math.sin(v)*d, alfa:Math.min(1, u*6)};
+  }
+  const top = Math.min(jord*.45, 40);
+  return {x:x0 + (a - .5)*B*.15, y:top + u*(jord - top), alfa:Math.min(1, u*6)};
+}
+const pfasKlode = H => Math.max(18, (H - 20)*.33);
+/* hvor det siver ud: ved kølerhjelmen eller øverst på chilleren */
+const pfasKildeK = H => pfasKlem((H - 20)/62, .7, 1.7);
+const pfasLaek = (km, B, H) => { const k = pfasKildeK(H); return PFAS_LUFT_KILDE[km] === 'chiller' ? [B*.125 + 16*k, H - 25 - 40*k] : [B*.125 + 33*k, H - 25 - 13*k]; };
+
+function pfasLuftKilde(g, art, x, y, k){
+  g.save(); g.translate(x, y); g.scale(k, k);
+  const hjul = d => { g.fillStyle = '#0b1420'; g.beginPath(); g.arc(d, 0, 6.5, 0, 6.2832); g.fill(); g.fillStyle = '#9fb0c8'; g.beginPath(); g.arc(d, 0, 2.8, 0, 6.2832); g.fill(); };
+  if(art === 'chiller'){
+    g.fillStyle = '#30486b'; g.fillRect(-42, -22, 84, 28);
+    g.fillStyle = '#ffd98a'; for(let i = 0; i < 5; i++) g.fillRect(-35 + i*15.5, -14, 8, 8);
+    g.fillStyle = '#8fa3bf'; g.fillRect(-30, -42, 60, 20); g.fillStyle = '#6d819e'; for(let i = 0; i < 7; i++) g.fillRect(-26 + i*8, -38, 4, 12);
+    g.fillStyle = '#c3cfdf'; g.fillRect(-26, -46, 20, 4); g.fillRect(4, -46, 20, 4);
+  } else {
+    const ny = art === 'bil';
+    g.fillStyle = ny ? '#3f7fd0' : '#a8693f'; g.beginPath();
+    if(ny){ g.moveTo(-40, -3); g.quadraticCurveTo(-42, -16, -30, -17); g.quadraticCurveTo(-18, -31, 0, -31); g.quadraticCurveTo(14, -30, 22, -18); g.quadraticCurveTo(40, -16, 41, -3); }
+    else { g.moveTo(-41, -3); g.lineTo(-41, -16); g.lineTo(-25, -17); g.lineTo(-19, -30); g.lineTo(9, -30); g.lineTo(17, -17); g.lineTo(41, -15); g.lineTo(41, -3); }
+    g.closePath(); g.fill();
+    g.fillStyle = '#cfe4ff'; g.beginPath();
+    if(ny){ g.moveTo(-24, -18); g.quadraticCurveTo(-14, -28, -3, -28); g.lineTo(-3, -18); g.closePath(); g.moveTo(0, -28); g.quadraticCurveTo(10, -27, 16, -18); g.lineTo(0, -18); }
+    else { g.moveTo(-21, -18); g.lineTo(-16, -27); g.lineTo(-5, -27); g.lineTo(-5, -18); g.closePath(); g.moveTo(-2, -27); g.lineTo(7, -27); g.lineTo(12, -18); g.lineTo(-2, -18); }
+    g.closePath(); g.fill(); g.fillStyle = '#ffe9a8'; g.fillRect(37, -13, 4, 4); hjul(-24); hjul(24);
+  }
+  g.restore();
+}
+function pfasLuftSky(g, x, y, k, farve){
+  g.fillStyle = farve; g.beginPath();
+  [[-26, 2, 11], [-12, -5, 14], [6, -7, 16], [22, 0, 12]].forEach(c => { g.moveTo(x + c[0]*k + c[2]*k, y + c[1]*k); g.arc(x + c[0]*k, y + c[1]*k, c[2]*k, 0, 6.2832); });
+  g.rect(x - 27*k, y, 50*k, 12*k); g.fill();
+}
+function pfasLuftBaggrund(g, km, B, H, trin){
+  const jord = H - 20, h = g.createLinearGradient(0, 0, 0, jord);
+  h.addColorStop(0, '#0c1c36'); h.addColorStop(1, '#23507f'); g.fillStyle = h; g.fillRect(0, 0, B, H);
+  /* det trin, eleven står på, er lyst */
+  const l = g.createLinearGradient(B*trin/4, 0, B*(trin + 1)/4, 0);
+  l.addColorStop(0, 'rgba(159,208,255,0)'); l.addColorStop(.5, 'rgba(159,208,255,.16)'); l.addColorStop(1, 'rgba(159,208,255,0)');
+  g.fillStyle = l; g.fillRect(B*trin/4, 0, B/4, jord);
+  g.fillStyle = '#17395a'; g.beginPath(); g.moveTo(0, jord);
+  for(let x = 0; x <= B; x += 12) g.lineTo(x, jord - 9 - 7*Math.sin(x*.012 + 1) - 5*Math.sin(x*.031));
+  g.lineTo(B, jord); g.fill();
+  g.fillStyle = '#1d3a2c'; g.fillRect(0, jord, B, 20); g.fillStyle = '#2f6b48'; g.fillRect(0, jord, B, 2.5);
+  const x3 = B*.875;
+  if(km === 'R1234yf'){
+    g.fillStyle = '#2a6fb0'; g.beginPath(); g.ellipse(x3, jord + 2, B*.09, 5, 0, 0, 6.2832); g.fill();
+    const k = Math.min(1.5, B/620, jord/70); pfasLuftSky(g, x3, 6 + 23*k, k, '#c3d3e8');
+  } else if(km === 'R1234ze(E)'){
+    const y = jord*.3, R = Math.min(17, jord*.16);
+    g.strokeStyle = 'rgba(255,214,110,.75)'; g.lineWidth = 2.4; g.lineCap = 'round';
+    for(let i = 0; i < 12; i++){ const v = i*Math.PI/6 + .2; g.beginPath(); g.moveTo(x3 + Math.cos(v)*(R + 5), y + Math.sin(v)*(R + 5)); g.lineTo(x3 + Math.cos(v)*(R + 12), y + Math.sin(v)*(R + 12)); g.stroke(); }
+    g.fillStyle = '#ffd66e'; g.beginPath(); g.arc(x3, y, R, 0, 6.2832); g.fill();
+  } else {
+    const R = pfasKlode(H), y = jord*.5; g.save();
+    g.fillStyle = '#2c74b8'; g.beginPath(); g.arc(x3, y, R, 0, 6.2832); g.fill(); g.clip();
+    g.fillStyle = '#4b9a63'; [[-.45, -.25, .42, .3], [-.2, .45, .24, .42], [.42, -.1, .34, .46], [.62, .55, .25, .16]].forEach(c => { g.beginPath(); g.ellipse(x3 + c[0]*R, y + c[1]*R, c[2]*R, c[3]*R, .3, 0, 6.2832); g.fill(); });
+    g.fillStyle = '#eef5fc'; g.beginPath(); g.ellipse(x3, y - R, R*.62, R*.3, 0, 0, 6.2832); g.ellipse(x3, y + R, R*.6, R*.2, 0, 0, 6.2832); g.fill(); g.restore();
+    /* »flere veje« */
+    const x2 = B*.625, y2 = jord*.5; g.strokeStyle = 'rgba(200,215,235,.55)'; g.lineWidth = 2; g.lineCap = 'round';
+    [-.55, 0, .55].forEach(v => { const e = [x2 + B*.118, y2 + v*jord*.75]; g.beginPath(); g.moveTo(x2 + B*.03, y2); g.quadraticCurveTo(x2 + B*.075, y2, e[0], e[1]); g.stroke();
+      const r = Math.atan2(e[1] - y2, B*.045); [2.6, -2.6].forEach(d => { g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(e[0] + Math.cos(r + d)*6, e[1] + Math.sin(r + d)*6); g.stroke(); }); });
+  }
+  pfasLuftKilde(g, PFAS_LUFT_KILDE[km], B*.125, jord - 5, pfasKildeK(H));
+}
+function pfasLuftTegn(){
+  const cv = document.getElementById('pfasLuft'), L = PFAS_LUFT; if(!cv || !L.B) return;
+  const B = L.B, H = L.H, km = pfasVejKm, g = ellLaerred(cv, B, H), kugle = (x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); };
+  pfasLuftBaggrund(g, km, B, H, pfasVejTrin);
+  /* OH-radikalerne ved trin 2: O rød, H hvid */
+  for(let i = 0; i < 6; i++){
+    const v = i*1.05 + L.t*(.16 + i*.012), x = B*.375 + Math.cos(v)*B*(.05 + .055*((i*.37) % 1)), y = (H - 20)*.5 + Math.sin(v*1.3 + i)*((H - 20)*.5 - 9);
+    const r = v*3; kugle(x + Math.cos(r)*5, y + Math.sin(r)*5, 2.9, '#f2f5fa'); kugle(x, y, 4.4, '#e8533f');
+  }
+  const k0 = Math.min(3, Math.floor(L.s)), k1 = Math.min(3, k0 + 1), f = L.s - k0, n = pfasLuftTfa(km);
+  for(let i = 0; i < PFAS_LUFT_ANTAL; i++){
+    const [a, b] = pfasPrik(i), q = pfasKlem(f*1.5 - a*.5, 0, 1), e = q*q*(3 - 2*q), p = pfasLuftSted(km, k0, i, L.t, B, H), o = k1 > k0 && e > 0 ? pfasLuftSted(km, k1, i, L.t, B, H) : p;
+    const x = p.x + (o.x - p.x)*e, y = p.y + (o.y - p.y)*e - Math.sin(e*Math.PI)*8, u = k0 + e, del = pfasKlem(u - 1.35, 0, 1), sidst = pfasKlem(u - 2.3, 0, .7)/.7, tfa = i < n, v = a*6.2832 + L.t*.6;
+    g.globalAlpha = p.alfa + (o.alfa - p.alfa)*e;
+    if(sidst > .5 && !tfa) kugle(x, y, 1.7, '#a9b7cb');
+    else {
+      if(sidst < .5) kugle(x + Math.cos(v)*(3.2 + del*8), y + Math.sin(v)*(3.2 + del*8), 2.3 - del*.5, '#8fc1f5');
+      else kugle(x + 2.6, y + .4, 2.1, '#e8533f');
+      kugle(x, y, 2.9, '#f1c75e');
+    }
+  }
+  g.globalAlpha = 1;
+  const lille = B < 560, px = lille ? 11 : 12.5;
+  ellSkriv(g, lille ? '100 molek.' : PFAS_LUFT_ANTAL + ' molekyler', B*.125, H - 8.5, px, '#e8eef8');
+  if(L.s > 2.55) ellSkriv(g, (lille ? pfasLuftTal(km) + ' til TFA' : pfasLuftTal(km) + ' af 100 bliver til TFA'), B*.875, H - 8.5, px, '#ffe6a8', {fed:700});
+}
+function pfasLuftSkridt(dt){
+  const L = PFAS_LUFT; L.t += dt; const d = pfasVejTrin - L.s;
+  L.s = Math.abs(d) < .012 ? pfasVejTrin : L.s + Math.sign(d)*Math.min(Math.abs(d), dt*1.15*Math.max(1, Math.abs(d)));
+}
+function pfasLuftLoop(ts){
+  const L = PFAS_LUFT, cv = document.getElementById('pfasLuft'); L.raf = 0;
+  if(!cv || !cv.offsetParent){ L.sidst = 0; return; }
+  if(paaSkaerm(cv)){ pfasLuftSkridt(L.sidst ? Math.min(.04, (ts - L.sidst)/1000) : .016); pfasLuftTegn(); L.sidst = ts; } else L.sidst = 0;
+  L.raf = requestAnimationFrame(pfasLuftLoop);
+}
+/* På computer får landskabet den højde, der er tilbage på skærmen, når tekst og molekyler har fået deres */
+function pfasLuftMaal(){
+  const cv = document.getElementById('pfasLuft'), L = PFAS_LUFT; if(!cv || !cv.offsetParent) return false;
+  const v = cv.closest('.ell-vaerk'), r = v.getBoundingClientRect(), rest = r.height - cv.getBoundingClientRect().height;
+  L.B = Math.floor(cv.parentNode.clientWidth);
+  L.H = window.innerWidth < 1180 ? 128 : Math.round(pfasKlem(window.innerHeight - (r.top + window.scrollY) - rest - 10, window.innerHeight < 660 ? 66 : 74, 230));
+  return true;
+}
+function pfasLuftVis(){
+  const L = PFAS_LUFT, cv = document.getElementById('pfasLuft'); if(!pfasLuftMaal()) return;
+  if(L.km !== pfasVejKm){ L.km = pfasVejKm; L.s = pfasVejTrin; }
+  const n = pfasVejTrin === 3 ? ` ${pfasLuftTal(pfasVejKm)} af 100 molekyler bliver til TFA.` : '';
+  cv.setAttribute('aria-label', `Et landskab med 100 molekyler ${pfasVejKm}, der følger de fire trin. Trin ${pfasVejTrin + 1}: ${PFAS_VEJ[pfasVejKm][pfasVejTrin].t}.${n}`);
+  if(pfasRoligt()){ L.s = pfasVejTrin; pfasLuftTegn(); return; }
+  pfasLuftTegn(); if(!L.raf) L.raf = requestAnimationFrame(pfasLuftLoop);
+}
+/* ---------- 100 molekyler i lækage-regneren ----------
+   Udbyttet tæller molekyler, ikke kilo. Her ses det: en blanding deles i molekyler efter masse og molmasse,
+   og så mange af dem, som PFAS_UDB siger, bliver til TFA. */
+const PFAS_KOMP_FARVE = {'R1234yf':'#6ea8ea', 'R1234ze(E)':'#58b6c8', 'R134a':'#5fb99a', 'R32':'#8794a8', 'R125':'#a58bd8', 'R143a':'#d187b4', 'R290':'#a3ad6a', 'R744':'#66748a'};
+/* hele tal, der tilsammen giver summen: de største rester rundes op */
+function pfasHele(tal, sum){
+  const ud = tal.map(Math.floor), rest = tal.map((x, i) => [x - ud[i], i]).sort((a, b) => b[0] - a[0]);
+  for(let i = 0, n = sum - ud.reduce((a, b) => a + b, 0); i < n && i < rest.length; i++) ud[rest[i][1]]++;
+  return ud;
+}
+function pfasAf100(kode){
+  const r = pfasRefr(kode), K = r.blend ? r.blend.map(b => ({r:b.r, w:parseFloat(String(b.pct).replace(',', '.')), atoms:b.atoms})) : [{r:kode, w:100, atoms:r.atoms}];
+  const mol = K.map(k => k.w / rnrMolmasse(k.atoms)), alt = mol.reduce((a, b) => a + b, 0), andel = mol.map(m => m/alt*100), y = K.map(k => PFAS_UDB[k.r]);
+  const S = j => andel.reduce((s, a, i) => s + a*y[i][j], 0), harBest = y.every(u => u[1] !== null), best = harBest ? S(1) : null, vis = harBest ? 1 : 0;
+  const lo = S(0), hi = S(2), n = pfasHele(andel, 100), t = pfasHele(andel.map((a, i) => a*y[i][vis]), Math.round(S(vis))), m = pfasHele(andel.map((a, i) => a*y[i][2]), Math.round(hi));
+  return {lo, best, hi, dele:K.map((k, i) => ({r:k.r, n:n[i], tfa:Math.min(t[i], n[i]), maks:Math.min(Math.max(m[i], t[i]), n[i])}))};
+}
+function pfasAf100Tekst(a){
+  const lo = Math.round(a.lo), hi = Math.round(a.hi);
+  if(hi === 0) return '<b>0</b> af 100 molekyler bliver til TFA';
+  if(a.best === null) return `<b>${lo}–${hi}</b> af 100 molekyler bliver til TFA`;
+  return `<b>ca. ${Math.round(a.best)}</b> af 100 molekyler bliver til TFA${lo === hi ? '' : ` (${lo}–${hi})`}`;
+}
+function pfasTegnAf100(){
+  const host = document.getElementById('pfasAf100'); if(!host || host.dataset.vist === pfasRegnKm) return;
+  const a = pfasAf100(pfasRegnKm); let i = 0, s = '';
+  a.dele.forEach(d => { for(let j = 0; j < d.n; j++, i++){
+    const x = 11 + (i % 10)*20, y = 11 + Math.floor(i/10)*20, f = PFAS_KOMP_FARVE[d.r] || '#8794a8', art = j < d.tfa ? 'tfa' : j < d.maks ? 'maaske' : 'nej';
+    s += `<circle class="${art}" cx="${x}" cy="${y}" r="${art === 'nej' ? 7 : 7.6}" fill="${art === 'tfa' ? '#f1c75e' : f}" stroke="${art === 'nej' ? 'none' : art === 'tfa' ? f : '#f1c75e'}" stroke-width="2.4"${art === 'maaske' ? ' stroke-dasharray="3.4 2.6"' : ''}/>`; } });
+  const maaske = a.dele.some(d => d.maks > d.tfa), tekst = pfasAf100Tekst(a);
+  host.innerHTML = `<svg viewBox="0 0 202 202" role="img" aria-label="${tekst.replace(/<[^>]+>/g, '')}">${s}</svg>` +
+    `<div class="pfas-af100-t"><p>${tekst}</p><ul>${a.dele.map(d => `<li><i style="background:${PFAS_KOMP_FARVE[d.r] || '#8794a8'}"></i>${d.r}${a.dele.length > 1 ? ': ' + d.n : ''}</li>`).join('')}` +
+    `${a.hi > 0 ? '<li><i class="tfa"></i>bliver til TFA</li>' : ''}${maaske ? '<li><i class="maaske"></i>måske</li>' : ''}</ul></div>`;
+  host.dataset.vist = pfasRegnKm;
+}
+
+/* ---------- naturens arkiv: grundvand og is som to borekerner ----------
+   Seks felter, ét for hvert punkt på listen under. Prikkerne viser retningen, ikke målte tal. Iskernen
+   begynder først omkring 1980, fordi teksten kun fortæller om isen derfra. */
+const PFAS_ARKIV = {vand:[0, 4, 13, 22, 33, 46], is:[null, null, 3, 14, 25, 36]};
+function pfasTegnArkiv(){
+  const cv = document.getElementById('pfasArkiv'); if(!cv || !cv.offsetParent) return;
+  const B = Math.floor(cv.parentNode.clientWidth), bred = B >= 900, H = bred ? Math.round(pfasKlem(window.innerHeight*.17, 104, 150)) : 118, g = ellLaerred(cv, B, H), fod = bred ? 6 : 20, mel = 8, h = (H - fod - mel - 4)/2;
+  const kerne = (navn, y, D, f0, f1, streg, ink) => {
+    const f = D.findIndex(d => d !== null), x0 = B*f/6 + 1, r = h/2; g.save();
+    const G = g.createLinearGradient(0, y, 0, y + h); G.addColorStop(0, f0); G.addColorStop(.45, f1); G.addColorStop(1, f0);
+    g.beginPath(); g.roundRect(x0, y, B - x0 - 1, h, Math.min(12, r)); g.fillStyle = G; g.fill(); g.clip();
+    g.strokeStyle = streg; g.lineWidth = 1; for(let x = x0 + 7; x < B; x += navn === 'is' ? 9 : 26){ g.beginPath(); g.moveTo(x, y); g.lineTo(x + (navn === 'is' ? 0 : 3*Math.sin(x)), y + h); g.stroke(); }
+    D.forEach((n, i) => { if(!n) return; const x1 = B*i/6, b = B/6, m = Math.max(1, Math.round(n*(bred ? 1 : .5)));
+      for(let k = 0; k < m; k++){ const u = (k + .15 + .7*pfasTilf(k*3.1 + i*17))/m, w = (k*.618 + .3*pfasTilf(k*7.7 + i))%1, x = x1 + 5 + u*(b - 10), yy = y + 6 + w*(h - 12); if(x < x0 + 5) continue; g.fillStyle = '#e8533f'; g.beginPath(); g.arc(x + 3, yy + .5, bred ? 2.4 : 1.8, 0, 6.2832); g.fill(); g.fillStyle = '#f1c75e'; g.strokeStyle = 'rgba(20,30,48,.75)'; g.lineWidth = .9; g.beginPath(); g.arc(x, yy, bred ? 3.3 : 2.4, 0, 6.2832); g.fill(); g.stroke(); } });
+    g.strokeStyle = 'rgba(8,18,34,.55)'; g.lineWidth = 1.5; g.setLineDash([4, 4]); for(let i = f + 1; i < 6; i++){ g.beginPath(); g.moveTo(B*i/6, y); g.lineTo(B*i/6, y + h); g.stroke(); } g.restore();
+    return x0;
+  };
+  kerne('vand', 2, PFAS_ARKIV.vand, '#1c4f7e', '#2f79b5', 'rgba(255,255,255,.07)');
+  const xi = kerne('is', 2 + h + mel, PFAS_ARKIV.is, '#93b4cf', '#d6e6f2', 'rgba(60,100,140,.22)'), px = bred ? 13 : 11;
+  ellSkriv(g, bred ? 'Dansk grundvand' : 'Grundvand', 10, 2 + h/2, px, '#ffffff', {til:'left', fed:700});
+  ellSkriv(g, bred ? 'Arktisk is' : 'Is', xi - 10, 2 + h + mel + h/2, px, '#d6e6f2', {til:'right', fed:700});
+  if(!bred) ['1960', '1980', '1990', '2017', 'i dag'].forEach((s, i) => ellSkriv(g, s, i === 4 ? B - 1 : B*(i + 1)/6, H - 7, 11, '#9fb2cd', {til:i === 4 ? 'right' : 'center'}));
+}
+
+/* ---------- to målinger, når de tre udsagn er placeret: regnen over Schweiz og de danske marker ---------- */
+function pfasHvemFigur(){
+  let regn = '', mark = '';
+  for(let i = 0; i < 100; i++){ const x = 14 + (i % 20)*13.6, y = 58 + Math.floor(i/20)*15 + (i % 2)*5; regn += `<path d="M${x} ${y}q4.6 6.4 0 9.4q-4.6 -3 0 -9.4z" fill="${(i*37 + 11) % 100 < 48 ? '#f1c75e' : '#8fb4dc'}"/>`; }
+  const soejle = (x, h, f, kant) => `<rect x="${x}" y="${126 - h}" width="58" height="${h}" rx="4" fill="${f}"${kant ? ` stroke="#8bd07a" stroke-width="2" stroke-dasharray="5 4"` : ''}/>`;
+  mark = soejle(52, 32, '#8fb4dc') + soejle(158, 80, '#8bd07a') + soejle(158, 96, 'rgba(139,208,122,.18)', 1) +
+    '<rect x="0" y="126" width="290" height="16" fill="#5b4631"/><rect x="0" y="126" width="290" height="3" fill="#4f8a4c"/>' +
+    '<text x="124" y="92" text-anchor="middle">1</text><text x="246" y="66" text-anchor="middle">2,5–3</text>';
+  return `<figure><svg viewBox="0 0 290 142" role="img" aria-label="Regnen over Schweiz: 48 af 100 dråber er gule, fordi 48 % af TFA'en kommer fra HFO'er"><path transform="translate(0 9)" d="M52 44a18 18 0 0 1 4-35a28 28 0 0 1 52-3a34 34 0 0 1 62 2a24 24 0 0 1 44 10a14 14 0 0 1 2 26z" fill="#b9c9de"/>${regn}</svg>
+    <figcaption>Regnen over Schweiz: <b class="g">HFO'er 48&nbsp;%</b>, andre kilder 52&nbsp;%</figcaption></figure>
+    <figure><svg viewBox="0 0 290 142" role="img" aria-label="På marker giver sprøjtemidler 2,5 til 3 gange så meget TFA som regnen">${mark}</svg>
+    <figcaption>TFA på marker: <b class="r">regnen</b> og <b class="s">sprøjtemidlerne</b></figcaption></figure>`;
+}
+
+/* ---------- ADI som flasker: én er det, eleven drikker, resten er det, der skal til for at nå grænsen ---------- */
+function pfasTegnFlasker(){
+  const cv = document.getElementById('pfasFlasker'), txt = document.getElementById('pfasFlaskeTxt'); if(!cv || !cv.offsetParent) return;
+  const d = PFAS_ADI_DRIK.find(x => x.k === pfasAdiDrik), n = 14*pfasAdiKg/d.ug, hele = Math.round(n), vin = !d.c;
+  const B = Math.floor(cv.parentNode.clientWidth), H = window.innerWidth >= 1180 && window.innerHeight < 660 ? 70 : 92, g = ellLaerred(cv, B, H);
+  let rk = 1; const forhold = vin ? .62 : .42; while(Math.floor((B - 4)/(H/rk*forhold)) * rk < hele) rk++;
+  const ch = Math.min(H/rk, 72), cb = ch*forhold, pr = Math.floor((B - 4)/cb), y0 = (H - ch*Math.ceil(hele/pr))/2;
+  for(let i = 0; i < hele; i++){
+    const x = 2 + (i % pr)*cb, y = y0 + Math.floor(i/pr)*ch, w = cb*.78, h = ch*.9, paa = i === 0; g.beginPath();
+    if(vin){ g.moveTo(x, y + h*.05); g.quadraticCurveTo(x, y + h*.55, x + w*.5, y + h*.58); g.quadraticCurveTo(x + w, y + h*.55, x + w, y + h*.05); g.closePath(); }
+    else { g.moveTo(x + w*.32, y); g.lineTo(x + w*.68, y); g.lineTo(x + w*.68, y + h*.16); g.quadraticCurveTo(x + w, y + h*.24, x + w, y + h*.4); g.lineTo(x + w, y + h); g.lineTo(x, y + h); g.lineTo(x, y + h*.4); g.quadraticCurveTo(x, y + h*.24, x + w*.32, y + h*.16); g.closePath(); }
+    g.fillStyle = paa ? '#f1c75e' : ch > 16 ? 'rgba(111,168,234,.20)' : 'rgba(111,168,234,.42)'; g.fill();
+    if(ch > 16 || paa){ g.strokeStyle = paa ? '#ffe6a8' : 'rgba(143,180,224,.75)'; g.lineWidth = Math.min(1.4, ch/18); g.stroke(); }
+    if(vin){ g.fillRect(x + w*.46, y + h*.56, w*.08, h*.36); g.beginPath(); g.moveTo(x + w*.2, y + h*.96); g.lineTo(x + w*.8, y + h*.96); g.stroke(); }
+  }
+  const t = vin ? `Det gule glas er dit. Der skal ca. ${mbNum(hele, 0)} glas til for at nå ADI.` : `Den gule flaske er dine 2 liter. Der skal ca. ${mbNum(hele, 0)} flasker til for at nå ADI.`;
+  txt.textContent = t; cv.setAttribute('aria-label', t);
+}
+
 /* ============ kort 2: Følg molekylet ============ */
 function pfasVejSVG(noegle){
   const d = PFAS_VEJ_MOL[noegle];
@@ -25510,7 +25827,11 @@ function pfasTegnVej(){
   const v = document.querySelectorAll('#pfasVejStat .v'), r = pfasRefr(pfasVejKm);
   v[0].textContent = PFAS_VEJ_LEVETID[pfasVejKm];
   v[1].textContent = r ? gwpVis(r.r, r.gwp) : '';
-  v[2].innerHTML = pfasTFAkort(pfasTFA(pfasVejKm, 1));
+  /* udbyttet er svaret på gættet ved siden af, så det kommer først, når eleven har fulgt molekylet til ende */
+  if(pfasVejTrin === 3) pfasVejNaaet.add(pfasVejKm);
+  const naaet = pfasVejNaaet.has(pfasVejKm);
+  v[2].innerHTML = naaet ? pfasTFAkort(pfasTFA(pfasVejKm, 1)) : 'se trin 4'; v[2].classList.toggle('pfas-vent', !naaet);
+  pfasLuftVis();
 }
 /* Forudsig selv (to opgaver uden tegning — E/Z kan ikke tegnes rigtigt i 2D) */
 function pfasBygForudsig(){
@@ -25580,7 +25901,7 @@ function pfasRegnSig(ms){
 }
 function pfasTegnRegn(){
   document.querySelectorAll('#pfasRegnRk1 button, #pfasRegnRk2 button').forEach(b => pfasTryk(b, b.dataset.km === pfasRegnKm));
-  pfasRegnUd();
+  pfasRegnUd(); pfasTegnAf100();
 }
 function pfasRegnUd(){
   const ud = document.getElementById('pfasRegnUd'), felt = document.getElementById('pfasRegnKg');
@@ -25652,7 +25973,7 @@ function pfasTegnTfa(){
       ? pfasTegnMol(() => { const g = pfasFlad('CF3-C(=O)-OH');   // samme koordinater, F → H
           return {atoms:g.atoms.map(a => a.el === 'F' ? {el:'H', x:a.x, y:a.y} : a), bonds:g.bonds}; },
           {label:'Eddikesyre, CH₃COOH', noegle:'eddike'})
-      : pfasTegnMol(() => pfasFlad('CF3-C(=O)-OH'), {halo:true, label:'TFA, CF₃COOH. CF₃-gruppen er markeret med en gul ramme', noegle:'tfa'});
+      : pfasTegnMol(() => pfasFlad('CF3-C(=O)-OH'), {halo:true, traek:[[6, 4], [4, 0]], label:'TFA, CF₃COOH. CF₃-gruppen er markeret med en gul ramme, og pile viser, at den trækker i elektronerne', noegle:'tfa'});
     mol.dataset.vist = noegle;
   }
   knap.textContent = pfasTfaEddike ? 'Tilbage til TFA' : 'Byt F ud med H';
@@ -25694,7 +26015,8 @@ function pfasTegnHvem(){
     });
     rk.querySelector('.pfas-raekke-x').innerHTML = ok ? h.x : (sv && sv.forkert.size ? 'Nej – prøv igen. Spørg: Hvem ville have gavn af, at netop det her er sandt?' : '');
   });
-  const slut = document.getElementById('pfasHvemSlut');
+  const slut = document.getElementById('pfasHvemSlut'), fig = document.getElementById('pfasHvemFig');
+  if(fig && !fig.firstChild) fig.innerHTML = pfasHvemFigur();
   if(slut) slut.hidden = !alle;
 }
 
@@ -25719,6 +26041,7 @@ function pfasTegnAdi(){
          : '<p aria-hidden="true" style="visibility:hidden">–</p>') +
     `<div class="pfas-bar" aria-hidden="true"><i style="width:${Math.min(100, p).toFixed(2)}%"></i></div>` +
     '<div class="pfas-bar-k" aria-hidden="true"><span>0</span><span>100&nbsp;% af ADI</span></div>';
+  pfasTegnFlasker();
 }
 
 /* ============ kort 7: giv påstandene et stempel ============ */
@@ -25855,11 +26178,17 @@ function initPfas(){
     pfasBygHvem(); pfasBygAdi(); pfasBygDom(); pfasBygMyte();
     ['pfasyf', 'pfaskrop'].forEach(pfasGaetFokus);
   }
-  pfasTegnTjek(); pfasTegnVej(); pfasTegnForudsig(); pfasTegnRegn(); pfasTegnRegnSelv(); pfasTegnTfa();
+  pfasTegnTjek(); pfasTegnVej(); pfasTegnForudsig(); pfasTegnRegn(); pfasTegnRegnSelv(); pfasTegnTfa(); pfasTegnArkiv();
   pfasTegnAdi(); pfasTegnHvem(); pfasTegnDom(); pfasTegnMyte();
   ['pfasyf', 'pfaskrop'].forEach(gaetInit);
   opgMrk('pfas', PFAS_DOM.length, pfasDomPlac.size);
 }
+/* lærrederne er tegnet i den bredde, de fik */
+let pfasUrStr = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(pfasUrStr);
+  pfasUrStr = setTimeout(() => { if(pfasKlar){ pfasLuftVis(); pfasTegnArkiv(); pfasTegnFlasker(); } }, 120);
+});
 
 
 /* ===== gendannet modul: regne.js ===== */
@@ -39453,19 +39782,23 @@ const UNDERFANER = {
     ['anlaeg',  'I anlægget',   [4]],
     ['opg',     'Regn selv',    [5]]
   ],
-  /* PFAS og HFO: [0] er introteksten, [1]–[8] kortene i HTML'ens rækkefølge.
-     Kommer der et kort til eller fra, skal numrene rykke med. I »Tjek påstanden«
-     står [8] før [7], så »fakta eller holdninger?« bliver fanens sidste ord. */
   fase: [
     ['diagram', 'Diagrammet',      [1]],
     ['sammen',  'Vand og CO₂',     [2]],
     ['koel',    'I køleteknikken', [3]]
   ],
+  /* PFAS og HFO: [0] er introteksten, [1]–[8] kortene i HTML'ens rækkefølge, ét kort pr. afsnit.
+     Kommer der et kort til eller fra, skal numrene rykke med. [8] står før [7], så
+     »fakta eller holdninger?« bliver fanens sidste ord. */
   pfas: [
     ['hvad',   'Er det PFAS?',        [1]],
-    ['luft',   'Fra lækage til regn', [2, 3]],
-    ['vand',   'TFA i vand og krop',  [4, 5, 6]],
-    ['tjek',   'Tjek påstanden',      [8, 7]]
+    ['luft',   'Fra lækage til regn', [2]],
+    ['regn',   'Regn på lækagen',     [3]],
+    ['vand',   'Mød TFA',             [4]],
+    ['kilde',  'Hvem siger hvad?',    [5]],
+    ['krop',   'Er det farligt?',     [6]],
+    ['regler', 'Hvad er besluttet?',  [8]],
+    ['tjek',   'Tjek påstanden',      [7]]
   ],
   fridge: [
     /* [6] er forklaringen på GWP, ODP, sikkerhedsgruppe og PED — den hører
