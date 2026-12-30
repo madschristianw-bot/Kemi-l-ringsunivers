@@ -87,11 +87,10 @@ const NOEGLE = 'kemikoel.elev.v1', SKAERME = [[1366, 680], [1536, 730], [1920, 9
   /* ---------- Fasediagrammer ---------- */
   const fase = async (w, h) => {
     const {page, ctx, fejl} = await A.aaben(b, w, h), hvor = w + '×' + h + ', Fasediagrammer: ';
-    await A.vis(page, ['fase', null]); await page.waitForTimeout(250);
-    const m = await page.evaluate(() => { const R = e => e.getBoundingClientRect(), K = [...document.querySelectorAll('#view-fase > .card')].map(R), d = R(document.querySelector('.fase-svg')), o = R(document.querySelector('.fase-kort h2')), v = R(document.getElementById('faseStofRk'));
-      return {luft:K.slice(1).map((k, i) => Math.round(k.top - K[i].bottom)), synlig:(window.innerHeight - d.top) / d.height, dia:d.top, over:v.bottom > d.top || (v.left < o.left + 230)}; });
-    t.sand(m.luft.length === 2 && m.luft.every(x => x >= 12), hvor + 'der er luft mellem kortene (' + m.luft + ')');
-    t.sand(m.synlig >= 0.75, hvor + 'mindst tre fjerdedele af diagrammet er på skærmen (' + Math.round(100 * m.synlig) + ' %)');
+    await A.vis(page, ['fase', 'diagram']); await page.waitForTimeout(250);
+    const m = await page.evaluate(() => { const R = e => e.getBoundingClientRect(), d = R(document.querySelector('.fase-svg')), o = R(document.querySelector('.fase-kort h2')), v = R(document.getElementById('faseStofRk'));
+      return {bund:d.bottom, hoej:d.height, over:v.bottom > d.top || (v.left < o.left + 230)}; });
+    t.sand(m.bund <= h && m.hoej >= 320, hvor + 'hele diagrammet med begge akser er på skærmen (' + Math.round(m.bund) + ', ' + Math.round(m.hoej) + ' px højt)');
     t.sand(!m.over, hvor + 'stofferne kan vælges ved siden af overskriften');
     A.ingenFejl(t, fejl); await ctx.close();
   };

@@ -2782,7 +2782,6 @@
   .fase-plot{position:relative;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
   .fase-svg{display:block;width:100%;height:auto;background:#0b1726;border:1px solid var(--line);
     border-radius:12px;cursor:crosshair}
-  .fase-zoomsvg{cursor:default}
   /* stort nok til en finger; selve prikken er tegnet indeni */
   .fase-haand{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;
     touch-action:none;cursor:grab;outline:none;-webkit-tap-highlight-color:transparent}
@@ -2813,7 +2812,11 @@
     font-size:calc(13.5px + var(--tekst));line-height:1.6;color:var(--muted)}
   .fase-trin-nr{display:block;font-size:calc(11px + var(--lille));letter-spacing:.08em;text-transform:uppercase;
     color:var(--gold);font-weight:600;margin-bottom:3px}
-  .fase-zoom{margin:16px 0 0}
+  .fase-lupknap{position:absolute;right:22px;bottom:48px;padding:6px 11px;border-radius:8px;border:1px solid var(--gold);background:#0b1726;color:var(--gold);font:600 calc(12.5px + var(--lille)) var(--sans);cursor:pointer}
+  .fase-lupknap.lup{bottom:auto;top:22px} .fase-lupknap:hover{background:var(--gold);color:#3a2c00} .fase-haand{z-index:2}
+  .fase-kar{max-width:330px} .fase-kar canvas{display:block} .fase-kartag .tag{display:inline-block;border-radius:999px;padding:2px 9px;margin-right:4px;font-size:calc(11px + var(--lille));font-weight:700;letter-spacing:.06em;text-transform:uppercase} .fase-kartag{white-space:nowrap;min-height:28px;font-size:calc(13px + var(--tekst));color:var(--ink)}
+  .fase-mini{margin:4px 0 12px;min-height:238px}
+  .fase-fylder{display:flex;flex-wrap:wrap;gap:14px 34px;margin:4px 0 14px} .fase-fylder figure{margin:0;width:310px;max-width:100%} .fase-fylder canvas{display:block} .fase-fylder figcaption{font-size:calc(13px + var(--tekst));color:var(--muted);text-align:center;margin-top:4px}
   .fase-tabel td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
   .fase-tabel .fase-note{display:block;font-size:calc(11.5px + var(--lille));color:var(--muted);margin-top:2px}
   @media(max-width:560px){.fase-tabel td:first-child{white-space:normal}}
@@ -3639,13 +3642,18 @@
       .gv-regn .gv-laasrk{order:-1}
     }
     .gv-rk{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:9px 13px} .gv-rk .gv-hoved,.gv-rk .gv-vaerdi{margin-bottom:3px} .gv-rk input[type=range]{grid-column:1/-1}
-    /* Fasediagrammer: plads til det længste svar, så knapperne under det bliver stående */
-    .fase-side>.fase-ud{min-height:146px}
+    /* Fasediagrammer: diagram, molekyler og forklaring ved siden af hinanden. Følger man en vej, fortæller trinteksten det, boksen ellers siger */
+    .fase-en{grid-template-columns:minmax(0,1.42fr) clamp(236px,17vw,330px) minmax(0,1fr);margin-top:0} .fase-en .fase-fig-h,.fase-side .ell-vaerk-und,.fase-kort:has(.fase-begge)>.sub,.uf-panel:has(.fase-begge)>.sub{display:none} .fase-side .fase-vej{margin:0}
+    .fase-side>.fase-ud{margin-top:14px} .fase-koerer .fase-ud{display:none} .fase-side .mb-tasks{margin:0} .fase-side .fase-styr{margin-top:11px;gap:7px} .fase-side .fase-styr .btn{padding:7px 11px}
+    .fase-begge{margin-top:8px} .fase-kort>#faseFigurer>.fase-vej{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;min-height:38px} #faseFigurer>.fase-vej .ell-vaerk-und{display:none} #faseFigurer>.fase-vej .mb-tasks,#faseFigurer>.fase-vej .ell-vaerk-h,#faseFigurer>.fase-vej .fase-styr{margin:0} #faseFigurer>.fase-vej .btn{padding:6px 10px}
+    #view-fase .card{padding-top:14px} .fase-kort>h2{margin-bottom:5px} .fase-kort>.sub{margin-bottom:10px;max-width:none} #view-fase .uf-panel>.sub{margin-bottom:8px;max-width:none}
+    .fase-side .fase-trin-navn{display:none} @media(max-height:660px){ .fase-side .fase-trin{font-size:13.5px;line-height:1.5;margin-top:9px} .fase-side .fase-styr{margin-top:8px} }
+    /* køleteknikken: tre afsnit ved siden af hinanden, hvert med sit diagram */
+    #ufp-fase-sammen .ell-afsnit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 40px;align-items:center} #ufp-fase-sammen .ell-blok-tabel{grid-column:1/-1} .fase-fylder{flex-wrap:nowrap} .fase-koel>.ell-blok-tekst{padding-top:14px}
+    .fase-koel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px;align-items:start}
   }
   /* mindre bærbare (1280 px og derunder): hele topbjælken på én linje */
-  @media(min-width:1180px) and (max-width:1499px){ .fase-side>.fase-ud{min-height:169px} }
   @media(min-width:1180px) and (max-width:1349px){
-    .fase-side>.fase-ud{min-height:191px}
     .uf-knap,#view-gw .uf-knap{padding:7px 8px;gap:6px;font-size:13.5px}
     .nv-top{gap:12px 14px}
     .nv-spor{display:flex;gap:6px}
@@ -5970,7 +5978,7 @@
         uden tal — det her kan du aflæse. Trykaksen er logaritmisk: hver streg op er 10 gange så meget tryk.</p>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <h2>Vand og CO₂ side om side</h2>
       <p class="sub">De to diagrammer har de samme dele, men de ligger meget forskellige steder — og
         smeltekurverne hælder hver sin vej.</p>
@@ -5992,6 +6000,10 @@
             molekylerne på afstand, så de pakker tættere i krystallen end i væsken.</td></tr>
         </tbody>
       </table></div>
+      <div class="fase-fylder">
+        <figure><canvas id="faseStil-H2O" role="img" aria-label="To glas med lige mange vandmolekyler. Isen har huller i gitteret og når højere op end vandet"></canvas><figcaption>Isen har hulrum: ca. 9 % mere</figcaption></figure>
+        <figure><canvas id="faseStil-CO2" role="img" aria-label="To glas med lige mange CO₂-molekyler. Tørisen er pakket tæt og når ikke så højt op som den flydende CO₂"></canvas><figcaption>Tørisen er pakket tæt: ca. 22 % mindre</figcaption></figure>
+      </div>
       <div class="ell-blok-pointe"><div class="ell-h3">Tryk hjælper den fase, der fylder mindst</div>
         <p>Når du trykker på et stof, skubber du det mod den fase, der fylder mindst. For CO₂ — og for
         næsten alle andre stoffer — er det det faste stof, så smeltepunktet stiger med trykket. For vand
@@ -5999,17 +6011,19 @@
       </div>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <h2>I køleteknikken</h2>
       <p class="sub">Begge diagrammer har betydning i maskinrummet — CO₂ som kølemiddel, vand som fugt,
         der ikke må være i anlægget.</p>
-      <div class="ell-afsnit">
+      <div class="ell-afsnit fase-koel">
       <div class="ell-blok-tekst"><div class="ell-h3">R744: det kritiske punkt ligger ved 31&nbsp;°C</div>
+        <div class="fase-mini" data-mini="koeler"></div>
         <p>Et kølemiddel kan kun kondensere, hvis det kan køles ned under sin kritiske temperatur. For R744
         er den kun <b>31,0&nbsp;°C</b> (73,8&nbsp;bar). På en varm dag kan luften ikke køle CO₂ så langt ned, og så
         kører anlægget <b>transkritisk</b>: højtrykssiden ligger over det kritiske tryk, og varmeveksleren
         er en <b>gaskøler</b> i stedet for en kondensator. Gassen bliver kølet ned, men den kondenserer ikke.</p></div>
       <div class="ell-blok-fejl"><div class="ell-h3">Tøris i anlægget: tripelpunktet ved 5,2&nbsp;bar</div>
+        <div class="fase-mini" data-mini="toeris"></div>
         <p>Under <b>5,18&nbsp;bar</b> kan der ikke findes flydende CO₂ — kun tøris og gas. Fylder du flydende CO₂
         på et anlæg, der står under vakuum, falder trykket under tripelpunktet, og en del af væsken bliver
         til tøris, der kan stoppe ventiler og rør. Derfor fylder man først <b>damp</b> på, til trykket i
@@ -6018,6 +6032,7 @@
         sikkerhedsventil blæser af fra væskesiden: trykket falder under 5,2&nbsp;bar, og noget af væsken bliver
         til tøris-sne.</p></div>
       <div class="ell-blok-tekst"><div class="ell-h3">Vand: fugt, der fryser</div>
+        <div class="fase-mini" data-mini="fugt"></div>
         <p>Fugt i et køleanlæg følger vands eget fasediagram. Er fordampningstemperaturen under 0&nbsp;°C, kan
         fugten fryse til is i ekspansionsventilen, hvor kølemidlet bliver koldt, og stoppe den. Det er en af
         grundene til, at der sidder en <b>filtertørrer</b> i væskeledningen: den binder fugten, før den når
@@ -22241,7 +22256,7 @@ const FASE_STOF = {
       fast:     {T:-25, p:0.03, lodret:true, tekst:[['fast stof','is']]},
       vaeske:   {T:95,  p:20,   tekst:[['væske','vand']]},
       gas:      {T:250, p:0.002, tekst:[['gas','vanddamp']]},
-      superkrit:{T:437, p:470,  tekst:[['superkritisk fluid'], ['superkritisk','fluid'], ['super-','kritisk','fluid'], ['super-','kritisk']]}
+      superkrit:{T:437, p:470,  tekst:[['superkritisk fluid'], ['superkritisk','fluid'], ['super-','kritisk','fluid'], ['superkritisk'], ['super-','kritisk']]}
     },
     kurve:{sub:{T:-22}, smelt:{p:30}, damp:{T:215}},
     pktEt:{tripel:{dx:9, dy:6, anker:'start'}, kritisk:{dx:-9, dy:-20, anker:'end'}},
@@ -22263,7 +22278,7 @@ const FASE_STOF = {
       fast:     {T:-95, p:60,  tekst:[['fast stof','tøris']]},
       vaeske:   {T:-15, p:350, tekst:[['væske','flydende CO₂']], smal:{T:-15, p:350, tekst:[['væske']]}},
       gas:      {T:15,  p:0.25, tekst:[['gas']]},
-      superkrit:{T:55.5, p:272, tekst:[['superkritisk fluid'], ['superkritisk','fluid'], ['super-','kritisk','fluid'], ['super-','kritisk']]}
+      superkrit:{T:55.5, p:272, tekst:[['superkritisk fluid'], ['superkritisk','fluid'], ['super-','kritisk','fluid'], ['superkritisk'], ['super-','kritisk']]}
     },
     kurve:{sub:{T:-98}, smelt:{p:200}, damp:{T:-12}},
     pktEt:{tripel:{dx:9, dy:8, anker:'start'}, kritisk:{dx:-9, dy:-20, anker:'end'}},
@@ -22338,6 +22353,7 @@ const FASE = {
   pkt:{H2O:{T:20, p:FASE_ATM}, CO2:{T:20, p:FASE_ATM}}, // det gule punkt — ét pr. stof
   geo:{},                                              // akserne, som de blev tegnet
   vej:null,                                            // Følg en vej, mens den kører
+  lup:false,                                           // vands smeltekurve forstørret
   traek:null                                           // et træk med mus eller finger
 };
 const faseStoffer = () => FASE.valg === 'begge' ? ['H2O','CO2'] : [FASE.valg];
@@ -22391,7 +22407,7 @@ function faseKurveT(k, p){
    piletast-skridt, så man også kan ramme en kurve med tastaturet. */
 function faseHvor(stof, T, p){
   const d = FASE_DATA[stof], S = FASE_STOF[stof], tp = d.pkt.tripel, kp = d.pkt.kritisk;
-  const eT = S.dT / 2, eL = FASE_DLG / 2, lp = Math.log10(p);
+  const eT = faseDT(stof) / 2, eL = FASE_DLG / (faseILup(stof) ? 20 : 2), lp = Math.log10(p);
   const naer = q => Math.abs(T - q.T) <= eT && Math.abs(lp - Math.log10(q.p)) <= eL;
   if(naer(tp)) return 'tripel';
   if(naer(kp)) return 'kritisk';
@@ -22514,6 +22530,11 @@ function faseGeo(stof, W, H){
   const S = FASE_STOF[stof], smal = W < 480;
   const mL = smal ? 50 : 58, mR = smal ? 10 : 16, mT = 12, mB = smal ? 36 : 40;
   const lo = Math.log10(S.p[0]), hi = Math.log10(S.p[1]), b = W - mL - mR, h = H - mT - mB;
+  if(faseILup(stof)){
+    const L = FASE_LUP, bT = L.T[1] - L.T[0];
+    return {W, H, mL, mR, mT, mB, smal, X: T => mL + (T - L.T[0]) / bT * b, Y: p => H - mB - p / L.p[1] * h,
+      iT: x => L.T[0] + (x - mL) / b * bT, iP: y => Math.max(FASE_ATM, (H - mB - y) / h * L.p[1])};
+  }
   return {W, H, mL, mR, mT, mB, smal,
     X: T => mL + (T - S.T[0]) / (S.T[1] - S.T[0]) * b,
     Y: p => H - mB - (Math.log10(p) - lo) / (hi - lo) * h,
@@ -22573,6 +22594,7 @@ function faseKurveEtiket(g, k, spec, tekst, fs){
 function faseSvg(stof, W, H){
   const S = FASE_STOF[stof], d = FASE_DATA[stof], g = faseGeo(stof, W, H);
   FASE.geo[stof] = g;
+  if(faseILup(stof)) return faseLupSvg(W, H);
   const {X, Y, mL, smal} = g, f = v => v.toFixed(1), P = q => f(X(q[0])) + ',' + f(Y(q[1]));
   const x0 = X(S.T[0]), x1 = X(S.T[1]), yT = Y(S.p[1]), yB = Y(S.p[0]);
   const tp = d.pkt.tripel, kp = d.pkt.kritisk, id = stof;
@@ -22630,9 +22652,9 @@ function faseSvg(stof, W, H){
   });
 
   /* navnene på kurverne og områderne */
-  const fsK = smal ? 10 : 11, fsO = smal ? 10.5 : 12.5;
+  const fsK = smal ? 10 : 11, fsO = smal ? 10.5 : H < 300 ? 11.5 : 12.5;
   s += faseKurveEtiket(g, d.sub, S.kurve.sub, 'sublimation', fsK);
-  s += faseKurveEtiket(g, d.smelt, S.kurve.smelt, smal ? 'smeltning' : 'smeltning / frysning', fsK);
+  s += faseKurveEtiket(g, d.smelt, S.kurve.smelt, smal || H < 300 ? 'smeltning' : 'smeltning / frysning', fsK);
   s += faseKurveEtiket(g, d.damp, S.kurve.damp, smal ? 'fordampning' : 'fordampning / kondensation', fsK);
   ['fast','vaeske','gas'].forEach(o => { s += faseOmrEtiket(g, smal && S.omr[o].smal || S.omr[o], fsO); });
   s += faseOmrEtiket(g, S.omr.superkrit, fsO, {b:x1 - X(kp.T) - 8, h:Y(kp.p) - yT - 4});
@@ -22657,44 +22679,300 @@ function faseSvg(stof, W, H){
   return '<svg class="fase-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-labelledby="faseTi-' + id + ' faseBe-' + id + '">' + s + '</svg>';
 }
 
-/* ---------- forstørrelsen af vands smeltekurve ----------
-   I det store diagram er hældningen der, men den er lille: 9 grader over
-   1.000 bar på en akse, der er 550 grader bred. Her er trykket lineært, og
-   der er kun 12 grader i bredden. */
-const FASE_ZOOM = {T:[-10, 2], p:1000};
-function faseZoomSvg(W){
-  const H = 200, mL = 44, mR = 10, mT = 10, mB = 34, Z = FASE_ZOOM, k = FASE_DATA.H2O.smelt;
-  const X = T => mL + (T - Z.T[0]) / (Z.T[1] - Z.T[0]) * (W - mL - mR);
-  const Y = p => H - mB - p / Z.p * (H - mT - mB);
-  FASE.geo.zoom = {X, Y};
+/* ---------- luppen: vands smeltekurve ----------
+   I det store diagram er hældningen der, men den er lille: 9 grader over 1.000 bar på en akse, der er
+   550 grader bred. I luppen er trykket lineært, og der er kun 12 grader i bredden. Punktet kan flyttes i begge. */
+const FASE_LUP = {T:[-10, 2], p:[FASE_ATM, 1000]};
+const faseILup = stof => FASE.lup && stof === 'H2O' && FASE.valg === 'H2O';
+/* det udsnit, punktet kan flyttes i, og hvor små skridtene er */
+const faseFelt = stof => faseILup(stof) ? FASE_LUP : FASE_STOF[stof];
+const faseDT = stof => faseILup(stof) ? 0.1 : FASE_STOF[stof].dT;
+
+function faseLupSvg(W, H){
+  const g = FASE.geo.H2O, {X, Y, mL} = g, L = FASE_LUP, k = FASE_DATA.H2O.smelt;
   const f = v => v.toFixed(1), P = q => f(X(q[0])) + ',' + f(Y(q[1]));
-  const x0 = X(Z.T[0]), x1 = X(Z.T[1]), yT = Y(Z.p), yB = Y(0);
-  const del = k.filter(q => q[1] <= 1100).map(P), sidst = k.find(q => q[1] > 1100) || k[k.length - 1];
-  const kurve = del.concat([P(sidst)]);
-  let s = '<defs><clipPath id="faseKlip-zoom"><rect x="' + f(x0) + '" y="' + f(yT) + '" width="' + f(x1 - x0) + '" height="' + f(yB - yT) + '"/></clipPath></defs>';
+  const x0 = X(L.T[0]), x1 = X(L.T[1]), yT = Y(L.p[1]), yB = Y(0);
+  const kurve = k.filter(q => q[1] <= 1100).concat([k.find(q => q[1] > 1100) || k[k.length - 1]]).map(P);
+  let s = '<title id="faseTi-H2O">Vands smeltekurve forstørret</title><desc id="faseBe-H2O">Tryk fra 0 til 1.000 bar på en lineær akse mod temperatur fra −10 til 2 °C. ' +
+    'Kurven starter ved 0,01 °C og hælder mod venstre; ved 1.000 bar smelter is ved −8,9 °C.</desc>' +
+    '<defs><clipPath id="faseKlip-H2O"><rect x="' + f(x0) + '" y="' + f(yT) + '" width="' + f(x1 - x0) + '" height="' + f(yB - yT) + '"/></clipPath></defs>';
   [0, 200, 400, 600, 800, 1000].forEach(p => {
-    s += '<line x1="' + f(x0) + '" y1="' + f(Y(p)) + '" x2="' + f(x1) + '" y2="' + f(Y(p)) + '" stroke="#1e3554"/>';
-    s += '<text x="' + (mL - 6) + '" y="' + f(Y(p)) + '" text-anchor="end" dominant-baseline="central" font-size="10" fill="#8fa6c6">' + mbNum(p, 0) + '</text>';
+    s += '<line x1="' + f(x0) + '" y1="' + f(Y(p)) + '" x2="' + f(x1) + '" y2="' + f(Y(p)) + '" stroke="#1e3554"/>' +
+      '<text x="' + (mL - 6) + '" y="' + f(Y(p)) + '" text-anchor="end" dominant-baseline="central" font-size="10.5" fill="#8fa6c6">' + mbNum(p, 0) + '</text>';
   });
-  for(let T = Z.T[0]; T <= Z.T[1]; T += 2){
-    s += '<line x1="' + f(X(T)) + '" y1="' + f(yT) + '" x2="' + f(X(T)) + '" y2="' + f(yB) + '" stroke="#1e3554"/>';
-    s += '<text x="' + f(X(T)) + '" y="' + f(yB + 14) + '" text-anchor="middle" font-size="10" fill="#8fa6c6">' + faseMinus(T) + '</text>';
+  for(let T = L.T[0]; T <= L.T[1]; T += 2)
+    s += '<line x1="' + f(X(T)) + '" y1="' + f(yT) + '" x2="' + f(X(T)) + '" y2="' + f(yB) + '" stroke="#1e3554"/>' +
+      '<text x="' + f(X(T)) + '" y="' + f(yB + 14) + '" text-anchor="middle" font-size="10.5" fill="#8fa6c6">' + faseMinus(T) + '</text>';
+  s += '<g clip-path="url(#faseKlip-H2O)">' +
+    '<polygon points="' + [f(x0 - 20) + ',' + f(yB + 20), f(X(0.01)) + ',' + f(yB + 20)].concat(kurve, [f(x0 - 20) + ',' + f(yT - 60)]).join(' ') + '" fill="' + FASE_FARVE.fast + '" fill-opacity=".24"/>' +
+    '<polygon points="' + [f(X(0.01)) + ',' + f(yB + 20)].concat(kurve, [f(x1 + 20) + ',' + f(yT - 60), f(x1 + 20) + ',' + f(yB + 20)]).join(' ') + '" fill="' + FASE_FARVE.vaeske + '" fill-opacity=".22"/>' +
+    '<polyline points="' + kurve.join(' ') + '" fill="none" stroke="#eaf2ff" stroke-width="2.4"/></g>';
+  /* tre aflæsninger på kurven, de samme som i teksten */
+  [[-0.7483, 100, '100 bar: −0,75 °C'], [-5, 599.83, '600 bar: −5 °C']].forEach(([T, p, t]) => {
+    s += '<circle cx="' + f(X(T)) + '" cy="' + f(Y(p)) + '" r="3.6" fill="#0b1726" stroke="#cbd8ea" stroke-width="1.5"/>' + faseTxt(X(T) - 12, Y(p) + 11, t, {anker:'end', str:11, farve:'#cbd8ea', kl:'fase-et'});
+  });
+  s += faseOmrEtiket(g, {T:-7.6, p:330, tekst:[['fast stof', 'is']]}, 13) + faseOmrEtiket(g, {T:-1.2, p:760, tekst:[['væske', 'vand']]}, 13);
+  s += '<g id="faseSpor-H2O"></g>' +
+    '<line id="faseGV-H2O" stroke="#f1c75e" stroke-opacity=".55" stroke-dasharray="3 4" pointer-events="none"/><line id="faseGH-H2O" stroke="#f1c75e" stroke-opacity=".55" stroke-dasharray="3 4" pointer-events="none"/>' +
+    '<text x="' + f((x0 + x1)/2) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" fill="#eaf2ff">temperatur [°C]</text>' +
+    '<text x="12" y="' + f((yT + yB)/2) + '" text-anchor="middle" font-size="11" fill="#eaf2ff" transform="rotate(-90 12 ' + f((yT + yB)/2) + ')">tryk [bar], lineært</text>';
+  return '<svg class="fase-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-labelledby="faseTi-H2O faseBe-H2O">' + s + '</svg>';
+}
+
+/* til og fra luppen. Er punktet uden for udsnittet, starter det i isen */
+function faseLupSaet(paa){
+  if(!!FASE.lup === paa) return;
+  FASE.lup = paa;
+  const q = FASE.pkt.H2O, L = FASE_LUP;
+  if(paa && (q.T < L.T[0] || q.T > L.T[1] || q.p < L.p[0] || q.p > L.p[1])) FASE.pkt.H2O = {T:-5, p:FASE_ATM};
+  faseTegn();
+  const v = document.querySelector('#fasePlot-H2O svg');
+  if(v && v.animate && !faseRoligt()) v.animate([{opacity:.2, transform:paa ? 'scale(.86)' : 'scale(1.06)'}, {opacity:1, transform:'none'}], {duration:300, easing:'ease-out'});
+}
+function faseLupSkift(){ faseVejStop(); faseLupSaet(!FASE.lup); }
+
+/* ---------- I køleteknikken: et lille diagram til hvert afsnit ----------
+   De samme data og farver som det store. Pilen viser det, teksten fortæller. */
+const FASE_MINI = {
+  koeler:{stof:'CO2', T:[-10, 110], p:[20, 200], Tstreg:[0, 40, 80], pstreg:[20, 50, 100, 200],
+    navne:[['VÆSKE', 4, 140], ['SUPERKRITISK', 74, 158], ['GAS', 88, 29]],
+    pile:[{f:'#ff9d83', v:[[100, 90], [38, 90]]}, {f:'#9fd0ff', v:[[78, 57.29], [6, 57.29]]}],
+    pkt:[[20, 57.29]], krit:true,
+    tekst:[['varm dag: gaskøler, 90 bar', 104, 101, 'end', '#ff9d83'], ['kold dag: kondenserer ved 20 °C', 104, 48.5, 'end', '#9fd0ff'], ['kritisk punkt', 34, 68, 'start', '#eaf2ff']],
+    aria:'CO₂ ved høje tryk. På en varm dag køles gassen ved 90 bar uden at krydse nogen kurve. På en kold dag krydser den fordampningskurven ved 20 °C og kondenserer.'},
+  toeris:{stof:'CO2', T:[-100, 20], p:[0.5, 60], Tstreg:[-80, -40, 0], pstreg:[1, 5.1795, 20, 50], vandret:5.1795,
+    navne:[['TØRIS', -86, 20], ['VÆSKE', -32, 38], ['GAS', -14, 1.6]],
+    pile:[{f:'#f1c75e', v:'fald'}],
+    pkt:[[-56.558, 5.1795]],
+    tekst:[['under 5,18 bar: ingen væske', 18, 4.05, 'end', '#f1c75e'], ['tripelpunkt', -60, 6.7, 'end', '#eaf2ff'], ['1 atm: −78,5 °C', -72, 0.8, 'start', '#eaf2ff']],
+    aria:'CO₂, når trykket falder. Væsken følger fordampningskurven ned til tripelpunktet ved 5,18 bar. Derunder er der kun tøris og gas.'},
+  fugt:{stof:'H2O', T:[-16, 44], p:[0.003, 10], Tstreg:[-10, 0, 10, 20, 30, 40], pstreg:[0.01, 0.1, 1, 10],
+    navne:[['IS', -9.5, 0.2], ['VAND', 33, 0.7], ['DAMP', 34, 0.008]],
+    pile:[{f:'#9fd0ff', v:[[14, 3], [-9, 3]]}, {f:'#f1c75e', v:[[20, 1.01325], [20, 0.0065]]}],
+    pkt:[[0, 3], [20, 0.02339]],
+    tekst:[['koldt: fugten fryser ved 0 °C', 15.5, 5.2, 'middle', '#9fd0ff'], ['vakuum: koger', 18, 0.075, 'end', '#f1c75e'], ['ved 23 mbar', 18, 0.045, 'end', '#f1c75e']],
+    aria:'Vand. Under 0 °C fryser fugten til is. Ved 20 °C koger vandet, når vakuumpumpen har fået trykket ned på 0,023 bar.'}
+};
+function faseMiniTegn(vaert){
+  const k = vaert.dataset.mini, M = FASE_MINI[k], W = Math.round(vaert.clientWidth), H = 236; if(!W) return;
+  const d = FASE_DATA[M.stof], kp = d.pkt.kritisk, x0 = 40, x1 = W - 8, yT = 8, yB = H - 32, lo = Math.log10(M.p[0]), hi = Math.log10(M.p[1]), f = v => v.toFixed(1);
+  const X = T => x0 + (T - M.T[0])/(M.T[1] - M.T[0])*(x1 - x0), Y = p => yB - (Math.log10(p) - lo)/(hi - lo)*(yB - yT), P = q => f(X(q[0])) + ',' + f(Y(q[1]));
+  const sm = d.smelt.map(P), da = d.damp.map(P), su = d.sub.map(P), op = f(yT - 400), hj = f(X(d.smelt[d.smelt.length - 1][0])), flade = (l, c, o) => '<polygon points="' + l.join(' ') + '" fill="' + FASE_FARVE[c] + '" fill-opacity="' + o + '"/>';
+  let s = '<defs><clipPath id="faseKlip-' + k + '"><rect x="' + x0 + '" y="' + yT + '" width="' + (x1 - x0) + '" height="' + (yB - yT) + '"/></clipPath></defs>';
+  M.Tstreg.forEach(T => { s += '<line x1="' + f(X(T)) + '" x2="' + f(X(T)) + '" y1="' + yT + '" y2="' + yB + '" stroke="#1e3554"/><text x="' + f(X(T)) + '" y="' + (yB + 13) + '" text-anchor="middle" font-size="10.5" fill="#8fa6c6">' + faseMinus(T) + '</text>'; });
+  M.pstreg.forEach(p => { s += '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + f(Y(p)) + '" y2="' + f(Y(p)) + '" stroke="#1e3554"/><text x="' + (x0 - 5) + '" y="' + f(Y(p)) + '" text-anchor="end" dominant-baseline="central" font-size="10.5" fill="#8fa6c6">' + fasePtal(p) + '</text>'; });
+  s += '<g clip-path="url(#faseKlip-' + k + ')">' + flade([(x0 - 900) + ',' + f(Y(d.sub[0][1]))].concat(su, sm.slice(1), [hj + ',' + op, (x0 - 900) + ',' + op]), 'fast', .26) +
+    flade(sm.concat([hj + ',' + op, f(X(kp.T)) + ',' + op], da.slice().reverse()), 'vaeske', .24) + flade([(x0 - 900) + ',' + f(Y(d.sub[0][1]))].concat(su, da.slice(1), [(x1 + 900) + ',' + f(Y(kp.p)), (x1 + 900) + ',' + (yB + 900), (x0 - 900) + ',' + (yB + 900)]), 'gas', .22) +
+    (M.krit ? flade([P([kp.T, kp.p]), (x1 + 9) + ',' + f(Y(kp.p)), (x1 + 9) + ',' + op, f(X(kp.T)) + ',' + op], 'superkrit', .22) + '<path d="M' + P([kp.T, kp.p]) + 'V' + yT + 'M' + P([kp.T, kp.p]) + 'H' + x1 + '" stroke="#d9a3d6" stroke-width="1.3" stroke-dasharray="5 4"/>' : '') +
+    (M.vandret ? '<path d="M' + x0 + ' ' + f(Y(M.vandret)) + 'H' + x1 + '" stroke="#f1c75e" stroke-width="1.3" stroke-dasharray="5 4"/>' : '') +
+    [sm, da, su].map(l => '<polyline points="' + l.join(' ') + '" fill="none" stroke="#eaf2ff" stroke-width="2"/>').join('') + '</g>';
+  M.navne.forEach(([t, T, p]) => { s += faseTxt(X(T), Y(p), t, {anker:'middle', str:11.5, vaegt:600, ls:'.06em', farve:'#c8d6e0'}); });
+  M.pile.forEach(q => {
+    const v = q.v === 'fald' ? d.sub.filter(c => c[1] > 1.1).concat(d.damp.filter(c => c[0] <= 0)).reverse().concat([[d.pkt.sub1atm.T, d.pkt.sub1atm.p]]) : q.v;
+    const e = v[v.length - 1], u = v[v.length - 2], w = Math.atan2(Y(e[1]) - Y(u[1]), X(e[0]) - X(u[0])), ex = X(e[0]), ey = Y(e[1]), h = a => f(ex - 11*Math.cos(w + a)) + ',' + f(ey - 11*Math.sin(w + a));
+    s += '<polyline points="' + v.slice(0, -1).map(P).concat([f(ex - 7*Math.cos(w)) + ',' + f(ey - 7*Math.sin(w))]).join(' ') + '" fill="none" stroke="' + q.f + '" stroke-width="3.4" stroke-linejoin="round"/><polygon points="' + f(ex) + ',' + f(ey) + ' ' + h(.5) + ' ' + h(-.5) + '" fill="' + q.f + '"/>';
+  });
+  M.pkt.concat(M.krit ? [[kp.T, kp.p]] : []).forEach(q => { s += '<circle cx="' + f(X(q[0])) + '" cy="' + f(Y(q[1])) + '" r="4.4" fill="#eaf2ff" stroke="#0b1726" stroke-width="1.6"/>'; });
+  M.tekst.forEach(([t, T, p, anker, farve]) => { s += faseTxt(X(T), Y(p), t, {anker, str:11.5, vaegt:600, farve}); });
+  s += '<text x="' + f((x0 + x1)/2) + '" y="' + (H - 5) + '" text-anchor="middle" font-size="10.5" fill="#8fa6c6">temperatur [°C]</text><text x="' + (x0 + 4) + '" y="' + (yT + 8) + '" dominant-baseline="central" font-size="10.5" fill="#8fa6c6">bar</text>';
+  vaert.innerHTML = '<svg class="fase-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + M.aria + '">' + s + '</svg>';
+}
+
+/* ---------- molekylerne: en lukket cylinder med et stempel ----------
+   Der er det samme antal molekyler hele tiden, så man kan se, hvad der sker: de sidder i et gitter, de glider
+   forbi hinanden, eller de farer rundt og skubber stemplet op. Hvor meget stoffet fylder, er regnet ud
+   (Peng og Robinsons tilstandsligning), så vejen uden om det kritiske punkt går jævnt fra gas til væske.
+   Rumfanget er presset sammen på tegningen, ellers skulle cylinderen være over tusind gange så høj. */
+const FASE_EOS = {H2O:{Tc:647.096, pc:220.64, w:0.3443}, CO2:{Tc:304.128, pc:73.773, w:0.2239}};
+/* det faste stofs rumfang i forhold til væskens ved tripelpunktet: is 916,7 mod 999,8 og tøris 1.512 mod 1.178 kg/m³ */
+const FASE_FYLD = {H2O:1.0906, CO2:0.779};
+const FASE_ANTAL = 54;
+
+/* rumfang pr. molekyle, i en enhed der går ud, når to rumfang deles med hinanden */
+function faseRum(stof, T, p, gas){
+  const c = FASE_EOS[stof], R = 83.14, Tk = T + 273.15, k = 0.37464 + 1.54226*c.w - 0.26992*c.w*c.w;
+  const a = 0.45724*R*R*c.Tc*c.Tc/c.pc*Math.pow(1 + k*(1 - Math.sqrt(Tk/c.Tc)), 2), b = 0.0778*R*c.Tc/c.pc;
+  const A = a*p/(R*R*Tk*Tk), B = b*p/(R*Tk), F = z => z*z*z - (1 - B)*z*z + (A - 3*B*B - 2*B)*z - (A*B - B*B - B*B*B);
+  /* gassen er den største rod og væsken den mindste. F skifter fortegn ved hver rod */
+  const n = 400, z = i => B*Math.pow((1 + A + B + 1)/B, i/n);
+  for(let i = 0; i < n; i++){
+    let u = z(gas ? n - i : i), v = z(gas ? n - i - 1 : i + 1);
+    if(F(u)*F(v) > 0) continue;
+    for(let j = 0; j < 40; j++){ const m = (u + v)/2; if(F(u)*F(m) <= 0) v = m; else u = m; }
+    return u*R*Tk/p;
   }
-  s += '<g clip-path="url(#faseKlip-zoom)">' +
-    '<polygon points="' + [f(x0 - 20) + ',' + f(yB + 20), f(X(0.01)) + ',' + f(yB + 20)].concat(kurve, [f(x0 - 20) + ',' + f(yT - 20)]).join(' ') + '" fill="' + FASE_FARVE.fast + '" fill-opacity=".24"/>' +
-    '<polygon points="' + [f(X(0.01)) + ',' + f(yB + 20)].concat(kurve, [f(x1 + 20) + ',' + f(yT - 20), f(x1 + 20) + ',' + f(yB + 20)]).join(' ') + '" fill="' + FASE_FARVE.vaeske + '" fill-opacity=".22"/>' +
-    '<polyline points="' + kurve.join(' ') + '" fill="none" stroke="#eaf2ff" stroke-width="2.2"/>' +
-    '<line x1="' + f(X(-5)) + '" y1="' + f(Y(0)) + '" x2="' + f(X(-5)) + '" y2="' + f(Y(1000)) + '" stroke="#cbd8ea" stroke-opacity=".5" stroke-dasharray="4 4"/>' +
-    '</g>';
-  s += '<circle cx="' + f(X(-5)) + '" cy="' + f(Y(599.83)) + '" r="3.4" fill="#0b1726" stroke="#cbd8ea" stroke-width="1.5"/>';
-  s += faseTxt(X(-5) - 7, Y(599.83), '−5 °C: 600 bar', {anker:'end', str:10, farve:'#cbd8ea'});
-  s += faseTxt(X(-7.5), Y(300), 'IS', {anker:'middle', str:11.5, vaegt:600, ls:'.06em'});
-  s += faseTxt((X(-1) + x1) / 2, Y(280), 'VAND', {anker:'middle', str:11.5, vaegt:600, ls:'.06em'});
-  s += '<circle id="faseZP" r="5.5" fill="#f1c75e" stroke="#0b1726" stroke-width="2" visibility="hidden"/>';
-  s += '<text x="' + f((x0 + x1) / 2) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="10.5" fill="#eaf2ff">temperatur [°C]</text>';
-  s += '<text x="11" y="' + f((yT + yB) / 2) + '" text-anchor="middle" font-size="10.5" fill="#eaf2ff" transform="rotate(-90 11 ' + f((yT + yB) / 2) + ')">tryk [bar], lineært</text>';
-  return '<svg class="fase-svg fase-zoomsvg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" ' +
-    'aria-label="Vands smeltekurve forstørret: tryk fra 0 til 1.000 bar på en lineær akse mod temperatur fra −10 til 2 °C. Kurven starter ved 0,01 °C og hælder mod venstre; ved 1.000 bar smelter is ved −8,9 °C.">' + s + '</svg>';
+  return R*Tk/p;
+}
+/* hvor mange gange stoffet fylder i forhold til væsken ved tripelpunktet */
+function faseFylder(stof, T, p, hv){
+  if(hv === 'fast') return FASE_FYLD[stof];
+  const t = FASE_DATA[stof].pkt.tripel;
+  return Math.max(1, faseRum(stof, T, p, hv !== 'vaeske')/faseRum(stof, t.T, t.p, false));
+}
+
+/* fordelingen af molekylerne [fast, væske, gas], når flere faser er der på én gang */
+const FASE_DELT = {fast:[1,0,0], vaeske:[0,1,0], gas:[0,0,1], superkrit:[0,0,1], kritisk:[0,0,1], sub:[.6,0,.4], smelt:[.5,.5,0], damp:[0,.6,.4], tripel:[.36,.36,.28]};
+const FASE_KAR = {};
+
+/* cylinderens mål: iskrystallen bestemmer, for den skal gå op i bredden */
+function faseKarMaal(W, H, kol, N, co){
+  kol = kol || 18; N = N || FASE_ANTAL;
+  const s = W/250*18/kol, x0 = 14*W/250, x1 = W - x0, y1 = H - 34, top = 58, a = 2*(x1 - x0)/(kol*Math.sqrt(3)), is = N/kol*1.5*a;
+  return {W, H, s, x0, x1, y1, a, N, co:co || 9, vand:is/FASE_FYLD.H2O, maks:y1 - top};
+}
+/* krystallens pladser, nedefra. Is: sekskanter med hul i midten. Tøris: tætte rækker, skråt mod hinanden */
+function faseGitter(stof, m, n, bred){
+  const P = [], b = m.x1 - m.x0;
+  if(stof === 'H2O'){
+    const dx = m.a*Math.sqrt(3)/2, k = Math.max(4, Math.round(b*bred/dx/2)*2), v = m.x0 + (b - k*dx)/2;
+    for(let i = 0; P.length < n; i++){ const r = Math.floor(i/k), j = i % k, op = (j + r) % 2; P.push([v + (j + .5)*dx, 1.5*m.a*(r + .5) + (op ? .25 : -.25)*m.a, op ? -.52 : -1.52, op]); }
+  } else {
+    const h = m.vand*FASE_FYLD.CO2*m.co/m.N, dx = b/m.co, k = Math.max(3, Math.round(m.co*bred)), v = m.x0 + (b - k*dx)/2;
+    for(let i = 0; P.length < n; i++){ const r = Math.floor(i/k), j = i % k; P.push([v + (j + (r % 2 ? .72 : .28))*dx, h*(r + .5), r % 2 ? .42 : -.42]); }
+  }
+  return P;
+}
+
+function faseMolTegn(g, stof, x, y, v, s, ud){
+  const kugle = (dx, dy, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x + dx, y + dy, r, 0, 6.2832); g.fill(); g.stroke(); };
+  g.strokeStyle = 'rgba(6,14,26,.7)'; g.lineWidth = .8;
+  if(stof === 'H2O'){
+    /* i isen vender hver andens ene H ud mod beskueren — gitteret går jo også i dybden */
+    const H = (u, l) => kugle(Math.cos(v + u)*l*s, Math.sin(v + u)*l*s, 2.6*s, '#f2f5fa');
+    H(.912, 5); if(!ud) H(-.912, 5);
+    kugle(0, 0, 4.6*s, '#e8533f'); if(ud) H(-.912, 1.2);
+  } else {
+    [-1, 1].forEach(u => kugle(u*Math.cos(v)*5.3*s, u*Math.sin(v)*5.3*s, 3.7*s, '#e8533f'));
+    kugle(0, 0, 3.7*s, '#5b6675');
+  }
+}
+
+/* stil molekylerne op til (T, p). De beholder deres plads og flytter sig selv derhen */
+function faseKarOpstil(k, stof, m, T, p, hv){
+  const del = FASE_DELT[hv], N = m.N, nf = Math.round(del[0]*N), nv = Math.round(del[1]*N), ng = N - nf - nv;
+  /* 1 til flere millioner gange væskens rumfang, presset sammen til den plads, der er */
+  const hoej = f => m.vand*(1 + (m.maks/m.vand - 1)*(1 - Math.exp(-.46*Math.log10(f))));
+  const hf = nf/N*m.vand*FASE_FYLD[stof], hvs = nv/N*m.vand*(nf ? 1.25 : 1), hg = ng ? (nf || nv ? .55 : 1)*hoej(faseFylder(stof, T, p, 'gas')) : 0;
+  const alene = !nf && !ng ? hoej(faseFylder(stof, T, p, 'vaeske')) : 0, h = alene || hf + hvs + hg;
+  Object.assign(k, {m, hv, T, p, stempel:m.y1 - h, flade:m.y1 - hf - (alene || hvs)});
+  /* isen flyder oven på vandet, tørisen synker til bunds. Er der også væske, er krystallen en klump */
+  const flyder = stof === 'H2O' && nf && nv, G = nf ? faseGitter(stof, m, nf, !nv ? 1 : flyder ? nf/36 : .62) : [];
+  /* isflagen er to lag tyk og hænger ned fra overfladen; er der gas over, stikker en tiendedel op */
+  const isTop = k.flade - (ng ? .3*m.a : 0);
+  if(k.mol.length !== N) k.mol = Array.from({length:N}, (_, i) => ({x:m.x0 + (m.x1 - m.x0)*((i*.618) % 1), y:m.y1 - h*((i + .5)/N), v:i*2.4, w:(i % 5 - 2)*.5, a:i*1.7}));
+  /* de nærmeste tager pladserne i gitteret; af resten bliver de nederste til væske */
+  const fri = k.mol.slice();
+  G.forEach(c => {
+    const x = c[0], y = flyder ? isTop + c[1] : m.y1 - c[1]; let b = 0, d = 1e9;
+    fri.forEach((o, i) => { const e = (o.x - x)**2 + (o.y - y)**2 - (o.plads ? 400 : 0); if(e < d){ d = e; b = i; } });
+    const o = fri.splice(b, 1)[0]; o.ny = [x, y, flyder ? -c[2] : c[2], c[3]];
+  });
+  k.mol.forEach(o => { o.plads = o.ny || null; o.ny = null; if(o.plads) o.rolle = 'fast'; });
+  fri.sort((a, b) => b.y - a.y).forEach((o, i) => { o.rolle = i < nv ? 'vaeske' : 'gas'; });
+  return [nf, nv, ng];
+}
+/* sæt cylinderen til punktets tilstand */
+function faseKarSaet(stof){
+  const cv = document.getElementById('faseKar-' + stof), k = FASE_KAR[stof] || (FASE_KAR[stof] = {mol:[]});
+  if(!cv || !cv.parentNode.clientWidth) return;
+  const q = FASE.pkt[stof], hv = faseHvor(stof, q.T, q.p), S = FASE_STOF[stof];
+  const n = faseKarOpstil(k, stof, faseKarMaal(Math.min(330, cv.parentNode.clientWidth), Math.max(290, k.H || 0)), q.T, q.p, hv);
+  const to = n.filter(Boolean).length > 1 && stof === 'CO2';     // »tøris og væske« kan stå over cylinderen, »tøris og flydende CO₂« kan ikke
+  const navne = [n[0] && S.fastKort, n[1] && (to ? 'væske' : S.vaeskeKort), n[2] && (to ? 'gas' : S.gasKort)].filter(Boolean).join(' og ');
+  document.getElementById('faseKarTag-' + stof).innerHTML = '<span class="tag fase-' + (FASE_KURVENAVN[hv] ? 'kurve' : hv) + '">' + FASE_TAG[hv] + '</span> ' +
+    (hv === 'tripel' ? 'fast, væske og gas' : hv === 'superkrit' ? 'ingen overflade' : hv === 'kritisk' ? 'én fase' : navne);
+  if(ggRoligt()){ for(let i = 0; i < 160; i++) faseKarSkridt(k, stof, 1/30); faseKarTegn(cv, k, stof); }
+  else if(!k.raf) k.raf = requestAnimationFrame(t => faseKarLoop(stof, t));
+}
+/* stillbillede: det samme antal molekyler som fast stof og som væske ved tripelpunktet, i to ens glas */
+function faseStil(cv, stof){
+  const b = Math.min(330, ellBredde(cv)), w = (b - 50)/2, H = 176, g = ellLaerred(cv, b, H), t = FASE_DATA[stof].pkt.tripel, S = FASE_STOF[stof], bund = H - 26;
+  ['fast', 'vaeske'].forEach((hv, i) => {
+    const m = faseKarMaal(w, bund + 34, 10, 60, 6), k = {mol:[]}, x = i*(w + 50);
+    faseKarOpstil(k, stof, m, t.T, t.p, hv); k.top = k.stempel; for(let j = 0; j < 150; j++) faseKarSkridt(k, stof, 1/30);
+    g.save(); g.translate(x, 0);
+    faseFaseflade(g, k, stof);
+    k.mol.forEach(o => faseMolTegn(g, stof, o.x, o.y, o.w, m.s, o.plads && o.plads[3] === 0));
+    g.strokeStyle = '#8fa6c6'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(m.x0 - 2, 22); g.lineTo(m.x0 - 2, m.y1 + 2); g.lineTo(m.x1 + 2, m.y1 + 2); g.lineTo(m.x1 + 2, 22); g.stroke();
+    ellSkriv(g, i ? S.vaeskeKort : S.fastKort, w/2, H - 9, 13, '#eaf2ff');
+    g.restore();
+    /* væskens højde ført over til det andet glas */
+    if(i){ g.strokeStyle = '#f1c75e'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(4, k.stempel); g.lineTo(b - 4, k.stempel); g.stroke(); g.setLineDash([]); }
+  });
+}
+
+/* ét skridt. Farten følger temperaturen; i den tætte væske bremser naboerne */
+function faseKarSkridt(k, stof, dt){
+  const m = k.m, s = m.s, M = k.mol, kv = Math.sqrt((k.T + 273)/293), r = 6*s, blid = Math.min(1, dt*9);
+  k.top = k.top == null ? k.stempel : k.top + (k.stempel - k.top)*Math.min(1, dt*6);
+  k.vip = (k.vip || 0) + dt;
+  /* ligevægt: nu og da går ét molekyle ud i gassen, og et andet kommer tilbage */
+  if((k.hv === 'damp' || k.hv === 'tripel') && k.vip > .7){ k.vip = 0;
+    const g = M.filter(o => o.rolle === 'gas').sort((a, b) => b.y - a.y)[0], v = M.filter(o => o.rolle === 'vaeske').sort((a, b) => a.y - b.y)[0];
+    if(g && v){ g.rolle = 'vaeske'; v.rolle = 'gas'; v.v = -Math.PI/2 + (v.x % 1 - .5); } }
+  M.forEach(o => {
+    if(o.plads){ const u = (1.1 + 1.2*Math.min(1, kv))*s*.6; o.a += dt*22; o.x += (o.plads[0] + Math.sin(o.a)*u - o.x)*blid; o.y += (o.plads[1] + Math.cos(o.a*1.3)*u - o.y)*blid; const d = Math.atan2(Math.sin(o.plads[2] - o.w), Math.cos(o.plads[2] - o.w)); o.w += d*blid; return; }
+    const gas = o.rolle === 'gas', delt = !['gas','superkrit','kritisk','vaeske'].includes(k.hv);
+    const y0 = (gas || !delt ? k.top : k.flade) + r, y1 = (gas && delt ? k.flade : m.y1) - r, tryk = m.vand/Math.max(m.vand, m.y1 - k.top);
+    const fart = (gas ? 95 - 55*(delt ? .2 : tryk*tryk) : 30)*kv*s;
+    o.v += (gas ? .4 : 5)*(Math.sin(o.a += dt*7) + Math.sin(o.a*.37 + 1))*dt; o.w += (gas ? 1.6 : .9)*dt*(o.a % 2 < 1 ? 1 : -1);
+    o.x += Math.cos(o.v)*fart*dt; o.y += Math.sin(o.v)*fart*dt;
+    if(o.x < m.x0 + r || o.x > m.x1 - r){ o.x = Math.max(m.x0 + r, Math.min(m.x1 - r, o.x)); o.v = Math.PI - o.v; }
+    if(o.y < y0){ o.y += Math.min(y0 - o.y, 170*s*dt + (gas || !delt ? 99 : 0)); if(Math.sin(o.v) < 0) o.v = -o.v; }
+    if(o.y > y1){ o.y -= Math.min(o.y - y1, 170*s*dt); if(Math.sin(o.v) > 0) o.v = -o.v; }
+    if(o.y > m.y1 - r) o.y = m.y1 - r;
+  });
+  /* to molekyler kan ikke være det samme sted */
+  const d0 = 12.6*s;
+  for(let n = 0; n < 2; n++) for(let i = 0; i < M.length; i++) for(let j = i + 1; j < M.length; j++){
+    const a = M[i], b = M[j]; if(a.plads && b.plads) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01; if(d >= d0) continue;
+    const u = (d0 - d)/d*.42, fa = a.plads ? 0 : b.plads ? 2 : 1, fb = b.plads ? 0 : a.plads ? 2 : 1;
+    a.x -= dx*u*fa*.5; a.y -= dy*u*fa*.5; b.x += dx*u*fb*.5; b.y += dy*u*fb*.5;
+  }
+  M.forEach(o => { if(!o.plads){ o.x = Math.max(m.x0 + r*.8, Math.min(m.x1 - r*.8, o.x)); o.y = Math.max(k.top + r*.8, Math.min(m.y1 - r*.8, o.y)); } });
+}
+
+/* det, der står bag molekylerne: fasens farve fra diagrammet, og hydrogen-bindingerne i isen */
+function faseFaseflade(g, k, stof){
+  const m = k.m, fast = k.mol.filter(o => o.plads), felt = (y0, y1, f, a) => { g.globalAlpha = a; g.fillStyle = FASE_FARVE[f]; g.fillRect(m.x0, y0, m.x1 - m.x0, y1 - y0); g.globalAlpha = 1; };
+  const en = {vaeske:'vaeske', gas:'gas', superkrit:'superkrit', kritisk:'superkrit'}[k.hv];
+  if(en) felt(k.top, m.y1, en, en === 'gas' ? .13 : .22);
+  else { if(k.flade > k.top + 1) felt(k.top, k.flade, 'gas', .13); if(k.mol.some(o => o.rolle === 'vaeske')) felt(k.flade, m.y1, 'vaeske', .24); }
+  if(!fast.length) return;
+  const x = fast.map(o => o.plads[0]), y = fast.map(o => o.plads[1]), r = 7*m.s, x0 = Math.max(m.x0, Math.min(...x) - r), y0 = Math.min(...y) - r;
+  g.globalAlpha = .34; g.fillStyle = FASE_FARVE.fast; g.beginPath(); g.roundRect(x0, y0, Math.min(m.x1, Math.max(...x) + r) - x0, Math.min(m.y1, Math.max(...y) + r) - y0, 5); g.fill(); g.globalAlpha = 1;
+  if(stof !== 'H2O') return;
+  g.strokeStyle = 'rgba(200,222,255,.75)'; g.lineWidth = 1.3*m.s; g.beginPath();
+  fast.forEach((a, i) => fast.slice(i + 1).forEach(b => { if(Math.hypot(a.plads[0] - b.plads[0], a.plads[1] - b.plads[1]) < m.a*1.1){ g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); } }));
+  g.stroke();
+}
+
+function faseKarTegn(cv, k, stof){
+  const m = k.m, s = m.s, g = ellLaerred(cv, m.W, m.H), S = FASE_STOF[stof], y = k.top;
+  const andel = (k.T - S.T[0])/(S.T[1] - S.T[0]), lp = (Math.log10(k.p) - Math.log10(S.p[0]))/(Math.log10(S.p[1]) - Math.log10(S.p[0]));
+  faseFaseflade(g, k, stof);
+  /* kun mellem væske og gas er der en overflade */
+  if(k.hv === 'damp' || k.hv === 'tripel'){ g.fillStyle = 'rgba(111,211,176,.8)'; g.fillRect(m.x0, k.flade - 1, m.x1 - m.x0, 1.6); }
+  k.mol.forEach(o => faseMolTegn(g, stof, o.x, o.y, o.w, s, o.plads && o.plads[3] === 0));
+  /* cylinder og stempel */
+  g.strokeStyle = '#8fa6c6'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); g.moveTo(m.x0 - 2, 30); g.lineTo(m.x0 - 2, m.y1 + 2); g.lineTo(m.x1 + 2, m.y1 + 2); g.lineTo(m.x1 + 2, 30); g.stroke();
+  const x = m.W/2, l = g.createLinearGradient(m.x0, 0, m.x1, 0); l.addColorStop(0, '#5d6f88'); l.addColorStop(.5, '#a9bad1'); l.addColorStop(1, '#5d6f88');
+  g.fillStyle = l; g.fillRect(x - 5, 0, 10, y - 11); g.beginPath(); g.roundRect(m.x0, y - 12, m.x1 - m.x0, 12, 3); g.fill();
+  /* trykket: jo højere, jo større pil */
+  const pil = 9 + 13*lp, py = Math.max(y - 20, 40); g.fillStyle = '#f1c75e';
+  [m.x0 + (m.x1 - m.x0)*.14, m.x1 - (m.x1 - m.x0)*.14].forEach(u => { g.beginPath(); g.moveTo(u, py); g.lineTo(u - pil*.42, py - pil*.55); g.lineTo(u - pil*.16, py - pil*.55); g.lineTo(u - pil*.16, py - pil); g.lineTo(u + pil*.16, py - pil); g.lineTo(u + pil*.16, py - pil*.55); g.lineTo(u + pil*.42, py - pil*.55); g.fill(); });
+  const t = Math.abs(k.p - FASE_ATM) < 1e-9 ? '1 atm' : fasePtal(k.p) + ' bar'; g.font = '700 14' + ELL_SKRIFT; const b = g.measureText(t).width + 16;
+  g.fillStyle = '#0b1726'; g.strokeStyle = '#f1c75e'; g.lineWidth = 1.3; g.beginPath(); g.roundRect(x - b/2, 6, b, 23, 6); g.fill(); g.stroke(); ellSkriv(g, t, x, 18, 14, '#f1c75e', {fed:700});
+  /* varmepladen: fra blå over grå til rød */
+  g.fillStyle = 'hsl(' + (andel < .5 ? 214 : 8) + ',' + Math.round(25 + 90*Math.abs(andel - .5)) + '%,' + '34%)'; g.beginPath(); g.roundRect(m.x0 - 4, m.y1 + 7, m.x1 - m.x0 + 8, 25, 5); g.fill();
+  ellSkriv(g, faseFmtT(k.T), x, m.y1 + 20, 14, '#fff', {fed:700});
+}
+
+function faseKarLoop(stof, ts){
+  const k = FASE_KAR[stof], cv = document.getElementById('faseKar-' + stof); k.raf = 0;
+  if(!cv || !cv.offsetParent){ k.sidst = 0; return; }
+  if(paaSkaerm(cv)){ faseKarSkridt(k, stof, k.sidst ? Math.min(.04, (ts - k.sidst)/1000) : .016); faseKarTegn(cv, k, stof); k.sidst = ts; } else k.sidst = 0;
+  k.raf = requestAnimationFrame(t => faseKarLoop(stof, t));
 }
 
 /* ---------- punktet ---------- */
@@ -22706,15 +22984,9 @@ function faseVisPunkt(stof){
   h.style.top = 'calc(1px + (100% - 2px) * ' + (y / g.H).toFixed(5) + ')';
   h.setAttribute('aria-valuenow', (+q.T.toFixed(2)).toString());
   const gv = document.getElementById('faseGV-' + stof), gh = document.getElementById('faseGH-' + stof);
-  if(gv){ gv.setAttribute('x1', x); gv.setAttribute('x2', x); gv.setAttribute('y1', y); gv.setAttribute('y2', g.Y(FASE_STOF[stof].p[0])); }
-  if(gh){ gh.setAttribute('x1', g.X(FASE_STOF[stof].T[0])); gh.setAttribute('x2', x); gh.setAttribute('y1', y); gh.setAttribute('y2', y); }
-  const zp = stof === 'H2O' && document.getElementById('faseZP'), z = FASE.geo.zoom;
-  if(zp && z){
-    const hv = faseHvor('H2O', q.T, q.p);   // forstørrelsen tegner hverken gassen, sublimations- eller fordampningskurven
-    const inde = q.T >= FASE_ZOOM.T[0] && q.T <= FASE_ZOOM.T[1] && q.p <= FASE_ZOOM.p && hv !== 'gas' && hv !== 'sub' && hv !== 'damp';
-    zp.setAttribute('visibility', inde ? 'visible' : 'hidden');
-    if(inde){ zp.setAttribute('cx', z.X(q.T).toFixed(1)); zp.setAttribute('cy', z.Y(q.p).toFixed(1)); }
-  }
+  if(gv){ gv.setAttribute('x1', x); gv.setAttribute('x2', x); gv.setAttribute('y1', y); gv.setAttribute('y2', g.Y(faseFelt(stof).p[0])); }
+  if(gh){ gh.setAttribute('x1', g.X(faseFelt(stof).T[0])); gh.setAttribute('x2', x); gh.setAttribute('y1', y); gh.setAttribute('y2', y); }
+  faseKarSaet(stof);
 }
 
 /* raa: præcis den værdi (en kurve, et punkt eller et trin på en vej);
@@ -22722,9 +22994,9 @@ function faseVisPunkt(stof){
    stille: kun billedet — infoboksen venter, til punktet er fremme. */
 function faseSaet(stof, T, p, o){
   o = o || {};
-  const S = FASE_STOF[stof];
+  const S = faseFelt(stof), dT = faseDT(stof);
   if(!o.raa){
-    T = +(Math.round(T / S.dT) * S.dT).toFixed(2);
+    T = +(Math.round(T / dT) * dT).toFixed(2);
     if(!o.atm) p = +p.toPrecision(3);
   }
   T = Math.min(S.T[1], Math.max(S.T[0], T));
@@ -22753,15 +23025,15 @@ function faseNaermest(k, g, x, y){
 /* Fra musen eller fingeren. Punktet trækkes ind på tripelpunktet, det kritiske
    punkt, kurverne og 1 atm-linjen, når det er tæt på — ellers er de svære at ramme. */
 function faseFraSkaerm(stof, x, y){
-  const g = FASE.geo[stof], d = FASE_DATA[stof], S = FASE_STOF[stof];
+  const g = FASE.geo[stof], d = FASE_DATA[stof], S = faseFelt(stof), lup = faseILup(stof);
   x = Math.min(g.X(S.T[1]), Math.max(g.X(S.T[0]), x));
   y = Math.min(g.Y(S.p[0]), Math.max(g.Y(S.p[1]), y));
-  for(const k of ['tripel', 'kritisk']){
+  if(!lup) for(const k of ['tripel', 'kritisk']){
     const q = d.pkt[k];
     if(Math.hypot(x - g.X(q.T), y - g.Y(q.p)) <= 9) return faseSaet(stof, q.T, q.p, {raa:true});
   }
   let bedst = null;
-  ['sub','smelt','damp'].forEach(n => { const r = faseNaermest(d[n], g, x, y); if(r.d <= 6 && (!bedst || r.d < bedst.d)) bedst = r; });
+  (lup ? ['smelt'] : ['sub','smelt','damp']).forEach(n => { const r = faseNaermest(d[n], g, x, y); if(r.d <= 6 && (!bedst || r.d < bedst.d)) bedst = r; });
   if(bedst) return faseSaet(stof, bedst.T, bedst.p, {raa:true});
   if(Math.abs(y - g.Y(FASE_ATM)) <= 4) return faseSaet(stof, g.iT(x), FASE_ATM, {atm:true});
   faseSaet(stof, g.iT(x), g.iP(y));
@@ -22789,6 +23061,7 @@ function faseKoblPlot(plot, stof){
   };
   plot.addEventListener('pointerdown', e => {
     if(e.button > 0) return;
+    if(e.target.closest('button')) return;
     const paaHaand = !!e.target.closest('.fase-haand'), q = faseSvgPkt(plot, e), g = FASE.geo[stof];
     if(!paaHaand && (q.x < g.mL - 4 || q.x > g.W - g.mR + 4 || q.y < g.mT - 4 || q.y > g.H - g.mB + 4)) return;
     if(e.pointerType === 'touch' && !paaHaand){
@@ -22814,14 +23087,15 @@ function faseKoblPlot(plot, stof){
   plot.addEventListener('pointerup', slut);
   plot.addEventListener('pointercancel', slut);
   h.addEventListener('keydown', e => {
-    const S = FASE_STOF[stof], q = FASE.pkt[stof], st = e.shiftKey ? 10 : 1;
+    const S = faseFelt(stof), dT = faseDT(stof), q = FASE.pkt[stof], st = e.shiftKey ? 10 : 1;
+    const op = n => { p = faseILup(stof) ? p + 10 * n : p * Math.pow(10, FASE_DLG * n); };   // i luppen er trykket lineært
     let T = q.T, p = q.p;
-    if(e.key === 'ArrowLeft') T -= S.dT * st;
-    else if(e.key === 'ArrowRight') T += S.dT * st;
-    else if(e.key === 'ArrowUp') p *= Math.pow(10, FASE_DLG * st);
-    else if(e.key === 'ArrowDown') p /= Math.pow(10, FASE_DLG * st);
-    else if(e.key === 'PageUp') p *= Math.pow(10, FASE_DLG * 10);
-    else if(e.key === 'PageDown') p /= Math.pow(10, FASE_DLG * 10);
+    if(e.key === 'ArrowLeft') T -= dT * st;
+    else if(e.key === 'ArrowRight') T += dT * st;
+    else if(e.key === 'ArrowUp') op(st);
+    else if(e.key === 'ArrowDown') op(-st);
+    else if(e.key === 'PageUp') op(10);
+    else if(e.key === 'PageDown') op(-10);
     else if(e.key === 'Home') T = S.T[0];
     else if(e.key === 'End') T = S.T[1];
     else return;
@@ -22832,6 +23106,11 @@ function faseKoblPlot(plot, stof){
 }
 
 /* ---------- tegn ---------- */
+const FASE_LUPTEKST = faseFast('Her er trykaksen lineær, og der er kun 12 grader i bredden. Nu kan du se, at vands smeltekurve hælder mod venstre: ' +
+  'ved 100 bar smelter is ved −0,75 °C, ved 1.000 bar ved −8,9 °C. Gassen ses ikke her — ved de her temperaturer findes vanddamp kun under ca. 0,007 bar, helt nede ved aksen.');
+const FASE_KARTEKST = {
+  H2O:'Der er lige mange molekyler hele tiden. Rumfanget er ikke i skala: ved 100 °C og 1 atm fylder dampen ca. 1.600 gange så meget som vandet.',
+  CO2:'Der er lige mange molekyler hele tiden. Rumfanget er ikke i skala: ved −78,5 °C og 1 atm fylder gassen over 500 gange så meget som tørisen.'};
 const FASE_HJAELP = 'Træk i det gule punkt, eller klik på det og brug piletasterne: ← → ændrer temperaturen, ↑ ↓ ændrer trykket. Hold Shift nede for store skridt.';
 
 /* trinteksten står i en kasse uden kant, så pladsen kan holdes, uden at den guldne kant bliver længere */
@@ -22859,6 +23138,7 @@ function faseFigHtml(stof, iFig){
       '<div class="fase-haand" id="faseHaand-' + stof + '" tabindex="0" role="slider" aria-roledescription="flytbart punkt" ' +
       'aria-label="Punkt i fasediagrammet for ' + FASE_STOF[stof].navn + '. Venstre og højre pil ændrer temperaturen, op og ned ændrer trykket." ' +
       'aria-valuemin="' + FASE_STOF[stof].T[0] + '" aria-valuemax="' + FASE_STOF[stof].T[1] + '"></div>' +
+      (stof === 'H2O' && !iFig ? '<button class="fase-lupknap" id="faseLupKnap" onclick="faseLupSkift()"></button>' : '') +
     '</div>' +
     '<p class="ell-fod fase-pktfod" id="fasePktFod-' + stof + '" hidden></p>' +
     (iFig ? '<div class="fase-ud" id="faseUd-' + stof + '" aria-live="polite" aria-atomic="true"></div>' +
@@ -22870,20 +23150,17 @@ function faseLayout(){
   if(!vaert) return;
   const v = FASE.valg;
   if(v === 'begge'){
-    vaert.innerHTML = '<div class="fase-begge">' +
+    vaert.innerHTML = faseVejHtml(null) + '<div class="fase-begge">' +
         ['H2O','CO2'].map(s => '<div class="fase-fig">' + faseFigHtml(s, true) + '</div>').join('') +
-      '</div><p class="ell-fod">' + FASE_HJAELP + '</p>' + faseVejHtml(null);
+      '</div><p class="ell-fod">' + FASE_HJAELP + '</p>';
   } else {
     vaert.innerHTML = '<div class="fase-en">' +
-        '<div class="fase-fig">' + faseFigHtml(v, false) + '<p class="ell-fod">' + FASE_HJAELP + '</p></div>' +
-        '<div class="fase-side">' +
-          '<div class="fase-ud" id="faseUd-' + v + '" aria-live="polite" aria-atomic="true"></div>' +
-          faseVejHtml(v) +
-          (v === 'H2O' ? '<div class="ell-vaerk fase-zoom"><div class="ell-vaerk-h">Smeltekurven forstørret</div>' +
-            '<div class="ell-vaerk-und">Her er trykaksen lineær, og der er kun 12 grader i bredden. Nu kan du se, at vands smeltekurve ' +
-            faseFast('hælder mod venstre: ved 100 bar smelter is ved −0,75 °C, ved 1.000 bar ved −8,9 °C. Gassen ses ikke her — ved de her temperaturer findes vanddamp kun under ca. 0,007 bar, helt nede ved aksen.') + '</div>' +
-            '<div id="faseZoom"></div></div>' : '') +
-        '</div></div>';
+        '<div class="fase-fig">' + faseFigHtml(v, false) + '<p class="ell-fod" id="faseHjaelp"></p></div>' +
+        '<div class="fase-kar"><div class="fase-kartag" id="faseKarTag-' + v + '"></div>' +
+          '<canvas id="faseKar-' + v + '" role="img" aria-label="En lukket cylinder med stempel, der viser molekylerne ved den temperatur og det tryk, punktet står på"></canvas>' +
+          '<p class="ell-fod">' + faseFast(FASE_KARTEKST[v]) + '</p></div>' +
+        '<div class="fase-side">' + faseVejHtml(v) +
+          '<div class="fase-ud" id="faseUd-' + v + '" aria-live="polite" aria-atomic="true"></div></div></div>';
   }
   faseStoffer().forEach(s => faseKoblPlot(document.getElementById('fasePlot-' + s), s));
   faseTegn();
@@ -22896,9 +23173,13 @@ function faseTegn(){
     const plot = document.getElementById('fasePlot-' + stof);
     if(!plot || !plot.clientWidth) return;
     const W = Math.max(280, Math.round(plot.clientWidth));
-    const H = Math.round(W < 480 ? Math.min(440, Math.max(380, W * 1.2)) : Math.min(470, Math.max(360, W * 0.72)));
     const gl = plot.querySelector('svg');
     if(gl) gl.remove();
+    /* på en computer får diagrammet den højde, der er tilbage på skærmen — med plads til teksten under, når der er to */
+    const begge = FASE.valg === 'begge', stor = window.matchMedia('(min-width:1180px)').matches;
+    const H = Math.round(stor ? Math.max(begge ? 256 : 322, Math.min(660, W * .8, window.innerHeight - plot.getBoundingClientRect().top - window.scrollY - (begge ? 122 : 12)))
+      : W < 480 ? Math.min(440, Math.max(380, W * 1.2)) : Math.min(470, Math.max(360, W * 0.72)));
+    (FASE_KAR[stof] || (FASE_KAR[stof] = {mol:[]})).H = stor ? H - 32 : 0;
     plot.insertAdjacentHTML('afterbegin', faseSvg(stof, W, H));
     /* på en smal skærm er der ikke plads til tallene ved punkterne — de står her */
     const fod = document.getElementById('fasePktFod-' + stof), S = FASE_STOF[stof];
@@ -22910,8 +23191,12 @@ function faseTegn(){
     faseVisPunkt(stof);
     faseUdTekst(stof);
   });
-  const z = document.getElementById('faseZoom');
-  if(z && z.clientWidth){ z.innerHTML = faseZoomSvg(Math.max(260, Math.round(z.clientWidth))); faseVisPunkt('H2O'); }
+  const lk = document.getElementById('faseLupKnap'), hj = document.getElementById('faseHjaelp');
+  if(lk){ lk.textContent = FASE.lup ? 'Vis hele diagrammet' : 'Forstør smeltekurven'; lk.classList.toggle('lup', FASE.lup); }
+  if(hj) hj.innerHTML = faseILup('H2O') ? FASE_LUPTEKST : FASE_HJAELP;
+  /* de små tegninger på de to andre afsnit */
+  document.querySelectorAll('.fase-mini').forEach(faseMiniTegn);
+  ['H2O','CO2'].forEach(k => { const c = document.getElementById('faseStil-' + k); if(c && c.parentNode.clientWidth) faseStil(c, k); });
   document.querySelectorAll('#faseStofRk .mb-task').forEach(b => {
     const on = b.dataset.valg === FASE.valg;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -22924,6 +23209,7 @@ function faseTegn(){
 function faseVaelg(v){
   if(v === FASE.valg) return;
   faseVejStop();
+  FASE.lup = false;
   FASE.valg = v;
   faseLayout();
 }
@@ -22988,7 +23274,7 @@ function faseVejDaemp(stof){
 
 function faseTrinHtml(v, stof, j){
   const tr = v.def[stof];
-  return '<span class="fase-trin-nr">' + v.def.navn + ' · trin ' + (j + 1) + ' af ' + tr.length + '</span>' + faseFast(tr[j].t);
+  return '<span class="fase-trin-nr"><span class="fase-trin-navn">' + v.def.navn + ' · </span>trin ' + (j + 1) + ' af ' + tr.length + '</span>' + faseFast(tr[j].t);
 }
 
 /* Under en vej må intet over knapperne skifte højde — ellers flytter "Næste" sig
@@ -23038,6 +23324,7 @@ function faseVejKnapper(){
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   if(styr) styr.hidden = !v;
+  document.getElementById('faseFigurer').classList.toggle('fase-koerer', !!v);
   faseVejPlacer();
   faseStoffer().forEach(stof => {
     const boks = document.getElementById('faseTrin-' + stof), ud = document.getElementById('faseUd-' + stof);
@@ -23056,6 +23343,7 @@ function faseVejStart(id){
   const def = FASE_VEJE.find(v => v.id === id);
   if(!def) return;
   faseVejStop();
+  faseLupSaet(id === 'tryk' && FASE.valg === 'H2O');      // isen, der smelter under tryk, kan kun ses i luppen
   FASE.vej = {def, i:-1, n:Math.max(...faseStoffer().map(s => def[s].length)), spiller:!faseRoligt(), ur:null, raf:null};
   faseVejTil(0);
   faseVejReserver();
@@ -23064,6 +23352,7 @@ function faseVejStart(id){
   if(p0 && window.matchMedia('(max-width:900px)').matches) p0.scrollIntoView({block:'start', behavior:faseRoligt() ? 'auto' : 'smooth'});
 }
 
+const faseSynlig = () => { const p = document.querySelector('#faseFigurer .fase-plot'); return !!p && p.offsetParent !== null; };
 function faseVejTil(i){
   const v = FASE.vej;
   if(!v) return;
@@ -23096,15 +23385,13 @@ function faseVejTil(i){
   faseVejSpor();
   faseVejKnapper();
   if(faseRoligt() || ture.every(t => t.L < 1)){
-    const vis = document.getElementById('view-fase');
-    if(!vis || vis.style.display === 'none') v.spiller = false;   // som i tik: fanen er forladt
+    if(!faseSynlig()) v.spiller = false;   // som i tik: fanen er forladt
     fremme(); return;
   }
   const t0 = performance.now(), ms = Math.max(...ture.map(t => t.ms));
   const tik = nu => {
     if(FASE.vej !== v) return;
-    const vis = document.getElementById('view-fase');
-    if(!vis || vis.style.display === 'none'){ v.spiller = false; fremme(); return; }
+    if(!faseSynlig()){ v.spiller = false; fremme(); return; }
     ture.forEach(t => {
       if(t.L < 1) return;
       const r = Math.min(1, (nu - t0) / t.ms), e = r < .5 ? 2 * r * r : 1 - Math.pow(-2 * r + 2, 2) / 2, s = e * t.L;
@@ -39169,6 +39456,11 @@ const UNDERFANER = {
   /* PFAS og HFO: [0] er introteksten, [1]–[8] kortene i HTML'ens rækkefølge.
      Kommer der et kort til eller fra, skal numrene rykke med. I »Tjek påstanden«
      står [8] før [7], så »fakta eller holdninger?« bliver fanens sidste ord. */
+  fase: [
+    ['diagram', 'Diagrammet',      [1]],
+    ['sammen',  'Vand og CO₂',     [2]],
+    ['koel',    'I køleteknikken', [3]]
+  ],
   pfas: [
     ['hvad',   'Er det PFAS?',        [1]],
     ['luft',   'Fra lækage til regn', [2, 3]],

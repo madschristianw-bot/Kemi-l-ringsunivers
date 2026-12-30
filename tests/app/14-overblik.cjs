@@ -68,7 +68,7 @@ const STR = [[1200, 760], [1366, 768], [1920, 950]];
     t.sand(await page.evaluate(() => { const e = document.querySelector('#gaet-flaske .gaet-efter > span'); return !!e && /skriv 17 kg i feltet/.test(e.textContent); }), hvor + 'Flasken i praksis: »skriv 17 kg i feltet« står i én sætning');
 
     /* Fasediagrammer: knapperne bliver stående på alle veje og trin */
-    await A.vis(page, ['fase', null]); await page.waitForTimeout(80);
+    await A.vis(page, ['fase', 'diagram']); await page.waitForTimeout(80);
     const top = await page.evaluate(async () => {
       const T = new Set(), maal = () => T.add(Math.round(document.getElementById('faseVejRk').getBoundingClientRect().top + scrollY));
       for(const s of [0, 1]){
