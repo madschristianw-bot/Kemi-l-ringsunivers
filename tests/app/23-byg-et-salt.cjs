@@ -70,7 +70,8 @@ const SKAERME = [[1366, 680], [1536, 730], [1920, 950], [1280, 640]];
     await page.click('#ionSpg .ic-valg:has-text("Ca²⁺")'); await ro(); r = await R(); t.sand(r.ionSpg.b <= h && r.ionSpg.t >= 0, hvor + 'forklaringen og »Videre« er på skærmen (' + r.ionSpg.t + '–' + r.ionSpg.b + ')'); await page.evaluate(() => ionLuk());
     /* en opgave, der mangler en ion: et klik fører til spørgsmålet */
     await page.evaluate(() => scrollTo({top:0, behavior:'instant'})); await A.mus(page, '#saltTasks button:nth-child(3)'); await ro(); r = await R(); t.sand(r.saltTasks.t >= 0 && r.saltKnapper.b <= h, hvor + 'en valgt opgave: opgaven, bordet og knapperne er på skærmen (' + r.saltTasks.t + '–' + r.saltKnapper.b + ')');
-    await A.mus(page, '#saltTaskBox .salt-afgoer'); t.sand(/Hvilken ion danner Klor/.test(await page.evaluate(() => document.getElementById('ionSpg').innerText)), hvor + 'klik på Cl i opgaven åbner spørgsmålet om klor'); await page.evaluate(() => ionLuk());
+    await A.mus(page, '#saltTaskBox .salt-afgoer'); t.sand(/Hvilken ion danner Klor/.test(await page.evaluate(() => document.getElementById('ionSpg').innerText)), hvor + 'klik på Cl i opgaven åbner spørgsmålet om klor');
+    await ro(); await page.evaluate(() => ionLuk());      // afbrydes den bløde rulning af et spring, kan browseren tabe den næste
     /* byg det største salt */
     await alleIoner(page); await page.evaluate(() => { scrollTo({top:0, behavior:'instant'}); }); await A.mus(page, '#saltTasks button:nth-child(13)'); await ro(); const foer = await R(), y0 = await page.evaluate(() => scrollY);
     await laeg(page, 'saltKat', 'aluminium', 2); await laeg(page, 'saltAni', 'sulfat', 3); await page.waitForTimeout(150); r = await R(); const y1 = await page.evaluate(() => scrollY);
