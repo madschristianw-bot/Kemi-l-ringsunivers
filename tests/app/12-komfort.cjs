@@ -102,7 +102,7 @@ const TAELLER = () => {
   await start.ctx.close();
 
   /* ---------- 2 · det, der er rullet ud af skærmen, bliver ikke tegnet ---------- */
-  const UDE = [['korr', 'par', 'kr_cvOverview'], ['sb', 'moed', 'nb_cvOverview'], ['mol', 'kov', 'kb_cv'], ['salt', 'ion', 'ib_cv'], ['korr', 'galv', 'gv_cv'], ['gw', 'scene', 'scene3d'], ['gw', 'mol', 'mol3d'], ['olie', 'glas', 'olieCv'], ['gas', 'formel', 'gvCv'], ['fridge', 'vaelg', null], ['el', 'stroem', 'ellLedning'], ['flaske', 'prak', null], ['lod', 'maal', 'lodMaalCv'], ['lod', 'flamme', 'lodFlamCv']];
+  const UDE = [['korr', 'par', 'kr_cvOverview'], ['sb', 'moed', 'nb_cvOverview'], ['mol', 'kov', 'kb_cv'], ['salt', 'ion', 'ib_cv'], ['korr', 'galv', 'gv_cv'], ['gw', 'scene', 'scene3d'], ['gw', 'mol', 'mol3d'], ['olie', 'glas', 'olieCv'], ['gas', 'formel', 'gvCv'], ['fridge', 'vaelg', null], ['el', 'stroem', 'ellLedning'], ['flaske', 'prak', null], ['lod', 'maal', 'lodMaalCv'], ['lod', 'flamme', 'lodFlamCv'], ['vak', 'prove', 'vakPrCv'], ['vak', 'hold', 'vakHoCv']];
   await Promise.all([0, 1].map(async i => {
     const {page, ctx} = await aabn(BRED, HOEJ);
     await page.evaluate(TAELLER);

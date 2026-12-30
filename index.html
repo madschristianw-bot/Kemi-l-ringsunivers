@@ -1530,7 +1530,7 @@
   #view-gw .nyt-et h3{margin:0 0 .3em}
   #view-gw .nyt-et p{margin:0 0 .6em;color:var(--daemp);font-size:.93rem}
   #view-gw .nyt-et > :last-child{margin-bottom:0}
-  #view-gw button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
+  :is(#view-gw,#view-vak) button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
   #view-gw .nyt-valg{display:flex;flex-wrap:wrap;gap:8px}
   #view-gw .nyt-valg button[aria-pressed="true"]:disabled{opacity:1}
   #view-gw .nyt-valg button.ok{border-color:var(--groen);box-shadow:inset 0 -2px 0 var(--groen)}
@@ -3034,6 +3034,21 @@
   .lod-dom .lod-form+.lod-lille{margin-top:8px}
   .lod-kmf{display:flex;align-items:center;gap:18px} .lod-kmf .lod-molr{margin:0}
   .lod-alle{color:var(--ok)} .lod-alle b{color:var(--ok)} .lod-svar{display:flex;gap:8px} #lodKm{margin-bottom:12px}
+  /* ---- Tæthedsprøvning og evakuering (låner .lod-) ---- */
+  .vak-lk{position:relative} .vak-lk button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer;padding:0} .vak-lk button:hover,.vak-lk button:focus-visible{border-color:var(--gold);outline:none}
+  .vak-svar{display:grid;gap:6px;margin-top:9px} .vak-svar button{font:600 calc(13.5px + var(--tekst))/1.4 var(--sans);text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1d31;color:var(--ink);cursor:pointer} .vak-svar button:hover{border-color:var(--gold)} .vak-svar.vand{display:flex;flex-wrap:wrap}
+  .vak-opg{border:1px solid var(--line);border-left:3px solid #4a6d97;border-radius:12px;padding:11px 14px;font-size:calc(14px + var(--tekst));line-height:1.55;color:#c6d5e8;background:rgba(20,42,66,.55);margin-bottom:12px} .vak-opg p{margin:0 0 8px} .vak-opg b{color:var(--ink)} .vak-opg .god{color:var(--ok)} .vak-opg .skidt{color:#ffb39f}
+  .vak-nr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:9px} .vak-nr span{font-weight:600;color:var(--muted);margin-right:2px} .vak-nr button{width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);font:600 14px var(--sans);cursor:pointer} .vak-nr button:hover,.vak-nr button.on{border-color:var(--gold);color:var(--ink)} .vak-nr button.klar{color:var(--ok);background:rgba(90,209,154,.1)}
+  .vak-ind{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .vak-ind input{width:92px;font:600 16px var(--sans);padding:7px 10px;border-radius:9px;border:1px solid #4a6d97;background:#0b1726;color:var(--ink)} .vak-ind .btn{padding:7px 13px;min-height:0}
+  .vak-tab{width:100%;border-collapse:collapse;margin:2px 0 8px} .vak-tab th,.vak-tab td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums} .vak-tab th{font-weight:600;color:var(--muted)} .vak-tab td b{color:var(--gold)}
+  .vak-hinde canvas{display:block;border-radius:10px} .vak-hinde{margin-bottom:10px}
+  .vak-valg{display:grid;gap:7px;margin-bottom:12px} .vak-valg button{display:block;width:100%;text-align:left;font:600 calc(14px + var(--tekst))/1.4 var(--sans);padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:#0e1d31;color:var(--ink);cursor:pointer} .vak-valg button:hover{border-color:var(--gold)} .vak-valg button.nej{border-color:#ff9d83}
+  .vak-plan{list-style:none;counter-reset:v;margin:0;padding:0;display:grid;gap:7px} .vak-plan li{counter-increment:v;display:flex;gap:11px;align-items:center;min-height:42px;padding:7px 13px;border-radius:10px;border:1px dashed #3a5678;color:var(--muted);font-size:calc(14px + var(--tekst));line-height:1.4} .vak-plan li::before{content:counter(v);flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#16304b;color:var(--muted)}
+  .vak-plan li.sat{border:1px solid rgba(90,209,154,.55);background:rgba(90,209,154,.08);color:var(--ink)} .vak-plan li.sat::before{background:var(--ok);color:#08202a}
+  .vak-kurver{list-style:none;margin:0 0 12px;padding:0;font-size:calc(13.5px + var(--tekst));line-height:1.5;color:#c6d5e8} .vak-kurver li{display:flex;gap:9px;align-items:baseline;margin-bottom:4px} .vak-kurver li::before{content:"";flex:0 0 22px;height:3px;border-radius:2px;background:var(--c);transform:translateY(-4px)} .vak-kurver b{color:var(--ink)}
+  @media(min-width:1180px) and (max-width:1340px){ #faneraekke .tab{padding-left:9px;padding-right:9px} }
+  @media(max-width:700px){ #vakLkTal .btn{min-height:38px} }
+  #view-vak .btn:disabled{opacity:.45;cursor:default}
   .pfas-kilde{margin:0;font-size:calc(12.5px + var(--tekst))}
   .pfas-kilde summary{color:#9fd0ff}
   .pfas-kilde .ig-kilde{margin-top:6px}
@@ -3621,15 +3636,18 @@
     .pfas-pulje{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px} .pfas-pulje .qo-brik{padding:6px 10px;font-size:13.5px;line-height:1.36} .pfas-pulje .pfas-hvem{margin-top:2px;line-height:1.3} .pfas-pulje .qo-brik[hidden]{display:none} .pfas-pulje .qs-tip{grid-column:1/-1}
     #view-pfas .pfas-kasser{gap:9px;margin-top:9px} .pfas-kasser .qs-kasse{padding:8px 9px} .pfas-kasser button.pfas-stempel{min-height:34px} .pfas-bunke-forkl{margin:5px 0 4px} .pfas-domfb{margin-top:9px;min-height:4.4em}
     /* Lodning og svejsning: billedet til venstre, spørgsmål og forklaring ved siden af */
-    #view-lod .card{padding-top:12px} #view-lod .lod-kort>h2{margin-bottom:2px} #view-lod .lod-kort>.sub{max-width:none;margin-bottom:10px}
+    :is(#view-lod,#view-vak) .card{padding-top:12px} :is(#view-lod,#view-vak) .lod-kort>h2{margin-bottom:2px} :is(#view-lod,#view-vak) .lod-kort>.sub{max-width:none;margin-bottom:10px}
     .lod-to{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:0 20px;align-items:start} .lod-om{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)} .lod-halv{grid-template-columns:1fr 1fr}
-    #view-lod .gaet{padding:10px 13px 11px;margin-bottom:12px} #view-lod .gaet-svar{grid-template-columns:minmax(0,1fr);gap:6px} #view-lod .gaet-und{display:none} #view-lod .gaet-spm{line-height:1.5} #view-lod .gaet-svar button{padding:7px 11px;line-height:1.4}
+    :is(#view-lod,#view-vak) .gaet{padding:10px 13px 11px;margin-bottom:12px} :is(#view-lod,#view-vak) .gaet-svar{grid-template-columns:minmax(0,1fr);gap:6px} :is(#view-lod,#view-vak) .gaet-und{display:none} :is(#view-lod,#view-vak) .gaet-spm{line-height:1.5} :is(#view-lod,#view-vak) .gaet-svar button{padding:7px 11px;line-height:1.4}
     .lod-styr{gap:7px 14px;margin-bottom:9px} .lod-kort .gaet-forkl p{margin-bottom:8px}
     .lod-styr .mb-tasks{gap:5px} .lod-styr .mb-task{padding:5px 9px} .lod-styr .btn{padding:7px 13px;min-height:0}
     /* forklaringen ligger under tegningen, så pladsen ved siden af svarene bliver brugt */
     .lod-to:has(>.lod-f){grid-template-rows:auto 1fr} .lod-to>.lod-v{grid-column:1} .lod-to>.lod-h{grid-column:2} .lod-to:has(>.lod-f)>.lod-h{grid-row:1/span 2} .lod-f{grid-column:1;grid-row:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline} .lod-f>:is(.gaet-forkl,.gaet-vent,details[open]){flex:1 0 100%} .lod-f>:is(.gaet-forkl,.gaet-vent){margin-bottom:8px}
     .lod-f>.gaet-forkl{columns:2;column-gap:28px} .lod-f>.gaet-forkl>*{break-inside:avoid} .lod-f .lod-raad li{break-inside:avoid} .lod-f>details{margin-bottom:6px}
     @media(max-width:1349px){#lodSpg:has([data-v="1"])>p{flex:1 0 100%} .lod-styr{gap:7px 9px} .lod-styr .mb-tasks{gap:3px} .lod-styr .mb-task{padding:5px 7px} .lod-styr .btn{padding:7px 10px}}
+    /* Tæthedsprøvning og evakuering */
+    .vak-job{grid-template-columns:1fr 1fr} .lod-f .vak-hinde{break-inside:avoid;margin-bottom:8px}
+    .vak-plan{gap:6px} .vak-plan li{min-height:39px;padding-top:5px;padding-bottom:5px} .vak-valg{gap:6px}
     /* Sikkerhed, flasken: punkterne som en liste, og forklaringen i stor skrift ved siden af */
     .sik-flaskegrid{grid-template-columns:236px 200px minmax(0,1fr);grid-template-rows:auto 1fr}
     .sik-flaskegrid>div,.sik-foto{display:contents}
@@ -3860,6 +3878,7 @@
     <button class="tab" data-spor="koel" id="tab-olie" onclick="showTab('olie')">Olie</button>
     <button class="tab" data-spor="koel" id="tab-flaske" onclick="showTab('flaske')">Returflasker</button>
     <button class="tab" data-spor="koel" id="tab-lod" onclick="showTab('lod')">Lodning og svejsning</button>
+    <button class="tab" data-spor="koel" id="tab-vak" onclick="showTab('vak')">Tæthedsprøvning og evakuering</button>
     <button class="tab" data-spor="koel" id="tab-sik" onclick="showTab('sik')">Sikkerhed</button>
     <button class="tab" data-spor="koel" id="tab-phlogp" onclick="showTab('phlogp')">h log p sammenligning</button>
     <button class="tab" data-spor="koel" id="tab-gw" onclick="showTab('gw')">Stråling &amp; drivhus</button>
@@ -5203,6 +5222,209 @@
               står i DBI's Brandteknisk Vejledning 10. Lodning tæller med.</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TÆTHEDSPRØVNING OG EVAKUERING ===================== -->
+  <!-- ÉT kort (eller flere) pr. afsnit, indeks i UNDERFANER.vak. Det interaktive bygges én gang af initVak(). -->
+  <section id="view-vak" style="display:none">
+    <p class="sub">Rørene er loddet. Før der må fyldes kølemiddel på, skal anlægget være tæt, tørt og tomt for luft.
+      Her ser du kemien bag de to prøver, der viser det.</p>
+
+    <!-- [1] Gassen -->
+    <div class="card lod-kort">
+      <h2>Hvilken gas trykprøver du med? <span class="opg-mrk" id="opgmrk-vakgas"></span></h2>
+      <p class="sub">Der ligger lidt olie i røret. Vælg en gas, og sig, hvad der sker, når du åbner for den.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><div class="lod-valg"><span class="lod-lbl" id="vakGasH">Gassen er</span><div class="mb-tasks" id="vakGas" role="group" aria-labelledby="vakGasH"></div></div></div>
+          <div class="lod-scene"><canvas id="vakGasCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h"><div class="lod-dom" id="vakGasUd" aria-live="polite"></div></div>
+        <div class="lod-f">
+          <details class="pfas-mere"><summary>Hvor højt tryk må der på?</summary><p>Aldrig mere, end anlægget er bygget til. Det største tilladte tryk, PS, står på
+            mærkepladen, og høj- og lavtrykssiden har hver sit. Skal styrken prøves, er trykket 1,1&nbsp;gange PS.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Tør nitrogen, aldrig oxygen, aldrig kølemiddel i prøvegassen, og kompressoren koblet fra, hvis der bruges tørret luft:
+            <a href="https://www.bitzer.de/shared_media/documentation/kb-120-9.pdf" target="_blank" rel="noopener">BITZER KB-120-9</a>, side 77 (prøvetryk 1,1&nbsp;gange PS), og
+            <a href="https://www.bitzer.de/shared_media/documentation/esb-310-1.pdf" target="_blank" rel="noopener">BITZER ESB-310-1</a>, side 16. Begge henviser til EN&nbsp;378-2. Forbuddet mod at lukke kølemiddel ud:
+            <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:32024R0573" target="_blank" rel="noopener">forordning (EU) 2024/573</a>, artikel 4, stk. 1. Damptrykket for R134a er fra CoolProp.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [2] Trykprøven -->
+    <div class="card lod-kort">
+      <h2>Trykprøven <span class="opg-mrk" id="opgmrk-vakprove"></span></h2>
+      <p class="sub">Anlægget har fået 30&nbsp;bar nitrogen og står natten over. Træk i temperaturen, og hold øje med manometeret.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><label class="lod-skyd" for="vakT">Temperatur <output id="vakTud" for="vakT"></output><input type="range" id="vakT" min="-5" max="35" step="1" value="20"></label></div>
+          <div class="lod-scene"><canvas id="vakPrCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div id="gaet-vakprove"></div>
+          <div class="vak-opg" id="vakPrOpg"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="vakprove">
+            <p>Rørene kan ikke udvide sig, og der er lige mange molekyler som før. Er gassen koldere, bevæger molekylerne sig langsommere og
+              rammer væggen svagere. Så falder trykket, uden at noget er sluppet ud:</p>
+            <div class="lod-form">p₁ / T₁ = p₂ / T₂ <small>p i bar absolut, T i kelvin</small></div>
+            <ol class="lod-raad"><li>Læg 1 til manometerets tal. Så har du det <b>absolutte</b> tryk.</li>
+              <li>Læg 273 til graderne. Så har du <b>kelvin</b>.</li>
+              <li>Regn p₂ ud, og træk 1 fra igen.</li></ol>
+            <p>30&nbsp;bar ved 20&nbsp;°C bliver til 31&nbsp;·&nbsp;283&nbsp;/&nbsp;293&nbsp;−&nbsp;1 = <b>28,9&nbsp;bar</b> ved 10&nbsp;°C. Tommelfingerregel ved 30&nbsp;bar: ca. 0,1&nbsp;bar pr. grad.</p>
+          </div>
+          <details class="pfas-mere"><summary>Hvor længe skal trykket stå?</summary><p>Følg fabrikantens vejledning. BITZER Australia lader det stå i 24&nbsp;timer og skriver
+            tryk <b>og temperatur</b> ned hver 8.–12.&nbsp;time. Uden temperaturen kan du ikke bruge trykket til noget.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">24&nbsp;timer med tryk og temperatur: <a href="https://www.bitzer.de/shared_media/documentation/bao-106-2-au.pdf" target="_blank" rel="noopener">BITZER Australia BAO-106-2</a>, side 36–37.
+            0,1&nbsp;bar pr. grad (ved 38&nbsp;bar): LG, installationsvejledning til Multi&nbsp;V. Manometerets tal i opgaverne er regnet for rigtig nitrogen med CoolProp. De ligger højst 0,1&nbsp;bar fra idealgasloven.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [3] Find lækken -->
+    <div class="card lod-kort">
+      <h2>Find lækken</h2>
+      <p class="sub">Trykket faldt mere, end kulden kan forklare. Der er to utætte samlinger, en stor og en lille. Klik på en samling for at smøre sæbevand på.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-taeller" id="vakLkTal" aria-live="polite"></div>
+          <div class="lod-scene vak-lk"><canvas id="vakLkCv" role="img"></canvas><div id="vakLkKnap"></div></div>
+        </div>
+        <div class="lod-h"><div id="gaet-vaklaek"></div><div class="lod-dom" id="vakLkTxt" aria-live="polite"></div></div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="vaklaek">
+            <div class="vak-hinde"><canvas id="vakHiCv" role="img" aria-label="En sæbehinde: vand mellem to lag sæbemolekyler, der vender hovedet mod vandet og halen ud mod gassen."></canvas></div>
+            <p>Et sæbemolekyle har et <b>hoved</b>, der holder af vand, og en lang <b>hale</b>, der skyr det. Derfor stiller sæben sig i
+              vandets overflade med halen ud mod gassen.</p>
+            <p>I en boble er der sæbe på begge sider af en tynd hinde vand. Den kan strækkes. I rent vand trækker overfladen sig
+              sammen med det samme, og boblen springer.</p>
+          </div>
+          <details class="pfas-mere"><summary>Når lækken er for lille til bobler</summary><p>Så kan der blandes en <b>sporgas</b> i nitrogenet: helium eller ca. 5&nbsp;% hydrogen.
+            Det er små, lette molekyler, der slipper ud af selv meget små huller. De skal findes med en detektor, der er lavet til dem. Din
+            almindelige lækagesøger til kølemiddel reagerer ikke på dem.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Sæbevand på alle samlinger, også når der er brugt lækagesøger: <a href="https://www.bitzer.de/shared_media/documentation/bao-106-2-au.pdf" target="_blank" rel="noopener">BITZER Australia BAO-106-2</a>, side 37.
+            Sporgas og den særlige detektor: REAL&nbsp;Zero, Guide to Good Leak Testing.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [4] Vand i vakuum -->
+    <div class="card lod-kort">
+      <h2>Vand i vakuum <span class="opg-mrk" id="opgmrk-vakvand"></span></h2>
+      <p class="sub">Der ligger lidt vand i røret. Sænk trykket, og find det tryk, hvor vandet begynder at koge. Gør det ved alle tre temperaturer.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><div class="lod-valg"><span class="lod-lbl" id="vakVaTH">Røret er</span><div class="mb-tasks" id="vakVaT" role="group" aria-labelledby="vakVaTH"></div></div>
+            <label class="lod-skyd" for="vakVaP">Tryk <output id="vakVaPud" for="vakVaP"></output><input type="range" id="vakVaP" min="0" max="110" step="1" value="0"></label></div>
+          <div class="lod-scene"><canvas id="vakVaCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div id="gaet-vakvand"></div>
+          <div class="lod-dom" id="vakVaUd" aria-live="polite"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="vakvand">
+            <p>Vand koger, når trykket over det er lavere end vandets eget <b>damptryk</b>. Ved 100&nbsp;°C er damptrykket 1&nbsp;atm. Ved 20&nbsp;°C er det
+              kun 23&nbsp;mbar. Du behøver altså ikke varme, hvis du kan sænke trykket nok.</p>
+            <p><b>Dampen fylder.</b> 1&nbsp;g vand er 1&nbsp;mL. Som damp ved 20&nbsp;°C og 23&nbsp;mbar er det 58&nbsp;liter, og ved 1&nbsp;mbar er det
+              1.350&nbsp;liter. Det skal vakuumpumpen have ud gennem slangen.</p>
+          </div>
+          <details class="pfas-mere"><summary>Kan vandet fryse, mens det koger?</summary><p>Ja. De molekyler, der slipper ud, er dem med mest energi, så resten bliver koldere. Er røret koldt,
+            eller ligger der meget vand, kan det blive til is. Is afgiver også damp, men langsomt: ved −20&nbsp;°C er damptrykket kun 1&nbsp;mbar. Lun
+            anlægget, og fyld tør nitrogen på, før du suger videre.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Vandets damptryk er regnet med CoolProp (IAPWS): 8,7&nbsp;mbar ved 5&nbsp;°C, 23,4&nbsp;mbar ved 20&nbsp;°C og 73,8&nbsp;mbar ved 40&nbsp;°C. Is ved −20&nbsp;°C: IAPWS&nbsp;R14-08.
+            Rumfanget er regnet med pV&nbsp;=&nbsp;nRT. Hele kurven ligger under <button type="button" class="nyt-link" onclick="showTab('fase');visUnderfane('fase','diagram')">Fasediagrammer</button>.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [5] Evakueringen -->
+    <div class="card lod-kort">
+      <h2>Evakueringen</h2>
+      <p class="sub">Start pumpen, og følg trykket. Prøv igen med en anden temperatur eller en tykkere slange, og sammenlign kurverne.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="lod-valg"><span class="lod-lbl" id="vakPuVH">I røret</span><div class="mb-tasks" id="vakPuV" role="group" aria-labelledby="vakPuVH"></div></div>
+            <div class="lod-valg"><span class="lod-lbl" id="vakPuTH">Anlægget er</span><div class="mb-tasks" id="vakPuT" role="group" aria-labelledby="vakPuTH"></div></div>
+            <div class="lod-valg"><span class="lod-lbl" id="vakPuSH">Slangen er</span><div class="mb-tasks" id="vakPuS" role="group" aria-labelledby="vakPuSH"></div></div>
+            <div class="lod-valg"><button type="button" class="btn primary" id="vakPuGo">▶ Start pumpen</button><button type="button" class="btn" id="vakPuN2" disabled>Fyld nitrogen på</button></div>
+          </div>
+          <div class="lod-scene"><canvas id="vakPuCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h"><div id="gaet-vakpump"></div><div class="lod-dom" id="vakPuTxt" aria-live="polite"></div><ul class="vak-kurver" id="vakPuListe" aria-label="Kurverne på grafen"></ul></div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="vakpump">
+            <p>Først kommer luften ud. Så når trykket ned til vandets damptryk, og der bliver det, for hver gang pumpen fjerner damp, koger der ny
+              frem. Først når den sidste dråbe er væk, falder trykket videre.</p>
+            <ul class="lod-raad"><li><b>Varme</b> hjælper mest: 10&nbsp;g vand er 1.470&nbsp;liter damp ved 5&nbsp;°C, men kun 200&nbsp;liter ved 40&nbsp;°C.</li>
+              <li><b>En tyk og kort slange</b> lader mere damp slippe igennem.</li>
+              <li><b>Tør nitrogen</b> fortynder det, der er tilbage. Suger du ned til 1&nbsp;mbar, er der 1 ud af 1.000 luftmolekyler tilbage. Fyld op med
+                nitrogen, og sug ned igen, så er der 1 ud af 1.000.000.</li></ul>
+          </div>
+          <details class="pfas-mere"><summary>Evakuering tre gange</summary><p>Mange suger ned tre gange og fylder tør nitrogen på op til 1&nbsp;bar efter de to første. Hver gang tager nitrogenet
+            mere af luften og fugten med ud.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Tre gange med tør nitrogen, slanger, der er tykke og korte, og varme på: <a href="https://www.bitzer.de/shared_media/documentation/bao-106-2-au.pdf" target="_blank" rel="noopener">BITZER Australia BAO-106-2</a>, side 38.
+            Kurverne er et regneeksempel: et anlæg på 20&nbsp;liter, 10&nbsp;g vand, og en slange, der lader 10 (tynd) eller 40&nbsp;liter (tyk) slippe igennem i minuttet.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [6] Hold-testen -->
+    <div class="card lod-kort">
+      <h2>Hold-testen <span class="opg-mrk" id="opgmrk-vakhold"></span></h2>
+      <p class="sub">Ventilen til pumpen er lukket, og pumpen er slukket. Se, hvad trykket gør den næste time, og sig, hvad det betyder.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><div class="lod-valg"><span class="lod-lbl" id="vakHoNH">Anlæg</span><div class="mb-tasks" id="vakHoN" role="group" aria-labelledby="vakHoNH"></div></div></div>
+          <div class="lod-scene"><canvas id="vakHoCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div id="gaet-vakhold"></div>
+          <div class="lod-dom" id="vakHoUd" aria-live="polite"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="vakhold">
+            <p><b>Læk:</b> uden for røret er der 1.013&nbsp;mbar, og det ændrer sig ikke. Derfor slipper der lige meget luft ind hvert minut, og kurven er en <b>ret
+              linje</b>, der bare fortsætter.</p>
+            <p><b>Fugt:</b> vandet koger, til trykket er lig med damptrykket, eller til vandet er brugt. Derfor <b>flader kurven ud</b>.</p>
+            <p><b>Tæt og tørt:</b> trykket stiger en smule, mens det bliver ens i hele anlægget. Så står det stille.</p>
+          </div>
+          <details class="pfas-mere"><summary>Hvor lavt skal trykket være?</summary><p>Følg kompressorens vejledning. BITZER vil have, at trykket holder sig under 1&nbsp;mbar eller 1,5&nbsp;mbar, når
+            pumpen er slukket. Det afhænger af kompressoren. 500&nbsp;micron er 0,67&nbsp;mbar.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Under 1&nbsp;mbar med pumpen slukket: <a href="https://www.bitzer.de/shared_media/documentation/kb-120-9.pdf" target="_blank" rel="noopener">BITZER KB-120-9</a>, side 77.
+            Under 1,5&nbsp;mbar: <a href="https://www.bitzer.de/shared_media/documentation/esb-310-1.pdf" target="_blank" rel="noopener">ESB-310-1</a>, side 16. 500&nbsp;micron: <a href="https://www.bitzer.de/shared_media/documentation/bao-106-2-au.pdf" target="_blank" rel="noopener">BAO-106-2</a>, side 38.
+            Kurverne for fugt og læk: ACHR&nbsp;News og HVAC&nbsp;School. Tallene i de seks opgaver er regneeksempler.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [7] Hele jobbet -->
+    <div class="card lod-kort">
+      <h2>Hele jobbet</h2>
+      <p class="sub">Samlingerne er loddet med baggas. Klik på det, du gør først, så det næste, og så videre, til anlægget kører.</p>
+      <div class="lod-to vak-job">
+        <div class="lod-v"><div class="vak-valg" id="vakJoValg" role="group" aria-label="Det, der mangler"></div><div class="lod-dom" id="vakJoUd" aria-live="polite"></div></div>
+        <div class="lod-h"><ol class="vak-plan" id="vakJoPlan" aria-label="Din rækkefølge"></ol></div>
+      </div>
+    </div>
+
+    <!-- [8] Hvis du springer over -->
+    <div class="card lod-kort">
+      <h2>Hvis du springer over</h2>
+      <p class="sub">Anlægget kører, men én ting blev sprunget over. Se, hvad der sker inde i det.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><div class="lod-valg"><span class="lod-lbl" id="vakSpH">Der er</span><div class="mb-tasks" id="vakSp" role="group" aria-labelledby="vakSpH"></div></div></div>
+          <div class="lod-scene"><canvas id="vakSpCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h"><div class="lod-dom" id="vakSpUd" aria-live="polite"></div>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Reparation uden unødigt ophold og ny kontrol: <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:32024R0573" target="_blank" rel="noopener">forordning (EU) 2024/573</a>, artikel 4, stk. 5.
+            Aldrig start i vakuum: <a href="https://www.bitzer.de/shared_media/documentation/esb-310-1.pdf" target="_blank" rel="noopener">BITZER ESB-310-1</a>, side 16. Luften i kondensatoren er et regneeksempel: luften fra et anlæg på 20&nbsp;liter samler sig på højtrykssiden,
+            som er 5&nbsp;liter. Damptrykket for R134a er fra CoolProp.</div></details></div>
       </div>
     </div>
   </section>
@@ -8737,6 +8959,7 @@ function showTab(name){
   { const _v=document.getElementById('view-fase'); if(_v) _v.style.display = name==='fase'?'block':'none'; }
   { const _v=document.getElementById('view-pfas'); if(_v) _v.style.display = name==='pfas'?'block':'none'; }
   { const _v=document.getElementById('view-lod'); if(_v) _v.style.display = name==='lod'?'block':'none'; }
+  { const _v=document.getElementById('view-vak'); if(_v) _v.style.display = name==='vak'?'block':'none'; }
   document.getElementById('tab-elev').classList.toggle('active', name==='elev');
   document.getElementById('tab-mis').classList.toggle('active', name==='mis');
   document.getElementById('tab-build').classList.toggle('active', name==='build');
@@ -8750,6 +8973,7 @@ function showTab(name){
   { const _t=document.getElementById('tab-fase'); if(_t) _t.classList.toggle('active', name==='fase'); }
   { const _t=document.getElementById('tab-pfas'); if(_t) _t.classList.toggle('active', name==='pfas'); }
   { const _t=document.getElementById('tab-lod'); if(_t) _t.classList.toggle('active', name==='lod'); }
+  { const _t=document.getElementById('tab-vak'); if(_t) _t.classList.toggle('active', name==='vak'); }
   document.getElementById('tab-olie').classList.toggle('active', name==='olie');
   document.getElementById('tab-korr').classList.toggle('active', name==='korr');
   document.getElementById('tab-gas').classList.toggle('active', name==='gas');
@@ -8769,6 +8993,7 @@ function showTab(name){
   if(name==='fase'){ initFase(); }
   if(name==='pfas'){ initPfas(); }
   if(name==='lod'){ initLod(); }
+  if(name==='vak'){ initVak(); }
   if(name==='flaske'){ initIG(); if(typeof gaetInit==='function') gaetInit('flaske'); }
   if(name==='quiz') resetQuizScreens();
   if(name==='mol'){ mbInit(); kbInit(); }
@@ -25217,6 +25442,71 @@ const GAET = {
        f:"Nej — begge kerner er positive og skubber fra sig. Det er netop derfor, atomerne ikke kan komme tættere på hinanden end bindingslængden."}],
     efter:"Se det ske nedenfor — og læg mærke til, hvad der sker, når kernerne kommer for tæt på hinanden."
   },
+  vakprove:{
+    spm:"Kl. 15 er der 30,0 bar på anlægget og 20 °C. Næste morgen er der 10 °C, og manometeret viser 28,9 bar. Er der en læk?",
+    svar:[
+      {t:"Ja, trykket er faldet over 1 bar, så der er sluppet gas ud", ok:false,
+       f:"Det kan man ikke slutte af trykket alene. Træk temperaturen ned på 10 °C, og se, hvad manometeret viser, når anlægget er helt tæt."},
+      {t:"Nej, gassen er bare blevet koldere", ok:true,
+       f:"Rigtigt. Der er lige mange molekyler i røret. De bevæger sig bare langsommere og trykker mindre."},
+      {t:"Nej, noget af nitrogenet er blevet til væske", ok:false,
+       f:"Nitrogen kan slet ikke blive til væske ved de temperaturer. Det skal under −147 °C, uanset hvor højt trykket er."},
+      {t:"Ja, for trykket skal være det samme, når røret er lukket", ok:false,
+       f:"Kun hvis temperaturen også er den samme. Det er mængden af gas, der er den samme i et lukket rør."}],
+    efter:"Prøv at trække temperaturen op og ned, og løs så de seks opgaver."
+  },
+  vaklaek:{
+    spm:"Der er nitrogen under tryk bag samlingen. Hvorfor smører du <b>sæbe</b>vand på og ikke bare vand?",
+    svar:[
+      {t:"Sæben reagerer med nitrogenet og danner skum", ok:false,
+       f:"Nitrogen reagerer ikke med sæben. Det er næsten inaktivt, og derfor bruger du det."},
+      {t:"Rent vand kan ikke løbe ind til hullet", ok:false,
+       f:"Det kan det godt. Du kan også få en boble i rent vand, men den springer med det samme."},
+      {t:"Sæben holder sammen på en tynd hinde vand, så boblen bliver stående", ok:true,
+       f:"Rigtigt. Så kan du nå at se den, også når der kun kommer lidt gas."},
+      {t:"Sæben tætner hullet", ok:false,
+       f:"Nej. Gassen skal netop ud gennem hullet, ellers kommer der ingen boble."}],
+    efter:"Smør sæbevand på alle samlingerne, og giv de små lækker tid."
+  },
+  vakvand:{
+    spm:"Du evakuerer et anlæg på en frostfri dag, hvor rørene kun er 5 °C og ikke 20 °C. Hvad betyder det for det tryk, vandet koger ved?",
+    svar:[
+      {t:"Ingenting. Vand koger ved det samme tryk altid", ok:false,
+       f:"Tryk og temperatur hører sammen. Skift mellem 5 og 20 °C, og find det tryk, hvor vandet begynder at koge."},
+      {t:"Trykket skal ikke så langt ned, for koldt vand fordamper lettere", ok:false,
+       f:"Omvendt. I koldt vand bevæger molekylerne sig langsommere, så færre af dem har energi nok til at slippe fri."},
+      {t:"Trykket skal længere ned, før vandet koger", ok:true,
+       f:"Rigtigt. Koldt vand har et lavere damptryk, og trykket i røret skal under det."},
+      {t:"Så koldt vand kan slet ikke koge", ok:false,
+       f:"Det kan det godt, hvis trykket er lavt nok. Vand kan endda koge ved 1 °C."}],
+    efter:"Find de tre tryk, og se, om det passer."
+  },
+  vakpump:{
+    spm:"Der er 10 g vand i anlægget ved 20 °C. Trykket falder hurtigt til ca. 20 mbar, bliver stående længe og falder så videre. Hvorfor?",
+    svar:[
+      {t:"Der er en læk", ok:false,
+       f:"En læk kan også holde trykket oppe. Men den bliver ikke tæt af sig selv, så trykket ville ikke falde videre bagefter."},
+      {t:"Pumpen er for svag til at komme længere ned", ok:false,
+       f:"Den kommer jo længere ned til sidst. Prøv den samme pumpe på et tørt anlæg."},
+      {t:"Vandet koger, og pumpen skal have al dampen ud først", ok:true,
+       f:"Rigtigt. Trykket kan ikke falde videre, så længe der koger ny damp frem."},
+      {t:"Olien i anlægget fordamper", ok:false,
+       f:"Kølemaskineolie har så lavt et damptryk, at den næsten ikke fordamper. Der må være noget andet, der koger ved 20 mbar og 20 °C."}],
+    efter:"Kør pumpen med og uden vand, og sammenlign kurverne."
+  },
+  vakhold:{
+    spm:"Pumpen er slukket, og ventilen er lukket. På ti minutter stiger trykket fra 1 til 3 mbar. Hvad kan det være?",
+    svar:[
+      {t:"Kun en læk, for der må komme noget ind udefra", ok:false,
+       f:"Der kan også komme noget indefra. Er der vand tilbage, koger det, og dampen giver tryk."},
+      {t:"Kun vand, for anlægget er lige trykprøvet", ok:false,
+       f:"En pakning eller en slange kan godt være tæt mod tryk og utæt mod vakuum, for nu bliver den suget den anden vej."},
+      {t:"Enten en læk eller vand. Du skal se, hvordan trykket stiger videre", ok:true,
+       f:"Rigtigt. Efter ti minutter kan du ikke se forskel. Det kan du efter en time."},
+      {t:"Ingen af delene. Vakuum forsvinder af sig selv", ok:false,
+       f:"Vakuum er bare et rør med næsten ingen molekyler i. Trykket stiger kun, hvis der kommer flere."}],
+    efter:"Se på formen af kurverne i de seks anlæg."
+  },
   lodmaal:{
     spm:"Du hårdlodder to kobberrør ved ca. 800 °C. Hvad smelter?",
     svar:[
@@ -31373,6 +31663,469 @@ function initLod(){
     window.addEventListener('resize', () => { clearTimeout(LOD.str); LOD.str = setTimeout(() => { if(LOD.klar) lodStart(); }, 120); });
   }
   LOD_GAET.forEach(gaetInit); lodFlamUd();
+  lodStart();
+}
+
+
+/* ============================================================
+   TÆTHEDSPRØVNING OG EVAKUERING (køleteknik)
+   ------------------------------------------------------------
+   Lærrederne er scener i LOD.sc og bliver drevet af den samme løkke
+   som Lodning og svejsning. Fanen logger intet og gemmer intet.
+   Tryk på anlægget er overtryk i bar, vakuum er absolut tryk i mbar.
+   Vandets damptryk: Bucks formel (0,1 % fra IAPWS mellem 0 og 40 °C).
+============================================================ */
+const VAK = {klar:false, gas:'O2', gasSvar:{}, T:20, opg:null, pr:{}, Tvis:20,
+  hul:[], smurt:{}, fundet:new Set(), lkNr:0,
+  vaT:20, vaP:1013, kogt:{}, draabe:1,
+  puV:'vand', puT:20, puS:'tynd', sim:null, spor:[],
+  ho:0, hoSvar:{}, plan:[], nej:null, sp:'luft'};
+const vakPs = T => 6.1121*Math.exp((18.678 - T/234.5)*T/(257.14 + T));      // mbar
+const vakTri = u => { u = ((u % 2) + 2) % 2; return u < 1 ? u : 2 - u; };
+/* gasmolekyler i en kasse. fase vokser med tiden gange farten, så de ikke springer, når farten skifter */
+function vakSvaerm(n, fase, x0, y0, x1, y1, tegn, fra){
+  for(let i = fra || 0; i < n; i++){ const a = .5 + mtTal(i*3.1 + 2)*5.3, v = .75 + .5*mtTal(i*1.7 + 9);
+    tegn(i, x0 + (x1 - x0)*vakTri(i*1.5098 + .3 + Math.cos(a)*v*fase/(x1 - x0)), y0 + (y1 - y0)*vakTri(i*1.1397 + .7 + Math.sin(a)*v*fase/(y1 - y0)), a*2 + fase*.012*v); }
+}
+function vakFase(s, fart){ const d = Math.max(0, Math.min(.06, s.ur - (s.urF || 0))); s.urF = s.ur; return s.fase = (s.fase || 0) + d*fart; }
+const vakCu = () => LOD_M.Cu;
+/* et kobberrør i snit: to vægge med luft imellem. Svarer med pladsen indeni */
+function vakRoer(g, x0, y0, x1, y1, v, o){
+  o = o || {}; const i = g.createLinearGradient(0, y0, 0, y1); i.addColorStop(0, '#0a1420'); i.addColorStop(.5, '#101f31'); i.addColorStop(1, '#0a1420'); g.fillStyle = i; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  const vg = (a, b) => lodMetal(g, q => q.rect(x0, a, x1 - x0, b - a), vakCu(), a, b, {x0, x1}); vg(y0, y0 + v); vg(y1 - v, y1);
+  if(o.h) lodMetal(g, q => q.rect(x1 - v, y0, v, y1 - y0), vakCu(), y0, y1, {x0:x1 - v, x1}); if(o.v) lodMetal(g, q => q.rect(x0, y0, v, y1 - y0), vakCu(), y0, y1, {x0, x1:x0 + v});
+  return {x0:x0 + (o.v ? v : 0), y0:y0 + v, x1:x1 - (o.h ? v : 0), y1:y1 - v};
+}
+/* rundt manometer. o.start og o.ven er mærker på skalaen */
+function vakMano(g, x, y, r, p, max, o){
+  o = o || {}; const V = q => Math.PI*(.75 + 1.5*mtKlem(q/max, 0, 1.03)), s = r/60;
+  let l = g.createRadialGradient(x - r*.3, y - r*.4, r*.2, x, y, r*1.1); l.addColorStop(0, '#dfe7ef'); l.addColorStop(1, '#7c8996');
+  g.beginPath(); g.arc(x, y, r*1.1, 0, 7); g.fillStyle = l; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = '#f4f7fa'; g.fill();
+  const trin = o.trin || max/4; g.lineCap = 'butt';
+  for(let q = 0; q <= max + 1e-6; q += trin/5){ const stor = Math.abs(q/trin - Math.round(q/trin)) < 1e-6, a = V(q); g.strokeStyle = '#26323e'; g.lineWidth = stor ? 2*s : 1*s; g.beginPath(); g.moveTo(x + Math.cos(a)*r*.93, y + Math.sin(a)*r*.93); g.lineTo(x + Math.cos(a)*r*(stor ? .79 : .85), y + Math.sin(a)*r*(stor ? .79 : .85)); g.stroke();
+    if(stor) mtSkrift(g, String(Math.round(q)), x + Math.cos(a)*r*.62, y + Math.sin(a)*r*.62, Math.max(9.5, 11.5*s), '#26323e', 'center', 700); }
+  const mk = (q, f) => { const a = V(q); g.save(); g.translate(x + Math.cos(a)*r*1.0, y + Math.sin(a)*r*1.0); g.rotate(a); g.beginPath(); g.moveTo(-9*s, 0); g.lineTo(6*s, -6*s); g.lineTo(6*s, 6*s); g.closePath(); g.fillStyle = f; g.fill(); g.strokeStyle = '#08202a'; g.lineWidth = 1; g.stroke(); g.restore(); };
+  if(o.start != null) mk(o.start, '#9fb0d0'); if(o.ven != null) mk(o.ven, '#5ad19a');
+  const a = V(p); g.strokeStyle = '#c2321e'; g.lineWidth = 3*s; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - Math.cos(a)*r*.18, y - Math.sin(a)*r*.18); g.lineTo(x + Math.cos(a)*r*.76, y + Math.sin(a)*r*.76); g.stroke(); g.beginPath(); g.arc(x, y, 5*s, 0, 7); g.fillStyle = '#26323e'; g.fill();
+  if(o.tal !== false) lodMrk(g, o.tal || mbNum(p, 1) + ' bar', x, y + r*1.1 + 14, {px:o.px || 15, fed:700, farve:'#ffe6ae'});
+}
+function vakTermo(g, x, y0, y1, T, a, b){
+  const r = 9, Y = q => y1 - 14 - (q - a)/(b - a)*(y1 - y0 - 24); korrRund(g, x - 6, y0, 12, y1 - y0 - 6, 6); g.fillStyle = 'rgba(230,240,250,.16)'; g.fill(); g.strokeStyle = 'rgba(225,236,250,.75)'; g.lineWidth = 1.3; g.stroke();
+  g.fillStyle = '#ff7d5c'; g.fillRect(x - 3, Y(T), 6, y1 - 8 - Y(T)); g.beginPath(); g.arc(x, y1 - 6, r, 0, 7); g.fill();
+  for(let q = a; q <= b; q += 10){ g.fillStyle = 'rgba(225,236,250,.7)'; g.fillRect(x + 8, Y(q) - .5, 5, 1); mtSkrift(g, mbNum(q, 0), x + 17, Y(q), 11.5, '#a9bdd6', 'left', 600); }
+  lodMrk(g, mbNum(T, 0) + ' °C', x + 8, y1 + 17, {px:14, fed:700, farve:'#ffb39f'});
+}
+/* en gasflaske. Skulderens farve følger EN 1089-3 */
+function vakFlaske(g, x, y, b, h, skulder, navn){
+  const l = g.createLinearGradient(x, 0, x + b, 0); l.addColorStop(0, '#5d6a77'); l.addColorStop(.35, '#aab6c2'); l.addColorStop(1, '#48535e');
+  g.beginPath(); g.moveTo(x, y + h); g.lineTo(x, y + h*.24); g.quadraticCurveTo(x, y + h*.09, x + b*.36, y + h*.07); g.lineTo(x + b*.64, y + h*.07); g.quadraticCurveTo(x + b, y + h*.09, x + b, y + h*.24); g.lineTo(x + b, y + h); g.closePath(); g.fillStyle = l; g.fill();
+  g.save(); g.clip(); g.fillStyle = skulder; g.fillRect(x, y, b, h*.25); const m = g.createLinearGradient(x, 0, x + b, 0); m.addColorStop(0, 'rgba(0,0,0,.35)'); m.addColorStop(.35, 'rgba(255,255,255,.18)'); m.addColorStop(1, 'rgba(0,0,0,.4)'); g.fillStyle = m; g.fillRect(x, y, b, h*.25); g.restore();
+  g.fillStyle = '#b98a3a'; g.fillRect(x + b*.4, y, b*.2, h*.08); g.fillStyle = '#e8c878'; g.fillRect(x + b*.32, y - 5, b*.36, 6);
+  lodLinjer(g, navn, x + b/2, y + h*.6, b - 6, 13, '#14202c', 700);
+}
+/* en gennemsigtig boble uden navn i: her er det nitrogen eller vanddamp */
+function vakBoble(g, x, y, r){ g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = 'rgba(214,240,250,.17)'; g.fill(); g.strokeStyle = 'rgba(232,248,255,.9)'; g.lineWidth = r > 6 ? 1.6 : 1.1; g.stroke(); if(r > 4){ g.beginPath(); g.arc(x - r*.35, y - r*.38, r*.2, 0, 7); g.fillStyle = 'rgba(255,255,255,.85)'; g.fill(); } }
+function vakSlange(g, p, farve, b){ g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = b + 2; g.lineCap = 'round'; const sti = () => { g.beginPath(); g.moveTo(p[0], p[1]); g.bezierCurveTo(p[2], p[3], p[4], p[5], p[6], p[7]); }; sti(); g.stroke(); g.strokeStyle = farve; g.lineWidth = b; sti(); g.stroke(); }
+/* R134a, set lidt forenklet: to carbon med fluor og hydrogen omkring */
+function vakKm(g, x, y, r, v){ const c = Math.cos(v), q = Math.sin(v), A = (a, b, k, f) => korrKugle(g, x + (a*c - b*q)*r, y + (a*q + b*c)*r, r*k, f);
+  A(-1.75, -.95, .66, ATOM_COL.F); A(-1.75, .95, .66, ATOM_COL.F); A(-.75, 1.45, .66, ATOM_COL.F); A(1.75, -.95, .66, ATOM_COL.F); A(1.6, .95, .5, ATOM_COL.H); A(.75, 1.4, .5, ATOM_COL.H); A(-.7, 0, .85, ATOM_COL.C); A(.7, 0, .85, ATOM_COL.C); }
+/* farvet forklaring af molekylerne nederst i billedet */
+function vakNoegle(g, x, y, liste){
+  g.font = '600 13px Inter, system-ui, sans-serif'; liste.forEach(([slags, n]) => { vakMol(g, slags, x + 10, y, 5, .3); mtSkrift(g, n, x + 24, y + .5, 13, '#c6d5e8', 'left', 600); x += 24 + g.measureText(n).width + 20; }); }
+function vakMol(g, slags, x, y, r, v){ if(slags === 'N2') lodN2(g, x, y, r, v); else if(slags === 'O2') lodO2m(g, x, y, r, v); else if(slags === 'H2O') mtVand(g, x, y, v); else vakKm(g, x, y, r*.85, v); }
+
+/* ============================================================
+   1. HVILKEN GAS?
+============================================================ */
+const VAK_GAS = {
+  O2:{n:'oxygen', god:false, ud:'Brand og eksplosion', t:'Olie og ren oxygen under tryk kan antændes uden en flamme. Oxygen holder al forbrænding i gang, og når der er 5 gange så meget som i luft, og trykket er højt, brænder olien voldsomt. BITZER skriver det som fare: <b>brug aldrig oxygen</b>.', alt:'Olien bryder i brand, og røret sprænger.'},
+  luft:{n:'trykluft', god:false, ud:'Vand og oxygen i røret', t:'Luft fra en almindelig kompressor er fuld af fugt. Når luften køler af i røret, bliver fugten til vand. Desuden er 21&nbsp;% af luften oxygen, som kan reagere med olien. Vil nogen bruge luft, skal den være tørret, og anlæggets kompressor skal kobles fra først.', alt:'Der bliver vand liggende i røret ved siden af olien.'},
+  km:{n:'kølemidlet R134a', god:false, ud:'Trykket går i stå ved 4,7 bar', t:'Ved 20&nbsp;°C er damptrykket for R134a 5,7&nbsp;bar absolut, altså 4,7&nbsp;bar på manometeret. Fylder du mere på, bliver det til væske, og trykket stiger ikke. Og er der en læk, slipper kølemidlet ud. Det er forbudt (artikel 4, stk. 1).', alt:'Trykket standser ved 4,7 bar, og der samler sig væske.'},
+  N2:{n:'tør nitrogen', god:true, ud:'30 bar, og intet andet er ændret', t:'De to atomer i N₂ holder sammen med en tredobbelt binding. Derfor reagerer nitrogen hverken med olie, kobber eller vand. Det er tørt, og ved 20&nbsp;°C kan det ikke blive til væske, så trykket kan komme helt op. Brug en regulator: i flasken er der op til 200–300&nbsp;bar.', alt:'Trykket når 30 bar og bliver stående. Olien er uændret.'}};
+const VAK_FOELGE = [['O2', 'Olien i røret kan bryde i brand'], ['km', 'Gassen bliver til væske, før trykket er højt nok'], ['luft', 'Der følger vand med ind i røret'], ['N2', 'Trykket når op, og gassen lader alt andet være']];
+const VAK_GASR = ['O2', 'luft', 'km', 'N2'];
+function vakGasP(k, t){ return k === 'O2' ? (t < 3 ? 12*t/3 : t < 3.25 ? 12 + 26*(t - 3)/.25 : 38*Math.max(0, 1 - (t - 3.25)/.8)) : k === 'luft' ? 10*mtBlid(t/5) : k === 'km' ? 4.7*Math.min(1, t/2.2) : 30*mtBlid(t/6); }
+function vakGasTegn(g, s, B, H){
+  const k = VAK.gas, sv = VAK.gasSvar[k] !== undefined, t = sv ? s.t : 0, lil = B < 560, ur = s.ur, f = vakFase(s, 62), p = vakGasP(k, t);
+  lodBag(g, B, H);
+  const fb = lil ? 58 : 84, fx = lil ? 12 : 26, fy = lil ? 26 : 26, fh = H - fy - (lil ? 60 : 52), rx = fx + fb + (lil ? 26 : 46), ry1 = H - (lil ? 46 : 44), ry0 = ry1 - (lil ? 96 : mtKlem(H*.40, 110, 190)), v = lil ? 11 : 15;
+  /* røret */
+  const gy = (ry0 + ry1)/2, I = vakRoer(g, rx, ry0, B - (lil ? 10 : 22), ry1, v, {h:true, v:true}), oy = I.y1 - 9, braendt = k === 'O2' && t > 3;
+  const ol = g.createLinearGradient(0, oy, 0, I.y1); ol.addColorStop(0, braendt ? '#2a221c' : '#e0a93a'); ol.addColorStop(1, braendt ? '#0f0c0a' : '#8f5f14'); g.fillStyle = ol; g.beginPath(); g.moveTo(I.x0, I.y1); for(let x = I.x0; x < I.x1; x += 8) g.lineTo(x, oy + 2*Math.sin(x*.05 + ur*.8)); g.lineTo(I.x1, oy); g.lineTo(I.x1, I.y1); g.closePath(); g.fill();
+  /* væske af kølemiddel */
+  const vh = k === 'km' ? 30*mtBlid((t - 2.2)/5) : 0;
+  if(vh > 1){ g.fillStyle = 'rgba(159,208,255,.34)'; g.fillRect(I.x0, oy - vh, I.x1 - I.x0, vh); g.fillStyle = 'rgba(214,236,255,.7)'; g.fillRect(I.x0, oy - vh, I.x1 - I.x0, 1.6); for(let i = 0; i < Math.round((I.x1 - I.x0)/26); i++) vakKm(g, I.x0 + 14 + i*26 + 3*Math.sin(ur*1.3 + i), oy - vh*.5 + 2*Math.sin(ur*2 + i*2), 4, i + .3*Math.sin(ur + i)); }
+  /* gassen: antallet følger trykket */
+  const maks = lil ? 26 : 46, n = Math.round(maks*(k === 'km' ? .34 : k === 'luft' ? .55 : 1)*(k === 'O2' ? (t < 3.2 ? t/3 : Math.max(0, 1 - (t - 3.2)/.7)) : k === 'luft' ? mtBlid(t/5) : k === 'km' ? Math.min(1, t/2.2) : mtBlid(t/6)));
+  vakSvaerm(n, f, I.x0 + 10, I.y0 + 9, I.x1 - 10, oy - vh - 8, (i, x, y, a) => vakMol(g, k === 'luft' ? (i % 5 === 2 ? 'O2' : i % 9 === 4 ? 'H2O' : 'N2') : k, x, y, lil ? 4.4 : 5.2, a));
+  /* vand af luftens fugt: dråber, der løber sammen */
+  if(k === 'luft'){ const w = mtBlid((t - 2.4)/4.5); for(let i = 0; i < 12; i++){ const q = mtBlid((t - 2 - i*.3)/1.6), x = I.x0 + (I.x1 - I.x0)*(.06 + .079*i); if(q > .02){ g.beginPath(); g.ellipse(x, I.y0 + 1, 7*q, 4.5*q, 0, 0, Math.PI); g.fillStyle = 'rgba(120,190,255,.85)'; g.fill(); } }
+    if(w > .02){ g.beginPath(); g.ellipse((I.x0 + I.x1)/2, oy + 1, (I.x1 - I.x0)*.34*w, 11*w, 0, Math.PI, 0); g.fillStyle = 'rgba(96,170,250,.72)'; g.fill(); g.strokeStyle = 'rgba(205,230,255,.85)'; g.lineWidth = 1.4; g.stroke(); if(w > .8) lodMrk(g, 'vand', (I.x0 + I.x1)/2, oy - 24, {farve:'#9fd0ff'}); } }
+  /* branden */
+  if(k === 'O2' && t > 2.9){ const q = mtKlem((t - 2.9)/.3, 0, 1)*mtKlem((7 - t)/1.6, 0, 1), rev = mtBlid((t - 3.15)/.25), mx = I.x0 + (I.x1 - I.x0)*(lil ? .5 : .9);
+    if(q > 0){ g.save(); g.globalCompositeOperation = 'lighter'; for(let i = 0; i < (lil ? 18 : 40); i++){ const x = I.x0 + 14 + (I.x1 - I.x0 - 28)*mtTal(i*2.7 + 3), h = (oy - I.y0)*(.34 + .5*mtTal(i*4.1) + .13*Math.sin(ur*13 + i*2.1))*q, l = g.createLinearGradient(0, oy, 0, oy - h); l.addColorStop(0, 'rgba(255,236,170,.75)'); l.addColorStop(.4, 'rgba(255,150,50,.55)'); l.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = l; g.beginPath(); const w = 13 + 15*mtTal(i*6.3), bl = 7*Math.sin(ur*9 + i); g.moveTo(x - w, oy); g.bezierCurveTo(x - w*1.05, oy - h*.42, x - w*.2 + bl, oy - h*.6, x + bl, oy - h); g.bezierCurveTo(x + w*.35 + bl, oy - h*.6, x + w*1.05, oy - h*.42, x + w, oy); g.fill(); }
+      if(rev > 0){ const L = (ry0 - 6)*q, l = g.createLinearGradient(0, ry0 + v, 0, ry0 + v - L); l.addColorStop(0, 'rgba(255,240,190,.95)'); l.addColorStop(.35, 'rgba(255,150,50,.7)'); l.addColorStop(1, 'rgba(255,60,20,0)'); g.fillStyle = l; g.beginPath(); g.moveTo(mx - 9, ry0 + v); g.quadraticCurveTo(mx - 46, ry0 - L*.5, mx + 6*Math.sin(ur*21), ry0 + v - L); g.quadraticCurveTo(mx + 46, ry0 - L*.5, mx + 9, ry0 + v); g.fill(); } g.restore(); }
+    if(rev > 0){ g.fillStyle = '#0a0f16'; g.beginPath(); g.moveTo(mx - 13, ry0 - 1); g.lineTo(mx - 5, ry0 + v*.5); g.lineTo(mx - 11, ry0 + v + 1); g.lineTo(mx + 10, ry0 + v + 1); g.lineTo(mx + 5, ry0 + v*.4); g.lineTo(mx + 14, ry0 - 1); g.closePath(); g.fill();
+      [[-1, 0], [1, .4]].forEach(([r, o]) => { const l = 1 - Math.min(1, (t - 3.2)*.9); g.save(); g.translate(mx + r*(12 + 34*(1 - l)), ry0 - 3 - 46*Math.sin(Math.PI*(1 - l*.5))*(1 - o*.4)*(t > 3.2 ? 1 : 0)*l); g.rotate(r*(1 - l)*2.4); g.fillStyle = vakCu(); g.fillRect(-6, -3, 12, 6); g.restore(); }); } }
+  /* flasken eller kompressoren, slangen og manometeret */
+  const mr = lil ? 34 : mtKlem((ry0 - 46)/2.35, 34, 58), mx = lil ? B - 64 : rx + 78, my = Math.max(mr*1.1 + 6, ry0 - mr*1.1 - 36); g.fillStyle = '#c98a4e'; g.fillRect(mx - 5, my + mr, 10, ry0 - my - mr + 2);
+  if(k === 'luft'){ const by = fy + fh; g.fillStyle = '#2f6fa8'; korrRund(g, fx - 4, by - 58, fb + 8, 44, 21); g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 1; g.stroke(); g.fillStyle = '#39434d'; g.fillRect(fx + 6, by - 14, 8, 14); g.fillRect(fx + fb - 14, by - 14, 8, 14); korrRund(g, fx + 8, by - 100, fb - 16, 40, 7); g.fill(); g.fillStyle = '#55626f'; for(let i = 0; i < 4; i++) g.fillRect(fx + 14 + i*(fb - 30)/4, by - 95 + (sv && t < 5 ? 2*Math.sin(ur*22 + i) : 0), 5, 30); mtSkrift(g, 'trykluft', fx + fb/2, by - 36, 13, '#eaf4ff', 'center', 700); vakSlange(g, [fx + fb/2, by - 100, fx + fb/2, by - 150, rx - 40, gy, rx + 2, gy], '#2b6cb0', 8); }
+  else { const F = {O2:['#f2f5f8', 'oxygen'], km:['#d8dde2', 'R134a'], N2:['#15181c', 'nitrogen']}[k]; vakFlaske(g, fx, fy, fb, fh, F[0], F[1]); const y0 = fy + 4; g.fillStyle = '#d9b25c'; korrRund(g, fx + fb*.62, y0 - 6, 20, 14, 4); g.fill(); vakSlange(g, [fx + fb*.62 + 18, y0 + 1, rx - 4, y0 + 8, rx - (lil ? 26 : 44), gy, rx + 2, gy], {O2:'#2b6cb0', km:'#d9a514', N2:'#59636d'}[k], 8); }
+  vakMano(g, mx, my, mr, p, 40, {trin:10, px:lil ? 13 : 15});
+  /* hvad billedet siger, når det er slut */
+  if(sv && s.t >= (k === 'O2' ? 3.4 : 6)){ const G = VAK_GAS[k]; const x = lil ? rx + 4 : mx + mr + 26, w = lil ? mx - mr - rx - 14 : B - x - (k === 'O2' ? 150 : 22); g.font = '700 17px Inter, system-ui, sans-serif'; lodLinjer(g, G.ud, x + w/2, lil ? my : (ry0 + 10)/2, w, lil ? 13 : 19, G.god ? '#5ad19a' : '#ffb39f', 700); }
+  else if(!lil) mtSkrift(g, sv ? '' : 'Ventilen er lukket', mx + mr + (B - mx - mr)/2, ry0/2, 15, '#8fa6c6', 'center', 600);
+  vakNoegle(g, rx, H - 18, k === 'luft' ? [['N2', 'N₂'], ['O2', 'O₂'], ['H2O', 'H₂O']] : [[k, k === 'km' ? 'R134a' : k === 'O2' ? 'O₂' : 'N₂']]); if(!lil) mtSkrift(g, 'olie i bunden af røret', B - 24, H - 18, 13, '#e0b45c', 'right', 600);
+}
+function vakGasUd(){
+  const k = VAK.gas, G = VAK_GAS[k], v = VAK.gasSvar[k], u = lodE('vakGasUd'), s = LOD.sc.vakGasCv; lodVaelgKnap('vakGas', k);
+  u.className = 'lod-dom' + (v === undefined ? '' : v === k ? ' god' : ' skidt');
+  u.innerHTML = v === undefined
+    ? `<p>Du åbner for <b>${G.n}</b>. Hvad sker der?</p><div class="vak-svar">${VAK_FOELGE.map(([q, t]) => `<button type="button" data-v="${q}">${t}</button>`).join('')}</div>`
+    : `<p><b class="lod-dh">${v === k ? 'Rigtigt' : 'Ikke helt'}: ${VAK_FOELGE.find(q => q[0] === k)[1].replace(/^./, c => c.toLowerCase())}.</b></p><p>${G.t}</p><p><button type="button" class="btn" data-igen="1">↺ Se det igen</button></p>`;
+  lodE('vakGasCv').setAttribute('aria-label', v === undefined ? `Et rør med lidt olie i bunden. ${G.n} er sluttet til, og ventilen er lukket.` : `${G.n} i røret. ${G.alt}`);
+  opgMrk('vakgas', 4, Object.keys(VAK.gasSvar).length); if(s) lodTegn('vakGasCv');
+}
+
+/* ============================================================
+   2. TRYKPRØVEN
+============================================================ */
+/* p i bar overtryk ved T1, og nu = hvad manometeret viser ved T2. De tætte er regnet for rigtig nitrogen (CoolProp) */
+const VAK_PR = [{p:30, T1:20, T2:10, nu:28.9, taet:1}, {p:30, T1:20, T2:20, nu:29.2, taet:0}, {p:25, T1:22, T2:7, nu:23.6, taet:1}, {p:28, T1:25, T2:15, nu:25.1, taet:0}, {p:20, T1:10, T2:22, nu:20, taet:0}, {p:35, T1:15, T2:25, nu:36.3, taet:1}];
+const vakPnu = (p, T1, T2) => (p + 1)*(T2 + 273)/(T1 + 273) - 1;
+function vakPrStand(){ const i = VAK.opg, o = VAK_PR[i], S = VAK.pr[i] || {}; if(i === null) return {p0:30, T:VAK.Tvis, p:vakPnu(30, 20, VAK.Tvis), ven:null, laek:false};
+  const q = o.T1 === o.T2 ? (S.ven ? 1 : 0) : (VAK.Tvis - o.T1)/(o.T2 - o.T1), p = S.ven ? o.p + (o.nu - o.p)*mtKlem(q, 0, 1) : o.p; return {p0:o.p, T:VAK.Tvis, p, ven:S.ven && Math.abs(VAK.Tvis - o.T2) < .1 ? vakPnu(o.p, o.T1, o.T2) : null, laek:S.dom !== undefined && !o.taet}; }
+function vakPrTegn(g, s, B, H){
+  const lil = B < 560, S = vakPrStand(), varm = mtKlem((S.T + 5)/40, 0, 1), f = vakFase(s, 26 + 92*varm);
+  lodBag(g, B, H, `rgb(${Math.round(12 + 22*varm)},${Math.round(24 + 18*varm)},${Math.round(44 + 6*varm)})`, '#142a42');
+  /* himlen: sol, når det er varmt, måne, når det er koldt */
+  const hx = B - (lil ? 34 : 60), hy = lil ? 30 : 46, hr = lil ? 13 : 20; if(varm > .45){ g.fillStyle = '#ffd86b'; g.beginPath(); g.arc(hx, hy, hr, 0, 7); g.fill(); g.strokeStyle = '#ffd86b'; g.lineWidth = 2; for(let i = 0; i < 8; i++){ const a = i*Math.PI/4 + s.ur*.1; g.beginPath(); g.moveTo(hx + Math.cos(a)*hr*1.3, hy + Math.sin(a)*hr*1.3); g.lineTo(hx + Math.cos(a)*hr*1.65, hy + Math.sin(a)*hr*1.65); g.stroke(); } }
+  else { g.fillStyle = '#dfe8f6'; g.beginPath(); g.arc(hx, hy, hr, 0, 7); g.fill(); g.fillStyle = '#10203a'; g.beginPath(); g.arc(hx + hr*.45, hy - hr*.25, hr*.86, 0, 7); g.fill(); }
+  const v = lil ? 11 : 15, x0 = lil ? 14 : 24, x1 = B - (lil ? 14 : 24), y1 = H - (lil ? 34 : 40), y0 = y1 - mtKlem(H*.42, 110, 220), I = vakRoer(g, x0, y0, x1, y1, v, {h:true, v:true});
+  const mr = lil ? 44 : mtKlem((y0 - 40)/2.3, 40, 74), mx = lil ? 70 : B*.30, my = y0 - mr*1.1 - 32; g.fillStyle = '#c98a4e'; g.fillRect(mx - 5, my + mr, 10, y0 - my - mr + 2);
+  /* molekylerne: lige mange, til der er en læk */
+  const alle = lil ? 24 : 44, n = S.laek ? Math.round(alle*.82) : alle, r = lil ? 5 : 6.2;
+  vakSvaerm(n, f, I.x0 + 11, I.y0 + 11, I.x1 - 11, I.y1 - 11, (i, x, y, a) => lodN2(g, x, y, r, a));
+  if(S.laek){ const lx = x0 + (x1 - x0)*.74; g.fillStyle = '#0a1420'; g.fillRect(lx - 3, y0 - 1, 6, v + 2); for(let i = 0; i < 6; i++){ const q = (s.ur*.5 + i/6) % 1; g.globalAlpha = 1 - q; lodN2(g, lx + Math.sin(i*2.4)*22*q, y0 + v - (v + 74)*q, r*.9, i + s.ur); g.globalAlpha = 1; } lodMrk(g, 'læk', lx + 44, y0 - 20, {farve:'#ffb39f', kant:'#ff9d83'}); }
+  const maks = S.p0 > 32 ? 50 : 40; vakMano(g, mx, my, mr, S.p, maks, {trin:10, start:S.p0, ven:S.ven, px:lil ? 14 : 17});
+  vakTermo(g, lil ? B*.52 : B*.53, Math.max(12, my - mr), y0 - 44, S.T, -10, 40);
+  if(!lil){ const tx = mx + mr*1.1 + 16; let y = my - 14; const m = (f2, s2) => { g.beginPath(); g.moveTo(tx, y); g.lineTo(tx + 12, y - 6); g.lineTo(tx + 12, y + 6); g.closePath(); g.fillStyle = f2; g.fill(); mtSkrift(g, s2, tx + 18, y + .5, 13, f2, 'left', 600); y += 22; }; m('#9fb0d0', 'start: ' + mbNum(S.p0, 1)); if(S.ven !== null) m('#5ad19a', 'tæt: ' + mbNum(S.ven, 1));
+    const bx = B*.66, bw = B - bx - 104; if(bw > 90 && lodGaettet('vakprove')) lodLinjer(g, S.laek ? 'Der er færre molekyler tilbage' : 'Lige mange molekyler, uanset temperaturen', bx + bw/2, my, bw, 14, S.laek ? '#ffb39f' : '#c6d5e8', 600); }
+  mtSkrift(g, lil ? 'N₂. Forskellen i fart er overdrevet' : 'N₂-molekyler. Forskellen i fart er tegnet større, end den er', B/2, H - 15, 13, '#8fa6c6', 'center', 500);
+}
+function vakPrLab(){ const S = vakPrStand(); lodE('vakPrCv').setAttribute('aria-label', `Et lukket rør med nitrogen. Temperatur ${mbNum(S.T, 0)} °C, manometeret viser ${mbNum(S.p, 1)} bar.${S.laek ? ' Der er en læk.' : ''}`); }
+function vakSaetT(T){ VAK.T = VAK.Tvis = T; const i = lodE('vakT'); i.value = T; lodE('vakTud').textContent = mbNum(T, 0) + ' °C'; i.setAttribute('aria-valuetext', mbNum(T, 0) + ' °C'); vakPrLab(); lodTegn('vakPrCv'); }
+/* temperaturen glider hen til opgavens anden måling */
+function vakGlid(til){ cancelAnimationFrame(VAK.gl); if(ggRoligt()){ VAK.Tvis = til; vakPrLab(); lodTegn('vakPrCv'); return; } let sidst = 0; const gaa = nu => { const d = sidst ? Math.min(.05, (nu - sidst)/1000) : 0; sidst = nu; const f = VAK.Tvis; VAK.Tvis = f < til ? Math.min(til, f + 9*d) : Math.max(til, f - 9*d); if(VAK.Tvis !== til) VAK.gl = requestAnimationFrame(gaa); vakPrLab(); }; VAK.gl = requestAnimationFrame(gaa); }
+function vakPrVaelg(i){ cancelAnimationFrame(VAK.gl); VAK.opg = i; lodE('vakT').disabled = i !== null; const o = VAK_PR[i], S = VAK.pr[i] || {}; if(i === null) vakSaetT(20); else { VAK.Tvis = S.ven ? o.T2 : o.T1; vakPrTud(); } vakPrUd(); vakPrLab(); lodTegn('vakPrCv'); }
+function vakPrTud(){ lodE('vakTud').textContent = VAK.opg === null ? mbNum(VAK.T, 0) + ' °C' : 'opgave ' + (VAK.opg + 1); }
+function vakPrUdregn(o){ return `(${mbNum(o.p, 0)} + 1) · ${o.T2 + 273} / ${o.T1 + 273} − 1 = <b>${mbNum(vakPnu(o.p, o.T1, o.T2), 1)} bar</b>`; }
+function vakPrUd(){
+  const i = VAK.opg, o = VAK_PR[i], S = VAK.pr[i] || {}, u = lodE('vakPrOpg'), ant = VAK_PR.filter((q, j) => (VAK.pr[j] || {}).dom !== undefined).length;
+  let h = `<div class="vak-nr"><span>Er anlægget tæt?</span>${VAK_PR.map((q, j) => `<button type="button" data-nr="${j}" class="${j === i ? 'on' : ''}${(VAK.pr[j] || {}).dom !== undefined ? ' klar' : ''}" aria-pressed="${j === i}" aria-label="Opgave ${j + 1}">${j + 1}</button>`).join('')}</div>`;
+  if(i === null) h += '<p>Vælg en opgave. Du får et tryk om aftenen og en ny temperatur næste morgen.</p>';
+  else { h += `<p>Start: <b>${mbNum(o.p, 1)} bar</b> ved <b>${o.T1} °C</b>. Næste morgen er der <b>${o.T2} °C</b>.</p>`;
+    if(!S.ven){ h += `<form class="vak-ind"><label for="vakPrInd">Er anlægget tæt, viser manometeret</label><span><input id="vakPrInd" type="text" inputmode="decimal" autocomplete="off"> bar</span><button type="submit" class="btn primary">Tjek</button></form>`; if(S.hjaelp) h += `<p class="skidt" role="status" style="margin-top:8px">${S.hjaelp}</p>`; if(S.fors > 1) h += '<p><button type="button" class="btn" data-vis="1">Vis udregningen</button></p>'; }
+    else { h += `<p class="${S.vist ? '' : 'god'}">${S.vist ? '' : 'Rigtigt. '}${vakPrUdregn(o)}</p><p>Manometeret viser <b>${mbNum(o.nu, 1)} bar</b>. Er anlægget tæt?</p>`;
+      if(S.dom === undefined) h += '<div class="vak-svar vand"><button type="button" data-dom="1">Ja, det er tæt</button><button type="button" data-dom="0">Nej, der er en læk</button></div>';
+      else { const d = vakPnu(o.p, o.T1, o.T2) - o.nu, e = mbNum(Math.abs(Math.round(vakPnu(o.p, o.T1, o.T2)*10)/10 - o.nu), 1);
+        h += `<p><b class="${S.dom === o.taet ? 'god' : 'skidt'}">${S.dom === o.taet ? 'Rigtigt' : 'Nej'}: anlægget er ${o.taet ? 'tæt' : 'utæt'}.</b> ` + (o.taet ? (e === '0,0' ? 'Manometeret viser det, du har regnet ud. ' : `Der er ${e} bar til forskel. Så præcist kan du ikke aflæse et manometer. `) + (o.nu < o.p ? 'Hele faldet kommer af kulden.' : 'Trykket er steget, fordi gassen er blevet varmere.')
+          : `Der mangler ${e} bar. ` + (o.nu === o.p ? 'Trykket er det samme som i går, men gassen er blevet varmere, så det skulle være steget.' : o.T1 === o.T2 ? 'Temperaturen er den samme, så faldet kan kun komme af en læk.' : 'Kulden forklarer kun en del af faldet.')) + '</p>'; if(i < 5) h += `<p><button type="button" class="btn" data-nr="${i + 1}">Næste opgave</button></p>`; } } }
+  u.innerHTML = h; opgMrk('vakprove', 6, ant);
+}
+function vakPrTjek(tekst){
+  const i = VAK.opg, o = VAK_PR[i], S = VAK.pr[i] = VAK.pr[i] || {fors:0}, x = parseFloat(String(tekst).replace(/\s/g, '').replace(',', '.').replace('−', '-')), r = vakPnu(o.p, o.T1, o.T2), naer = (a, b) => Math.abs(a - b) <= .15;
+  if(!isFinite(x)){ S.hjaelp = 'Skriv et tal, for eksempel 27,5.'; } else if(naer(x, r)){ S.ven = true; S.hjaelp = ''; }
+  else { S.fors = (S.fors || 0) + 1; const c = o.p*o.T2/o.T1, ca = (o.p + 1)*o.T2/o.T1 - 1, om = (o.p + 1)*(o.T1 + 273)/(o.T2 + 273) - 1;
+    S.hjaelp = naer(x, r + 1) ? 'Det er det absolutte tryk. Manometeret viser overtryk, så træk 1 fra.' : o.T1 !== o.T2 && (naer(x, c) || naer(x, ca)) ? 'Du har regnet med °C. Læg 273 til begge temperaturer.' : o.T1 !== o.T2 && naer(x, om) ? 'Du har byttet om på de to temperaturer. ' + (o.T2 < o.T1 ? 'Det er blevet koldere, så trykket skal falde.' : 'Det er blevet varmere, så trykket skal stige.') : o.T1 === o.T2 ? 'Temperaturen er den samme. Hvad gør trykket så i et tæt rør?' : (x - o.p)*(o.T2 - o.T1) < 0 ? (o.T2 < o.T1 ? 'Det er blevet koldere, så trykket skal falde.' : 'Det er blevet varmere, så trykket skal stige.') : 'Ikke helt. Regn (p + 1) · T₂ / T₁ − 1 med T i kelvin.'; }
+  vakPrUd(); if(S.ven) vakGlid(o.T2); const n = S.ven ? lodE('vakPrOpg').querySelector('[data-dom]') : lodE('vakPrInd'); if(n) n.focus({preventScroll:true});
+}
+
+/* ============================================================
+   3. FIND LÆKKEN
+============================================================ */
+/* samlingerne i kredsen, som brøkdele af lærredet. Kølemidlet løber kompressor → kondensator → filter → ventil → fordamper */
+const VAK_LED = [['trykrøret ved kompressoren', .13, .33], ['indgangen til kondensatoren', .305, .17], ['udgangen af kondensatoren', .695, .17], ['tørrefilteret, foroven', .87, .285], ['tørrefilteret, forneden', .87, .485], ['ekspansionsventilen', .87, .62], ['udgangen af fordamperen', .305, .83], ['sugerøret ved kompressoren', .13, .67]];
+function vakLkNy(){ VAK.lkNr++; const a = Math.floor(Math.random()*8); let b = Math.floor(Math.random()*7); if(b >= a) b++; VAK.hul = [a, b]; VAK.smurt = {}; VAK.fundet.clear(); VAK.sidst = null; vakLkUd(); lodTegn('vakLkCv'); }
+const vakLkTid = i => VAK.hul.indexOf(i) === 0 ? .9 : 4.2;      // sekunder, til boblen er tydelig
+function vakLkSmoer(i){ const s = LOD.sc.vakLkCv; if(!(i in VAK.smurt)) VAK.smurt[i] = s.ur; VAK.sidst = i; if(ggRoligt() && VAK.hul.includes(i)) VAK.fundet.add(i); vakLkUd(); lodTegn('vakLkCv'); }
+function vakLkUd(){
+  const n = VAK.fundet.size, i = VAK.sidst, x = i === null || i === undefined ? '' : VAK_LED[i][0], ant = Object.keys(VAK.smurt).length;
+  lodE('vakLkTal').innerHTML = `<b>${n} af 2</b> lækker fundet <span aria-hidden="true"><i class="${n > 0 ? 'on' : ''}"></i><i class="${n > 1 ? 'on' : ''}"></i></span><button type="button" class="btn">↺ Nyt anlæg</button>`;
+  const u = lodE('vakLkTxt'), nyt = n === 2 ? '<b class="lod-dh">Begge er fundet.</b> Slip trykket ud, <b>før</b> du varmer på samlingerne. Lod dem om, og trykprøv igen: det er først sikkert, når trykket holder.'
+    : !ant ? 'Klik på en samling.' : VAK.fundet.has(i) ? `Der er en læk ved ${x}. ${VAK.hul.indexOf(i) === 0 ? 'Boblerne vokser hurtigt, så hullet er stort.' : 'Boblen vokser langsomt. Den ville du ikke se, hvis du gik videre med det samme.'}`
+    : ggRoligt() ? `Ingen bobler ved ${x}.` : `Der er sæbevand på ${x}. Ingen bobler endnu. Vent lidt, og hold øje.`;
+  u.className = 'lod-dom' + (n === 2 ? ' god' : ''); if(u.innerHTML !== nyt) u.innerHTML = nyt;
+  lodE('vakLkCv').setAttribute('aria-label', `Kølekredsen med 30 bar nitrogen. ${ant} af 8 samlinger er smurt. ${n} af 2 lækker er fundet.`);
+}
+function vakLkTegn(g, s, B, H){
+  const lil = B < 560, X = q => q*B, Y = q => q*H, cu = vakCu(); lodBag(g, B, H);
+  const roer = (p, b) => { [['rgba(0,0,0,.5)', b + 3], [korrBland(cu, 0, .3), b], [cu, b*.62], [korrBland(cu, 255, .4), b*.2]].forEach(([f, w]) => { g.strokeStyle = f; g.lineWidth = w; g.lineJoin = 'round'; g.lineCap = 'butt'; g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); }); };
+  const rb = lil ? 9 : 13; roer([[.13, .5], [.13, .17], [.87, .17], [.87, .83], [.13, .83], [.13, .5]], rb);
+  /* kondensator og fordamper: et rør i sving gennem lameller */
+  const blok = (y, navn, farve) => { const a = X(.33), b = X(.67), h = lil ? 46 : mtKlem(H*.19, 54, 92), cy = Y(y); lodPlade(g, a, cy - h/2, b - a, h, '#152a40', farve); g.fillStyle = 'rgba(190,206,222,.30)'; for(let x = a + 8; x < b - 6; x += 7) g.fillRect(x, cy - h/2 + 5, 2, h - 10); g.strokeStyle = cu; g.lineWidth = lil ? 5 : 7; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(.305), cy); g.lineTo(a + 6, cy); const n = 7; for(let i = 0; i <= n; i++){ const x = a + 14 + (b - a - 28)*i/n; g.lineTo(x, cy + (i % 2 ? h*.28 : -h*.28)); } g.lineTo(b - 6, cy); g.lineTo(X(.695), cy); g.stroke(); lodMrk(g, navn, X(.5), cy, {px:lil ? 12 : 14, farve}); };
+  blok(.17, 'kondensator', '#ff9d83'); blok(.83, 'fordamper', '#9fd0ff');
+  /* kompressor, filter og ventil */
+  const kr = lil ? 32 : mtKlem(H*.12, 40, 56), kx = X(.13), ky = Y(.5), kl = g.createRadialGradient(kx - kr*.4, ky - kr*.5, 3, kx, ky, kr*1.1); kl.addColorStop(0, '#7d8b99'); kl.addColorStop(1, '#2b3641'); g.fillStyle = kl; g.beginPath(); g.arc(kx, ky, kr, 0, 7); g.fill(); g.strokeStyle = '#0a1420'; g.lineWidth = 1.5; g.stroke(); mtSkrift(g, 'kompressor', kx, ky, lil ? 11 : 13, '#f0f5fb', 'center', 700);
+  const fx = X(.87), fh = H*.12, fb = lil ? 24 : 34, fl = g.createLinearGradient(fx - fb/2, 0, fx + fb/2, 0); fl.addColorStop(0, '#6b4322'); fl.addColorStop(.4, '#e2a36c'); fl.addColorStop(1, '#5a3517'); g.fillStyle = fl; korrRund(g, fx - fb/2, Y(.385) - fh/2, fb, fh, 11); g.fill(); mtSkrift(g, lil ? 'filter' : 'tørrefilter', fx - fb/2 - 9, Y(.385), 13, '#c6d5e8', 'right', 600);
+  const vb = lil ? 13 : 17, yv = Y(.705); g.fillStyle = '#d9b25c'; g.beginPath(); g.moveTo(fx - vb, yv - vb); g.lineTo(fx + vb, yv - vb); g.lineTo(fx - vb, yv + vb); g.lineTo(fx + vb, yv + vb); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1; g.stroke(); mtSkrift(g, 'ventil', fx - vb - 9, yv, 13, '#c6d5e8', 'right', 600);
+  vakMano(g, X(.5), Y(.5), lil ? 34 : mtKlem(H*.13, 40, 62), 30 - .25*Math.min(8, s.ur*.02), 40, {trin:10, px:14, tal:'nitrogen under tryk'});
+  /* samlingerne, sæbevandet og boblerne */
+  VAK_LED.forEach(([n, a, b], i) => { const x = X(a), y = Y(b), lod = Math.abs(b - .17) > .01 && Math.abs(b - .83) > .01, sm = i in VAK.smurt, h = VAK.hul.indexOf(i), L = rb + 5;
+    g.save(); g.translate(x, y); if(lod) g.rotate(Math.PI/2); g.fillStyle = korrBland(cu, 255, .25); g.fillRect(-9, -L/2 - 1, 18, L + 2); g.fillStyle = '#e3e7ec'; g.fillRect(-11, -L/2 - 2, 3.5, L + 4); g.fillRect(7.5, -L/2 - 2, 3.5, L + 4); g.restore();
+    if(!sm){ g.strokeStyle = 'rgba(241,199,94,.85)'; g.lineWidth = 1.6; g.setLineDash([4, 4]); g.beginPath(); g.arc(x, y, 18, 0, 7); g.stroke(); g.setLineDash([]); return; }
+    const t = ggRoligt() ? 9 : s.ur - VAK.smurt[i]; g.fillStyle = 'rgba(214,236,250,.5)'; for(let k = 0; k < 12; k++){ const v = k*.524, d = 11 + 4*mtTal(i*13 + k); g.beginPath(); g.arc(x + Math.cos(v)*d, y + Math.sin(v)*d*.8 + Math.min(4, t), 1.6 + 1.7*mtTal(k + i*7), 0, 7); g.fill(); }
+    if(h === 0){ for(let k = 0; k < 4; k++){ const q = (t*.72 + k*.25) % 1; if(t > k*.3){ g.globalAlpha = q > .9 ? (1 - q)*10 : 1; vakBoble(g, x + (k - 1.5)*13 + 3*Math.sin(k + s.ur), y - 5 - 13*q - (k % 2)*8, 3 + 12*Math.sqrt(q)); g.globalAlpha = 1; } } }
+    else if(h === 1){ const q = mtKlem((t - 1.6)/4.5, 0, 1); if(q > 0) vakBoble(g, x + 5, y - 7 - 6*q, 1.5 + 10*Math.sqrt(q)); }
+    else if(t > 5){ g.strokeStyle = '#5ad19a'; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + 14, y - 19); g.lineTo(x + 19, y - 13); g.lineTo(x + 28, y - 26); g.stroke(); }
+    if(h >= 0 && !VAK.fundet.has(i) && t > vakLkTid(i)){ VAK.fundet.add(i); VAK.sidst = i; vakLkUd(); }
+    if(VAK.fundet.has(i)){ g.strokeStyle = '#ff9d83'; g.lineWidth = 2.4; g.beginPath(); g.arc(x, y - 6, 27, 0, 7); g.stroke(); } });
+}
+/* en sæbehinde på tværs: vand i midten, sæbe på begge sider */
+function vakHiTegn(g, s, B, H){
+  lodBag(g, B, H, '#0b1624', '#0f2034'); const y0 = H*.40, y1 = H*.60, ur = s.ur; const l = g.createLinearGradient(0, y0, 0, y1); l.addColorStop(0, 'rgba(96,170,250,.45)'); l.addColorStop(.5, 'rgba(96,170,250,.28)'); l.addColorStop(1, 'rgba(96,170,250,.45)'); g.fillStyle = l; g.fillRect(0, y0, B, y1 - y0);
+  for(let i = 0; i < B/20; i++) mtVand(g, 8 + i*20 + 3*Math.sin(ur + i*2), (y0 + y1)/2 + 6*Math.sin(ur*.8 + i*1.7), i + ur*.4);
+  for(let i = 0; i < B/17; i++) [[y0, -1], [y1, 1]].forEach(([y, r]) => { const x = 8 + i*17 + 1.5*Math.sin(ur*1.1 + i), sv = 3*Math.sin(ur*1.6 + i*1.3 + r); g.strokeStyle = '#d9c39a'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y + r*3); g.quadraticCurveTo(x + sv, y + r*13, x - sv, y + r*24); g.stroke(); korrKugle(g, x, y - r*1, 5.6, '#e8a0c8'); });
+  vakSvaerm(Math.round(B/75), vakFase(s, 38), 14, y1 + 36, B - 14, H - 10, (i, x, y, a) => lodN2(g, x, y, 5, a)); vakSvaerm(Math.round(B/150), s.fase, 14, 10, B - 14, y0 - 36, (i, x, y, a) => i % 5 === 1 ? lodO2m(g, x, y, 5, a) : lodN2(g, x, y, 5, a));
+  lodMrk(g, 'luft udenfor', 8, 16, {til:'left', farve:'#c6d5e8'}); lodMrk(g, 'nitrogen inde i boblen', 8, H - 16, {til:'left', farve:'#a9c0ff'}); lodMrk(g, 'vand', B - 8, (y0 + y1)/2, {til:'right', farve:'#9fd0ff'}); lodMrk(g, 'sæbe', B - 8, y0 - 16, {til:'right', farve:'#f0b8d8'});
+}
+
+/* ============================================================
+   4. VAND I VAKUUM
+============================================================ */
+const VAK_VT = [40, 20, 5];
+const vakPtekst = p => p >= 100 ? mbNum(p, 0) : p >= 9.95 ? mbNum(p, 0) : mbNum(p, 1);
+const vakVaFra = v => 1013*Math.pow(10, -v/100*3);         // skyderen er logaritmisk: 100 trin er tre tierpotenser
+function vakVaKoger(){ return VAK.vaP <= vakPs(VAK.vaT); }
+function vakVaSaet(v){ VAK.vaP = vakVaFra(v); if(vakVaKoger()) VAK.kogt[VAK.vaT] = true; const i = lodE('vakVaP'); i.value = v; const x = vakPtekst(VAK.vaP) + ' mbar'; lodE('vakVaPud').textContent = x; i.setAttribute('aria-valuetext', x); vakVaUd(); lodTegn('vakVaCv'); }
+function vakVaTsaet(T){ VAK.vaT = T; lodVaelgKnap('vakVaT', T); vakVaSaet(0); }
+function vakVaUd(){
+  const T = VAK.vaT, k = vakVaKoger(), n = VAK_VT.filter(q => VAK.kogt[q]).length;
+  let h = `<p><b class="lod-dh">${k ? `Vandet koger ved ${T} °C` : 'Vandet koger ikke'}</b></p><table class="vak-tab"><thead><tr><th scope="col">Røret er</th><th scope="col">Vandet koger ved</th></tr></thead><tbody>${VAK_VT.map(q => `<tr><td>${q} °C</td><td>${VAK.kogt[q] ? `<b>${vakPtekst(vakPs(q))} mbar</b>` : 'ikke fundet'}</td></tr>`).join('')}</tbody></table>`;
+  h += n < 3 ? '<p class="lod-lille">Skift temperatur, og find de andre. Trykket begynder forfra hver gang.</p>' : `<p>Jo koldere røret er, jo længere ned skal du. Ved 5 °C er 10 mbar <b>ikke</b> nok: vandet bliver liggende.</p>`;
+  const u = lodE('vakVaUd'); u.className = 'lod-dom' + (n === 3 ? ' god' : ''); if(u.innerHTML !== h) u.innerHTML = h; opgMrk('vakvand', 3, n);
+  lodE('vakVaCv').setAttribute('aria-label', `Et rør med lidt vand. Røret er ${T} °C, og trykket er ${vakPtekst(VAK.vaP)} mbar. ${k ? 'Vandet koger, og dampen bliver suget ud.' : 'Vandet koger ikke.'}`);
+}
+function vakVaTegn(g, s, B, H){
+  const lil = B < 560, T = VAK.vaT, p = VAK.vaP, ps = vakPs(T), k = p <= ps, f = vakFase(s, 66), ur = s.ur; lodBag(g, B, H);
+  const d = Math.max(0, Math.min(.06, ur - (s.urD || 0))); s.urD = ur; VAK.draabe = k ? Math.max(.42, VAK.draabe - d*.035) : Math.min(1, VAK.draabe + d*.8);
+  const gb = lil ? B : Math.round(B*.60), v = lil ? 11 : 15, y0 = lil ? 46 : 62, y1 = lil ? Math.round(H*.55) : H - 54, x0 = 16, x1 = gb - (lil ? 60 : 96);
+  /* pumpen til højre for røret */
+  const I = vakRoer(g, x0, y0, x1, y1, v, {h:true, v:true}), gy = (y0 + y1)/2; g.fillStyle = '#0a1420'; g.fillRect(x1 - v - 1, gy - 13, v + 2, 26); g.fillStyle = vakCu(); g.fillRect(x1 - 2, gy - 17, 22, 5); g.fillRect(x1 - 2, gy + 12, 22, 5); g.fillStyle = '#101f31'; g.fillRect(x1 - 1, gy - 12, 21, 24);
+  const px = x1 + 20, pb = gb - px - 6, pl = g.createLinearGradient(0, gy - 34, 0, gy + 40); pl.addColorStop(0, '#4b7fb5'); pl.addColorStop(1, '#1d3a58'); korrRund(g, px, gy - 34, pb, 74, 10); g.fillStyle = pl; g.fill(); lodLinjer(g, lil ? 'pumpe' : 'vakuum- pumpe', px + pb/2, gy + 4, pb - 4, lil ? 11 : 13, '#eaf4ff', 700);
+  /* luften, der er tilbage: tegnet efter trykket, men ikke i forhold */
+  const na = Math.round((lil ? 26 : 44)*Math.pow(p/1013, .42)), bund = I.y1, r = lil ? 4.6 : 5.6; vakSvaerm(na, f, I.x0 + 10, I.y0 + 10, I.x1 - 10, bund - 40, (i, x, y, a) => i % 5 === 2 ? lodO2m(g, x, y, r, a) : lodN2(g, x, y, r, a));
+  /* vandet */
+  const w = (I.x1 - I.x0)*.29*Math.sqrt(VAK.draabe), hh = (lil ? 20 : 30)*Math.sqrt(VAK.draabe), cx = I.x0 + (I.x1 - I.x0)*.40, styrke = k ? mtKlem(.25 + (ps - p)/ps, .25, 1) : 0;
+  const sti = () => { g.beginPath(); g.moveTo(cx - w, bund); for(let i = 0; i <= 24; i++){ const a = Math.PI - Math.PI*i/24; g.lineTo(cx + Math.cos(a)*w, bund - Math.pow(Math.sin(a), .62)*hh - (k ? 2.4*styrke*Math.sin(ur*14 + i*1.9)*Math.sin(a) : 0)); } g.closePath(); }; const wl = g.createLinearGradient(0, bund - hh, 0, bund); wl.addColorStop(0, 'rgba(140,200,255,.85)'); wl.addColorStop(1, 'rgba(50,120,205,.9)'); sti(); g.fillStyle = wl; g.fill(); g.strokeStyle = 'rgba(220,240,255,.9)'; g.lineWidth = 1.4; g.stroke();
+  if(k){ g.save(); sti(); g.clip(); for(let i = 0; i < 6 + 12*styrke; i++){ const q = (ur*(.7 + .6*mtTal(i)) + mtTal(i*3)) % 1; vakBoble(g, cx + (mtTal(i*7) - .5)*w*1.7, bund - q*hh*1.05, 1.5 + 4.5*q); } g.restore();
+    const n = Math.round((lil ? 7 : 11) + (lil ? 7 : 13)*styrke); for(let i = 0; i < n; i++){ const q = (ur*(.30 + .16*mtTal(i*4)) + i/n) % 1, sx = cx + (mtTal(i*9) - .5)*w*1.6, top = I.y0 + 14 + (bund - I.y0 - 80)*mtTal(i*6), u = mtBlid(q/.5), z = mtBlid((q - .42)/.58), x = sx + (x1 + 14 - sx)*z, y = (bund - hh) + (top - bund + hh)*u + (gy - top)*z; g.globalAlpha = q > .95 ? (1 - q)*20 : 1; mtVand(g, x, y, i + ur*2); g.globalAlpha = 1; } }
+  else { const n = 2; for(let i = 0; i < n; i++){ const q = (ur*.13 + i/n) % 1; mtVand(g, cx + (i - .5)*w*.9 + 10*Math.sin(ur + i), bund - hh - 8 - 26*Math.sin(q*Math.PI), i + ur); } }
+  mtSkrift(g, `${T} °C`, x0 + 4, lil ? 20 : 30, lil ? 15 : 18, '#ffb39f', 'left', 700); mtSkrift(g, vakPtekst(p) + ' mbar', x1, lil ? 20 : 30, lil ? 16 : 20, '#ffe6ae', 'right', 700);
+  mtSkrift(g, k ? 'Vandet koger' : 'Vandet koger ikke', lil ? B - 10 : x1, lil ? y1 + 16 : H - 22, lil ? 13 : 16, k ? '#5ad19a' : '#9fb4cf', 'right', 700); vakNoegle(g, x0, lil ? y1 + 16 : H - 22, [['N2', 'N₂'], ['O2', 'O₂'], ['H2O', 'H₂O']]);
+  /* grafen: eleverne finder selv punkterne, og så kommer kurven */
+  const a0 = lil ? 44 : gb + 62, a1 = B - 16, b0 = lil ? y1 + 48 : 40, b1 = H - (lil ? 34 : 46), GX = q => a0 + (a1 - a0)*q/45, GY = q => b1 - (b1 - b0)*mtKlem(q, 0, 90)/90, alle = VAK_VT.every(q => VAK.kogt[q]);
+  g.lineWidth = 1; for(let q = 0; q <= 80; q += 20){ g.strokeStyle = 'rgba(160,190,225,.16)'; g.beginPath(); g.moveTo(a0, GY(q)); g.lineTo(a1, GY(q)); g.stroke(); mtSkrift(g, String(q), a0 - 8, GY(q), 13, '#9fb4cf', 'right', 500); } for(let q = 0; q <= 40; q += 10) mtSkrift(g, String(q), GX(q), b1 + 14, 13, '#9fb4cf', 'center', 500);
+  g.strokeStyle = 'rgba(190,212,238,.6)'; g.beginPath(); g.moveTo(a0, b0); g.lineTo(a0, b1); g.lineTo(a1, b1); g.stroke(); mtSkrift(g, 'mbar', a0 - 8, b0 - 14, 13, '#9fb4cf', 'center', 600); mtSkrift(g, '°C', a1, b1 + (lil ? 14 : 32), 13, '#9fb4cf', 'right', 600);
+  if(alle){ g.strokeStyle = '#7fb8ff'; g.lineWidth = 2.6; g.beginPath(); for(let q = 0; q <= 43; q++) q ? g.lineTo(GX(q), GY(vakPs(q))) : g.moveTo(GX(q), GY(vakPs(q))); g.stroke(); mtSkrift(g, 'flydende', GX(12), GY(62), 14, '#9fd0ff', 'center', 700); mtSkrift(g, 'damp', GX(31), GY(13), 14, '#c6d5e8', 'center', 700); }
+  VAK_VT.forEach(q => { if(!VAK.kogt[q]) return; g.beginPath(); g.arc(GX(q), GY(vakPs(q)), 6, 0, 7); g.fillStyle = '#f1c75e'; g.fill(); g.strokeStyle = '#0b1624'; g.lineWidth = 1.5; g.stroke(); lodMrk(g, vakPtekst(vakPs(q)), GX(q) + (q === 5 ? 11 : -12), GY(vakPs(q)) + (q === 5 ? 3 : -14), {til:q === 5 ? 'left' : 'right', px:13, farve:'#ffe6ae'}); });
+  const yp = GY(p); g.strokeStyle = 'rgba(255,179,159,.75)'; g.lineWidth = 1.4; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(GX(T), b1); g.lineTo(GX(T), p > 90 ? b0 : yp); g.stroke(); g.setLineDash([]); if(p > 90){ g.fillStyle = '#ffb39f'; g.beginPath(); g.moveTo(GX(T), b0 - 9); g.lineTo(GX(T) - 6, b0 + 2); g.lineTo(GX(T) + 6, b0 + 2); g.fill(); } else { g.beginPath(); g.arc(GX(T), yp, 5, 0, 7); g.strokeStyle = '#ffb39f'; g.lineWidth = 2.4; g.stroke(); }
+}
+
+/* ============================================================
+   5. EVAKUERINGEN: et regneeksempel med 20 liter anlæg og 10 g vand
+============================================================ */
+const VAK_PU = {V:20, S:{tynd:10, tyk:40}, k:120, bund:.3, vand:10, min:120, fart:6, slut:20};
+function vakSimNy(){ const v = VAK.puV === 'vand' ? VAK_PU.vand*4.615*(VAK.puT + 273.15) : 0; return {min:0, gas:1013, luft:1, damp:0, vand:v, v0:v, T:VAK.puT, S:VAK.puS, V:VAK.puV, pkt:[[0, 1013]], n2:0, stig:0, brudt:[]}; }
+/* gas = nitrogen og luft i mbar, luft = den brøkdel af gassen, der stadig er luft, vand i mbar·L damp */
+function vakSimFrem(q, til){
+  if(vakPuFaerdig(q)) return q;
+  const P = VAK_PU, S = P.S[q.S], ps = vakPs(q.T), dt = .02;
+  while(q.min < til - 1e-9 && q.min < P.min && !vakPuFaerdig(q)){
+    if(q.stig > 0){ const op = Math.min(q.stig, 250*dt*3); q.luft = q.luft*q.gas/(q.gas + op); q.gas += op; q.stig -= op; if(q.stig < 1e-6) q.stig = 0; }
+    else { const E = q.vand > 0 ? Math.min(P.k*Math.max(0, ps - q.damp), q.vand/dt) : 0; q.gas += -S/P.V*(q.gas - P.bund)*dt; q.damp += (E - S*q.damp)/P.V*dt; q.vand = Math.max(0, q.vand - E*dt); }
+    q.min += dt; const l = q.pkt[q.pkt.length - 1]; if(q.min - l[0] >= .3) q.pkt.push([q.min, q.gas + q.damp]);
+  }
+  if(vakPuFaerdig(q)) q.pkt.push([q.min, q.gas + q.damp]);
+  return q;
+}
+const VAK_SPOR = ['#8ea6cc', '#d08fc8', '#e08a5c'];               // de tidligere kurver
+const vakPuP = q => q.gas + q.damp;
+const vakPuNavn = q => (q.V === 'vand' ? '10 g vand' : 'tørt') + ', ' + q.T + ' °C, ' + q.S + ' slange' + (q.n2 ? ', med nitrogen' : '');
+function vakPuNy(){ const s = LOD.sc.vakPuCv; if(VAK.sim && VAK.sim.min > 1){ const n = vakPuNavn(VAK.sim); VAK.spor = VAK.spor.filter(q => vakPuNavn(q) !== n); VAK.spor.push(VAK.sim); if(VAK.spor.length > 3) VAK.spor.shift(); } VAK.sim = null; s.koer = false; s.t = 0; vakPuUd(); lodTegn('vakPuCv'); }
+function vakPuStart(){ vakPuNy(); VAK.sim = vakSimNy(); VAK.spor = VAK.spor.filter(q => vakPuNavn(q) !== vakPuNavn(VAK.sim)); lodForfra('vakPuCv'); vakPuUd(); }
+function vakPuTid(s){ if(VAK.sim){ vakSimFrem(VAK.sim, s.t*VAK_PU.fart); if(vakPuFaerdig(VAK.sim) && VAK.sim.min < VAK_PU.min) s.koer = false; } vakPuUd(); }
+const vakPuFaerdig = q => !q.stig && q.vand <= 0 && vakPuP(q) < .6;
+/* pumpen bliver lukket fra, der kommer tør nitrogen på til 1.013 mbar, og så suger den videre */
+function vakPuBrud(){ const q = VAK.sim, s = LOD.sc.vakPuCv; if(!q || q.min > 100) return; q.stig = Math.max(0, 1013 - vakPuP(q)); q.n2++; q.brudt.push(q.min); s.koer = true; s.t = q.min/VAK_PU.fart; if(ggRoligt()){ s.t = s.slut; vakSimFrem(q, VAK_PU.min); } vakPuUd(); lodTegn('vakPuCv'); }
+function vakLuftTekst(q){ const l = q.gas*q.luft/1013; if(l > .5) return 'al luften'; const n = 1/l, m = Math.pow(10, Math.floor(Math.log10(n)) - 1), r = Math.round(n/m)*m; return '1 ud af ' + (r >= 1e6 ? mbNum(r/1e6, 0) + ' million' + (Math.round(r/1e6) === 1 ? '' : 'er') : mbNum(r, 0)); }
+function vakPuUd(){
+  const q = VAK.sim, s = LOD.sc.vakPuCv, k = lodE('vakPuTxt'); if(!s) return; k.className = 'lod-dom' + (q && vakPuFaerdig(q) ? ' god' : ''); lodVaelgKnap('vakPuV', VAK.puV); lodVaelgKnap('vakPuT', VAK.puT); lodVaelgKnap('vakPuS', VAK.puS);
+  const fri = lodGaettet('vakpump'); lodE('vakPuN2').disabled = !q || q.stig > 0 || q.min > 100 || vakPuP(q) > 100; lodE('vakPuGo').textContent = q ? '↺ Forfra' : '▶ Start pumpen';
+  const p = q ? vakPuP(q) : 1013, ps = q ? vakPs(q.T) : 0;
+  const h = !q ? 'Pumpen er slukket. Der er luft i anlægget ved 1.013 mbar.' : q.stig > 0 ? 'Der kommer tør nitrogen på. Det blander sig med resten af luften og dampen.'
+    : vakPuFaerdig(q) ? `Anlægget er tomt efter <b>${mbNum(q.min, 0)} minutter</b>. Af luften er der ${vakLuftTekst(q)} tilbage.${q.n2 ? '' : ' Prøv at fylde nitrogen på.'}` : q.min >= VAK_PU.min - .1 ? `Efter to timer er der stadig <b>${mbNum(q.vand/q.v0*10, 0)} g vand</b> i anlægget.${fri ? ' Prøv med mere varme eller en tykkere slange.' : ''}`
+    : q.vand > 0 && p < ps*1.15 ? (fri ? `Trykket står stille, mens vandet koger. Der er <b>${mbNum(q.vand/q.v0*10, 0)} g</b> tilbage.` : 'Trykket falder næsten ikke mere. Hvad holder det oppe?') : p > 40 ? 'Pumpen suger luften ud.' : q.V === 'vand' && q.vand <= 0 ? 'Nu falder trykket videre.' : 'Pumpen suger det sidste ud.';
+  const li = VAK.spor.concat(q ? [q] : []).map((S, i) => `<li style="--c:${S === q ? '#f1c75e' : VAK_SPOR[i]}">${vakPuNavn(S)}: ${vakPuFaerdig(S) ? `tomt efter <b>${mbNum(S.min, 0)} min</b>` : S === q && S.min < VAK_PU.min - .1 ? 'i gang' : S.min >= VAK_PU.min - .1 ? 'ikke tomt efter 2 timer' : 'standset'}</li>`).join(''), ul = lodE('vakPuListe'), hu = VAK.spor.length ? li : ''; if(ul.innerHTML !== hu) ul.innerHTML = hu;
+  if(k.innerHTML !== h) k.innerHTML = h; if(!q || vakPuFaerdig(q) || q.min >= VAK_PU.min - .1) lodE('vakPuCv').setAttribute('aria-label', k.textContent + ' ' + (q ? vakPuNavn(q) + '.' : ''));
+}
+function vakPuTegn(g, s, B, H){
+  const lil = B < 560, q = VAK.sim, ur = s.ur, f = vakFase(s, 70); lodBag(g, B, H); const p = q ? vakPuP(q) : 1013, koer = q && s.koer && s.t < s.slut, fri = lodGaettet('vakpump');
+  /* øverst: røret, molekylerne og pumpen */
+  const v = lil ? 9 : 12, x0 = 14, x1 = B - (lil ? 84 : 170), y0 = 12, y1 = lil ? 100 : mtKlem(H*.33, 104, 170), I = vakRoer(g, x0, y0, x1, y1, v, {h:true, v:true}), gy = (y0 + y1)/2, tyk = VAK.puS === 'tyk', sb = tyk ? 17 : 6; g.fillStyle = '#0a1420'; g.fillRect(x1 - v - 1, gy - sb/2, v + 2, sb);
+  const px = B - (lil ? 58 : 112), pb = lil ? 50 : 98; vakSlange(g, [x1 - 1, gy, x1 + (px - x1)*.4, gy - 16, x1 + (px - x1)*.6, gy + 16, px + 4, gy], '#d9b25c', sb); const pl = g.createLinearGradient(0, gy - 32, 0, gy + 32); pl.addColorStop(0, '#4b7fb5'); pl.addColorStop(1, '#1d3a58'); korrRund(g, px + (koer ? .8*Math.sin(ur*60) : 0), gy - 31, pb, 62, 10); g.fillStyle = pl; g.fill(); lodLinjer(g, lil ? 'pumpe' : 'vakuum- pumpe', px + pb/2, gy, pb - 6, lil ? 12 : 14, '#eaf4ff', 700);
+  const r = lil ? 4 : 5.2, sk = z => z <= .02 ? 0 : Math.max(1, Math.round((lil ? 24 : 46)*Math.pow(z/1013, .36))), gas = q ? q.gas : 1013, lu = q ? q.luft : 1, ng = sk(gas), nl = lu > .5 ? ng : Math.max(gas*lu > .05 ? 1 : 0, Math.round(ng*Math.pow(lu, .5)));
+  vakSvaerm(ng, f, I.x0 + 9, I.y0 + 8, I.x1 - 9, I.y1 - 24, (i, x, y, a) => i < nl && i % 5 === 0 ? lodO2m(g, x, y, r, a) : lodN2(g, x, y, r, a)); if(q && q.damp > .05) vakSvaerm(100 + Math.max(2, Math.round((lil ? 14 : 30)*Math.sqrt(q.damp/74))), f, I.x0 + 9, I.y0 + 8, I.x1 - 9, I.y1 - 20, (i, x, y, a) => mtVand(g, x, y, a), 100);
+  const vd = q ? q.vand/(q.v0 || 1) : VAK.puV === 'vand' ? 1 : 0; if(vd > 0){ const w = (I.x1 - I.x0)*.30*Math.sqrt(vd) + 6, h = 17*Math.sqrt(vd) + 3, cx = (I.x0 + I.x1)/2, bo = q && !q.stig && vakPuP(q) < vakPs(q.T)*1.15; g.beginPath(); g.ellipse(cx, I.y1, w, h, 0, Math.PI, 0); g.fillStyle = 'rgba(96,170,250,.85)'; g.fill(); g.strokeStyle = 'rgba(220,240,255,.9)'; g.lineWidth = 1.3; g.stroke(); if(bo) for(let i = 0; i < 8; i++){ const z = (ur*1.2 + mtTal(i)) % 1; vakBoble(g, cx + (mtTal(i*5) - .5)*w*1.6, I.y1 - z*h*1.2, 1.4 + 3*z); } }
+  /* nederst: tryk mod tid */
+  const a0 = lil ? 46 : 62, a1 = B - (lil ? 12 : 22), b0 = y1 + (lil ? 40 : 46), b1 = H - 40, GX = m => a0 + (a1 - a0)*m/VAK_PU.min, L = Math.log10, GY = z => b1 - (b1 - b0)*(L(mtKlem(z, .1, 1300)) + 1)/(L(1300) + 1);
+  [1000, 100, 10, 1, .1].forEach(z => { g.strokeStyle = 'rgba(160,190,225,.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a0, GY(z)); g.lineTo(a1, GY(z)); g.stroke(); mtSkrift(g, mbNum(z, z < 1 ? 1 : 0), a0 - 8, GY(z), 13, '#9fb4cf', 'right', 500); }); for(let m = 0; m <= 120; m += lil ? 60 : 30) mtSkrift(g, String(m), GX(m), b1 + 14, 13, '#9fb4cf', 'center', 500);
+  g.strokeStyle = 'rgba(190,212,238,.6)'; g.beginPath(); g.moveTo(a0, b0 - 4); g.lineTo(a0, b1); g.lineTo(a1, b1); g.stroke(); mtSkrift(g, 'mbar', a0, b0 - 18, 13, '#9fb4cf', 'center', 600); mtSkrift(g, 'minutter', a1, b1 + 30, 13, '#9fb4cf', 'right', 600);
+  g.save(); g.beginPath(); g.rect(a0, b0 - 8, a1 - a0 + 1, b1 - b0 + 9); g.clip(); const tegnK = (S, farve, b) => { g.strokeStyle = farve; g.lineWidth = b; g.lineJoin = 'round'; g.beginPath(); S.pkt.forEach(([m, z], i) => i ? g.lineTo(GX(m), GY(z)) : g.moveTo(GX(m), GY(z))); g.stroke(); };
+  VAK.spor.forEach((S, i) => tegnK(S, VAK_SPOR[i], 2)); if(q){ if(fri && q.V === 'vand'){ g.strokeStyle = 'rgba(159,208,255,.6)'; g.lineWidth = 1.3; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(a0, GY(vakPs(q.T))); g.lineTo(a1, GY(vakPs(q.T))); g.stroke(); g.setLineDash([]); } tegnK(q, '#f1c75e', 3); } g.restore();
+  if(q && fri && q.V === 'vand') lodMrk(g, `vand koger ved ${vakPtekst(vakPs(q.T))} mbar`, a1, GY(vakPs(q.T)) - 14, {til:'right', px:13, farve:'#9fd0ff'});
+  if(q){ g.beginPath(); g.arc(GX(q.min), GY(p), 5, 0, 7); g.fillStyle = '#f1c75e'; g.fill(); }
+  mtSkrift(g, vakPtekst(p) + ' mbar', lil ? a0 + 34 : a0 + 40, b0 - 17, lil ? 16 : 19, '#ffe6ae', 'left', 700); if(q) mtSkrift(g, 'luft tilbage: ' + vakLuftTekst(q), a1, b0 - 17, lil ? 12 : 14, '#a9c0ff', 'right', 600);
+}
+
+/* ============================================================
+   6. HOLD-TESTEN
+============================================================ */
+/* p0 = trykket, da ventilen blev lukket. fugt: stiger mod p1 med tidskonstanten tau. læk: samme stigning hvert minut */
+const VAK_HO = [{T:20, art:'taet', p0:.7, p1:.9, tau:4}, {T:20, art:'fugt', p0:.9, p1:23.4, tau:13}, {T:20, art:'laek', p0:.8, a:1.1}, {T:5, art:'fugt', p0:.8, p1:8.7, tau:12}, {T:20, art:'laek', p0:.7, a:.14}, {T:20, art:'fugt', p0:.8, p1:3.4, tau:14, lidt:1}];
+const vakHoP = (o, m) => o.art === 'laek' ? o.p0 + o.a*m : o.p1 - (o.p1 - o.p0)*Math.exp(-m/o.tau);
+const VAK_ART = [['taet', 'Tæt og tørt'], ['fugt', 'Der er vand tilbage'], ['laek', 'Der er en læk']];
+const VAK_HOT = {
+  taet:() => 'Trykket steg en smule, mens det blev ens i hele anlægget. Så stod det stille under 1&nbsp;mbar. <b>Nu må der kølemiddel på.</b>',
+  fugt:o => (o.lidt ? 'Kurven flader ud ved 3,4&nbsp;mbar, langt under de 23&nbsp;mbar, hvor vand koger ved 20&nbsp;°C. Det sidste vand er altså fordampet, og dampen er der endnu.' : `Kurven flader ud ved ca. ${vakPtekst(o.p1)}&nbsp;mbar. Det er netop vandets damptryk ved ${o.T}&nbsp;°C.`) + ' <b>Fyld tør nitrogen på, lun anlægget, og sug videre.</b>',
+  laek:o => `Trykket stiger ${mbNum(o.a, o.a < 1 ? 2 : 1)}&nbsp;mbar i minuttet hele tiden og flader ikke ud. Det gør det først ved 1.013&nbsp;mbar. ` + (o.a < 1 ? 'Hullet er lille, og i begyndelsen ligner det fugt. ' : '') + '<b>Find lækken med nitrogen under tryk</b>, ikke med vakuum. Vakuum giver højst 1&nbsp;bar at lede med.'};
+function vakHoVaelg(i){ VAK.ho = i; const s = LOD.sc.vakHoCv; if(VAK.hoSvar[i] !== undefined){ s.koer = false; s.t = s.slut; lodTegn('vakHoCv'); } else lodForfra('vakHoCv'); vakHoUd(); }
+function vakHoUd(){
+  const i = VAK.ho, o = VAK_HO[i], v = VAK.hoSvar[i], u = lodE('vakHoUd'), n = Object.keys(VAK.hoSvar).length; lodVaelgKnap('vakHoN', i); lodE('vakHoN').querySelectorAll('button').forEach((b, j) => { b.textContent = j + 1 + (VAK.hoSvar[j] !== undefined ? ' ✓' : ''); });
+  u.className = 'lod-dom' + (v === undefined ? '' : v === o.art ? ' god' : ' skidt');
+  u.innerHTML = v === undefined ? `<p>Anlæg ${i + 1} er <b>${o.T}&nbsp;°C</b>. Hvad viser kurven?</p><div class="vak-svar">${VAK_ART.map(([k, t]) => `<button type="button" data-v="${k}">${t}</button>`).join('')}</div>`
+    : `<p><b class="lod-dh">${v === o.art ? 'Rigtigt' : 'Nej'}: ${VAK_ART.find(q => q[0] === o.art)[1].toLowerCase()}.</b></p><p>${VAK_HOT[o.art](o)}</p>` + (i < 5 ? `<p><button type="button" class="btn" data-naeste="${i + 1}">Næste anlæg</button></p>` : '');
+  lodE('vakHoCv').setAttribute('aria-label', `Trykket i anlæg ${i + 1} den første time efter, at pumpen er slukket: ${[0, 10, 30, 60].map(m => `${vakPtekst(Math.min(99, vakHoP(o, m)))} mbar efter ${m} minutter`).join(', ')}.`); opgMrk('vakhold', 6, n);
+}
+function vakHoTegn(g, s, B, H){
+  const lil = B < 560, i = VAK.ho, o = VAK_HO[i], v = VAK.hoSvar[i], min = 60*s.t/s.slut, p = vakHoP(o, min), f = vakFase(s, 66), ur = s.ur; lodBag(g, B, H);
+  const gb = lil ? B : Math.round(B*.64), a0 = lil ? 40 : 56, a1 = gb - 18, b0 = 46, b1 = (lil ? Math.round(H*.60) : H) - 46, GX = m => a0 + (a1 - a0)*m/60, GY = z => b1 - (b1 - b0)*z/30;
+  for(let z = 0; z <= 30; z += 5){ g.strokeStyle = 'rgba(160,190,225,.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(a0, GY(z)); g.lineTo(a1, GY(z)); g.stroke(); if(z % 10 === 0) mtSkrift(g, String(z), a0 - 8, GY(z), 13, '#9fb4cf', 'right', 500); } for(let m = 0; m <= 60; m += 15) mtSkrift(g, String(m), GX(m), b1 + 14, 13, '#9fb4cf', 'center', 500);
+  g.strokeStyle = 'rgba(190,212,238,.6)'; g.beginPath(); g.moveTo(a0, b0 - 4); g.lineTo(a0, b1); g.lineTo(a1, b1); g.stroke(); mtSkrift(g, 'mbar', a0, b0 - 18, 13, '#9fb4cf', 'center', 600); mtSkrift(g, 'minutter efter, at ventilen blev lukket', a1, b1 + 32, 13, '#9fb4cf', 'right', 600);
+  /* efter svaret: hvor koger vandet ved den temperatur? */
+  if(v !== undefined && o.art !== 'taet'){ const ps = vakPs(o.T); g.strokeStyle = 'rgba(159,208,255,.65)'; g.lineWidth = 1.3; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(a0, GY(ps)); g.lineTo(a1, GY(ps)); g.stroke(); g.setLineDash([]); lodMrk(g, `vand koger ved ${vakPtekst(ps)} mbar`, a0 + 8, GY(ps) - 13, {til:'left', px:13, farve:'#9fd0ff'}); }
+  g.save(); g.beginPath(); g.rect(a0, b0 - 6, a1 - a0 + 2, b1 - b0 + 8); g.clip(); g.strokeStyle = '#f1c75e'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath(); for(let m = 0; m <= min + .01; m += .5) m ? g.lineTo(GX(m), GY(vakHoP(o, m))) : g.moveTo(GX(0), GY(o.p0)); g.stroke(); g.restore(); if(GY(p) > b0 - 6){ g.beginPath(); g.arc(GX(min), GY(p), 5, 0, 7); g.fillStyle = '#f1c75e'; g.fill(); }
+  mtSkrift(g, `${vakPtekst(p)} mbar`, a1, b0 - 18, lil ? 15 : 19, '#ffe6ae', 'right', 700); mtSkrift(g, `${o.T} °C`, a0 + 34, b0 - 18, lil ? 14 : 16, '#ffb39f', 'left', 700);
+  /* røret: hvad der kommer ind, ser eleven først efter svaret */
+  const x0 = lil ? 14 : gb + 14, x1 = B - 16, y0 = lil ? b1 + 62 : H*.30, y1 = H - (lil ? 32 : H*.26), w = lil ? 9 : 13, I = vakRoer(g, x0, y0, x1, y1, w, {h:true, v:true}), my = (y0 + y1)/2, vis = v !== undefined, r = lil ? 4.4 : 5.4;
+  lodLinjer(g, !vis ? 'Ventilen er lukket' : o.art === 'taet' ? 'Der kommer ingen nye molekyler' : o.art === 'fugt' ? 'Vand koger inde i anlægget' : 'Luft kommer ind udefra', (x0 + x1)/2, lil ? y0 - 12 : y0 - 24, x1 - x0, lil ? 13 : 15, vis ? (o.art === 'taet' ? '#5ad19a' : '#ffb39f') : '#9fb4cf', 700);
+  if(!vis){ mtSkrift(g, '?', (x0 + x1)/2, my, lil ? 34 : 54, 'rgba(159,180,207,.55)', 'center', 700); return; }
+  vakSvaerm(2, f, I.x0 + 9, I.y0 + 8, I.x1 - 9, I.y1 - 12, (j, x, y, a) => lodN2(g, x, y, r, a)); const n = mtKlem(Math.round(p*.9), 0, lil ? 14 : 22);
+  if(o.art === 'fugt'){ vakSvaerm(100 + Math.max(3, n), f, I.x0 + 9, I.y0 + 8, I.x1 - 9, I.y1 - 18, (j, x, y, a) => mtVand(g, x, y, a), 100); if(!o.lidt){ const c = (I.x0 + I.x1)/2; g.beginPath(); g.ellipse(c, I.y1, (I.x1 - I.x0)*.27, 13, 0, Math.PI, 0); g.fillStyle = 'rgba(96,170,250,.85)'; g.fill(); g.strokeStyle = 'rgba(220,240,255,.9)'; g.lineWidth = 1.3; g.stroke(); } }
+  if(o.art === 'laek'){ vakSvaerm(200 + Math.max(4, n), f, I.x0 + 9, I.y0 + 8, I.x1 - 9, I.y1 - 12, (j, x, y, a) => j % 5 === 1 ? lodO2m(g, x, y, r, a) : lodN2(g, x, y, r, a), 200); const lx = x0 + (x1 - x0)*.66, hb = o.a > 1 ? 9 : 4; g.fillStyle = '#0a1420'; g.fillRect(lx - hb/2, y1 - w - 1, hb, w + 2); for(let j = 0; j < (o.a > 1 ? 5 : 2); j++){ const q = (ur*.55 + j/(o.a > 1 ? 5 : 2)) % 1, yy = y1 + 44 - (w + 74)*q; g.globalAlpha = Math.min(1, q*4)*(q > .9 ? (1 - q)*10 : 1); (j % 5 === 1 ? lodO2m : lodN2)(g, lx + Math.sin(j*2.4)*16*(1 - q)*(yy > y1 ? 1 : .2), yy, r, j + ur); g.globalAlpha = 1; } }
+}
+
+/* ============================================================
+   7. HELE JOBBET
+============================================================ */
+const VAK_JOB = [['n2', 'Fyld tør nitrogen på til prøvetrykket'], ['saebe', 'Smør sæbevand på alle samlinger'], ['vent', 'Lad trykket stå, og skriv tryk og temperatur ned'], ['slip', 'Slip nitrogenet ud'], ['sug', 'Sug anlægget tomt fra både høj- og lavtrykssiden'], ['hold', 'Luk ventilen, stop pumpen, og se, om vakuummet holder'], ['koel', 'Fyld kølemiddel på'], ['start', 'Start kompressoren']];
+const VAK_JOBR = [5, 2, 7, 0, 4, 6, 1, 3];
+function vakJoHvorfor(id){
+  const har = q => VAK.plan.includes(q);
+  return id === 'saebe' ? 'Der er intet tryk i røret endnu, så der kommer ingen bobler.' : id === 'vent' ? (har('n2') ? 'Led først efter lækker med sæbevand. Ellers kan du vente en hel nat på et anlæg, der er utæt.' : 'Der er ikke noget tryk at holde øje med endnu.')
+    : id === 'slip' ? (har('n2') ? 'Trykket skal blive, til du ved, at anlægget er tæt.' : 'Der er ikke noget nitrogen i anlægget endnu.') : id === 'sug' ? (har('n2') ? (har('vent') ? 'Der er stadig nitrogen under tryk. Det må ikke komme ind i vakuumpumpen.' : 'Du ved ikke endnu, om anlægget er tæt.') : 'Vakuum trækker højst med 1 bar. Du finder lækkerne bedre med et højt tryk indefra.')
+    : id === 'hold' ? 'Der er ikke noget vakuum at holde øje med endnu.' : id === 'koel' ? (har('sug') ? 'Du ved ikke endnu, om vakuummet holder. Der kan være vand tilbage.' : har('n2') && !har('slip') ? 'Anlægget er fyldt med nitrogen.' : 'Der er luft og måske vand i røret endnu.')
+    : har('sug') ? 'Start aldrig kompressoren i vakuum. Motoren og kompressoren kan tage skade.' : 'Der er ikke kølemiddel i anlægget endnu.'; }
+function vakJoKlik(id){ const naeste = VAK_JOB[VAK.plan.length][0]; if(id === naeste){ VAK.plan.push(id); VAK.nej = null; } else VAK.nej = id; vakJoUd(); }
+function vakJoUd(){
+  const n = VAK.plan.length, alle = n === VAK_JOB.length, u = lodE('vakJoUd');
+  lodE('vakJoValg').innerHTML = VAK_JOBR.map(i => VAK_JOB[i]).filter(q => !VAK.plan.includes(q[0])).map(([k, t]) => `<button type="button" data-k="${k}" class="${VAK.nej === k ? 'nej' : ''}">${t}</button>`).join('');
+  lodE('vakJoPlan').innerHTML = VAK_JOB.map((q, i) => `<li class="${i < n ? 'sat' : ''}">${i < n ? q[1] : i === n ? 'Hvad gør du nu?' : ''}</li>`).join('');
+  u.className = 'lod-dom' + (alle ? ' god' : VAK.nej ? ' skidt' : '');
+  u.innerHTML = alle ? '<p><b class="lod-dh">Anlægget er klar.</b> Først tæt, så tørt og tomt, og til sidst kølemiddel.</p><p><button type="button" class="btn" data-forfra="1">↺ Forfra</button></p>' : VAK.nej ? `<p><b class="lod-dh">Ikke endnu.</b> ${vakJoHvorfor(VAK.nej)}</p>` : n ? `<p>${n} af 8 er på plads.</p>` : '<p>Klik på det, du gør først.</p>';
+}
+
+/* ============================================================
+   8. HVIS DU SPRINGER OVER
+============================================================ */
+const VAK_SP = {
+  luft:{h:'Luft i kondensatoren', t:'Kølemidlet bliver til væske og løber videre. Det gør luften ikke, så den samler sig i kondensatoren. Dens tryk bliver lagt oven i kølemidlets (Daltons lov): 10,2&nbsp;+&nbsp;4,3&nbsp;=&nbsp;<b>14,5&nbsp;bar absolut</b> ved 40&nbsp;°C for R134a. Kompressoren skal arbejde mod det højere tryk hele tiden, og den bruger mere strøm.', l:''},
+  vand:{h:'Is og syre', t:'I ekspansionsventilen kan temperaturen falde under 0&nbsp;°C. Så fryser vandet til <b>is</b>, der stopper hullet. I POE-olien reagerer vandet med esteren og danner <b>syre</b>, som tærer på kobberet og på isoleringen i motoren:', f:'ester + H₂O ⇌ syre + alkohol', l:'<p>Se mere under <button type="button" class="nyt-link" onclick="showTab(\'olie\');visUnderfane(\'olie\',\'hydro\')">Vand i olien</button> og <button type="button" class="nyt-link" onclick="showTab(\'sb\');visUnderfane(\'sb\',\'anlaeg\')">Syre i køleanlægget</button>.</p>'},
+  laek:{h:'Kølemidlet siver ud', t:'Kølekapaciteten falder, og kunden ringer igen. En læk med fluorholdige kølemidler skal repareres uden unødigt ophold. Er anlægget omfattet af kravet om lækagekontrol, skal det kontrolleres igen, tidligst efter 24&nbsp;timers drift og senest en måned efter reparationen (artikel 4, stk. 5).', l:''}};
+function vakSpUd(){ const o = VAK_SP[VAK.sp]; lodVaelgKnap('vakSp', VAK.sp); lodE('vakSpUd').className = 'lod-dom skidt'; lodE('vakSpUd').innerHTML = `<p><b class="lod-dh">${o.h}</b></p><p>${o.t}</p>${o.f ? `<div class="lod-form">${o.f}</div>` : ''}${o.l}`; lodE('vakSpCv').setAttribute('aria-label', {luft:'Kondensatoren. R134a bliver til væske, og luften samler sig for enden. Trykket er 14,5 bar i stedet for 10,2.', vand:'Ekspansionsventilen, hvor vand er frosset til is i hullet, og olien, hvor der er dannet syre.', laek:'En utæt samling, hvor kølemidlet slipper ud.'}[VAK.sp]); lodForfra('vakSpCv'); }
+function vakSpTegn(g, s, B, H){
+  const lil = B < 560, ur = s.ur, f = vakFase(s, 58), t = s.t, v = lil ? 11 : 15; lodBag(g, B, H);
+  if(VAK.sp === 'luft'){
+    const mr = lil ? 40 : mtKlem(H*.16, 46, 66), my = mr*1.1 + 8, x0 = 14, x1 = B - 14, y0 = my + mr*1.1 + 40, y1 = H - 44, I = vakRoer(g, x0, y0, x1, y1, v, {h:true}), q = mtBlid(t/6), nl = Math.round((lil ? 12 : 24)*q), lg = I.x1 - (I.x1 - I.x0)*(.08 + .30*q);
+    /* væsken ved bunden og i enden, og kølemidlet, der kommer ind fra venstre */
+    const vh = lil ? 20 : 28; g.fillStyle = 'rgba(159,208,255,.32)'; g.beginPath(); g.moveTo(I.x0, I.y1); g.lineTo(I.x0 + 20, I.y1 - 4); g.lineTo(I.x1, I.y1 - vh); g.lineTo(I.x1, I.y1); g.closePath(); g.fill(); for(let i = 0; i < Math.round((I.x1 - I.x0)/34); i++){ const u = (i/Math.round((I.x1 - I.x0)/34) + ur*.02) % 1; vakKm(g, I.x0 + 16 + (I.x1 - I.x0 - 26)*u, I.y1 - 5 - vh*.42*u, lil ? 3.4 : 4.2, i + ur*.3); }
+    vakSvaerm(Math.round((lil ? 9 : 18)), f, I.x0 + 12, I.y0 + 12, Math.max(I.x0 + 80, lg - 8), I.y1 - vh - 10, (i, x, y, a) => vakKm(g, x, y, lil ? 3.8 : 4.8, a)); vakSvaerm(200 + nl, f, lg, I.y0 + 10, I.x1 - 10, I.y1 - vh - 8, (i, x, y, a) => i % 5 === 1 ? lodO2m(g, x, y, lil ? 4.4 : 5.4, a) : lodN2(g, x, y, lil ? 4.4 : 5.4, a), 200);
+    g.fillStyle = '#c98a4e'; const mx = lil ? 62 : B*.2; g.fillRect(mx - 5, my + mr, 10, y0 - my - mr + 2); const p = 10.2 + 4.3*q; vakMano(g, mx, my, mr, p, 20, {trin:5, ven:10.2, px:lil ? 13 : 16, tal:mbNum(p, 1) + ' bar abs'});
+    const tx = mx + mr*1.1 + 26; if(lil){ mtSkrift(g, 'uden luft: 10,2', tx, my - 12, 13, '#5ad19a', 'left', 600); mtSkrift(g, `fra luften: ${mbNum(4.3*q, 1)}`, tx, my + 12, 13, '#a9c0ff', 'left', 600); } else { mtSkrift(g, 'R134a ved 40 °C: 10,2 bar', tx, my - 14, 16, '#5ad19a', 'left', 600); mtSkrift(g, `luftens tryk: ${mbNum(4.3*q, 1)} bar`, tx, my + 14, 16, '#a9c0ff', 'left', 600); }
+    vakNoegle(g, x0, H - 20, [['km', 'R134a'], ['N2', 'N₂'], ['O2', 'O₂']]); return; }
+  if(VAK.sp === 'vand'){
+    /* venstre: ventilen. Højre: olien */
+    const gb = lil ? B : B*.54, y0 = lil ? 34 : H*.30, y1 = lil ? H*.44 : H*.84, my = (y0 + y1)/2, x0 = 12, x1 = gb - 14, mx = (x0 + x1)/2, q = mtBlid((t - .8)/4.5), I = vakRoer(g, x0, y0, x1, y1, v), hul = lil ? 13 : 18;
+    const ms = g.createLinearGradient(0, y0, 0, y1); ms.addColorStop(0, '#f0d48c'); ms.addColorStop(1, '#7a5418'); [[I.y0, my - hul/2, 1], [I.y1, my + hul/2, -1]].forEach(([a, b]) => { g.beginPath(); g.moveTo(mx - 46, a); g.lineTo(mx - 9, b); g.lineTo(mx + 9, b); g.lineTo(mx + 46, a); g.closePath(); g.fillStyle = ms; g.fill(); g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 1; g.stroke(); });
+    g.fillStyle = 'rgba(159,208,255,.28)'; g.beginPath(); g.moveTo(I.x0, I.y0); g.lineTo(mx - 46, I.y0); g.lineTo(mx - 9, my - hul/2); g.lineTo(mx - 9, my + hul/2); g.lineTo(mx - 46, I.y1); g.lineTo(I.x0, I.y1); g.closePath(); g.fill();
+    const fart = 1 - .93*q; s.fl = (s.fl || 0) + Math.max(0, Math.min(.06, ur - (s.urV || 0)))*fart; s.urV = ur; for(let i = 0; i < (lil ? 14 : 24); i++){ const u = (s.fl*.22 + i/(lil ? 14 : 24)) % 1, x = I.x0 + 10 + (I.x1 - I.x0 - 20)*u, aa = mtTal(i*5) - .5, ty = Math.abs(x - mx) < 50 ? .12 + .88*Math.abs(x - mx)/50 : 1; if(q > .85 && x > mx - 12 && i % 5) continue; vakKm(g, x, my + aa*(I.y1 - I.y0 - 26)*ty, lil ? 3.2 : 4, i + s.fl*2); }
+    if(q > .02){ for(let i = 0; i < 16; i++){ const a = i*2.4, d = (4 + 13*mtTal(i*3))*q, x = mx + 13 + Math.cos(a)*d*1.3, y = my + Math.sin(a)*d; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(232,246,255,.92)'; g.beginPath(); for(let j = 0; j < 6; j++){ const z = j*Math.PI/3; g.lineTo(Math.cos(z)*7*q, Math.sin(z)*7*q); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(120,180,230,.9)'; g.lineWidth = 1; g.stroke(); g.restore(); } if(q > .6) lodMrk(g, 'is', mx + 52, my, {farve:'#dff1ff', px:15}); }
+    mtSkrift(g, 'ekspansionsventilen', mx, lil ? 17 : y0 - 42, lil ? 14 : 16, '#ffe6ae', 'center', 700); if(!lil){ mtSkrift(g, 'væske', x0 + 4, y0 - 14, 13, '#9fd0ff', 'left', 600); mtSkrift(g, 'under 0 °C', x1, y0 - 14, 13, '#9fd0ff', 'right', 600); }
+    const ox = lil ? 12 : gb + 10, ob = B - ox - 14, oy = lil ? H*.56 : y0 - 10, oh = lil ? H*.36 : y1 - y0 + 34; mtSkrift(g, 'olien', ox + ob/2, lil ? H*.51 : y0 - 42, lil ? 14 : 16, '#ffe6ae', 'center', 700); korrRund(g, ox, oy, ob, oh, 12); g.strokeStyle = 'rgba(215,230,245,.7)'; g.lineWidth = 2; g.stroke(); const ol = g.createLinearGradient(0, oy, 0, oy + oh), sy = mtBlid((t - 2)/5); ol.addColorStop(0, korrBland('#e0a93a', 0, .35*sy)); ol.addColorStop(1, korrBland('#8f5f14', 0, .55*sy)); g.save(); korrRund(g, ox + 2, oy + 2, ob - 4, oh - 4, 10); g.clip(); g.fillStyle = ol; g.fillRect(ox, oy + oh*.12, ob, oh); g.restore();
+    const n = lil ? 6 : 9; for(let i = 0; i < n; i++){ const x = ox + ob*(.2 + .3*(i % 3) + .05*(Math.floor(i/3) % 2)) + 6*Math.sin(ur*.7 + i*1.7), y = oy + oh*(.28 + .24*Math.floor(i/3)*(lil ? 1.5 : 1)) + 5*Math.sin(ur*.9 + i*2), sur = t > 2 + i*.5; if(sur) lodMrk(g, i % 2 ? 'alkohol' : 'syre', x, y, {px:13, farve:i % 2 ? '#e9ddff' : '#ffb39f', kant:i % 2 ? null : '#ff9d83'}); else mtVand(g, x, y, i + ur*.5); } return; }
+  /* lækken */
+  const y0 = H*.42, y1 = H*.84, x0 = 14, x1 = B - 14, lx = B*.55, I = vakRoer(g, x0, y0, x1, y1, v), q = mtBlid(t/7), n = Math.round((lil ? 14 : 30)*(1 - .55*q)); [y0 - 9, y1 - 1].forEach((y, i) => { lodMetal(g, z => z.rect(lx - 66, y, 132, 10), vakCu(), y, y + 10, {x0:lx - 66, x1:lx + 66}); g.fillStyle = '#e3e7ec'; g.fillRect(lx - 70, y, 5, 10); if(i) g.fillRect(lx + 65, y, 5, 10); });
+  vakSvaerm(n, f, I.x0 + 14, I.y0 + 14, I.x1 - 14, I.y1 - 14, (i, x, y, a) => vakKm(g, x, y, lil ? 3.8 : 5, a)); g.fillStyle = '#0a1420'; g.fillRect(lx + 64, y0 - 10, 7, v + 12);
+  for(let i = 0; i < 9; i++){ const u = (ur*.26 + i/9) % 1; g.globalAlpha = Math.min(1, u*6)*(1 - u); vakKm(g, lx + 67 + Math.sin(i*2.1 + u*2)*(lil ? 40 : 90)*u, y0 + v - (y0 + v - 16)*u, lil ? 3.8 : 5, i + ur); g.globalAlpha = 1; }
+  mtSkrift(g, 'en samling, der ikke blev prøvet', x0 + 4, y0 - 26, lil ? 13 : 15, '#c6d5e8', 'left', 600); vakNoegle(g, x0, H - 18, [['km', 'R134a']]);
+}
+
+/* ---------- knapper og start ---------- */
+const VAK_GAET = ['vakprove', 'vaklaek', 'vakvand', 'vakpump', 'vakhold'];
+function vakByg(){
+  lodScene('vakGasCv', {hoejde:lodHoej(330, 360, 500), tegn:vakGasTegn, slut:8, koer:false});
+  lodScene('vakPrCv', {hoejde:lodHoej(330, 330, 500), tegn:vakPrTegn});
+  lodScene('vakLkCv', {hoejde:lodHoej(400, 350, 560), tegn:vakLkTegn});
+  lodScene('vakHiCv', {hoejde:B => 190, tegn:vakHiTegn});
+  lodScene('vakVaCv', {hoejde:lodHoej(440, 330, 480), tegn:vakVaTegn});
+  lodScene('vakPuCv', {hoejde:B => B < 560 ? 390 : mtKlem(window.innerHeight - 340, 300, 560), tegn:vakPuTegn, slut:VAK_PU.slut, koer:false, paaTid:vakPuTid});
+  lodScene('vakHoCv', {hoejde:lodHoej(430, 330, 480), tegn:vakHoTegn, slut:7});
+  lodScene('vakSpCv', {hoejde:lodHoej(360, 330, 460), tegn:vakSpTegn, slut:8});
+
+  lodKnapper('vakGas', VAK_GASR.map(k => [k, {O2:'oxygen', luft:'trykluft', km:'kølemiddel', N2:'nitrogen'}[k]]), v => { VAK.gas = v; const s = LOD.sc.vakGasCv; s.koer = false; s.t = VAK.gasSvar[v] === undefined ? 0 : s.slut; vakGasUd(); });
+  lodE('vakGasUd').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.igen) lodForfra('vakGasCv'); else { VAK.gasSvar[VAK.gas] = b.dataset.v; vakGasUd(); lodForfra('vakGasCv'); const n = lodE('vakGasUd').querySelector('button'); if(!e.detail && n) n.focus({preventScroll:true}); } });
+
+  lodE('vakT').addEventListener('input', e => vakSaetT(+e.target.value));
+  lodE('vakPrOpg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b || b.type === 'submit') return; const d = b.dataset;
+    if(d.nr !== undefined){ vakPrVaelg(+d.nr === VAK.opg ? null : +d.nr); const n = VAK.opg === null ? lodE('vakPrOpg').querySelector('button') : lodE('vakPrInd') || lodE('vakPrOpg').querySelector('.vak-nr .on'); if(n) n.focus({preventScroll:true}); }
+    else if(d.vis){ const S = VAK.pr[VAK.opg]; S.ven = S.vist = true; vakPrUd(); vakGlid(VAK_PR[VAK.opg].T2); lodE('vakPrOpg').querySelector('[data-dom]').focus({preventScroll:true}); }
+    else if(d.dom !== undefined){ VAK.pr[VAK.opg].dom = +d.dom; vakPrUd(); vakPrLab(); lodTegn('vakPrCv'); const n = lodE('vakPrOpg').querySelector('p [data-nr]'); if(n) n.focus({preventScroll:true}); } });
+  lodE('vakPrOpg').addEventListener('submit', e => { e.preventDefault(); vakPrTjek(lodE('vakPrInd').value); });
+
+  const lk = lodE('vakLkKnap'); lk.innerHTML = VAK_LED.map(([n, a, b], i) => `<button type="button" data-i="${i}" style="left:${a*100}%;top:${b*100}%" aria-label="Smør sæbevand på ${n}" title="${n}"></button>`).join(''); lk.addEventListener('click', e => { const b = e.target.closest('button'); if(b) vakLkSmoer(+b.dataset.i); });
+  lodE('vakLkTal').addEventListener('click', e => { if(e.target.closest('button')) vakLkNy(); });
+
+  lodKnapper('vakVaT', VAK_VT.map(T => [T, T + ' °C']), v => vakVaTsaet(+v)); lodE('vakVaP').addEventListener('input', e => vakVaSaet(+e.target.value));
+
+  lodKnapper('vakPuV', [['vand', '10 g vand'], ['toer', 'ingen vand']], v => { VAK.puV = v; vakPuNy(); }); lodKnapper('vakPuT', [5, 20, 40].map(T => [T, T + ' °C']), v => { VAK.puT = +v; vakPuNy(); }); lodKnapper('vakPuS', [['tynd', 'tynd'], ['tyk', 'tyk']], v => { VAK.puS = v; vakPuNy(); });
+  lodE('vakPuGo').addEventListener('click', vakPuStart); lodE('vakPuN2').addEventListener('click', vakPuBrud);
+
+  lodKnapper('vakHoN', VAK_HO.map((o, i) => [i, i + 1]), v => vakHoVaelg(+v));
+  lodE('vakHoUd').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.naeste){ vakHoVaelg(+b.dataset.naeste); if(!e.detail) lodE('vakHoUd').querySelector('button').focus({preventScroll:true}); return; } VAK.hoSvar[VAK.ho] = b.dataset.v; const s = LOD.sc.vakHoCv; s.t = s.slut; vakHoUd(); lodTegn('vakHoCv'); const n = lodE('vakHoUd').querySelector('button'); if(!e.detail && n) n.focus({preventScroll:true}); });
+
+  lodE('vakJoValg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; vakJoKlik(b.dataset.k); if(!e.detail){ const n = lodE('vakJoValg').querySelector(VAK.nej ? `[data-k="${VAK.nej}"]` : 'button') || lodE('vakJoUd').querySelector('button'); if(n) n.focus({preventScroll:true}); } });
+  lodE('vakJoUd').addEventListener('click', e => { if(e.target.closest('[data-forfra]')){ VAK.plan = []; VAK.nej = null; vakJoUd(); if(!e.detail) lodE('vakJoValg').querySelector('button').focus({preventScroll:true}); } });
+  lodKnapper('vakSp', [['luft', 'luft i anlægget'], ['vand', 'vand i anlægget'], ['laek', 'en læk']], v => { VAK.sp = v; vakSpUd(); });
+}
+function initVak(){
+  if(!VAK.klar){
+    if(!lodE('view-vak')) return;
+    VAK.klar = true; vakByg(); VAK_GAET.forEach(pfasGaetFokus); vakGasUd(); vakSaetT(20); vakPrUd(); vakLkNy(); vakVaTsaet(20); vakPuUd(); vakHoUd(); vakJoUd(); vakSpUd();
+    /* forklaringen kan have et lærred, og evakueringens tekst afhænger af gættet */
+    lodE('view-vak').addEventListener('click', e => { if(e.target.closest('.gaet,.gaet-vent')) requestAnimationFrame(() => { vakPuUd(); lodStart(); }); });
+    window.addEventListener('resize', () => { clearTimeout(VAK.str); VAK.str = setTimeout(() => { if(VAK.klar) lodStart(); }, 120); });
+  }
+  VAK_GAET.forEach(gaetInit); vakPuUd();
   lodStart();
 }
 
@@ -38443,6 +39196,7 @@ const LR_FANE = {
   quiz:"Quizzen", fridge:"Kølemidler", phlogp:"h log p sammenligning",
   olie:"Olie", tewi:"TEWI", gw:"Stråling & drivhus", ptable:"Periodisk system",
   fase:"Fasediagrammer", el:"Ellære", pfas:"PFAS og HFO", lod:"Lodning og svejsning",
+  vak:"Tæthedsprøvning og evakuering",
   mis:"Missioner"
 };
 
@@ -40964,7 +41718,7 @@ window.LR._traekFra = w => { try{ w.addEventListener('dragenter', slipInd); w.ad
 const SPOR = {
   forloeb: ['elev','mis','quiz'],
   kemi:    ['build','mol','salt','rx','sb','korr','gas','ptable'],
-  koel:    ['fridge','olie','flaske','lod','sik','phlogp','gw','tewi'],
+  koel:    ['fridge','olie','flaske','lod','vak','sik','phlogp','gw','tewi'],
   ekstra:  ['el','fase','pfas']
 };
 const SPOR_FOR = {};
@@ -41052,6 +41806,15 @@ const UNDERFANER = {
     ['flamme', 'Flammen',                  [5]],
     ['svejs',  'Svejsning',                [6]],
     ['foer',   'Før du tænder',            [7, 8]]
+  ],
+  vak: [
+    ['gas',    'Hvilken gas?',             [1]],
+    ['prove',  'Trykprøven',               [2]],
+    ['laek',   'Find lækken',              [3]],
+    ['vand',   'Vand i vakuum',            [4]],
+    ['pumpe',  'Evakueringen',             [5]],
+    ['hold',   'Hold-testen',              [6]],
+    ['job',    'Hele jobbet',              [7, 8]]
   ],
   gas: [
     ['formel', 'pV = nRT',            [1]],
