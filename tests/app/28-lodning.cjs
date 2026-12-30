@@ -11,7 +11,7 @@ const FUGER = [[10, 'hel', 'ren', 'Hele fugen er fyldt', 1], [3, 'hel', 'ren', '
 const FEJL = ['mano', 'n2', 'acet', 'kasse', 'luft', 'slukker', 'stang'], IORDEN = ['oxy', 'brille'];
 const GIFTIG = {R134a:1, R32:1, R22:1, R290:0, R744:0};
 /* det, der ville røbe svaret, hvis det stod fremme, før der er gættet */
-const ROEBER = {maal:/kun loddet|metalbinding|loddet smelter/i, fuge:/kapillar|\bsug|trækker/i, nitro:/glødeskal|kobberoxid|sort skal/i, flamme:/fra luften|5 O₂ fra/i, svejs:/væk|når smelten|porer/i};
+const ROEBER = {maal:/kun loddet|metalbinding|loddet smelter/i, fuge:/kapillar|\bsug|trækker/i, nitro:/glødeskal|kobberoxid|sort skal/i, flamme:/fra luften|5 O₂ fra/i, metode:/afgiver oxygen|aktiv|2 CO + O₂|glasøer/i, svejs:/væk|når smelten|porer/i, lys:/70 %|minus til plus|smelter/i};
 
 /* går antallet af atomer op på begge sider? */
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
@@ -52,7 +52,7 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   const fane = async () => {
     const {page, ctx, fejl, net} = await A.aaben(b, 1366, 680); await A.vis(page, ['fridge', null]); await page.waitForTimeout(80); await A.mus(page, '#tab-lod');
     t.sand(await page.evaluate(() => document.getElementById('view-lod').getClientRects().length > 0 && document.querySelector('#tab-lod').classList.contains('active')), 'fanen åbner under Køleteknik');
-    t.lig(await page.evaluate(() => document.querySelectorAll('#ufr-lod .uf-knap').length), 7, 'fanen har syv afsnit');
+    t.lig(await page.evaluate(() => document.querySelectorAll('#ufr-lod .uf-knap').length), 9, 'fanen har ni afsnit');
     t.sand(await page.evaluate(() => /Baggas/.test(document.getElementById('ufr-lod').innerText)), 'baggas er et afsnit for sig');
 
     /* temperaturen: hvad er smeltet i de tre samlinger? */
@@ -134,9 +134,9 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
     A.ingenFejl(t, fejl); await ctx.close();
   };
 
-  /* ---------- svejsning: 12 kombinationer ---------- */
+  /* ---------- TIG: 12 kombinationer af rør, gas og baggas ved en strøm, der passer (test 30 prøver strømmen) ---------- */
   const svejs = async () => {
-    const {page, ctx, fejl} = await A.aaben(b, 1366, 680); await A.vis(page, ['lod', 'svejs']); await page.waitForTimeout(80); let n = 0;
+    const {page, ctx, fejl} = await A.aaben(b, 1366, 680); await A.vis(page, ['lod', 'svejs']); await page.waitForTimeout(80); await skyd(page, 'lodSvA', 75); let n = 0;
     for(const ror of ['sort', 'rustfri']) for(const gas of ['argon', 'blaes', 'ingen']) for(const bag of ['luft', 'argon']){
       await A.mus(page, '#lodSvRor [data-v="' + ror + '"]'); await A.mus(page, '#lodSvGas [data-v="' + gas + '"]'); await A.mus(page, '#lodSvBag [data-v="' + bag + '"]'); await A.mus(page, '#lodSvGo'); if(n++) await SPOL(page, 'lodSvCv'); else await slut(page, 'lodSvCv');
       const u = await txt(page, 'lodSvUd'), hvor = [ror, gas, bag].join('/') + ': ', ok = gas === 'argon' && !(ror === 'rustfri' && bag === 'luft'), T = (await page.evaluate(LAES, 'lodSvCv')).tekst;
@@ -179,9 +179,9 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
       await page.click('#ufp-lod-' + k + ' .gaet-svar button:nth-child(2)'); t.sand(await page.evaluate(k => document.querySelector('#ufp-lod-' + k + ' .gaet-forkl').getClientRects().length > 0, k), k + ': forklaringen kommer, når der er gættet');
       t.sand(await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), q = s => p.querySelector(s).getBoundingClientRect(); return q('.lod-f').right <= q('.lod-h').left && q('.lod-f').top >= q('.lod-v').bottom && q('.lod-f').top - q('.lod-v').bottom < 30; }, k), k + ': forklaringen ligger lige under tegningen, ved siden af svarene'); }
     const R = await page.evaluate(() => { const ud = Object.values(LOD_RX).concat(LOD_KM.map(k => k.f)), re = /(?:[\dA-Z½(][\w₀-₉()½]*(?: [A-Z][\w₀-₉()]*)?(?: \+ )?)+ → [^.;:]+/g; document.querySelectorAll('#view-lod .lod-form').forEach(e => e.textContent.split('\n').forEach(l => ud.push(l)));
-      ['argon'].forEach(() => { LOD.ror = 'rustfri'; LOD.bag = 'luft'; ud.push(lodSvDom().R[2]); }); ud.push(lodFlamType(1.5).t.match(re)[0]); document.querySelectorAll('#view-lod .lod-form > *').forEach(e => ud.push(e.textContent));
+      ['argon'].forEach(() => { LOD.ror = 'rustfri'; LOD.bag = 'luft'; LOD.amp = 75; ud.push(lodSvDom().R[2]); }); ud.push(lodFlamType(1.5).t.match(re)[0]); document.querySelectorAll('#view-lod .lod-form > *').forEach(e => ud.push(e.textContent));
       return [...new Set(ud.map(q => { const m = q.replace(/\u00a0/g, ' ').match(/[\d½]*\s?[A-Z][A-Za-z₀-₉()]*(?: \+ [\d½]*\s?[A-Z][A-Za-z₀-₉()]*)* → [\d½]*\s?[A-Z][A-Za-z₀-₉()]*(?: \+ [\d½]*\s?[A-Z][A-Za-z₀-₉()]*)*/); return m && m[0].trim(); }).filter(Boolean))]; });
-    t.sand(R.length >= 13, 'reaktionsskemaerne er fundet (' + R.length + ')'); for(const r of R) t.sand(stemmer(r), 'atomerne går op: ' + r); t.sand(!stemmer('2 Cu + O₂ → 2 Cu₂O') && stemmer('CuO + B₂O₃ → Cu(BO₂)₂'), 'testen kan selv se et skema, der ikke stemmer');
+    t.sand(R.length >= 17, 'reaktionsskemaerne er fundet (' + R.length + ')'); for(const r of R) t.sand(stemmer(r), 'atomerne går op: ' + r); t.sand(!stemmer('2 Cu + O₂ → 2 Cu₂O') && stemmer('CuO + B₂O₃ → Cu(BO₂)₂'), 'testen kan selv se et skema, der ikke stemmer');
     const L = await page.evaluate(() => { const rod = document.getElementById('view-lod'), s = LOD_FEJL.map(f => f.k || '').join(' '), d = document.createElement('div'); d.innerHTML = s; return {h:[...rod.querySelectorAll('a[href^="http"]'), ...d.querySelectorAll('a')].map(a => [a.href, a.target, a.rel]), x:(rod.textContent + ' ' + d.textContent).replace(/\s+/g, ' ')}; });
     t.sand(L.h.length >= 5 && L.h.every(q => /^https:/.test(q[0]) && q[1] === '_blank' && /noopener/.test(q[2])), 'kilderne åbner i et nyt vindue');
     for(const p of [/1907\/2006.{0,12}, bilag XVII, punkt 23, stk\. 8/, /1978 af 27\/10\/2021, § 14, stk\. 1/, /2014\/68\/EU, bilag I, punkt 3\.1\.2/, /2024\/573, artikel 4, stk\. 1 .*artikel 8, stk\. 1/]) t.sand(p.test(L.x), 'henvisningen kan slås op: ' + p.source);
@@ -193,7 +193,7 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   /* ---------- det hele kan ses på én skærm ---------- */
   const plads = async ([w, h]) => {
     const {page, ctx, fejl} = await A.aaben(b, w, h);
-    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'svejs', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
+    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'metode', 'svejs', 'lys', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
       const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), g = p.querySelector('.gaet-svar button:last-child'), s = p.querySelector('canvas,#lodRumSvg'); return {bund:Math.round(r(s).bottom), svar:g ? Math.round(r(g).bottom) : 0, side:document.documentElement.scrollWidth, b:Math.round(r(s).width), raek:new Set([...document.querySelectorAll('#faneraekke .tab')].filter(e => e.offsetParent).map(e => Math.round(r(e).top))).size}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
       t.sand(m.bund <= h, hvor + 'tegningen er på skærmen (' + m.bund + ')'); t.sand(m.svar <= h, hvor + 'alle fire svar er på skærmen (' + m.svar + ')'); t.sand(m.side <= w && m.b > 300, hvor + 'siden er ikke bredere end skærmen'); t.lig(m.raek, 1, hvor + 'fanerne står på én linje'); }
     A.ingenFejl(t, fejl); await ctx.close();
@@ -202,10 +202,10 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   /* ---------- telefon og færre bevægelser ---------- */
   const lille = async () => {
     const {page, ctx, fejl} = await A.aaben(b, 390, 844, {ctx:{isMobile:true, hasTouch:true}});
-    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'svejs', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(80); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'telefon, ' + k + ': siden kan ikke skubbes sidelæns'); }
+    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'metode', 'svejs', 'lys', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(80); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'telefon, ' + k + ': siden kan ikke skubbes sidelæns'); }
     A.ingenFejl(t, fejl); await ctx.close();
     const r = await A.aaben(b, 1366, 680, {ctx:{reducedMotion:'reduce'}});
-    for(const [k, go, ud, cv, m] of [['fuge', 'lodFugeGo', 'lodFugeUd', 'lodFugeCv', /^[✓✗]/], ['nitro', 'lodNiGo', 'lodNiTxt', 'lodNiCv', /^✓/], ['svejs', 'lodSvGo', 'lodSvUd', 'lodSvCv', /^[✓✗]/]]){ await A.vis(r.page, ['lod', k]); await A.mus(r.page, '#' + go); t.sand(m.test(await txt(r.page, ud)), 'færre bevægelser, ' + k + ': resultatet står der med det samme'); await r.page.waitForTimeout(150); t.lig(await r.page.evaluate(() => LOD.raf), 0, 'færre bevægelser, ' + k + ': intet kører'); }
+    for(const [k, go, ud, cv, m] of [['fuge', 'lodFugeGo', 'lodFugeUd', 'lodFugeCv', /^[✓✗]/], ['nitro', 'lodNiGo', 'lodNiTxt', 'lodNiCv', /^✓/], ['metode', 'lodMetGo', 'lodMetUd', 'lodMetCv', /✓ Tæt/], ['svejs', 'lodSvGo', 'lodSvUd', 'lodSvCv', /^[✓✗]/], ['lys', 'lodLyGo', 'lodLyUd', 'lodLyCv', /^✓/]]){ await A.vis(r.page, ['lod', k]); await A.mus(r.page, '#' + go); t.sand(m.test(await txt(r.page, ud)), 'færre bevægelser, ' + k + ': resultatet står der med det samme'); await r.page.waitForTimeout(150); t.lig(await r.page.evaluate(() => LOD.raf), 0, 'færre bevægelser, ' + k + ': intet kører'); }
     A.ingenFejl(t, r.fejl); await r.ctx.close();
   };
 
