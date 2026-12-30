@@ -91,10 +91,16 @@ const forkerte = page => page.evaluate(() => {
       await maal(o.k + ' svar');
       await billede('opg_' + o.k);
       if(mobil && o.k.startsWith('grundstof')){
-        // knaplinjen er fremme, når der er rullet ned til tabellen
-        await page.evaluate(() => document.querySelector('#aspOpg .asp-pt').scrollIntoView({block:'center', behavior:'instant'}));
-        const r = await page.evaluate(() => { const b = document.getElementById('aspHandling').getBoundingClientRect(); return [b.top >= 0, b.bottom <= innerHeight + .5]; });
-        t.lig(r, [true, true], 'knaplinjen er inde i billedet ved tabellen');
+        // knaplinjen er fremme, når der er rullet ned til tabellen. Appen sætter selv rulningen på plads lige efter et
+        // faneskift, og på en travl maskine kan det ske bagefter, så der rulles igen, til siden bliver stående
+        let r, hvor = '';
+        for(let i = 0; i < 20; i++){
+          const y = await page.evaluate(() => { document.querySelector('#aspOpg .asp-pt').scrollIntoView({block:'center', behavior:'instant'}); return scrollY; });
+          await page.waitForTimeout(60);
+          r = await page.evaluate(() => { const b = document.getElementById('aspHandling').getBoundingClientRect(); return {y:scrollY, inde:[b.top >= 0, b.bottom <= innerHeight + .5]}; });
+          hvor = ` (rullet til ${Math.round(y)}, stod på ${Math.round(r.y)})`; if(Math.abs(r.y - y) < 1) break;
+        }
+        t.lig(r.inde, [true, true], 'knaplinjen er inde i billedet ved tabellen' + hvor);
       }
       const [k, v1, v2, f] = await forkerte(page);
       await L.aspUdfyld(page, Object.assign({}, f, {[k]:v1}));
