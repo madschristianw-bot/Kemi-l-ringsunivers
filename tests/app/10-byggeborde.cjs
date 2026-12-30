@@ -136,7 +136,7 @@ const SOEJLER = sel => {
     t.lig(await page.textContent('#symEl'), 'Be', 'byg et atom: mellemrum vælger beryllium');
     t.lig(await paa(), 'pt4', 'byg et atom: fokus bliver på feltet');
 
-    await A.vis(page, ['korr', 'par']);
+    await A.vis(page, ['korr', 'raek']);
     await page.focus('[data-tast="korr-Zn"]'); await page.keyboard.press('Enter');
     t.lig([await page.evaluate(() => korrB), await paa()], ['Zn', 'korr-Zn'], 'spændingsrækken: Enter vælger zink, og fokus bliver');
     await ctx.close();

@@ -1961,7 +1961,14 @@
   .korr-grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(320px,1fr);gap:18px;align-items:start}
   @media(max-width:860px){.korr-grid{grid-template-columns:1fr}}
   .korr-skala{width:100%;height:auto;display:block}
-  .korr-m:hover rect{fill:rgba(255,255,255,.06)}
+  .korr-m:hover rect:first-child{stroke:var(--gold)}
+  .korr-el{animation:korrEl 1.15s linear infinite} @keyframes korrEl{from{transform:none}to{transform:translateX(34px)}}
+  @media (prefers-reduced-motion:reduce){.korr-el{animation:none}}
+  /* de to metaller vælges lige over karret: orange er anoden, grøn er katoden */
+  .kr-met{display:flex;flex-wrap:wrap;gap:3px} .kr-met button{display:grid;justify-items:center;gap:3px;min-width:34px;padding:4px 5px 5px;font:600 13px var(--sans);color:var(--muted);background:#0e1d31;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+  .kr-met i{width:18px;height:4px;border-radius:2px} .kr-met button:hover{border-color:var(--gold);color:var(--ink)} .kr-met .an{border-color:#ff9d83;color:#ff9d83;background:rgba(255,157,131,.14)} .kr-met .ka{border-color:var(--ok);color:var(--ok);background:rgba(90,209,154,.13)}
+  .kr-brud{flex-basis:100%;height:0}
+  .kr-ende{font-size:11.5px;color:var(--muted)} .kr-ende.lav{color:#ff9d83} .kr-ende.ok{color:var(--ok)}
   .korr-celle{width:100%;height:auto;display:block;background:#0b1726;border:1px solid var(--line);
     border-radius:12px;margin-bottom:12px}
 
@@ -2057,6 +2064,7 @@
   @media(max-width:620px){#rustTegn{overflow-x:auto}}
   @media (prefers-reduced-motion:reduce){.rust-svg :is(.r1,.r2,.r3,.r4){transition:none}}
   .korr-besk div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .besk-svg{margin-bottom:9px;max-height:none!important;min-width:0!important} .besk-svg :is(.ude-n,.ude-v,.ude-f,.ude-m){font-size:19px}
   .korr-besk b{display:block;font-size:calc(13.5px + var(--tekst));color:var(--gold);margin-bottom:3px}
   .korr-besk span{font-size:calc(12.5px + var(--tekst));line-height:1.55;color:var(--muted)}
   .korr-besk span b{display:inline;color:var(--ink);font-size:inherit}
@@ -3146,6 +3154,7 @@
 
 
   /* ---- Metal for metal ---- */
+  .mt-naer{display:none}
   .mt-tabel{display:flex;flex-direction:column;gap:5px}
   .mt-hd,.mt-r{display:grid;
     grid-template-columns:40px 96px 62px minmax(140px,1.1fr) minmax(110px,.85fr) minmax(160px,1.4fr);
@@ -3466,14 +3475,50 @@
     .nb .nb-zoomtop .nb-stor-knap{align-self:center;margin-bottom:0}
     /* pH-mærkerne stikker ud over skalaens ender — giv dem plads inde i kassen */
     .nb .nb-phbar{margin-left:22px;margin-right:22px} .nb .nb-phticks{margin:0 22px}
-    /* galvanisering: den lange tekst i den brede spalte, de to korte over hinanden */
-    #ufp-korr-galv .nb-row3{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
-    #ufp-korr-galv .nb-row3>:nth-child(3){grid-column:2;grid-row:1/span 2}
-    /* to metaller mødes: de fire korte svar på én linje, reaktionerne side om side */
-    .korr-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-    .korr-rx{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-    #korrDom{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
-    #korrDom>*{grid-column:1/-1} #korrDom>.korr-koel:has(+.korr-koel),#korrDom>.korr-koel+.korr-koel{grid-column:auto}
+    /* ---- Oxidation og korrosion: ét emne pr. afsnit, og det, der hører sammen, på én skærm ---- */
+    #view-korr .card{padding-top:12px} #view-korr .card>h2{margin-bottom:5px} #ufp-korr-raek>.sub{max-width:none;margin-bottom:10px}
+    #ufp-korr-raek>.card{position:relative} #ufp-korr-raek>.card>.hint:first-of-type{position:absolute;top:15px;left:200px;margin:0!important}
+    .korr-skala{max-height:clamp(236px,calc(100vh - 416px),430px);margin:2px 0 4px}
+    /* spændingsrækken: de fire korte svar på én linje, reaktionerne side om side */
+    .korr-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:7px} .korr-res div{padding:6px 12px}
+    #korrResultat>.korr-txt{margin-bottom:8px;line-height:1.45}
+    .korr-rx{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));margin-bottom:8px} .krx{padding:7px 12px}
+    #korrDom{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin-top:12px!important}
+    #korrDom>*{grid-column:1/-1} #korrDom>.korr-koel{margin-top:0;padding:7px 12px;line-height:1.5} #korrDom>.korr-koel:has(+.korr-koel),#korrDom>.korr-koel+.korr-koel{grid-column:auto}
+    /* to metaller mødes: metalvalg og miljø over filmen, og karret, nærbilledet og forklaringen ved siden af hinanden */
+    #ufp-korr-par .nb-controls{padding:5px 11px;margin-bottom:8px;row-gap:3px}
+    #ufp-korr-par .nb-stages{padding:3px} #ufp-korr-par .nb-stages button{padding-top:5px;padding-bottom:5px} #ufp-korr-par .nb-btn{padding-top:6px;padding-bottom:6px}
+    #ufp-korr-par .nb-grid:not(.stor) .nb-canvas-shell{max-width:max(330px,calc((100vh - 442px)*1.55));margin:0 auto}
+    #kr_eqPanel{columns:2;column-gap:20px} #kr_eqPanel .nb-eqline{break-after:avoid;margin:0 0 4px} #kr_eqPanel .nb-eqbox{break-inside:avoid;padding:6px 12px;margin:0 0 6px} #kr_eqPanel .nb-eqbox+.nb-eqbox{break-before:avoid}
+    @media(max-width:1279px){#ufp-korr-par .nb-controls{column-gap:7px} .kr-met{gap:2px} .kr-met button{min-width:28px;padding:4px 2px 5px;font-size:12px}} #ufp-korr-par .nb-row3>.nb-card:last-child{display:grid;grid-template-columns:minmax(0,158px) minmax(0,1fr);gap:2px 14px;align-content:start} #ufp-korr-par .nb-row3>.nb-card:last-child>h2{grid-column:1/-1} #ufp-korr-par .nb-thermo{grid-row:2/span 2;margin:0!important;align-self:start} #ufp-korr-par .nb-row3 .nb-counter{font-size:12.5px;line-height:1.4;margin:0!important}
+    #ufp-korr-par .nb-grid{gap:10px;margin-bottom:10px} #ufp-korr-par .nb-grid:not(.stor){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.86fr)}
+    #ufp-korr-par .nb .nb-card{padding:9px 13px 10px} #ufp-korr-par .nb .nb-card h2{margin-bottom:4px} #ufp-korr-par .nb-sub{margin-bottom:6px;font-size:12.5px;line-height:1.4}
+    #ufp-korr-par .nb-legend{margin-top:6px;font-size:11.5px;line-height:1.35;gap:2px 9px} #ufp-korr-par .nb-legend .sw{margin-right:4px} #ufp-korr-par .nb-zoomcap{margin-top:7px;font-size:12.5px;line-height:1.45;min-height:0}
+    #ufp-korr-par .nb-zoomtop{margin-bottom:7px} #ufp-korr-par .nb-zoomtop button{padding:4px 10px;font-size:12.5px}
+    #ufp-korr-par .nb .nb-card ul.nb-points li{font-size:13px;line-height:1.42;margin-bottom:5px} #ufp-korr-par .nb-eqnote{font-size:12.5px;line-height:1.45;margin-top:6px}
+    #ufp-korr-par .nb-row3{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:10px} #ufp-korr-par .nb-foot{margin-top:8px}
+    /* galvanisering: ridsen, forløbet og hvem der er anode på samme skærm; den lange tekst nedenunder */
+    #ufp-korr-galv .nb-controls{padding:6px 12px;margin-bottom:9px} #ufp-korr-galv .nb-grid{gap:10px;margin-bottom:10px}
+    #ufp-korr-galv .nb-grid:not(.stor){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr)}
+    #ufp-korr-galv .nb .nb-card{padding:9px 13px 10px} #ufp-korr-galv .nb-row3{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:10px}
+    #ufp-korr-galv .nb .nb-card ul.nb-points li{font-size:13.5px;line-height:1.45;margin-bottom:6px} #ufp-korr-galv .nb-legend{margin-top:7px;font-size:12px;gap:3px 11px}
+    /* metal for metal: kompakte rækker til venstre, det valgte metal tæt på til højre */
+    #ufp-korr-tabel>.card{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:0 16px;align-items:start} .mt{display:contents}
+    #ufp-korr-tabel>.card>.sub{grid-column:2;grid-row:1/span 2;margin:0 0 8px!important;font-size:13px;line-height:1.42} .mt-naer{grid-column:2;grid-row:3} .mt>.hint{grid-column:1/-1;grid-row:4;margin:9px 0 0!important}
+    .mt .mt-tabel{gap:2px;grid-column:1;grid-row:2/span 2} .mt .mt-hd,.mt .mt-r{grid-template-columns:26px 82px 58px minmax(0,1fr) 116px;gap:8px} .mt .mt-hd{font-size:10px;letter-spacing:.06em;padding-bottom:0;white-space:nowrap}
+    .mt .mt-r{padding:1px 10px;border-radius:7px;line-height:1.25;height:clamp(24px,calc((100vh - 280px)/16),40px)} .mt .mt-r .mt-sym{font-size:15px} .mt :is(.mt-anl,.mt-hd span:last-child){display:none}
+    .mt .mt-r .mt-proces{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .mt .mt-r .mt-proces i{margin-left:8px;font-size:12px}
+    .mt .mt-r.on{background:#1f3a5c;border-top-color:var(--gold);border-right-color:var(--gold);border-bottom-color:var(--gold)}
+    .mt-naer{display:block;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px 12px}
+    .mtn-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px} .mtn-hd h3{margin:0;flex:1;font-family:var(--serif);font-size:18px} .mtn-hd small{font:500 13px var(--sans);color:var(--muted);margin-left:6px} .mtn-hd .btn{padding:4px 11px;font-size:12.5px}
+    #mtnKugle{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px} .mtn-cv{border-radius:10px;overflow:hidden;border:1px solid var(--line)} .mtn-cv canvas{display:block}
+    .mtn-linje{margin:8px 0 6px;font-size:13.5px;line-height:1.45;color:var(--ink);font-weight:600;min-height:2.9em}
+    #mtnTal{margin:0} #mtnTal dt{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)} #mtnTal dd{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)} #mtnTal dd b{color:var(--ink)} @media(max-width:1279px){.mtn-hd small{display:none}}
+    /* når jern ruster: valget på overskriftens linje, så hele kortet er på skærmen */
+    #ufp-korr-rust>.card{position:relative} #rustValg{position:absolute;top:9px;left:190px;margin:0} #ufp-korr-rust .ude{margin-top:10px}
+    .rust-svg{max-height:clamp(290px,calc(100vh - 342px),560px)} .rust-koel{margin-top:12px;padding:8px 13px;font-size:12.5px;line-height:1.5}
+    /* beskyttelse: fem tegninger ved siden af hinanden */
+    #ufp-korr-besk .korr-besk{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px} #ufp-korr-besk .korr-besk>div{padding:10px 11px 12px}
     /* kølemidler: smal liste, og kortet med molekyle og tal side om side */
     .fridge-grid{grid-template-columns:minmax(300px,.4fr) minmax(0,1fr);gap:18px}
     .fridge-list{max-height:min(1000px,calc(100vh - 150px));min-height:430px}
@@ -4632,8 +4677,8 @@
     <div class="card" style="margin-top:18px">
       <h2>Hvad sker der mellem dem?</h2>
       <p class="sub" style="margin:0 0 14px">Følg de samme to metalstykker gennem tre faser — før, under og
-        efter. Til venstre ser du karret, til højre ét nærbillede ad gangen af, hvad der foregår på
-        overfladen. Skift metaller i spændingsrækken ovenfor, og skift miljø nedenfor.</p>
+        efter. Du ser både karret og ét nærbillede ad gangen af, hvad der foregår på
+        overfladen. Skift metaller og miljø på linjen over billederne.</p>
       <div id="gaet-korr"></div>
       <div class="gaet-forkl" data-gaet="korr">
         <p>Til galvanisk tæring skal der <b>tre ting</b> til: to forskellige metaller i kontakt, en <b>elektrolyt</b>
@@ -4645,6 +4690,16 @@
       </div>
       <div class="nb">
 <div class="nb-controls">
+  <span class="vt-lbl" style="margin:0 2px 0 2px">Metaller</span>
+  <span class="kr-ende lav">uædel</span><div class="kr-met" id="kr_met" role="group" aria-label="Vælg to metaller, fra det uædleste til det ædleste"></div><span class="kr-ende ok">ædel</span>
+  <div class="nb-spacer"></div>
+  <span class="vt-lbl" style="margin:0 2px 0 2px">Miljø</span>
+  <div class="nb-stages" role="group" aria-label="Vælg miljø">
+    <button id="kr_m0" aria-pressed="false">TØRT</button>
+    <button id="kr_m1" aria-pressed="true">FUGTIGT</button>
+    <button id="kr_m2" aria-pressed="false">SALTVAND</button>
+  </div>
+  <span class="kr-brud"></span>
   <div class="nb-stages" role="group" aria-label="Vælg fase">
     <button id="kr_btnFoer"  aria-pressed="true"><span class="nb-num">1</span>FØR</button>
     <button id="kr_btnUnder" aria-pressed="false"><span class="nb-num">2</span>UNDER</button>
@@ -4662,17 +4717,6 @@
     <option value="1" selected>1×</option>
     <option value="1.6">1,6×</option>
   </select>
-</div>
-
-<div class="nb-controls" style="margin-top:-6px">
-  <span class="vt-lbl" style="margin:0 4px 0 2px">Miljø</span>
-  <div class="nb-stages" role="group" aria-label="Vælg miljø">
-    <button id="kr_m0" aria-pressed="false">TØRT</button>
-    <button id="kr_m1" aria-pressed="true">FUGTIGT</button>
-    <button id="kr_m2" aria-pressed="false">SALTVAND</button>
-  </div>
-  <div class="nb-spacer"></div>
-  <span class="nb-counter" id="kr_counter" style="margin:0"></span>
 </div>
 
 <div class="nb-grid">
@@ -4701,6 +4745,11 @@
     <div class="nb-canvas-shell"><canvas id="kr_cvZoom" aria-label="Nærbillede af overfladen"></canvas></div>
     <p class="nb-zoomcap" id="kr_zoomCap"></p>
   </section>
+
+  <section class="nb-card">
+    <span class="nb-tag" id="kr_expTag">Fase 1 · før forbindelsen</span>
+    <div id="kr_expPanel"></div>
+  </section>
 </div>
 
 <div class="nb-row3">
@@ -4719,11 +4768,7 @@
       </div>
     </div>
     <div class="nb-counter" id="kr_fart"></div>
-  </section>
-
-  <section class="nb-card">
-    <span class="nb-tag" id="kr_expTag">Fase 1 · før forbindelsen</span>
-    <div id="kr_expPanel"></div>
+    <div class="nb-counter" id="kr_counter" style="margin-top:6px"></div>
   </section>
 </div>
 
@@ -4792,16 +4837,17 @@
             <h2>Hvad sker der i ridsen?</h2>
             <div id="gv_panel"></div>
           </section>
+
+          <section class="nb-card">
+            <h2>Hvem er anode?</h2>
+            <div id="gv_rolle"></div>
+          </section>
         </div>
 
         <div class="nb-row3">
           <section class="nb-card">
             <h2>Halvreaktionerne</h2>
             <div id="gv_eq"></div>
-          </section>
-          <section class="nb-card">
-            <h2>Hvem er anode?</h2>
-            <div id="gv_rolle"></div>
           </section>
           <section class="nb-card">
             <h2>Ude på anlægget</h2>
@@ -4820,14 +4866,16 @@
       <h2>Metal for metal — hvad sker der med hvert af dem?</h2>
       <p class="sub" style="margin:0 0 14px">Modellen i afsnittet <b>To metaller mødes</b> viser ét par ad gangen. Her er hele billedet:
         hvad der sker med hvert metal, når det er <b>anoden</b> i vand eller fugt, hvad der dannes, og hvor du
-        møder det i et anlæg. Klik på en række for at sætte metallet ind i modellen.</p>
+        møder det i et anlæg. Klik på en række for at se metallet tæt på.</p>
+      <div class="mt">
       <div class="mt-tabel" id="metalTabel"></div>
+      <div class="mt-naer" id="mtNaer" aria-live="polite"></div>
       <p class="hint" style="margin:12px 0 0">Rækkefølgen er spændingsrækkens: det uædleste øverst.
         <b>Stregen til venstre</b> siger, hvordan det ender — rød: angrebet fortsætter, gul: det bremses
         eller sker med vilje, grøn: det standser eller sker slet ikke.</p>
+      </div>
     </div>
 
-    <div>
       <div class="card">
         <h2>Når jern ruster</h2>
         <div class="vc-toggle" id="rustValg"><button type="button" onclick="rustVis(0)">Tre søm</button><button type="button" onclick="rustVis(1)">Inde i dråben</button></div>
@@ -4882,7 +4930,6 @@
             en lille uædel flade mod en stor ædel flade tærer voldsomt hurtigt.</span></div>
         </div>
       </div>
-    </div>
   </section>
 
 
@@ -19895,12 +19942,12 @@ function korrMarkerFugt(){
 }
 function korrCase(i){ const c=KORR_CASE[i]; korrA=c.a; korrB=c.b; renderKorr(); }
 
-/* ---------- spændingsrækken som en lodret skala ---------- */
+/* ---------- spændingsrækken som en liggende skala ---------- */
 function korrSkala(){
-  /* Liggende skala. Den lodrette version blev for smal: sytten metaller på
-     430 px giver 25 px pr. etiket, og så stuves navnene oven i hinanden.
-     Vandret er der plads til både symbol, navn og potential. */
-  const W=980, H=188, mV=60, mH=54, yAkse=104;
+  /* Den lodrette version blev for smal: seksten metaller på 430 px giver 25 px pr. etiket, og så stuves
+     navnene oven i hinanden. Vandret er der plads til både symbol, navn og potential. Øverst er et bånd,
+     hvor afstanden mellem de to valgte metaller er tegnet som det, den er: drivkraften i volt. */
+  const W=980, H=216, mV=60, mH=54, yAkse=132, yB=48;
   const Emin=-3.25, Emax=1.75;
   const X=e=>mV+(e-Emin)/(Emax-Emin)*(W-mV-mH);
   let s='';
@@ -19919,12 +19966,25 @@ function korrSkala(){
   /* Brintelektroden er nulpunktet, men den er ikke et metal og hører ikke
      hjemme blandt dem, man kan vælge. Den står derfor kun som den stiplede
      linje med sit mærkat. */
-  s+=`<path d="M${X(0).toFixed(1)} 26V${yAkse-12}M${X(0).toFixed(1)} ${yAkse+12}V${H-10}"
+  s+=`<path d="M${X(0).toFixed(1)} 66V${yAkse-12}M${X(0).toFixed(1)} ${yAkse+12}V${H-6}"
         stroke="#8fa6c6" stroke-dasharray="4 4" opacity=".45"/>`;
-  s+=`<text x="${(X(0)+6).toFixed(1)}" y="34" font-size="9.5" fill="#9fd0ff">0 V · brintelektroden</text>`;
+  s+=`<text x="${(X(0)+6).toFixed(1)}" y="${H-7}" font-size="9.5" fill="#9fd0ff">0 V · brintelektroden</text>`;
 
-  s+=`<text x="${mV}" y="20" font-size="10" fill="#ff9d83">← UÆDEL · tærer let</text>`;
-  s+=`<text x="${W-mH}" y="20" text-anchor="end" font-size="10" fill="#5ad19a">ÆDEL · tærer ikke →</text>`;
+  s+=`<text x="${mV}" y="14" font-size="10" fill="#ff9d83">← UÆDEL · tærer let</text>`;
+  s+=`<text x="${W-mH}" y="14" text-anchor="end" font-size="10" fill="#5ad19a">ÆDEL · tærer ikke →</text>`;
+
+  /* drivkraften: afstanden mellem de to metaller. Elektronerne løber fra det uædle til det ædle */
+  const [an, ka]=korrParret(), xa=X(an.E), xk=X(ka.E), bred=xk-xa, art=KORR_METAL[an.s].art, loeber=art!=='aedel' && art!=='anloeb';
+  s+=`<g class="korr-kraft"><path d="M${xa.toFixed(1)} ${yB-8}V${yAkse-9}" stroke="#ff9d83" stroke-width="1.4" stroke-dasharray="3 4" opacity=".8"/>
+      <path d="M${xk.toFixed(1)} ${yB-8}V${yAkse-9}" stroke="#5ad19a" stroke-width="1.4" stroke-dasharray="3 4" opacity=".8"/>
+      <path d="M${xa.toFixed(1)} ${yB}H${xk.toFixed(1)}" stroke="#7be0c4" stroke-width="2"${loeber?'':' stroke-dasharray="5 5" opacity=".6"'}/>`;
+  if(bred>26) s+=`<path d="M${(xk-9).toFixed(1)} ${yB-5.5}L${xk.toFixed(1)} ${yB}L${(xk-9).toFixed(1)} ${yB+5.5}z" fill="#7be0c4"/>`;
+  if(loeber && bred>44){
+    s+=`<clipPath id="korrKlip"><rect x="${(xa+1).toFixed(1)}" y="${yB-8}" width="${(bred-11).toFixed(1)}" height="16"/></clipPath><g clip-path="url(#korrKlip)"><g class="korr-el">`;
+    for(let x=xa-20; x<xk; x+=34) s+=`<circle cx="${x.toFixed(1)}" cy="${yB}" r="5.6" fill="#7be0c4" stroke="#0a2a24"/><path d="M${(x-2.8).toFixed(1)} ${yB}h5.6" stroke="#06302a" stroke-width="1.7"/>`;
+    s+=`</g></g>`;
+  }
+  s+=`<text x="${((xa+xk)/2).toFixed(1)}" y="${yB-14}" text-anchor="middle" font-size="15" font-weight="700" fill="#eaf2ff">${mbNum(ka.E-an.E,2)} V</text></g>`;
 
   /* Etiketterne sættes skiftevis over og under aksen, og skubbes til siden,
      hvis to metaller ligger for tæt på hinanden. */
@@ -19936,22 +19996,22 @@ function korrSkala(){
     let x=o.x;
     if(x-sidst[side] < 62) x = sidst[side]+62;
     sidst[side]=x;
-    const y  = side==='over' ? 62 : 150;
+    const y  = side==='over' ? 90 : 178;
     const yL = side==='over' ? yAkse-10 : yAkse+10;   // hvor stregen møder aksen
-    const valgt = m.s===korrA || m.s===korrB;
+    const valgt = m.s===korrA || m.s===korrB, rf = m.s===an.s ? '#ff9d83' : '#5ad19a';
     const rolle = m.s===korrA ? 'A' : m.s===korrB ? 'B' : '';
     s+=`<line x1="${o.x.toFixed(1)}" y1="${yL}" x2="${x.toFixed(1)}" y2="${(side==='over'?y+14:y-16).toFixed(1)}"
-          stroke="${valgt?'#f1c75e':'#3a5f8f'}" stroke-width="${valgt?1.6:1}"/>`;
+          stroke="${valgt?rf:'#3a5f8f'}" stroke-width="${valgt?1.6:1}"/>`;
     s+=`<g class="korr-m${valgt?' on':''}" onclick="korrVaelg('${m.s}')" style="cursor:pointer"
-          tabindex="0" role="button" aria-pressed="${valgt}" data-tast="korr-${m.s}">
+          tabindex="0" role="button" aria-pressed="${valgt}" aria-label="${m.navn}, ${korrE(m.E)} V" data-tast="korr-${m.s}">
         <rect x="${(x-29).toFixed(1)}" y="${(y-13).toFixed(1)}" width="58" height="27" rx="7"
-              fill="${valgt?'rgba(241,199,94,.18)':'rgba(15,30,50,.85)'}"
-              stroke="${valgt?'#f1c75e':'#2a4160'}"/>
-        <text x="${x.toFixed(1)}" y="${(y-.5).toFixed(1)}" text-anchor="middle" font-size="12"
+              fill="${valgt?'#24344a':'#0f1e32'}" stroke="${valgt?rf:'#2a4160'}" stroke-width="${valgt?2:1}"/>
+        <rect x="${(x-25).toFixed(1)}" y="${(y-8).toFixed(1)}" width="4.5" height="17" rx="2.2" fill="${KORR_METFARVE[m.s]}"/>
+        <text x="${(x+2).toFixed(1)}" y="${(y-.5).toFixed(1)}" text-anchor="middle" font-size="12"
               font-weight="${valgt?'700':'600'}"
-              fill="${valgt?'#f1c75e':'#eaf2ff'}">${m.s}</text>
-        <text x="${x.toFixed(1)}" y="${(y+10).toFixed(1)}" text-anchor="middle" font-size="8.5"
-              fill="${valgt?'#f1c75e':'#8fa6c6'}">${m.E>0?'+':''}${mbNum(m.E,2)}</text>
+              fill="${valgt?rf:'#eaf2ff'}">${m.s}</text>
+        <text x="${(x+2).toFixed(1)}" y="${(y+10).toFixed(1)}" text-anchor="middle" font-size="8.5"
+              fill="${valgt?'#eaf2ff':'#8fa6c6'}">${m.E>0?'+':''}${mbNum(m.E,2)}</text>
         ${rolle?`<circle cx="${(x+29).toFixed(1)}" cy="${(y-13).toFixed(1)}" r="7" fill="#f1c75e"/>
                  <text x="${(x+29).toFixed(1)}" y="${(y-13).toFixed(1)}" text-anchor="middle"
                        dominant-baseline="central" font-size="8.5" font-weight="700"
@@ -19959,6 +20019,15 @@ function korrSkala(){
       </g>`;
   });
   return `<svg class="korr-skala" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+/* de to valgte metaller: [det uædleste, det ædleste] */
+function korrParret(){ return [korrA, korrB].map(s=>SPAEND.find(m=>m.s===s)).sort((a,b)=>a.E-b.E); }
+/* det samme valg lige over karret, så metallerne kan skiftes, mens man ser på dem */
+function korrMetValg(){
+  const h=document.getElementById('kr_met'); if(!h) return;
+  if(!h.childElementCount) h.innerHTML=SPAEND.map(m=>`<button type="button" data-m="${m.s}" onclick="korrVaelg('${m.s}')" title="${m.navn}, ${korrE(m.E)} V" aria-label="${m.navn}"><i style="background:${KORR_METFARVE[m.s]}"></i>${m.s}</button>`).join('');
+  const [an, ka]=korrParret();
+  [...h.children].forEach(b=>{ const s=b.dataset.m, rolle=s===an.s?'an':s===ka.s?'ka':''; b.className=rolle; b.setAttribute('aria-pressed', !!rolle); });
 }
 
 function korrFart(U, fugt, anode){
@@ -20016,6 +20085,7 @@ function renderKorr(){
 
   korrMarkerFugt();
   document.getElementById('korrSkala').innerHTML = korrSkala();
+  korrMetValg();
   /* Selve cellen er nu kr_-modulet med sit eget lærred og sin egen
      tidslinje. Det læser korrA, korrB og korrFugt direkte, så det
      følger med af sig selv — panelerne skal bare have besked. */
@@ -20351,7 +20421,44 @@ function rustInit(){
   rustVis(0);
 }
 let korrInit=false;
-function initKorr(){ if(!korrInit){ korrInit=true; } renderKorr(); udeInit(); rustInit(); }
+/* ============================================================
+   BESKYTTELSE MOD KORROSION — én tegning til hver metode
+   Byggestenene er de samme som i »Fra installationerne«.
+============================================================ */
+const BESK_TEGN = [
+  /* offeranode: magnesiumstang i en ståltank */
+  () => `<rect x="62" y="34" width="196" height="150" rx="12" fill="${UDE_VAND}"/><g fill-rule="evenodd"><path d="M66,24H254Q270,24 270,40V178Q270,194 254,194H66Q50,194 50,178V40Q50,24 66,24zM74,36Q62,36 62,48V170Q62,182 74,182H246Q258,182 258,170V48Q258,36 246,36z" fill="url(#ug-fe)"/><path d="M66,24H254Q270,24 270,40V178Q270,194 254,194H66Q50,194 50,178V40Q50,24 66,24zM74,36Q62,36 62,48V170Q62,182 74,182H246Q258,182 258,170V48Q258,36 246,36z" fill="url(#ug-snit)" stroke="#0a1a24" stroke-opacity=".55"/></g>
+    ${udeMet('M147,36h27l1,16l-4,12l3,15l-6,13l3,17l-6,14l-5,-12l1,-15l-5,-15l3,-18l-6,-14z', 'zn')}<path d="M146,12h28v12h-28z" fill="#8b96a1" stroke="#0a1a24" stroke-opacity=".5"/>
+    ${udeEl('M160,92V30H250Q264,30 264,46V150', 9)}${udeEl('M160,92V30H70Q56,30 56,46V150', 9)}${udeIon(196, 92, 'Zn', '2+', 26, 14)}${udeIon(124, 112, 'Zn', '2+', -24, 12, -2)}
+    ${udeTx(222, 164, 'vand', 'ude-v')}${udeTx(196, 60, 'zink', 'ude-n')}`,
+  /* galvanisering: profilet på vej ned i den smeltede zink */
+  () => `<path d="M160,0V34" stroke="#9fb8c4" stroke-width="3"/><path d="M148,34h24l6,12h-36z" fill="#8b96a1"/>
+    ${udeMet('M118,46h84v14h-34v72h-16v-72h-34z', 'fe')}<path d="M52,112H268V176Q268,194 250,194H70Q52,194 52,176z" fill="#3b4651" stroke="#0a1a24"/>
+    <path d="M64,118H256V172Q256,184 244,184H76Q64,184 64,172z" fill="url(#ug-zn)"/><path d="M64,118H256" stroke="#fff" stroke-width="3" opacity=".8"/>
+    <path d="M152,118h16v46h-16z" fill="#7d8893" opacity=".55"/>
+    ${[-46, -18, 24, 52].map((d, i) => `<path d="M${160 + d},${104 - (i % 2)*8}q5,-8 0,-16t0,-16" fill="none" stroke="#ffd9a8" stroke-width="2" opacity=".5"/>`).join('')}
+    ${udeTx(214, 158, '460 °C', 'ude-m')}${udeTx(212, 58, 'stål', 'ude-n', 'start')}${udeTx(98, 158, 'zink', 'ude-m')}`,
+  /* eloxering: det tynde lag, aluminium selv laver, og det fortykkede */
+  () => `${udeMet('M0,112H160V112H320V200H0z', 'al')}<rect x="0" y="107" width="160" height="6" fill="#9cc8da"/><rect x="0" y="107" width="160" height="1.6" fill="#e2f4fa"/>
+    <g><rect x="160" y="60" width="160" height="53" fill="#9cc8da"/>${Array.from({length:11}, (_, i) => `<path d="M${167 + i*14.6},64V104" stroke="#5c93ab" stroke-width="3.4" stroke-linecap="round"/>`).join('')}<rect x="160" y="60" width="160" height="6" fill="#d9eff7"/></g><path d="M160,50V200" stroke="#0a1a24" stroke-dasharray="4 4" opacity=".5"/>
+    ${udeTx(80, 94, 'eget oxidlag', 'ude-n')}${udeTx(240, 46, 'eloxeret', 'ude-f')}${udeTx(160, 166, 'aluminium', 'ude-m')}`,
+  /* adskillelse: isolerende stykke mellem stål og kobber */
+  () => `<rect x="0" y="82" width="320" height="56" fill="${UDE_VAND}"/>${[62, 138].map(y => udeMet(udeRk(-10, y, 156, 20), 'fe') + udeMet(udeRk(174, y, 156, 20), 'cu') + `<rect x="146" y="${y - 5}" width="28" height="30" fill="#efe3c0" stroke="#6b5d2f"/>`).join('')}
+    ${udeEl('M16,72H118', 4, 3)}${udeEl('M16,148H118', 4, 3)}${udeNej(130, 72)}${udeNej(130, 148)}
+    ${udeTx(52, 50, 'stål')}${udeTx(262, 50, 'kobber')}${udeTx(160, 24, 'isolerende pakning', 'ude-f')}${udeTx(62, 116, 'vand', 'ude-v')}`,
+  /* konstruktion: vandlomme mod afløb */
+  () => { const u = x => `M${x},92h12v52h96v-52h12v64h-120z`;
+    return `<path d="M32,112H128V144H32z" fill="${UDE_VAND}"/><path d="M32,112H128" stroke="#4b96a6" stroke-width="2"/>${udeMet(u(20), 'fe')}<path d="M34,143q12,-5 24,-1t24,-1t24,1t20,0" fill="none" stroke="${UDE_RUST}" stroke-width="6" stroke-linecap="round"/>${udeKlat(58, 138, 8, '#c86a35')}${udeKlat(104, 139, 7, UDE_RUST)}
+    ${udeMet('M180,92h12v52h40v12h-52zM300,92h-12v52h-40v12h52z', 'fe')}<g fill="#5fb0c0"><path d="M240,150q-6,10 0,14q6,-4 0,-14zM240,170q-6,10 0,14q6,-4 0,-14z"/></g>
+    ${udeTx(80, 74, 'vandlomme', 'ude-n')}${udeTx(240, 74, 'afløb', 'ude-f')}`; }
+];
+const BESK_ALT = ['Zinkstang i en ståltank med vand: zinken går i opløsning, og elektronerne løber ud i tankens væg', 'Et stålprofil bliver dyppet i smeltet zink ved 460 °C', 'Aluminiums eget tynde oxidlag ved siden af det tykke eloxerede lag', 'Et isolerende stykke mellem stål og kobber stopper elektronerne', 'En vandlomme, der ruster, ved siden af en konstruktion med afløb'];
+function beskInit(){
+  document.querySelectorAll('.korr-besk>div').forEach((d, i) => { if(d.querySelector('svg') || !BESK_TEGN[i]) return;
+    d.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 320 200" class="ude-svg besk-svg" role="img" aria-label="${BESK_ALT[i]}">${udeDefs()}<rect width="320" height="200" fill="url(#ug-bag)"/>${BESK_TEGN[i]()}</svg>`.replace(/ug-/g, 'bg' + i + '-')); });
+}
+
+function initKorr(){ if(!korrInit){ korrInit=true; } renderKorr(); udeInit(); rustInit(); beskInit(); }
 
 
 /* ===== gendannet modul: gasd.js ===== */
@@ -27537,7 +27644,7 @@ function kr_klat(ctx, x, y, R, farve, kant, froe, antal){
 
 /* ============================================================
    Hvad der er valgt — læses live, så scenen følger med, når man
-   klikker et nyt metalpar i spændingsrækken ovenfor
+   klikker et nyt metalpar i spændingsrækken
    ============================================================ */
 function kr_par(){
   const mA = SPAEND.find(m => m.s === korrA) || SPAEND[0];
@@ -30043,7 +30150,7 @@ function metalTabelRaekke(m){
   const pd = kr_prod(m.s);
   const anlaeg = m.koel ? m.koel.replace(/<[^>]+>/g, '') : '';
   return '<button class="mt-r mt-' + (pd.flag || 'mid') + '" data-s="' + m.s + '"' +
-    ' onclick="metalTabelVaelg(\'' + m.s + '\')" title="Sæt ' + m.navn.toLowerCase() + ' ind i modellen">' +
+    ' onclick="mtVaelg(\'' + m.s + '\')">' +
       '<span class="mt-sym">' + m.s + '</span>' +
       '<span class="mt-navn">' + m.navn + '</span>' +
       '<span class="mt-e">' + (m.E > 0 ? '+' : '') + mbNum(m.E, 2) + ' V</span>' +
@@ -30059,8 +30166,113 @@ function tegnMetalTabel(){
     '<div class="mt-hd"><span>Metal</span><span></span><span>E°</span><span>Hvad der sker</span>' +
       '<span>Hvad der dannes</span><span>Hvor du møder det</span></div>' +
     SPAEND.map(metalTabelRaekke).join('');
+  mtVis();
 }
-/* klik på en række: metallet sættes som anode i modellen ovenfor */
+/* ---------- metallet tæt på: overfladen i vand (kun computer) ----------
+   Den valgte række vises som et snit: øverst vand med opløst ilt, nederst metallets atomer. Forløbet kører én gang
+   og bliver stående på resultatet. Hvad der sker, styres af metallets art i KORR_ART, så tegning og tabel følges ad. */
+const MT = {s:'Fe', t:0, sidst:0, raf:0, B:0, H:0}, MT_SLUT = 11, MT_R = 13, MT_DX = 27;
+/* hvilke atomer der river sig løs: [kolonne fra midten, lag, tidspunkt] */
+const MT_LOES = {
+  rust:[[0,0,.8],[1,0,1.7],[-1,0,2.7],[0,1,3.8],[-5,0,4.6],[1,1,5.6],[0,2,6.8]], poroes:[[0,0,1],[3,0,2.4],[-4,0,3.8]],
+  hvidrust:[[-1,0,.8],[3,0,1.8],[-5,0,2.8],[1,0,3.8],[6,0,4.8],[-3,0,5.8]],
+  halvpassiv:[[-3,0,4.2]], oploest:[[-2,0,1.4],[3,0,5]],
+  vand:[[-5,0,.5],[2,0,1.2],[-2,0,1.9],[5,0,2.6],[-6,0,3.3],[1,0,4],[-3,0,4.7],[4,0,5.4]],
+  vandbremset:[[-4,0,.8],[2,0,2.3],[-1,0,3.8],[4,0,5.3]]
+};
+const MT_FART = {K:1.35, Li:.7};                                   // kalium er voldsommere end lithium, selv om lithium står lavest
+const mtKlem = (v, a, b) => Math.max(a, Math.min(b, v)), mtBlid = v => { v = mtKlem(v, 0, 1); return v*v*(3 - 2*v); };
+const mtTal = i => { const x = Math.sin(i*127.1 + 311.7)*43758.5453; return x - Math.floor(x); };
+const mtMetal = s => SPAEND.find(m => m.s === s);
+function mtSkrift(g, s, x, y, px, farve, til, fed){ g.font = (fed || 600) + ' ' + px + 'px Inter, system-ui, sans-serif'; g.textAlign = til || 'center'; g.textBaseline = 'middle'; g.fillStyle = farve; g.fillText(s, x, y); }
+function mtO2(g, x, y, r){ r = r || 8; korrKugle(g, x - r*.72, y, r, ATOM_COL.O); korrKugle(g, x + r*.72, y, r, ATOM_COL.O); }
+function mtVand(g, x, y, v){ [-.91, .91].forEach(a => korrKugle(g, x + Math.cos(v + a)*6.4, y + Math.sin(v + a)*6.4, 3.7, ATOM_COL.H)); korrKugle(g, x, y, 5.6, ATOM_COL.O); }
+function mtMaerke(g, x, y, tegn, farve){ g.beginPath(); g.arc(x, y, 5.4, 0, 7); g.fillStyle = farve; g.fill(); g.strokeStyle = '#08202a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - 2.7, y); g.lineTo(x + 2.7, y); if(tegn === '+'){ g.moveTo(x, y - 2.7); g.lineTo(x, y + 2.7); } g.stroke(); }
+function mtOH(g, x, y){ korrKugle(g, x + 8, y + 3.5, 4.8, ATOM_COL.H); korrKugle(g, x, y, 7.8, ATOM_COL.O); mtMaerke(g, x - 6, y - 7.5, '−', '#9fd0ff'); }
+function mtIon(g, x, y, m){ korrKugle(g, x, y, 12, '#ff9d83'); mtSkrift(g, m.s, x, y + .5, 10.5, '#2b1009', 'center', 700); g.beginPath(); g.arc(x + 11, y - 10, 7.4, 0, 7); g.fillStyle = '#ffe3da'; g.fill(); mtSkrift(g, m.n > 1 ? m.n + '+' : '+', x + 11, y - 9.5, m.n > 1 ? 10 : 13, '#5a1c0c', 'center', 700); }
+function mtBoble(g, x, y, r){ g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = 'rgba(214,240,250,.16)'; g.fill(); g.strokeStyle = 'rgba(226,246,252,.85)'; g.lineWidth = 1.3; g.stroke(); g.beginPath(); g.arc(x - r*.35, y - r*.4, r*.2, 0, 7); g.fillStyle = '#fff'; g.fill(); if(r > 8) mtSkrift(g, 'H₂', x, y + .5, 9.5, '#eaf8ff'); }
+/* et løst korn: en lille klump kugler med luft imellem */
+function mtKorn(g, x, y, st, farve, nr){ for(let i = 0; i < 6; i++){ const a = i*1.05 + nr, d = i ? 6.5*st : 0; korrKugle(g, x + Math.cos(a)*d*(1 + .3*mtTal(nr*7 + i)), y + Math.sin(a)*d*.72, (4 + 2.4*mtTal(nr*3 + i))*st, i % 3 === 1 ? korrBland(farve, 0, .22) : farve); } }
+const mtHex = f => '#' + f.split(',').map(v => (+v).toString(16).padStart(2, '0')).join('');
+
+function mtTegn(){
+  const cv = document.getElementById('mtCv'); if(!cv || !MT.B) return;
+  const g = ellLaerred(cv, MT.B, MT.H), B = MT.B, H = MT.H, m = mtMetal(MT.s), pd = kr_prod(m.s), art = pd.art, t = MT.t, ur = MT.ur || 0;
+  g.korrK = Math.min(3, window.devicePixelRatio || 1);
+  const y0 = Math.round(H - 3.2*MT_R*1.74 - 8), mid = Math.round(B/MT_DX/2), X = (k, l) => (mid + k)*MT_DX + (l % 2 ? MT_DX/2 : 0) + (B - 2*mid*MT_DX)/2, Y = l => y0 + MT_R + l*MT_R*1.74;
+  const bag = g.createLinearGradient(0, 0, 0, y0 + 30); bag.addColorStop(0, '#0d3a4c'); bag.addColorStop(1, '#15586a'); g.fillStyle = bag; g.fillRect(0, 0, B, H);
+  const loes = (MT_LOES[art] || []).map(([k, l, t0], i) => ({k, l, i, u:(t - t0/(MT_FART[m.s] || 1)), x:X(k, l), y:Y(l)}));
+  const film = ['passiv', 'halvpassiv', 'saltfilm'].includes(art), korn = ['rust', 'poroes', 'hvidrust', 'vandbremset'].includes(art), selv = art === 'vand' || art === 'vandbremset';
+  const pf = mtHex(pd.farve);
+
+  /* metallets atomer: et hul bliver til vand */
+  g.fillStyle = korrBland(KORR_METFARVE[m.s], 0, .62); g.beginPath(); g.rect(0, y0 + MT_R, B, H); g.fill();
+  const vaek = new Set(loes.filter(o => o.u > .15).map(o => o.k + '/' + o.l));
+  loes.forEach(o => { if(o.u > .15){ g.fillStyle = '#15586a'; g.beginPath(); g.arc(o.x, o.y, MT_R + 3, 0, 7); g.fill(); g.fillRect(o.x - MT_R - 1, o.y - MT_R - 6, 2*MT_R + 2, MT_R + 5); } });
+  for(let l = 0; l < 5; l++) for(let k = -mid - 1; k <= mid + 1; k++) if(!vaek.has(k + '/' + l)){ const x = X(k, l), y = Y(l); korrKugle(g, x, y, MT_R, KORR_METFARVE[m.s]); if(l < 3) mtSkrift(g, m.s, x, y + .5, 10, korrPaa(KORR_METFARVE[m.s]), 'center', 700); }
+
+  /* vand og opløst ilt, der driver. Ilten når ned til metallet, når laget er løst, og bliver holdt ude, når det er tæt */
+  for(let i = 0; i < 7; i++) mtVand(g, 24 + (i*.149 % 1)*(B - 48) + Math.sin(ur*.5 + i*1.7)*5, 22 + mtTal(i + 3)*(y0 - 82) + Math.cos(ur*.43 + i*2.3)*4, i*1.3 + Math.sin(ur*.3 + i)*.4);
+  const ned = [.2, .5, .81].map((q, i) => { const p = mtBlid((Math.sin(ur*.62 + i*2.1) + 1)/2), bund = film ? y0 - 24 : korn ? y0 - (art === 'rust' ? 4 : 14) : y0 - 13; return [q*B + Math.sin(ur*.4 + i)*8, 26 + (bund - 26)*p]; });
+
+  /* laget */
+  if(film){
+    const klar = mtBlid(t/1.6), tyk = art === 'saltfilm' ? 13 : 8, y = y0 - 1, R = art === 'halvpassiv' ? [[X(-3, 0), 15, t > 3.4 ? 1 : mtBlid((t - 2.4)/1)], [X(4, 0), 9, mtBlid((t - 2.4)/1)]] : art === 'passiv' ? [[X(-2, 0), 26, mtBlid((t - 4)/.4)*(1 - mtBlid((t - 6)/1.6))]] : [];
+    const huller = R.filter(h => h[2] > .02).map(([x, b, u]) => [x - b*u, x + b*u]).sort((a, b) => a[0] - b[0]); let fra = 0;
+    huller.concat([[B, B]]).forEach(([a, b]) => { if(a > fra){ g.globalAlpha = klar; g.fillStyle = `rgb(${pd.farve})`; g.fillRect(fra, y - tyk*klar, a - fra, tyk*klar); g.fillStyle = `rgb(${pd.kant})`; g.fillRect(fra, y - tyk*klar, a - fra, 2); g.globalAlpha = 1; } fra = b; });
+    if(art === 'saltfilm') for(let i = 0; i*17 < B; i++){ g.save(); g.globalAlpha = klar; g.translate(8 + i*17, y - tyk*klar); g.rotate(mtTal(i)*1.2 - .6); g.fillStyle = i % 2 ? '#e2e8f0' : '#c3cad4'; g.fillRect(-5, -5, 10, 9); g.strokeStyle = 'rgba(20,34,46,.45)'; g.lineWidth = 1; g.strokeRect(-5, -5, 10, 9); g.restore(); }
+    if(art === 'passiv' && t > 4 && t < 7.8){ const a = Math.min(1, (t - 4)*3, (7.8 - t)*3); g.globalAlpha = a; mtSkrift(g, t < 6 ? 'en ridse …' : '… og laget heler sig selv', X(-2, 0), y0 - 38, 13, '#ffe9b8'); g.globalAlpha = 1; }
+  }
+  if(korn) loes.forEach(o => { const n = art === 'rust' ? 4 : 3, u = mtBlid((o.u - 2.1)/1.1); if(u <= 0) return;
+    for(let i = 0; i < n; i++){ const nr = o.i*n + i, x = o.x + (mtTal(nr) - .5)*(art === 'rust' ? 62 : 66), by = y0 - 7 - mtTal(nr + 40)*(art === 'rust' ? 24 : 9); g.globalAlpha = mtBlid(u*3); mtKorn(g, x, by - (1 - u)*46, .95, pf, nr); g.globalAlpha = 1; } });
+  ned.forEach(([x, y]) => mtO2(g, x, y));
+
+  /* atomerne, der går ud i vandet som ioner. Elektronerne bliver i metallet og løber mod det ædlere metal — eller direkte
+     til vandet, når metallet er så uædelt, at det river brint ud af det */
+  loes.forEach(o => { if(o.u <= 0) return;
+    const op = mtBlid(o.u/1.5), side = o.k < 0 ? -1 : 1, hojd = 44 + (o.i*.382 % 1)*Math.max(20, y0 - 108), x = o.x + side*op*(10 + 16*mtTal(o.i)) + Math.sin(ur*.6 + o.i)*3*op, y = o.y - op*(hojd + MT_R + o.l*22) + Math.cos(ur*.5 + o.i)*3*op;
+    const bliver = !korn, a = bliver ? (art === 'vand' && o.i < 4 ? 1 - mtBlid((o.u - 4.6)/1) : 1) : 1 - mtBlid((o.u - 1.9)/.6);
+    if(a > .02){ g.globalAlpha = a; mtIon(g, x, y, m); const oa = mtBlid((o.u - 1)/.6); if(oa > 0){ g.globalAlpha = a*oa; for(let i = 0; i < m.n; i++){ const v = [2.5, .75, -2.2][i]; mtOH(g, x + Math.cos(v)*27, y + Math.sin(v)*22); } } g.globalAlpha = 1; }
+    if(selv){ const pr = m.n === 2 ? 1 : o.i % 2, bu = (o.u - .3)/2.1; if(pr && bu > 0 && bu < 1) mtBoble(g, o.x + 20 + Math.sin(bu*9)*4, y0 - 10 - bu*(y0 - 4), 6 + 5*mtBlid(bu*3)); }
+    else for(let i = 0; i < m.n; i++){ const s = o.u - .25 - i*.16; if(s > 0 && s < 2.6){ const ex = o.x + s*s*46 + s*22; if(ex < B + 8){ g.beginPath(); g.arc(ex, Y(1) + MT_R*.87, 5.4, 0, 7); g.fillStyle = '#7be0c4'; g.fill(); g.strokeStyle = '#0b2f2a'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(ex - 2.6, Y(1) + MT_R*.87); g.lineTo(ex + 2.6, Y(1) + MT_R*.87); g.stroke(); } } }
+  });
+  /* de helt uædle bobler videre, så længe der er metal tilbage */
+  if(selv && t > 1) for(let i = 0; i < (art === 'vand' ? 5 : 2); i++){ const f = (ur*(art === 'vand' ? .42*(MT_FART[m.s] || 1) : .2) + i*.37) % 1; mtBoble(g, 40 + ((i*.23 + .11) % 1)*(B - 80) + Math.sin(f*8 + i)*4, y0 - 8 - f*(y0 - 6), 4 + 3.4*f); }
+
+  /* produktets navn */
+  if((film || korn) && t > 2.6){ const s = pd.prod.split(' + ')[0].split(' / ')[0]; g.globalAlpha = mtBlid((t - 2.6)/.8); g.font = '700 15px Inter, system-ui, sans-serif'; const w = g.measureText(s).width + 18, x = B - w - 10, y = y0 - 52;
+    g.strokeStyle = 'rgba(234,242,255,.6)'; g.lineWidth = 1.2; const lx = korn ? Math.max(...loes.map(o => o.x)) : x + w/2, ly = korn ? y0 - 12 : y0 - 6; g.beginPath(); g.moveTo(x + w/2, y + 12); g.lineTo(Math.min(x + w/2, lx), ly); g.stroke();
+    g.fillStyle = 'rgba(8,26,36,.88)'; korrRund(g, x, y - 13, w, 26, 7); g.fill(); mtSkrift(g, s, x + w/2, y + .5, 15, '#eaf2ff', 'center', 700); g.globalAlpha = 1; }
+}
+function mtLoekke(nu){
+  MT.raf = 0; const cv = document.getElementById('mtCv'); if(!cv || !cv.offsetParent){ MT.sidst = 0; return; }
+  if(paaSkaerm(cv)){ const d = MT.sidst ? Math.min(.05, (nu - MT.sidst)/1000) : 0; MT.t = Math.min(MT_SLUT, MT.t + d); MT.ur = (MT.ur || 0) + d; mtTegn(); MT.sidst = nu; } else MT.sidst = 0;
+  MT.raf = requestAnimationFrame(mtLoekke);
+}
+function mtStart(){
+  const cv = document.getElementById('mtCv'); if(!cv || !cv.offsetParent) return;
+  MT.B = Math.floor(cv.parentNode.clientWidth); MT.H = Math.round(mtKlem(window.innerHeight - 484, 160, 340));
+  if(ggRoligt()){ MT.t = MT_SLUT; mtTegn(); return; }
+  mtTegn(); if(!MT.raf) MT.raf = requestAnimationFrame(mtLoekke);
+}
+/* rækken er valgt: overskrift, tegning og de tre svar */
+function mtVis(){
+  const h = document.getElementById('mtNaer'), m = mtMetal(MT.s), pd = kr_prod(m.s); if(!h) return;
+  if(!h.childElementCount) h.innerHTML = '<div class="mtn-hd"><span id="mtnKugle"></span><h3 id="mtnNavn"></h3><button type="button" class="btn" id="mtnIgen">↺ Se igen</button><button type="button" class="btn primary" id="mtnModel">Se i modellen →</button></div><div class="mtn-cv"><canvas id="mtCv" role="img"></canvas></div><p class="mtn-linje" id="mtnLinje"></p><dl id="mtnTal"></dl>';
+  const linje = kr_navn(pd.linje, m), f = KORR_METFARVE[m.s];
+  document.getElementById('mtnKugle').textContent = m.s; document.getElementById('mtnKugle').style.cssText = `background:radial-gradient(circle at 34% 30%,${korrBland(f, 255, .7)},${f} 46%,${korrBland(f, 0, .45)});color:${korrPaa(f)}`;
+  document.getElementById('mtnNavn').innerHTML = `${m.navn} <small>${korrE(m.E)} V</small>`;
+  document.getElementById('mtnLinje').textContent = linje; document.getElementById('mtCv').setAttribute('aria-label', m.navn + 's overflade i vand: ' + linje);
+  document.getElementById('mtnTal').innerHTML = `<dt>Hvor du møder det</dt><dd>${m.koel}</dd>`;
+  const b = document.getElementById('mtnModel'); b.setAttribute('aria-label', `Se ${m.navn.toLowerCase()} i modellen`); b.onclick = () => metalTabelVaelg(m.s);
+  document.getElementById('mtnIgen').onclick = () => { MT.t = 0; mtStart(); };
+  document.querySelectorAll('#metalTabel .mt-r').forEach(r => { const paa = r.dataset.s === m.s; r.classList.toggle('on', paa); r.setAttribute('aria-pressed', paa); });
+  mtStart();
+}
+/* på telefon er der ikke plads til tegningen ved siden af, og så går rækken direkte til modellen */
+function mtVaelg(s){ if(!window.matchMedia('(min-width:1180px)').matches){ metalTabelVaelg(s); return; } MT.s = s; MT.t = 0; mtVis(); }
+window.addEventListener('resize', () => { const cv = document.getElementById('mtCv'); if(cv && cv.offsetParent) mtStart(); });
+/* »Se … i modellen«: metallet sættes som anode under »To metaller mødes« */
 function metalTabelVaelg(s){
   const m = SPAEND.find(x => x.s === s);
   if (!m) return;
@@ -37111,7 +37323,7 @@ const LR_STED = {
   "rx-afstem":      {fane:'rx',     uf:'opg',       navn:'Reaktions-skemaer'},
   "rx-typer":       {fane:'rx',     uf:'opg',       navn:'Reaktions-skemaer'},
   "ox-redox":       {fane:'korr',   uf:'rust',      navn:'Når jern ruster'},
-  "ox-spaending":   {fane:'korr',   uf:'par',       navn:'To metaller mødes'},
+  "ox-spaending":   {fane:'korr',   uf:'raek',      navn:'Spændingsrækken'},
   /* Beskyttelse handler om galvanisering, offeranoder og passivering —
      eleven skal ind paa det nye kort, ikke paa rust-kortet. */
   "ox-beskyttelse": {fane:'korr',   uf:'galv',      navn:'Galvanisering'},
@@ -37508,12 +37720,12 @@ const MISSIONER = [
    e:'<b>2.</b> Ét O₂ kræver 4 elektroner, og hvert jernatom afgiver 2 — så to jernatomer pr. O₂. Elektronregnskabet skal altid gå op: der afgives lige så mange, som der optages. Det er dét, der gør rust til en redox-reaktion.'},
 
   {q:'Slå spændingsrækken op. Hvilket af de tre metaller zink, jern og kobber er uædlest?',
-   type:'tekst', svar:['zink','zn','zinken','sink','zink(zn)','zn(zink)','sink(zn)','zink,zn','zn,zink','zink-zn','zn-zink'], facit:'Zink', k:'ox-spaending', fane:'korr', uf:'par',
+   type:'tekst', svar:['zink','zn','zinken','sink','zink(zn)','zn(zink)','sink(zn)','zink,zn','zn,zink','zink-zn','zn-zink'], facit:'Zink', k:'ox-spaending', fane:'korr', uf:'raek',
    spor:'Jo lavere E°, jo uædlere. Find de tre i rækken.',
    e:'<b>Zink</b> har det laveste E° af de tre (−0,76 V), jern ligger i midten (−0,44 V), og kobber har det højeste (+0,34 V). Det uædle metal er det med det laveste E° — det afgiver elektroner lettest, og derfor er det dét, der tærer, når to metaller er forbundet.'},
 
   {q:'Skruen er jern, røret er kobber. Hvad er spændingsforskellen mellem dem? Brug E°-værdierne fra rækken.',
-   type:'tal', svar:0.78, tol:0.05, enhed:'V', k:'ox-spaending', fane:'korr', uf:'par',
+   type:'tal', svar:0.78, tol:0.05, enhed:'V', k:'ox-spaending', fane:'korr', uf:'raek',
    spor:'Træk det laveste E° fra det højeste: 0,34 − (−0,44). At trække et negativt tal fra er det samme som at lægge til.',
    e:'0,34 − (−0,44) = <b>0,78 V</b>. Det er drivkraften mellem skrue og rør — samme princip som i et batteri. Men rækken siger kun, <b>hvem</b> der taber, ikke hvor hurtigt det går: hastigheden afgøres af elektrolytten, arealforholdet og om der sidder en tæt oxidfilm på metallet. I ridsen er parret zink mod jern, 0,32 V — og dér er det zinken, der taber.'},
 
@@ -37550,7 +37762,7 @@ const MISSIONER = [
                       'Skift til en større stålskrue — så er der mere at tage af',
                       'Isolér skruen fra røret med en bøjle med gummiindlæg, og isolér røret gennem bøjlen',
                       'Skift til rustfri skrue — så er kredsen brudt'],
-   svar:2, k:'ox-beskyttelse', fane:'korr', uf:'rust',
+   svar:2, k:'ox-beskyttelse', fane:'korr', uf:'besk',
    spor:'Kig på "Beskyttelse mod korrosion": Adskillelse.',
    e:'<b>Bryd kredsen.</b> Uden elektrisk forbindelse mellem kobber og stål kan der ikke løbe strøm. I et kølerum kan du ikke regne med at holde det tørt — det kolde rør sveder — så brug bøjler med gummiindlæg, isolér røret hele vejen gennem bøjlen, og skift den skrue, der allerede er rusten. At spænde hårdere ændrer ingenting. En større skrue tærer langsommere <b>pr. kvadratmillimeter</b> — arealreglen — men den tærer stadig, for kredsen er der endnu. Og en rustfri skrue bryder heller ikke kredsen: den ruster ikke selv, men så er det zinken og stålet i skinnen omkring hullet, der bliver anode.'}],
 
@@ -39765,15 +39977,15 @@ const UNDERFANER = {
     ['uheld',  'Hvis uheldet er ude', [5]]
   ],
   korr: [
-    ['par',  'To metaller mødes',    [1, 2]],
+    /* [0] er introteksten, og hvert afsnit er ét kort. Tallene er indeks blandt
+       sektionens børn — de skal altid rykke med, når der kommer et kort ind. */
+    ['raek', 'Spændingsrækken',      [1]],
+    ['par',  'To metaller mødes',    [2]],
     ['case', 'Fra installationerne', [3]],
-    /* Galvaniserings-kortet kom ind som nummer 4, så gridet med
-       "Når jern ruster" og "Beskyttelse mod korrosion" rykkede til 5.
-       Tallene er indeks blandt sektionens børn — de skal altid rykke
-       med, når der kommer et kort ind. */
     ['galv', 'Galvanisering',        [4]],
     ['tabel','Metal for metal',      [5]],
-    ['rust', 'Når jern ruster',      [6]]
+    ['rust', 'Når jern ruster',      [6]],
+    ['besk', 'Beskyttelse',          [7]]
   ],
   el: [
     ['ladning', 'Ladning',      [1]],

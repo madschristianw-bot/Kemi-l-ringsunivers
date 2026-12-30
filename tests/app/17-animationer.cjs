@@ -94,7 +94,7 @@ const ROEBER = {
 
   /* ---------- spændingsrækken: dommen står lige under, uanset hvad der vælges ---------- */
   const raekke = async ([w, h]) => {
-    const {page, ctx} = await aabn(w, h); await A.vis(page, ['korr', 'par']);
+    const {page, ctx} = await aabn(w, h); await A.vis(page, ['korr', 'raek']);
     const M = await page.evaluate(() => SPAEND.map(m => ({s:m.s, navn:m.navn, E:m.E})));
     let ok = 0, gale = [];
     for(let i = 0; i < M.length; i++){
