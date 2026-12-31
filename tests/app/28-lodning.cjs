@@ -52,7 +52,7 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   const fane = async () => {
     const {page, ctx, fejl, net} = await A.aaben(b, 1366, 680); await A.vis(page, ['fridge', null]); await page.waitForTimeout(80); await A.mus(page, '#tab-lod');
     t.sand(await page.evaluate(() => document.getElementById('view-lod').getClientRects().length > 0 && document.querySelector('#tab-lod').classList.contains('active')), 'fanen åbner under Køleteknik');
-    t.lig(await page.evaluate(() => document.querySelectorAll('#ufr-lod .uf-knap').length), 10, 'fanen har ti afsnit');
+    t.lig(await page.evaluate(() => document.querySelectorAll('#ufr-lod .uf-knap').length), 11, 'fanen har elleve afsnit');
     t.sand(await page.evaluate(() => /Baggas/.test(document.getElementById('ufr-lod').innerText)), 'baggas er et afsnit for sig');
 
     /* temperaturen: hvad er smeltet i de tre samlinger? */
@@ -71,7 +71,7 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
     /* flammen: 2 C₂H₂ skal have 5 O₂, uanset hvor de kommer fra */
     await A.vis(page, ['lod', 'flamme']); const gulv = await page.evaluate(() => [+document.getElementById('lodO2').min, +document.getElementById('lodO2').max]);
     t.lig(ROEBER.flamme.exec((await page.evaluate(LAES, 'lodFlamCv')).tekst.join(' ')), null, 'tegningen siger ikke, hvor resten af oxygenet kommer fra, før der er gættet');
-    await page.evaluate(() => gaetVaelg('lodflamme', 0)); let skaeve = 0; const typer = new Set();
+    await A.mus(page, '#lodEmne [data-v="fe"]'); await page.evaluate(() => gaetVaelg('lodflamme', 0)); let skaeve = 0; const typer = new Set();
     for(let r = gulv[0]; r <= gulv[1]; r += 5){ await skyd(page, 'lodO2', r); const m = (await page.evaluate(LAES, 'lodFlamCv')).tekst.map(s => s.match(/^([\d,]+) fra (flasken|luften)$/)).filter(Boolean).map(m => +m[1].replace(',', '.'));
       if(m.length !== 2 || Math.abs(m[0] + m[1] - 5) > .101 || Math.abs(m[0] - 2*r/100) > .051) skaeve++;
       const ud = await txt(page, 'lodFlamUd'), vent = r < 95 ? /Karburerende/ : r <= 115 ? /Neutral/ : /Oxiderende/; typer.add(vent.source); if(!vent.test(ud) || (await klas(page, 'lodFlamUd')).includes('god') !== (r >= 95 && r <= 115)) skaeve++; }
@@ -193,8 +193,8 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   /* ---------- det hele kan ses på én skærm ---------- */
   const plads = async ([w, h]) => {
     const {page, ctx, fejl} = await A.aaben(b, w, h);
-    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'metode', 'svejs', 'lys', 'gas', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
-      const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), g = p.querySelector('.gaet-svar button:last-child'), s = p.querySelector('canvas,#lodRumSvg'); return {bund:Math.round(r(s).bottom), svar:g ? Math.round(r(g).bottom) : 0, side:document.documentElement.scrollWidth, b:Math.round(r(s).width), raek:new Set([...document.querySelectorAll('#faneraekke .tab')].filter(e => e.offsetParent).map(e => Math.round(r(e).top))).size}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
+    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'selv', 'metode', 'svejs', 'lys', 'gas', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
+      const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), g = p.querySelector('.lod-kort').querySelector('.gaet-svar button:last-child'), s = p.querySelector('canvas,#lodRumSvg'); return {bund:Math.round(r(s).bottom), svar:g ? Math.round(r(g).bottom) : 0, side:document.documentElement.scrollWidth, b:Math.round(r(s).width), raek:new Set([...document.querySelectorAll('#faneraekke .tab')].filter(e => e.offsetParent).map(e => Math.round(r(e).top))).size}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
       t.sand(m.bund <= h, hvor + 'tegningen er på skærmen (' + m.bund + ')'); t.sand(m.svar <= h, hvor + 'alle fire svar er på skærmen (' + m.svar + ')'); t.sand(m.side <= w && m.b > 300, hvor + 'siden er ikke bredere end skærmen'); t.lig(m.raek, 1, hvor + 'fanerne står på én linje'); }
     A.ingenFejl(t, fejl); await ctx.close();
   };
@@ -202,7 +202,7 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   /* ---------- telefon og færre bevægelser ---------- */
   const lille = async () => {
     const {page, ctx, fejl} = await A.aaben(b, 390, 844, {ctx:{isMobile:true, hasTouch:true}});
-    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'metode', 'svejs', 'lys', 'gas', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(80); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'telefon, ' + k + ': siden kan ikke skubbes sidelæns'); }
+    for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'selv', 'metode', 'svejs', 'lys', 'gas', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(80); t.sand(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'telefon, ' + k + ': siden kan ikke skubbes sidelæns'); }
     A.ingenFejl(t, fejl); await ctx.close();
     const r = await A.aaben(b, 1366, 680, {ctx:{reducedMotion:'reduce'}});
     for(const [k, go, ud, cv, m] of [['fuge', 'lodFugeGo', 'lodFugeUd', 'lodFugeCv', /^[✓✗]/], ['nitro', 'lodNiGo', 'lodNiTxt', 'lodNiCv', /^✓/], ['metode', 'lodMetGo', 'lodMetUd', 'lodMetCv', /✓ Tæt/], ['svejs', 'lodSvGo', 'lodSvUd', 'lodSvCv', /^[✓✗]/], ['lys', 'lodLyGo', 'lodLyUd', 'lodLyCv', /^✓/]]){ await A.vis(r.page, ['lod', k]); await A.mus(r.page, '#' + go); t.sand(m.test(await txt(r.page, ud)), 'færre bevægelser, ' + k + ': resultatet står der med det samme'); await r.page.waitForTimeout(150); t.lig(await r.page.evaluate(() => LOD.raf), 0, 'færre bevægelser, ' + k + ': intet kører'); }

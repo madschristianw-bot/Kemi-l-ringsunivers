@@ -2946,6 +2946,13 @@
   .lod-dom .god>.lod-dh{color:var(--ok)} .lod-dom .skidt>.lod-dh{color:#ffb39f}
   /* ---- Tæthedsprøvning og evakuering (låner .lod-) ---- */
   .vak-lk{position:relative} .vak-lk button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid transparent;background:transparent;cursor:pointer;padding:0} .vak-lk button:hover,.vak-lk button:focus-visible{border-color:var(--gold);outline:none}
+  /* Lod selv, Skær den op og loddets smelteområde */
+  #lodSelvCv{touch-action:none;cursor:crosshair} #lodSelvCv:focus-visible{outline:2px solid var(--gold);outline-offset:-2px} #lgrCv{touch-action:pan-y;cursor:pointer}
+  .lod-f>.gaet-forkl>.ls-trin{break-inside:auto} .ls-nu{min-height:1.6em} .ls-tal{margin:8px 0 0;padding-left:19px} .ls-tal li{margin-bottom:2px} #lodSelvGiv.on{border-color:var(--gold);color:var(--gold)} #view-lod .btn:disabled{opacity:.45;cursor:default}
+  .ls-op .vak-svar{display:grid} .ls-op .vak-svar button{white-space:normal} #lodOpOpg{margin-top:0}
+  .ls-lod{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:5px 10px;align-items:center;break-inside:avoid;font-size:calc(13.5px + var(--tekst));margin-bottom:12px} .ls-lod p{grid-column:1/-1;margin:0 0 2px} .ls-lod i{height:10px;border-radius:5px;background:linear-gradient(90deg,transparent var(--a),#e59a63 var(--a),#ffd9a0 calc(var(--a) + var(--b)),transparent calc(var(--a) + var(--b))),#0e1d31} .ls-lod b{font-weight:600;color:var(--ink)}
+  @media(max-width:700px){#lgrCv{touch-action:none}}
+  .ls-finger{display:none} @media(hover:none){.ls-finger{display:inline} .ls-mus{display:none}}
   .vak-svar{display:grid;gap:6px;margin-top:9px} .vak-svar button{font:600 calc(13.5px + var(--tekst))/1.4 var(--sans);text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1d31;color:var(--ink);cursor:pointer} .vak-svar button:hover{border-color:var(--gold)} .vak-svar.vand{display:flex;flex-wrap:wrap}
   .vak-opg{border:1px solid var(--line);border-left:3px solid #4a6d97;border-radius:12px;padding:11px 14px;font-size:calc(14px + var(--tekst));line-height:1.55;color:#c6d5e8;background:rgba(20,42,66,.55);margin-bottom:12px} .vak-opg p{margin:0 0 8px} .vak-opg b{color:var(--ink)} .vak-opg .god{color:var(--ok)} .vak-opg .skidt{color:#ffb39f}
   .vak-nr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:9px} .vak-nr span{font-weight:600;color:var(--muted);margin-right:2px} .vak-nr button{width:34px;height:32px;border-radius:9px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);font:600 14px var(--sans);cursor:pointer} .vak-nr button:hover,.vak-nr button.on{border-color:var(--gold);color:var(--ink)} .vak-nr button.klar{color:var(--ok);background:rgba(90,209,154,.1)}
@@ -5080,7 +5087,43 @@
         Flusmiddel af typen FH10 og resterne, der skal væk: Castolin 1802&nbsp;HF. Reaktionen med boroxid er den samme som i en boraxperle; i virkeligheden er flusmidlet en blanding af flere borater og fluorider.</div></details>
     </div>
 
-    <!-- [4] Baggas -->
+    <!-- [4] Loddets smelteområde -->
+    <div class="card lod-kort">
+      <h2>Loddets smelteområde</h2>
+      <p class="sub">Træk i prikken, eller brug skyderne. I mikroskopet kan du se, hvor meget af loddet der er smeltet.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <label class="lod-skyd" for="lgrP">Fosfor <output id="lgrPud" for="lgrP"></output><input type="range" id="lgrP" min="0" max="8.4" step="0.2" value="7.2"></label>
+            <label class="lod-skyd" for="lgrT">Temperatur <output id="lgrTud" for="lgrT"></output><input type="range" id="lgrT" min="600" max="1120" step="5" value="750"></label>
+            <div class="mb-tasks" id="lgrV" role="group" aria-label="Vælg en blanding"></div>
+          </div>
+          <div class="lod-scene"><canvas id="lgrCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div class="lod-dom" id="lgrUd" aria-live="polite"></div>
+          <div id="gaet-lodgroed"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="lodgroed">
+            <p>Det er det samme, der sker, når du strør <b>salt på is</b>. Saltet kan ikke være i iskrystallerne, men det kan være i vandet.
+              Derfor er blandingen flydende under 0&nbsp;°C.</p>
+            <p>Mellem de to kurver er loddet <b>grød</b> af krystaller og smelte. Det begynder at flyde, før det hele er smeltet.
+              Kølemidler, der er blandinger, koger også over et interval. Der hedder det <b>glid</b>.</p>
+            <p>Ved 8,4&nbsp;% fosfor er der ingen grød. Det kaldes det <b>eutektiske punkt</b>.</p>
+            <div class="ls-lod"><p>Med <b>sølv</b> begynder loddet at smelte tidligere:</p>
+              <span>uden sølv</span><i style="--a:44%;--b:34%"></i><b>710–795&nbsp;°C</b>
+              <span>5&nbsp;% sølv</span><i style="--a:18%;--b:68%"></i><b>645–815&nbsp;°C</b>
+              <span>15&nbsp;% sølv</span><i style="--a:18%;--b:62%"></i><b>645–800&nbsp;°C</b></div>
+          </div>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">714&nbsp;°C ved 8,4&nbsp;% fosfor: <a href="https://patents.google.com/patent/US5019157" target="_blank" rel="noopener">US-patent 5.019.157</a>.
+            Smelteområderne for BCuP-2, BCuP-3 og BCuP-5: <a href="https://copper.org/applications/plumbing/cth/technical-data/tables/cth_table12.php" target="_blank" rel="noopener">Copper Development Association, tabel 12</a>, omregnet fra °F.
+            Kurven mellem punkterne er tegnet glat og kan være 10–20&nbsp;°C ved siden af.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [5] Baggas -->
     <div class="card lod-kort">
       <h2>Baggas: nitrogen i røret</h2>
       <p class="sub">Baggas er en gas, du leder gennem røret, mens du lodder. Her er to ens samlinger, en uden og en med.</p>
@@ -5115,14 +5158,15 @@
       </div>
     </div>
 
-    <!-- [5] Flammen -->
+    <!-- [6] Flammen -->
     <div class="card lod-kort">
       <h2>Flammen</h2>
-      <p class="sub">Du åbner for oxygenet på en acetylenbrænder. Find den flamme, der ikke ændrer stålet.</p>
+      <p class="sub">Du åbner for oxygenet på en acetylenbrænder. Kobberet skal loddes, og stålet skal svejses. Find den flamme, der passer.</p>
       <div class="lod-to">
         <div class="lod-v">
           <div class="lod-styr">
-            <label class="lod-skyd bred" for="lodO2">Oxygen fra flasken <output id="lodO2ud" for="lodO2"></output><input type="range" id="lodO2" min="60" max="170" step="5" value="75"></label>
+            <div class="lod-valg"><span class="lod-lbl" id="lodEmneH">Du varmer</span><div class="mb-tasks" id="lodEmne" role="group" aria-labelledby="lodEmneH"></div></div>
+            <label class="lod-skyd" for="lodO2">Oxygen fra flasken <output id="lodO2ud" for="lodO2"></output><input type="range" id="lodO2" min="60" max="170" step="5" value="75"></label>
           </div>
           <div class="lod-scene"><canvas id="lodFlamCv" role="img"></canvas></div>
           <div class="ell-blok-fejl lod-fare"><b>Acetylen må aldrig løbe i kobberrør.</b> Det kan danne kobberacetylid,
@@ -5143,12 +5187,63 @@
           <details class="pfas-mere"><summary>Hvor varm bliver flammen?</summary>
             <div class="lod-varme" id="lodVarmeTab"></div>
             <p>Luft er 78&nbsp;% nitrogen. Det skal varmes med op, men giver ingen varme. Derfor er flammen koldere med luft.</p></details>
-          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Flammens tre indstillinger og 3.160&nbsp;°C: TWI, Job Knowledge 3 og 49. Kobber og acetylen: Air Liquides sikkerhedsdatablad (højst 65&nbsp;% kobber i messing).</div></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Flammens tre indstillinger og 3.160&nbsp;°C: TWI, Job Knowledge 3 og 49. Kobber og acetylen: Air Liquides sikkerhedsdatablad (højst 65&nbsp;% kobber i messing).
+            En kort fjer til lodning af kobber: <a href="https://res.cloudinary.com/wholesale-plumbing/image/upload/Documents1/NIBCO_9405555_Installation_Manual.pdf" target="_blank" rel="noopener">NIBCO</a>. En oxiderende flamme hindrer loddet i at flyde: <a href="https://www.thefabricator.com/article/assembly/oxyfuel-brazing-primer" target="_blank" rel="noopener">The Fabricator</a>.</div></details>
         </div>
       </div>
     </div>
 
-    <!-- [6] Svejsemetoder -->
+    <!-- [7] Lod selv -->
+    <div class="card lod-kort">
+      <h2>Lod selv</h2>
+      <p class="sub"><span class="ls-mus">Musen er flammen. Varm samlingen op, og hold museknappen nede, når du vil give lod.</span><span class="ls-finger">Din finger er flammen. Varm samlingen op, og tryk på <b>Giv lod</b>, når loddet skal på.</span> Skær så samlingen op, og se, om fugen er fuld.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="lod-valg"><span class="lod-lbl" id="lodSelvJobH">Samling</span><div class="mb-tasks" id="lodSelvJob" role="group" aria-labelledby="lodSelvJobH"></div></div>
+            <div class="mb-tasks"><button type="button" class="mb-task" id="lodSelvKlud" aria-pressed="false" aria-label="våd klud om ventilen" hidden>våd klud</button><button type="button" class="mb-task" id="lodSelvGr" aria-pressed="false">vis grader</button></div>
+            <div class="lod-valg"><button type="button" class="btn" id="lodSelvGiv" aria-pressed="false">Giv lod</button><button type="button" class="btn primary" id="lodSelvSkaer">Skær samlingen op</button><button type="button" class="btn" id="lodSelvNy">Ny samling</button></div>
+          </div>
+          <div class="lod-scene"><canvas id="lodSelvCv" role="application" tabindex="0"></canvas></div>
+          <p class="lod-trintxt ls-nu" id="lodSelvTxt" aria-live="polite"></p>
+        </div>
+        <div class="lod-h">
+          <div class="lod-dom" id="lodSelvUd" aria-live="polite"></div>
+          <div id="gaet-lodselv"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="lodselv">
+            <ol class="lod-raad ls-trin"><li>Varm <b>røret først</b>, tæt ved muffen. Kobberet leder varmen med ind i samlingen.</li>
+              <li>Før så flammen over på <b>muffen</b>. Hold den i bevægelse, og kom hele vejen rundt.</li>
+              <li>Giv lod i kanten, når både røret og muffen er <b>kirsebærrøde</b>. Det er samlingen, der skal smelte loddet.</li>
+              <li>Træk flammen ind mod <b>bunden</b> af muffen. Loddet følger varmen.</li>
+              <li>Stop, når der ligger en smal, jævn kant hele vejen rundt.</li></ol>
+          </div>
+          <details class="pfas-mere"><summary>Hvorfor virker en våd klud?</summary><p>Vandet i kluden bliver ikke varmere end 100&nbsp;°C, før det er kogt væk. Hvert gram vand, der fordamper, tager ca. 2.260&nbsp;J med sig.
+            Det er det samme, der sker i en fordamper. Læg kluden om ventilen, ikke om samlingen. Ellers bliver kobberet aldrig varmt nok.</p></details>
+          <details class="pfas-mere"><summary>Hvorfor bliver hårdt kobber blødt?</summary><p>Et hårdt kobberrør er trukket i kold tilstand. Krystallerne er mast og fulde af fejl, og derfor er røret stift. Når du lodder,
+            vokser der nye krystaller frem med langt færre fejl, og røret bliver blødt tæt ved samlingen. Derfor regner man med det bløde rørs styrke, når samlingerne er hårdloddet.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Røret først, og flammen i bevægelse: <a href="https://copper.org/applications/plumbing/cth/brazed-joints/cth_7brzjts_heat.php" target="_blank" rel="noopener">Copper Development Association</a>.
+            Loddet løber ud ad et for varmt rør: <a href="https://harrisproductsgroup.com/en/Resources/Knowledge-Center/Articles/Procedures-for-Brazing-Pipe-and-Tubing" target="_blank" rel="noopener">Harris Products</a>.
+            Mørk kirsebærrød som tegn (635–690&nbsp;°C): <a href="https://hvacrschool.com/hvac-r-brazing-indicators/" target="_blank" rel="noopener">HVACR School</a>.
+            Hårdlodning gør røret blødt, og derfor bruges det bløde rørs styrke: <a href="https://copper.org/applications/plumbing/overview/cu_alloy_tube_pipe.php" target="_blank" rel="noopener">Copper Development Association</a>.
+            Våd klud om magnetventiler: <a href="https://www.danfoss.com/en-gb/service-and-support/case-studies/dcs/solenoid-valves-for-refrigeration-systems" target="_blank" rel="noopener">Danfoss</a>.
+            Varmen er regnet for et 22&nbsp;mm rør med 1&nbsp;mm godstykkelse og en flamme, der afgiver 1.500&nbsp;W til kobberet, og loddet er sat til at flyde ved 700&nbsp;°C. Pakningens 120&nbsp;°C er et eksempel. Brug tallet fra fabrikanten.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [8] Skær den op -->
+    <div class="card lod-kort">
+      <h2>Skær den op <span class="opg-mrk" id="opgmrk-lodop"></span></h2>
+      <p class="sub">Syv samlinger er skåret op på langs. Find ud af, hvad der er sket.</p>
+      <div class="lod-to">
+        <div class="lod-v"><div class="lod-scene"><canvas id="lodOpCv" role="img"></canvas></div></div>
+        <div class="lod-h"><div class="vak-opg sv-job ls-op" id="lodOpOpg" aria-live="polite"></div></div>
+      </div>
+    </div>
+
+    <!-- [9] Svejsemetoder -->
     <div class="card lod-kort">
       <h2>TIG, MMA, MIG og MAG <span class="opg-mrk" id="opgmrk-lodmet"></span></h2>
       <p class="sub">De smelter alle fire stålet eller aluminiummet med en lysbue. Forskellen er elektroden og det, der holder luften væk.</p>
@@ -5187,7 +5282,7 @@
       </div>
     </div>
 
-    <!-- [7] TIG-svejsning -->
+    <!-- [10] TIG-svejsning -->
     <div class="card lod-kort">
       <h2>TIG-svejsning</h2>
       <p class="sub">TIG er metoden til rustfri kølerør og til den første streng i et stålrør. Her er et rør med 2&nbsp;mm væg, set fra siden. Find den rigtige strøm og gas.</p>
@@ -5233,7 +5328,7 @@
       </div>
     </div>
 
-    <!-- [8] Lysbuen -->
+    <!-- [11] Lysbuen -->
     <div class="card lod-kort">
       <h2>Inde i TIG-lysbuen</h2>
       <p class="sub">Her er spidsen af wolframnålen tæt på. Vælg metal og strøm, og se, hvor varmen havner.</p>
@@ -5265,7 +5360,7 @@
       </div>
     </div>
 
-    <!-- [9] Farlige gasser -->
+    <!-- [12] Farlige gasser -->
     <div class="card lod-kort">
       <h2>Farlige gasser <span class="opg-mrk" id="opgmrk-lodgas"></span></h2>
       <p class="sub">Der opstår gasser, som du hverken kan se eller være sikker på at lugte. Vælg et arbejde, og brug kemien til at finde den farlige.</p>
@@ -5316,7 +5411,7 @@
       </div>
     </div>
 
-    <!-- [10] Før du tænder -->
+    <!-- [13] Før du tænder -->
     <div class="card lod-kort">
       <h2>Før du tænder</h2>
       <p class="sub">En kollega vil lodde på et anlæg. Find de syv fejl på billedet, så brænderen kan blive tændt.</p>
@@ -5329,7 +5424,7 @@
       </div>
     </div>
 
-    <!-- [11] samme afsnit: kølemidlet i flammen og papirerne -->
+    <!-- [14] samme afsnit: kølemidlet i flammen og papirerne -->
     <div class="card lod-kort">
       <div class="lod-to lod-halv">
         <div class="lod-v">
@@ -25858,6 +25953,32 @@ const GAET = {
        f:"Nej. Røret er omkring 750 °C, og kobber smelter først ved 1.085 °C."}],
     efter:"Tryk på »Afspil«, og følg skallen fra lodningen til ekspansionsventilen."
   },
+  lodselv:{
+    spm:"Du holder flammen på muffen. Den gløder flot rødt, men loddet bliver siddende i kanten. Hvorfor?",
+    svar:[
+      {t:"Der er for lidt lod", ok:false,
+       f:"Loddet ligger jo i kanten. Mere lod giver bare en større klump."},
+      {t:"Muffen er for kold", ok:false,
+       f:"Den gløder rødt, så den er over 600 °C. Se på den anden del af samlingen."},
+      {t:"Røret inde i muffen er stadig for koldt", ok:true,
+       f:"Rigtigt. Der er en smal spalte mellem muffen og røret. Varmen er længe om at komme over den."},
+      {t:"Kobberet er blevet for hårdt", ok:false,
+       f:"Varme gør kobber blødt, ikke hårdt. Og det har ikke noget at gøre med, om loddet kan flyde."}],
+    efter:"Prøv det af: Varm kun muffen, giv lod, og skær samlingen op."
+  },
+  lodgroed:{
+    spm:"Fosforlod er næsten 93 % kobber. Alligevel er det flydende næsten 300 °C før kobberrøret. Hvorfor?",
+    svar:[
+      {t:"Loddet er tyndere end røret", ok:false,
+       f:"Tykkelsen bestemmer, hvor hurtigt det bliver varmt. Den ændrer ikke, hvornår det smelter."},
+      {t:"Fosforatomerne passer dårligt ind i kobberets krystaller", ok:true,
+       f:"Rigtigt. De passer bedre i smelten. Derfor bliver loddet ved med at være flydende længere ned i temperatur."},
+      {t:"Fosforet brænder og varmer loddet op", ok:false,
+       f:"Fosforet tager oxygen fra oxidet på kobberet, men det er en tynd hinde. Den varme betyder næsten ingenting."},
+      {t:"Fosfor smelter ved en lav temperatur og trækker gennemsnittet ned", ok:false,
+       f:"God tanke, men det er ikke et gennemsnit. Smeltepunktet er lavest ved 8,4 % fosfor. Med mere fosfor stiger det igen."}],
+    efter:"Skru på fosforet, og hold øje med de to kurver."
+  },
   lodflamme:{
     spm:"2 C₂H₂ skal bruge 5 O₂ for at brænde helt. I en neutral flamme kommer der kun ca. 2 O₂ fra flasken. Hvor kommer resten fra?",
     svar:[
@@ -30712,7 +30833,7 @@ window.metalTabelVaelg = metalTabelVaelg;
 /* ============================================================
    LODNING OG SVEJSNING (køleteknik)
    ------------------------------------------------------------
-   Seks lærreder og et billede at lede i. Hvert lærred er en scene i LOD.sc:
+   En række lærreder og et billede at lede i. Hvert lærred er en scene i LOD.sc:
      t     hvor langt forløbet er (sekunder, standser ved slut)
      ur    løbende ur til gnister og molekyler
      tegn  tegner hele scenen ud fra t, ur og elevens valg
@@ -30722,7 +30843,7 @@ window.metalTabelVaelg = metalTabelVaelg;
    Temperaturerne: Sn97Cu3 230–250 °C, CuP 281 644–815 °C, kobber 1.085 °C, stål ca. 1.500 °C.
 ============================================================ */
 const LOD = {klar:false, raf:0, sidst:0, sc:{}, ti:0,
-  T:20, maks:20,
+  T:20, maks:20, emne:'cu',
   sp:40, varm:'hel', ren:'ren',
   par:0, stang:0, proevet:{}, spurgt:true,
   baggas:'stille', o2:75, gas:'argon', bag:'luft', ror:'sort', amp:40,
@@ -30767,14 +30888,14 @@ const lodHoej = (lav, fra, hoej) => B => B < 560 ? lav : mtKlem(window.innerHeig
 const lodGaettet = id => gaetSvaret[id] !== undefined || !!gaetVist[id];
 
 /* ---------- små tegnehjælpere ---------- */
-/* glødens farve ved T grader: først dyb rød, så orange, til sidst næsten hvid */
+/* glødens farve ved T grader som [rød, grøn, blå, dækning]: først dyb rød, så orange, til sidst næsten hvid */
 const LOD_GLOED = [[480,70,6,0,0],[600,130,18,4,.34],[750,205,44,10,.56],[900,244,98,26,.68],[1085,255,156,54,.78],[1300,255,206,112,.86],[1600,255,242,206,.95]];
-function lodGloed(T, a){
+function lodGloedTal(T){
   if(T <= 480) return null;
   const P = LOD_GLOED; let i = 0; while(i < P.length - 2 && T > P[i + 1][0]) i++;
-  const u = mtKlem((T - P[i][0])/(P[i + 1][0] - P[i][0]), 0, 1), v = k => P[i][k] + (P[i + 1][k] - P[i][k])*u;
-  return `rgba(${Math.round(v(1))},${Math.round(v(2))},${Math.round(v(3))},${(v(4)*(a == null ? 1 : a)).toFixed(3)})`;
+  const u = mtKlem((T - P[i][0])/(P[i + 1][0] - P[i][0]), 0, 1); return [1, 2, 3, 4].map(k => P[i][k] + (P[i + 1][k] - P[i][k])*u);
 }
+function lodGloed(T, a){ const v = lodGloedTal(T); return v && `rgba(${Math.round(v[0])},${Math.round(v[1])},${Math.round(v[2])},${(v[3]*(a == null ? 1 : a)).toFixed(3)})`; }
 /* et snit gennem metal: lys kant, skravering og glød */
 function lodMetal(g, sti, farve, y0, y1, o){
   o = o || {}; g.save(); g.beginPath(); sti(g);
@@ -30938,6 +31059,14 @@ function lodFugeDom(){
   if(d > 0.2) return {fyld:mtKlem(1 - (d - .2)*1.15, .6, 1), art:'hul', h:'For stor spalte', t:'Suget er svagt, og loddet løber ujævnt. Der er hulrum tilbage i fugen, og der kan den blive utæt.', S};
   return {fyld:1, art:'god', h:'Hele fugen er fyldt', t:'Loddet er suget hele vejen ind og sidder på begge sider. En smal, jævn kant hele vejen rundt viser, at fugen er fuld.', S};
 }
+/* hele samlingen i lille størrelse, med en ring om det udsnit, der er tegnet stort */
+function lodFugeHel(g, x, y, mx, my){
+  const c = y + 44, R = 25, v = 5, m = 4, cu = LOD_M.Cu; lodPlade(g, x, y, 168, 88, 'rgba(6,14,24,.55)', '#274569');
+  g.save(); korrRund(g, x, y, 168, 88, 8); g.clip(); const l = g.createLinearGradient(0, c - R, 0, c + R); l.addColorStop(0, '#6b371c'); l.addColorStop(.6, '#c27c4d'); l.addColorStop(1, '#6b371c'); g.fillStyle = l; g.fillRect(x, c - R + v, 168, 2*R - 2*v);
+  [-1, 1].forEach(t => { const s = q => c + t*q; g.fillStyle = cu; g.beginPath(); g.rect(x, Math.min(s(R), s(R - v)), 116, v); g.fill(); g.fillStyle = korrBland(cu, 255, .2); g.beginPath(); g.moveTo(x + 66, s(R + m)); g.lineTo(x + 66, s(R + m + v)); g.lineTo(x + 119, s(R + m + v)); g.quadraticCurveTo(x + 125, s(R + m + v), x + 129, s(R)); g.lineTo(x + 170, s(R)); g.lineTo(x + 170, s(R - v)); g.lineTo(x + 125, s(R - v)); g.lineTo(x + 119, s(R + m)); g.closePath(); g.fill(); g.fillStyle = '#0b1726'; g.beginPath(); g.rect(x + 66, Math.min(s(R), s(R + m)), 51, m); g.fill(); });
+  g.restore(); mtSkrift(g, 'hele samlingen', x + 84, c, 12, '#dfeaf8');
+  const rx = x + 92, ry = c - R - m/2; g.strokeStyle = '#f1c75e'; g.lineWidth = 2; g.beginPath(); g.ellipse(rx, ry, 31, 11, 0, 0, 7); g.stroke(); g.lineWidth = 1.2; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(rx + 31, ry); g.lineTo(mx, my); g.stroke(); g.setLineDash([]);
+}
 function lodFugeTegn(g, s, B, H){
   lodBag(g, B, H); const smal = B < 560, dom = lodFugeDom(), t = s.t, ur = s.ur, mm = smal ? 58 : mtKlem(H*.22, 70, 116), gab = LOD.sp/100*mm;
   const yT = Math.round(H*(smal ? .36 : .35)), x0 = smal ? 74 : Math.round(B*.27), x1 = B - (smal ? 26 : 74), yS = yT + mm, yR = yS + gab;       // fitting øverst, så spalte, så rør
@@ -30950,6 +31079,7 @@ function lodFugeTegn(g, s, B, H){
   lodMetal(g, q => { q.moveTo(x0, yT); q.lineTo(B, yT); q.lineTo(B, yR + mm); q.lineTo(x1 + 10, yR + mm); q.lineTo(x1 + 10, yS); q.lineTo(x0, yS); q.closePath(); }, cu, yT, yR + mm, {x0, x1:B, gloed:hel ? gl(.9) : null});
   lodMetal(g, q => { q.moveTo(0, yR); q.lineTo(x1, yR); q.lineTo(x1, yR + mm); q.lineTo(0, yR + mm); q.closePath(); }, cu, yR, yR + mm, {x0:0, x1, gloed:hel ? gl(.75) : null});
   if(kant) plet(x0 + 6, 110);
+  if(!smal) lodFugeHel(g, 10, 10, x0 + 46, yT - 2);
   if(LOD.ren === 'sort'){ g.fillStyle = '#231a18'; g.fillRect(x0, yS - 3, x1 + 10 - x0, 3.5); g.fillRect(0, yR - .5, x1, 3.5); }
   /* loddet i spalten */
   const lf = '#efb678', lodG = l => { const q = T0 > 640 ? lodGloed(Math.max(T0, 720), .5) : null; if(q){ g.fillStyle = q; g.fill(l); } };
@@ -30965,7 +31095,7 @@ function lodFugeTegn(g, s, B, H){
   }
   /* stangen, flammen og fejlene */
   const stang = t > 1.4 ? mtBlid((t - 1.4)/.6)*(1 - mtBlid((t - 5.6)/.7)) : 0, sx = x0 - 7, sy = yR - 8;
-  if(stang > 0){ const a = -2.45, L = (smal ? 90 : 150), fjern = (1 - stang)*60, kort = 10*flyd, ax = sx + Math.cos(a)*(fjern + kort*.2), ay = sy + Math.sin(a)*(fjern + kort*.2);
+  if(stang > 0){ const a = -2.45, L = (smal ? 90 : 112), fjern = (1 - stang)*60, kort = 10*flyd, ax = sx + Math.cos(a)*(fjern + kort*.2), ay = sy + Math.sin(a)*(fjern + kort*.2);
     g.lineCap = 'round'; g.strokeStyle = '#7d5124'; g.lineWidth = 9; g.beginPath(); g.moveTo(ax, ay); g.lineTo(ax + Math.cos(a)*L, ay + Math.sin(a)*L); g.stroke(); g.strokeStyle = '#e8ad6b'; g.lineWidth = 5; g.stroke(); g.lineCap = 'butt';
     if(!smal) mtSkrift(g, 'loddestang', ax + Math.cos(a)*L - 9, ay + Math.sin(a)*L - 3, 12.5, '#e9c9a2', 'right'); }
   if(dom.art === 'perler' && t > 2) for(let i = 0; i < 3; i++){ const u = mtBlid((t - 2 - i*.7)/.9); if(u <= 0) continue; const px = x0 - 16 - i*30*u, ry = 9 - i; const l = g.createRadialGradient(px - 3, yR - ry - 3, 1, px, yR - ry, ry + 2); l.addColorStop(0, '#fff1d8'); l.addColorStop(.5, lf); l.addColorStop(1, '#8a5a2a'); g.fillStyle = l; g.beginPath(); g.arc(px, yR - ry + 1, ry*u, 0, 7); g.fill(); }
@@ -30973,7 +31103,7 @@ function lodFugeTegn(g, s, B, H){
   if(kold < 1 && t > .05 || s.slut && t === 0){
     const styrke = t === 0 ? .001 : (1 - kold)*mtBlid(t/.4), sving = Math.sin(ur*1.5), k = smal ? .62 : 1;
     if(styrke > .01){ g.save(); g.globalAlpha = styrke;
-      if(LOD.varm === 'stang'){ const a = -2.45, fx = sx + Math.cos(a)*26, fy = sy + Math.sin(a)*26, v = 2.5; const ox = fx + 92*k, oy = fy - 66*k; lodFlamme(g, ox, oy, v, 112*k, 1, ur); lodBraender(g, ox, oy, v, .7*k); }
+      if(LOD.varm === 'stang'){ const a = -2.45, fx = sx + Math.cos(a)*26, fy = sy + Math.sin(a)*26, v = 1.62; const ox = fx - Math.cos(v)*112*k, oy = fy - Math.sin(v)*112*k; lodFlamme(g, ox, oy, v, 112*k, 1, ur); lodBraender(g, ox, oy, v, .7*k); }
       else { const v = 2.5, cx = hel ? x0 + (x1 - x0)*(.36 + .32*sving) : x0 + 12, fx = cx - Math.cos(v)*96*k, fy = yT - Math.sin(v)*96*k; lodFlamme(g, fx, fy, v, 122*k, 1, ur, {br:31*k}); lodBraender(g, fx, fy, v, .8*k); }
       g.restore(); } }
   /* maal og navne */
@@ -31190,6 +31320,10 @@ function lodNiUd(){
    5. FLAMMEN
 ============================================================ */
 function lodFlamType(r){
+  if(LOD.emne === 'cu') return r < .85 ? {k:'c', n:'Karburerende flamme', t:'Der er alt for meget acetylen. Flammen soder, og soden lægger sig dér, hvor loddet skal binde sig til kobberet.', ok:0}
+    : r < .95 ? {k:'c', n:'Let karburerende flamme', t:'En kort fjer er fin til kobber. Carbon går ikke ind i kobberet, og CO i flammen tager oxygen fra oxidet: CuO + CO → Cu + CO₂.', ok:1}
+    : r <= 1.15 ? {k:'n', n:'Neutral flamme', t:'Fjeren er lige gået ind i keglen. Der er ikke oxygen til overs, så kobberet holder sig blankt, dér hvor flammen rammer.', ok:1}
+    : {k:'o', n:'Oxiderende flamme', t:'Der er oxygen til overs. Keglen er kort og spids, og flammen hvæser. Kobberet bliver sort: 2 Cu + O₂ → 2 CuO. Loddet kan ikke binde sig til oxid.', ok:0};
   return r < .95 ? {k:'c', n:'Karburerende flamme', t:'Der er acetylen til overs. Den lyse fjer er glødende carbon, og det går ind i det smeltede stål. Svejsningen bliver hård og sprød.', ok:0}
     : r <= 1.15 ? {k:'n', n:'Neutral flamme', t:'Fjeren er lige gået ind i keglen. Der er hverken carbon eller oxygen til overs, så stålet ændrer sig ikke. Det er flammen til at svejse med.', ok:1}
     : {k:'o', n:'Oxiderende flamme', t:'Der er oxygen til overs. Keglen er kort og spids, og flammen hvæser. Oxygenet brænder stålet: 3 Fe + 2 O₂ → Fe₃O₄.', ok:0};
@@ -31197,9 +31331,10 @@ function lodFlamType(r){
 function lodFlamTegn(g, s, B, H){
   lodBag(g, B, H, '#070d16', '#0d1a2a'); const smal = B < 560, r = LOD.o2/100, ty = lodFlamType(r), ur = s.ur, x0 = B*(smal ? .15 : .17), nede = smal ? 100 : 104, y = (H - nede)*.52, xp = B*(smal ? .82 : .80), L = (xp - x0)*1.02;
   /* stålet, der bliver varmet */
-  const pb = smal ? 26 : 42, py0 = smal ? 18 : 42, py1 = H - nede - 14; lodMetal(g, q => q.rect(xp, py0, pb, py1 - py0), LOD_M.Fe, py0, py1, {x0:xp, x1:xp + pb});
+  const pb = smal ? 26 : 42, py0 = smal ? 18 : 42, py1 = H - nede - 14; const cu = LOD.emne === 'cu'; lodMetal(g, q => q.rect(xp, py0, pb, py1 - py0), cu ? LOD_M.Cu : LOD_M.Fe, py0, py1, {x0:xp, x1:xp + pb});
   g.save(); g.beginPath(); g.rect(xp, py0, pb, py1 - py0); g.clip(); let l = g.createRadialGradient(xp, y, 4, xp, y, 92); l.addColorStop(0, 'rgba(255,240,200,.98)'); l.addColorStop(.35, 'rgba(255,150,50,.85)'); l.addColorStop(1, 'rgba(130,20,0,0)'); g.fillStyle = l; g.fillRect(xp - 4, y - 100, pb + 8, 200);
-  if(ty.k === 'c') for(let i = 0; i < 9; i++){ const u = (ur*.12 + mtTal(i)) % 1; korrKugle(g, xp + 6 + u*(pb - 10), y - 28 + 56*mtTal(i + 5), 4.4, ATOM_COL.C); }
+  if(ty.k === 'c' && !cu) for(let i = 0; i < 9; i++){ const u = (ur*.12 + mtTal(i)) % 1; korrKugle(g, xp + 6 + u*(pb - 10), y - 28 + 56*mtTal(i + 5), 4.4, ATOM_COL.C); }
+  if(cu && !ty.ok){ const od = ty.k === 'o', h = smal ? 62 : 84; for(let i = 0; i < 26; i++){ const yy = y + (mtTal(i + 130) - .5)*2*h, b = (od ? 5 : 4) + 5*mtTal(i + 150)*(1 - Math.abs(yy - y)/h/1.4); g.fillStyle = od ? '#120c0a' : '#26262a'; g.beginPath(); g.ellipse(xp, yy, b, 7 + 5*mtTal(i + 170), 0, 0, 7); g.fill(); } }
   g.restore();
   const f = lodFlamme(g, x0, y, 0, L, r, ur, {br:smal ? 34 : 62}); lodBraender(g, x0, y, 0, smal ? .7 : 1.15);
   /* oxygen fra luften ind i kappen, CO₂ og vand ud */
@@ -31207,13 +31342,13 @@ function lodFlamTegn(g, s, B, H){
   for(let i = 0; i < nL; i++){ const u = (ur*.22 + mtTal(i + 3)) % 1, op = i % 2 ? 1 : -1, x = x0 + L*(.38 + .5*mtTal(i + 8)), yy = y + op*((smal ? 74 : 128)*(1 - u) + 20*u); g.save(); g.globalAlpha = Math.min(1, u*5, (1 - u)*4); lodO2m(g, x + 12*u, yy, smal ? 4 : 5.5, ur + i); g.restore(); }
   for(let i = 0; i < (smal ? 5 : 10); i++){ const u = (ur*.2 + mtTal(i + 23)) % 1, op = i % 4 < 2 ? 1 : -1, x = x0 + L*(.62 + .30*u), yy = y + op*(18 + (smal ? 62 : 112)*u); g.save(); g.globalAlpha = Math.min(1, u*4, (1 - u)*3); const q = smal ? 3.8 : 5.2;
     if(i % 3){ korrKugle(g, x - q*1.5, yy, q*.95, ATOM_COL.O); korrKugle(g, x + q*1.5, yy, q*.95, ATOM_COL.O); korrKugle(g, x, yy, q, ATOM_COL.C); } else mtVand(g, x, yy, ur + i); g.restore(); }
-  if(ty.k === 'o'){ for(let i = 0; i < 12; i++){ const u = (ur*(1 + mtTal(i)) + mtTal(i + 60)) % 1, v = Math.PI + (mtTal(i + 70) - .5)*2.2, d = 90*u; g.strokeStyle = `rgba(255,${Math.round(220 - 90*u)},120,${(1 - u).toFixed(2)})`; g.lineWidth = 1.8; g.beginPath(); g.moveTo(xp + Math.cos(v)*d, y + Math.sin(v)*d + 30*u*u); g.lineTo(xp + Math.cos(v)*(d + 9), y + Math.sin(v)*(d + 9) + 30*u*u); g.stroke(); }
+  if(ty.k === 'o'){ if(!cu) for(let i = 0; i < 12; i++){ const u = (ur*(1 + mtTal(i)) + mtTal(i + 60)) % 1, v = Math.PI + (mtTal(i + 70) - .5)*2.2, d = 90*u; g.strokeStyle = `rgba(255,${Math.round(220 - 90*u)},120,${(1 - u).toFixed(2)})`; g.lineWidth = 1.8; g.beginPath(); g.moveTo(xp + Math.cos(v)*d, y + Math.sin(v)*d + 30*u*u); g.lineTo(xp + Math.cos(v)*(d + 9), y + Math.sin(v)*(d + 9) + 30*u*u); g.stroke(); }
     for(let i = 0; i < 4; i++){ const u = (ur*.5 + i/4) % 1; g.save(); g.globalAlpha = Math.min(1, u*4); lodO2m(g, x0 + L*(.3 + .66*u), y - 12 + 24*mtTal(i + 2), 5, ur*2 + i); g.restore(); } }
-  if(ty.k === 'c') for(let i = 0; i < 16; i++){ const u = (ur*.4 + mtTal(i + 90)) % 1; g.globalAlpha = .9*(1 - u); g.fillStyle = '#1b1b1b'; g.beginPath(); g.arc(x0 + L*(.55 + .4*u), y - 14 - 70*u*mtTal(i + 91), 1.6 + 1.2*mtTal(i), 0, 7); g.fill(); g.globalAlpha = 1; }
+  if(ty.k === 'c' && !(cu && ty.ok)) for(let i = 0; i < 16; i++){ const u = (ur*.4 + mtTal(i + 90)) % 1; g.globalAlpha = .9*(1 - u); g.fillStyle = '#1b1b1b'; g.beginPath(); g.arc(x0 + L*(.55 + .4*u), y - 14 - 70*u*mtTal(i + 91), 1.6 + 1.2*mtTal(i), 0, 7); g.fill(); g.globalAlpha = 1; }
   /* navne på zonerne */
   if(!smal){ const peg = (s, x, op, fv) => { g.strokeStyle = 'rgba(223,234,248,.6)'; g.lineWidth = 1; const yy = y + op*(op < 0 ? (y - 26) : 0); g.beginPath(); g.moveTo(x, y + op*8); g.lineTo(x, 34); g.stroke(); lodMrk(g, s, x, 24, {px:12.5, farve:fv || '#dfeaf8'}); };
     peg('kegle: C₂H₂ + O₂', x0 + f.kegle*.5, -1, '#dff0ff'); if(f.mangel > .1) peg('fjer: glødende carbon', x0 + mtKlem(f.fjer*.72, f.kegle*.5 + 150, L*.84 - 168), -1, '#ffe2a8'); peg('kappe: CO og H₂ brænder', x0 + L*.84, -1, '#a9c8ff');
-    if(kendt) lodMrk(g, 'O₂ fra luften', x0 + L*.40, y + 84, {px:12.5, farve:'#a9c0ff'}); lodMrk(g, 'CO₂ og H₂O', x0 + L*.80, y + 118 > py1 ? py1 - 10 : y + 118, {px:12.5}); lodMrk(g, 'stål', xp + pb/2, py1 - 14, {px:12.5}); }
+    if(kendt) lodMrk(g, 'O₂ fra luften', x0 + L*.40, y + 84, {px:12.5, farve:'#a9c0ff'}); lodMrk(g, 'CO₂ og H₂O', x0 + L*.80, y + 118 > py1 ? py1 - 10 : y + 118, {px:12.5}); lodMrk(g, cu ? 'kobber' : 'stål', xp + pb/2, py1 - 14, {px:12.5}); }
   else { lodMrk(g, 'kegle', x0 + f.kegle*.6, 16, {px:11.5}); lodMrk(g, 'kappe', x0 + L*.62, 16, {px:11.5}); }
   /* regnskabet: 2 acetylen skal have 5 oxygen i alt */
   const yy = H - nede + 6; lodPlade(g, 8, yy, B - 16, nede - 14, 'rgba(20,42,66,.7)', '#274569');
@@ -31225,7 +31360,7 @@ function lodFlamTegn(g, s, B, H){
   const x2 = smal ? B/2 + 8 : xt, y2 = smal ? yt : yt + 14; g.fillStyle = 'rgba(159,184,255,.75)'; g.fillRect(x2, y2 - (smal ? 5 : 6), 11, 11); mtSkrift(g, mbNum(5 - fra, 1) + (kendt ? ' fra luften' : smal ? ' fra … ?' : ' må komme et andet sted fra'), x2 + 18, y2, smal ? 12 : 13.5, '#a9c0ff', 'left', 700);
 }
 function lodFlamUd(){
-  const r = LOD.o2/100, ty = lodFlamType(r), u = lodE('lodFlamUd'); lodE('lodO2ud').textContent = mbNum(r, 2) + ' liter pr. liter acetylen'; lodE('lodO2').setAttribute('aria-valuetext', mbNum(r, 2) + ' liter oxygen pr. liter acetylen');
+  const r = LOD.o2/100, ty = lodFlamType(r), u = lodE('lodFlamUd'); lodVaelgKnap('lodEmne', LOD.emne); lodE('lodO2ud').textContent = mbNum(r, 2) + ' liter pr. liter acetylen'; lodE('lodO2').setAttribute('aria-valuetext', mbNum(r, 2) + ' liter oxygen pr. liter acetylen');
   u.className = 'lod-dom' + (ty.ok ? ' god' : ' skidt'); const h = `<p><b class="lod-dh">${ty.ok ? '✓' : '✗'} ${ty.n}.</b> ${ty.t}</p>`; if(u.dataset.h !== h){ u.dataset.h = h; u.innerHTML = h; }
   lodE('lodFlamCv').setAttribute('aria-label', `${ty.n}, ${mbNum(r, 2)} liter oxygen fra flasken pr. liter acetylen.` + (lodGaettet('lodflamme') ? ' Resten kommer fra luften.' : '')); if(ggRoligt() || !LOD.raf) lodTegn('lodFlamCv');
 }
@@ -31673,6 +31808,369 @@ function lodKmUd(){
 }
 
 /* ============================================================
+   LOD SELV: varmen i et 22 mm kobberrør i en muffe
+   ------------------------------------------------------------
+   Røret går fra 0 til 70 mm, muffen fra 45 til 120 mm. Begge er delt i
+   stykker på 2,5 mm og i en overside (0) og en underside (1).
+   Varmen løber langs kobberet, rundt om røret og over spalten, og den
+   slipper ud i luften. Tallene er kobberets egne: 390 W/(m·K),
+   0,385 J/(g·K) og 8,96 g/cm³ med 1 mm godstykkelse.
+============================================================ */
+const LS_X = {d:2.5, kant:45, bund:70, slut:120, klud:97.5};        // mm
+const LS_T = {bloed:645, flyd:700, hed:950, smelt:1085, pakning:120, stue:20};   // °C
+const LS_P = {effekt:1500, bred:9, C:.114, kA:12.9, rundt:.024, spalte:.035, fyldt:1, ventil:48, damp:2590, lod:12};
+function lsNy(job, klud){
+  const n = LS_X.bund/LS_X.d, m = (LS_X.slut - LS_X.kant)/LS_X.d, f = k => new Float64Array(k).fill(LS_T.stue);
+  return {job, klud:!!klud, P:[f(n), f(n)], M:[f(m), f(m)], ventil:LS_T.stue, vand:0, x:null, fi:0, side:0, giver:false,
+    fyld:[0, 0], klump:0, loeb:0, stang:0, tid:0, maks:LS_T.stue, ventilMaks:LS_T.stue, hul:null, skala:[new Float32Array(LS_X.slut/LS_X.d), new Float32Array(LS_X.slut/LS_X.d)]};
+}
+const lsP = x => Math.max(0, Math.min(LS_X.bund/LS_X.d - 1, Math.floor(x/LS_X.d)));
+const lsM = x => Math.max(0, Math.min((LS_X.slut - LS_X.kant)/LS_X.d - 1, Math.floor((x - LS_X.kant)/LS_X.d)));
+/* det koldeste af rør og muffe x mm inde i fugen */
+const lsFuge = (S, j, ind) => Math.min(S.P[j][lsP(LS_X.kant + ind)], S.M[j][lsM(LS_X.kant + ind)]);
+const lsYdre = (S, j, x) => x < LS_X.kant ? S.P[j][lsP(x)] : S.M[j][lsM(x)];
+function lsTrin(S, dt){                                               // ét lille skridt, dt højst 0,012 s
+  const q = LS_P, d = LS_X.d, over = .5 + .38*Math.cos(S.fi), del = [over, 1 - over], n = S.P[0].length, m = S.M[0].length, dyb = LS_X.bund - LS_X.kant;
+  const tab = T => { const K = T + 273; return 35e-6*(.5*5.67e-8*(K**4 - 293**4) + 20*(T - 20)); };        // W pr. mm rør pr. side
+  const ny = [S.P, S.M].map(A => A.map(a => Float64Array.from(a)));
+  for(let j = 0; j < 2; j++) for(let k = 0; k < 2; k++){
+    const A = k ? S.M[j] : S.P[j], B = k ? S.M[1 - j] : S.P[1 - j], N = k ? m : n, x0 = k ? LS_X.kant : 0;
+    for(let i = 0; i < N; i++){
+      const x = x0 + (i + .5)*d, T = A[i], v = i ? A[i - 1] : T, h = i < N - 1 ? A[i + 1] : T;
+      let w = q.kA*(v + h - 2*T)/(d*d) + q.rundt*(B[i] - T);
+      if(!k && !i || k && i === N - 1 && S.job !== 'ventil') w -= q.kA/90*(T - 20)/d;                         // røret fortsætter ud af billedet
+      const inde = x > LS_X.kant && x < LS_X.bund;
+      if(inde){ const a = k ? S.P[j][lsP(x)] : S.M[j][lsM(x)]; w += (x - LS_X.kant < S.fyld[j] ? q.fyldt : q.spalte)*(a - T); }
+      if(k || !inde){ w -= tab(T); if(S.x !== null){ const u = (x - S.x)/q.bred; w += q.effekt*del[j]*Math.exp(-u*u/2)/(q.bred*2.5066)*(1 - T/2700); } }
+      if(k && S.job === 'ventil' && x > 100) w += .12*(S.ventil - T);
+      let t = T + w*dt/q.C;
+      if(k && S.job === 'ventil' && S.klud && x > LS_X.klud && t > 100){ S.vand += (t - 100)*q.C*d/q.damp; t = 100; }   // vandet koger og tager varmen med
+      ny[k][j][i] = t;
+    }
+  }
+  if(S.job === 'ventil'){
+    let w = -.25*(S.ventil - 20); for(let j = 0; j < 2; j++) for(let i = lsM(101); i < m; i++) w += .12*(S.M[j][i] - S.ventil)*d;
+    S.ventil += w*dt/q.ventil; if(S.klud && S.ventil > 100) S.ventil = 100; S.ventilMaks = Math.max(S.ventilMaks, S.ventil);
+  }
+  S.P = ny[0]; S.M = ny[1]; S.tid += dt;
+  for(let j = 0; j < 2; j++) for(let i = 0; i < S.skala[j].length; i++){ const x = (i + .5)*d, T = lsYdre(S, j, x); if(T > S.skala[j][i]) S.skala[j][i] = T; if(T > S.maks) S.maks = T; if(T >= LS_T.smelt && !S.hul) S.hul = {x, j}; }
+  /* loddet: stangen rører ved kanten foroven */
+  const kant = (S.P[0][lsP(LS_X.kant - .1)] + S.M[0][0])/2; S.smelter = S.giver && kant >= LS_T.bloed;
+  let nyt = S.smelter ? q.lod*(kant >= LS_T.flyd ? 1 : .35)*dt : 0; S.stang += nyt; S.klump += nyt;
+  if(S.klump > 0){
+    for(let j = 0; j < 2; j++){
+      if(S.fyld[j] >= dyb || S.klump <= 0) continue;
+      if(lsFuge(S, 0, .1) < LS_T.flyd || lsFuge(S, j, .1) < LS_T.flyd || lsFuge(S, j, Math.min(dyb - .1, S.fyld[j] + .1)) < LS_T.flyd) continue;
+      const f = Math.min(9*dt, S.klump, dyb - S.fyld[j]); S.fyld[j] += f; S.klump -= f;
+    }
+    /* er røret varmere end fugen, løber loddet ud ad røret i stedet for */
+    const ude = S.P[0][lsP(LS_X.kant - 7)]; if(S.klump > 1.5 && S.fyld[0] < dyb && ude > LS_T.flyd && ude > lsFuge(S, 0, Math.min(dyb - .1, S.fyld[0] + .1)) + 25){ const f = Math.min(6*dt, S.klump); S.klump -= f; S.loeb += f; }
+  }
+  return S;
+}
+
+/* ---------- lod selv: tilstanden og tegningen ---------- */
+const LS = {S:null, job:'muffe', klud:false, fase:'lod', maal:null, under:false, grader:false, snit:0, su:0, raf:0, sidst:0, art:'', nyArt:'', nyTid:0, tast:false, kort:{}, op:0, opSvar:{}};
+function lsGeo(B, H){
+  const smal = B < 560, fra = smal ? 20 : 3, k = B/(smal ? 86 : 116), R = Math.min(H*.165, smal ? 44 : 78);
+  return {B, H, smal, k, X:x => (x - fra)*k, mm:px => px/k + fra, cy:Math.round(H*(smal ? .44 : .45)), R, Rm:R + (smal ? 7 : 10), w:smal ? 9 : 13, gab:smal ? 5 : 7};
+}
+/* et lille billede med én prik pr. stykke rør, som bliver trukket stort og glat */
+function lsKort(navn, N, f){
+  const c = LS.kort[navn] || (LS.kort[navn] = document.createElement('canvas')), R = 8; if(c.width !== N){ c.width = N; c.height = R + 2; }
+  const x = c.getContext('2d'), d = x.createImageData(N, R + 2);
+  for(let r = 0; r < R; r++) for(let i = 0; i < N; i++){ const q = f(i, (r + .5)/R); if(!q) continue; const o = ((r + 1)*N + i)*4; d.data[o] = q[0]; d.data[o + 1] = q[1]; d.data[o + 2] = q[2]; d.data[o + 3] = 255*q[3]; }
+  x.putImageData(d, 0, 0); return c;
+}
+/* den runde overflade: lys foroven, mørk forneden */
+function lsRund(g, sti, y0, y1, farve){
+  const l = g.createLinearGradient(0, y0, 0, y1); l.addColorStop(0, korrBland(farve, 0, .3)); l.addColorStop(.14, farve); l.addColorStop(.3, korrBland(farve, 255, .5)); l.addColorStop(.48, farve); l.addColorStop(1, korrBland(farve, 0, .62));
+  g.beginPath(); sti(g); g.fillStyle = l; g.fill();
+}
+function lsMuffeSti(G){ return q => { const {X, cy, R, Rm} = G; q.moveTo(X(45), cy - Rm); q.lineTo(X(70), cy - Rm); q.quadraticCurveTo(X(73.5), cy - Rm, X(76), cy - R); q.lineTo(X(126), cy - R); q.lineTo(X(126), cy + R); q.lineTo(X(76), cy + R); q.quadraticCurveTo(X(73.5), cy + Rm, X(70), cy + Rm); q.lineTo(X(45), cy + Rm); q.closePath(); }; }
+function lsVentil(g, G, snit){
+  const {X, cy, R} = G, x = X(104), b = X(132) - x, h = R*1.5, ms = '#c9a64a';
+  if(!snit){ lsRund(g, q => q.rect(X(110), cy - h - R*.55, X(120) - X(110), R*.7), cy - h - R*.6, cy - h, '#5f7c9c'); }
+  lsRund(g, q => korrRund(g, x, cy - h, b, h*2, 7), cy - h, cy + h, ms);
+  g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1.2; [-.42, .42].forEach(u => { g.beginPath(); g.moveTo(x, cy + u*h); g.lineTo(x + b, cy + u*h); g.stroke(); });
+}
+function lsKlud(g, G, S, ur){
+  const {X, cy, R, smal} = G, x0 = X(96.5), x1 = X(107), h = R*1.62, damp = lsYdre(S, 0, 98.7) > 97 || lsYdre(S, 1, 98.7) > 97;
+  const sti = q => { q.moveTo(x0, cy - h*.7); q.bezierCurveTo(x0 + 6, cy - h*1.02, x1 - 8, cy - h*1.04, x1, cy - h*.98); q.lineTo(x1 + 5, cy + h*.92); q.bezierCurveTo(x1 - 4, cy + h*1.1, x0 + 14, cy + h*1.16, x0 + 3, cy + h*.86); q.bezierCurveTo(x0 - 5, cy + h*.3, x0 + 5, cy - h*.3, x0, cy - h*.7); };
+  const l = g.createLinearGradient(0, cy - h, 0, cy + h); l.addColorStop(0, '#5f8fb4'); l.addColorStop(.28, '#b7d6ea'); l.addColorStop(.6, '#6f9dc0'); l.addColorStop(1, '#2f5878'); g.beginPath(); sti(g); g.fillStyle = l; g.fill();
+  g.strokeStyle = 'rgba(18,44,68,.45)'; g.lineWidth = 1.4; for(let i = 1; i < 4; i++){ const x = x0 + (x1 - x0)*i/4; g.beginPath(); g.moveTo(x, cy - h*.93); g.bezierCurveTo(x - 5, cy - h*.3, x + 6, cy + h*.3, x - 1, cy + h); g.stroke(); }
+  for(let i = 0; i < 2; i++){ const u = (ur*.5 + i*.5) % 1; g.fillStyle = `rgba(120,190,235,${(.9*(1 - u)).toFixed(2)})`; g.beginPath(); g.ellipse(x0 + 14 + i*(smal ? 12 : 30), cy + h*1.08 + 40*u*u, 2.4, 3.6, 0, 0, 7); g.fill(); }
+  if(damp && LS.fase === 'lod') for(let i = 0; i < 9; i++){ const u = (ur*.42 + mtTal(i + 11)) % 1, r = 6 + 15*u; g.fillStyle = `rgba(222,236,248,${(.26*Math.min(1, u*5)*(1 - u)).toFixed(3)})`; g.beginPath(); g.arc(x0 + (x1 - x0)*mtTal(i + 31) + 10*Math.sin(ur*1.3 + i), cy - h*.95 - 74*u, r, 0, 7); g.fill(); }
+  lodMrk(g, 'våd klud', (x0 + x1)/2 + 3, cy, {px:12, farve:'#dff0ff'});
+}
+function lsUdefra(g, G, S, ur){
+  const {X, cy, R, Rm, smal, B, H} = G, cu = LOD_M.Cu, NP = 18, NM = 30, d = 2.5, muffe = lsMuffeSti(G), ror = q => q.rect(X(-6), cy - R, X(45) - X(-6), 2*R);
+  const T = (A, i, u) => A[0][i] + (A[1][i] - A[0][i])*u, gl = (A, n) => lsKort(n, A === S.P ? NP : NM, (i, u) => lodGloedTal(T(A, i, u))), ox = (o, N, n) => lsKort(n, N, (i, u) => { const q = S.skala[0][i + o] + (S.skala[1][i + o] - S.skala[0][i + o])*u; return q < 230 ? null : [38, 18, 12, Math.min(.52, (q - 230)/900)]; });
+  const kp = gl(S.P, 'p'), km = gl(S.M, 'm'), paa = (k, x0, x1, r, f) => { const h = r*(f || 1)*1.25; g.drawImage(k, X(x0), cy - h, X(x1) - X(x0), 2*h); };
+  /* skæret omkring det glødende kobber */
+  const ks = lsKort('s', 48, (i, u) => { const v = lodGloedTal(lsYdre(S, 0, (i + .5)*d)*(1 - u) + lsYdre(S, 1, (i + .5)*d)*u); if(v) v[3] *= .62*Math.sin(Math.PI*u)**1.5; return v; });
+  g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(ks, X(0), cy - Rm*2.1, X(120) - X(0), Rm*4.2); g.restore();
+  lsRund(g, ror, cy - R, cy + R, cu); g.save(); g.beginPath(); ror(g); g.clip(); paa(ox(0, NP, 'op'), 0, 45, R); paa(kp, 0, 45, R);
+  const sk = g.createLinearGradient(X(45) - 16, 0, X(45), 0); sk.addColorStop(0, 'rgba(0,0,0,0)'); sk.addColorStop(1, 'rgba(0,0,0,.38)'); g.fillStyle = sk; g.fillRect(X(45) - 16, cy - R, 16, 2*R); g.restore();
+  /* loddet, der løber ud ad røret */
+  const lod = '#efb678', varmtLod = lsYdre(S, 0, 44) > 600, lg = () => { const l = g.createLinearGradient(0, cy - Rm, 0, cy + Rm); l.addColorStop(0, '#c98f52'); l.addColorStop(.25, varmtLod ? '#fff0cf' : '#ffdcab'); l.addColorStop(.55, lod); l.addColorStop(1, '#8a5a2a'); return l; };
+  if(S.loeb > .5){ const L = Math.min(S.loeb*(smal ? 2.4 : 4), X(45) - X(12)); g.beginPath(); g.moveTo(X(45), cy - R - 1); g.lineTo(X(45) - L*.7, cy - R - 1); g.bezierCurveTo(X(45) - L, cy - R, X(45) - L*1.08, cy - R*.6, X(45) - L*.8, cy - R*.55); g.bezierCurveTo(X(45) - L*.4, cy - R*.5, X(45) - L*.35, cy - R*.1, X(45), cy + R*.1); g.closePath(); g.fillStyle = lg(); g.fill(); }
+  lsRund(g, muffe, cy - Rm, cy + Rm, cu); g.save(); g.beginPath(); muffe(g); g.clip(); paa(ox(18, NM, 'om'), 45, 120, Rm); paa(km, 45, 120, Rm); g.restore();
+  g.fillStyle = 'rgba(255,236,214,.55)'; g.fillRect(X(45), cy - Rm + 2, 1.6, 2*Rm - 4);
+  /* kanten af lod uden om røret */
+  if(S.stang > .3){
+    const b = mtKlem(2.5 + S.klump*.32, 2.5, 15), nede = S.fyld[1] > .4 || lsYdre(S, 1, 44) > LS_T.flyd ? 1 : .55, y0 = cy - R - 2, y1 = cy - R + 2*R*nede; g.beginPath(); g.moveTo(X(45), cy - Rm + 1); g.quadraticCurveTo(X(45) - b*.35, y0, X(45) - b, y0 + 3); g.bezierCurveTo(X(45) - b*1.15, cy - R*.3, X(45) - b*1.1, cy + R*.2, X(45) - b*(nede < 1 ? .3 : 1), y1); g.lineTo(X(45), nede < 1 ? y1 : cy + Rm - 1); g.closePath(); g.fillStyle = lg(); g.fill();
+    const v = lodGloedTal(lsYdre(S, 0, 46)); if(v){ g.fillStyle = `rgba(${v[0]|0},${v[1]|0},${v[2]|0},${(v[3]*.45).toFixed(2)})`; g.fill(); }
+    if(S.klump > 9){ const r = Math.min(5 + S.klump*.28, 15), yy = nede < 1 ? cy - R - r*.35 : cy + Rm + r*.2; g.beginPath(); g.ellipse(X(45) - b*.6, yy, r*.9, r*(nede < 1 ? .8 : 1.15), 0, 0, 7); g.fillStyle = lg(); g.fill(); }
+  }
+  if(S.job === 'ventil'){ lsVentil(g, G); if(!S.klud) lodMrk(g, 'ventil', Math.min(X(113), B - 30), cy, {px:12.5}); }
+  else if(!smal) lodMrk(g, '← N₂ inde i røret', X(101), cy, {px:12.5, farve:'#a9c0ff'});
+  lodMrk(g, 'rør', X(smal ? 26 : 10), cy, {px:12.5}); lodMrk(g, 'muffe', X(58), cy, {px:12.5, bag:'rgba(6,14,24,.5)'});
+  if(S.klud) lsKlud(g, G, S, ur);
+  /* hul: kobberet er smeltet */
+  if(S.hul){ const x = X(S.hul.x), y = cy + (S.hul.j ? .52 : -.52)*R; g.beginPath(); for(let i = 0; i <= 60; i++){ const v = i/60*Math.PI*2, r = R*(.4 + .05*Math.sin(v*3 + 1) + .03*Math.sin(v*5)); g.lineTo(x + Math.cos(v)*r*1.15, y + Math.sin(v)*r); } g.closePath(); g.fillStyle = '#0a0605'; g.fill(); g.strokeStyle = '#ffd08a'; g.lineWidth = 5; g.stroke(); g.strokeStyle = 'rgba(190,60,20,.9)'; g.lineWidth = 1.6; g.stroke();
+    [-10, 8].forEach((q, i) => { g.beginPath(); g.ellipse(x + q, cy + R + 6 + i*9, 5 - i, 8 - i, 0, 0, 7); g.fillStyle = '#ffb45e'; g.fill(); }); }
+  /* loddestangen */
+  if(LS.fase === 'lod' || S.hul){ const a = -2.36, u = LS.su, tx = X(45) - 5 + Math.cos(a)*(1 - u)*(smal ? 26 : 44), ty = cy - R - 4 + Math.sin(a)*(1 - u)*(smal ? 26 : 44), L = Math.max(46, (smal ? 100 : 170) - S.stang*.9);
+    g.lineCap = 'round'; g.strokeStyle = '#7d5124'; g.lineWidth = 9; g.beginPath(); g.moveTo(tx, ty); g.lineTo(tx + Math.cos(a)*L, ty + Math.sin(a)*L); g.stroke(); g.strokeStyle = '#e8ad6b'; g.lineWidth = 5; g.stroke(); g.lineCap = 'butt';
+    if(S.smelter){ const l = g.createRadialGradient(tx, ty, 1, tx, ty, 13); l.addColorStop(0, 'rgba(255,246,214,1)'); l.addColorStop(.5, 'rgba(255,190,100,.8)'); l.addColorStop(1, 'rgba(255,120,40,0)'); g.fillStyle = l; g.beginPath(); g.arc(tx, ty, 13, 0, 7); g.fill(); }
+    if(!smal) mtSkrift(g, 'loddestang', tx + Math.cos(a)*L - 10, ty + Math.sin(a)*L + 4, 12.5, '#e9c9a2', 'right'); }
+  /* flammen */
+  if(S.x !== null){ const c = Math.cos(S.fi), r = S.x < 45 ? R : Rm, px = X(S.x), py = cy - c*r, L = Math.min(smal ? 66 : 122, (cy - Rm)*.92), hx = .5, dy = -c*.866, q = Math.max(.34, Math.hypot(hx, dy)), ox0 = px + hx*L, oy0 = py + dy*L, v = Math.atan2(-dy, -hx);
+    g.save(); g.globalCompositeOperation = 'lighter'; const l = g.createRadialGradient(px, py, 2, px, py, smal ? 34 : 56); l.addColorStop(0, 'rgba(120,170,255,.55)'); l.addColorStop(.5, 'rgba(70,110,240,.2)'); l.addColorStop(1, 'rgba(60,90,220,0)'); g.fillStyle = l; g.fillRect(px - 60, py - 60, 120, 120); g.restore();
+    lodFlamme(g, ox0, oy0, v, L*q*1.1, 1, ur, {br:L*.25}); lodBraender(g, ox0, oy0, v, L/145); }
+  if(LS.grader) [[38, 'rør'], [58, 'muffe']].forEach(([x], i) => [0, 1].forEach(j => { const T = lsYdre(S, j, x); lodMrk(g, `${mbNum(Math.round(T/5)*5, 0)}\u00a0°C`, X(x) + (i ? 0 : smal ? -6 : -20), cy + (j ? 1 : -1)*(Rm + 17), {px:smal ? 11.5 : 13, fed:700, farve:T >= LS_T.hed ? '#ff9d83' : '#f1c75e'}); }));
+  lsFarver(g, G);
+}
+/* kobberets farver ved forskellige temperaturer */
+function lsFarver(g, G){
+  const {B, H, smal} = G, x0 = smal ? 12 : 18, b = B - 2*x0, y = H - (smal ? 42 : 46), T0 = 420, T1 = 1200, X = T => x0 + (T - T0)/(T1 - T0)*b; lodPlade(g, 6, y - 9, B - 12, smal ? 45 : 49, 'rgba(6,14,24,.78)');
+  const l = g.createLinearGradient(x0, 0, x0 + b, 0); for(let i = 0; i <= 28; i++){ const T = T0 + (T1 - T0)*i/28, q = lodGloedTal(T) || [0, 0, 0, 0], c = [150, 84, 47].map((v, n) => Math.round(v*(1 - q[3]) + q[n]*q[3])); l.addColorStop(i/28, `rgb(${c})`); }
+  korrRund(g, x0, y, b, 11, 5); g.fillStyle = l; g.fill();
+  (smal ? [[600, '600'], [750, '750'], [950, '950'], [1085, '1.085 °C']] : [[600, '600 °C · mørkerød'], [750, '750 °C · kirsebærrød'], [950, '950 °C · orange'], [1085, '1.085 °C · smelter']]).forEach(([T, s]) => { const x = X(T); g.fillStyle = '#dfeaf8'; g.fillRect(x - .7, y - 2, 1.4, 17); mtSkrift(g, s, x, y + 25, smal ? 11.5 : 12.5, '#c8d6e8'); });
+  mtSkrift(g, smal ? 'farven' : 'Kobberets farve', x0, y + 25, smal ? 11.5 : 12.5, '#8fa6c6', 'left');
+}
+
+/* ---------- samlingen skåret op på langs ---------- */
+/* p: fyld [over, under] i mm, indstik, klump, loeb, korn (store krystaller), skal (glødeskal indvendigt), job, ventil (°C) */
+function lsCeller(P, x0, y0, x1, y1){                                   // hvert punkt får det område, der ligger nærmest: krystaller
+  return P.map((a, i) => { let L = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+    P.forEach((b, j) => { if(j === i || !L.length) return; const mx = (a[0] + b[0])/2, my = (a[1] + b[1])/2, nx = b[0] - a[0], ny = b[1] - a[1], s = q => (q[0] - mx)*nx + (q[1] - my)*ny, N = [];
+      L.forEach((q, k) => { const r = L[(k + 1) % L.length], u = s(q), v = s(r); if(u <= 0) N.push(q); if(u*v < 0){ const t = u/(u - v); N.push([q[0] + (r[0] - q[0])*t, q[1] + (r[1] - q[1])*t]); } }); L = N; });
+    return L; });
+}
+/* et stykke kobber i mikroskopet: små eller store krystaller. Bliver tegnet én gang og brugt igen */
+function lsKornBillede(stor){
+  const n = stor ? 'stor' : 'lille'; if(LS.kort[n]) return LS.kort[n];
+  const c = document.createElement('canvas'), g = c.getContext('2d'), P = [], b = 600, h = 80, t = stor ? 52 : 13; c.width = b; c.height = h; LS.kort[n] = c;
+  for(let i = 0; i < Math.round(b/t); i++) for(let j = 0; j < Math.max(2, Math.round(h/t)); j++) P.push([(i + .5 + .75*(mtTal(i*7 + j*3 + t) - .5))*t, (j + .5 + .75*(mtTal(i*5 + j*11 + 40) - .5))*h/Math.max(2, Math.round(h/t))]);
+  lsCeller(P, 0, 0, b, h).forEach((L, i) => { if(L.length < 3) return; g.beginPath(); L.forEach(q => g.lineTo(q[0], q[1])); g.closePath(); g.fillStyle = `rgba(${mtTal(i + 3) > .5 ? '255,226,196' : '40,14,4'},${((stor ? .36 : .2)*mtTal(i + 77)).toFixed(3)})`; g.fill(); g.strokeStyle = stor ? 'rgba(52,20,8,.7)' : 'rgba(52,20,8,.24)'; g.lineWidth = stor ? 3 : 1.4; g.stroke(); });
+  return c;
+}
+function lsKorn(g, x0, y0, x1, y1, stor){ const c = lsKornBillede(stor), b = 300; for(let x = x0; x < x1; x += b) g.drawImage(c, 0, y0 % 2 ? 0 : 8, 600, (y1 - y0)*2, x, y0, b, y1 - y0); }
+function lsSnit(g, G, p, o){
+  o = o || {}; const {X, cy, R, w, gab, smal, B} = G, cu = LOD_M.Cu, ind = p.indstik || 25, ende = 45 + ind, ry = R - w, Rm = R + gab + w, lod = '#ffd49a', spor = '#0a1420';
+  /* den bageste halvdel af røret, set indefra */
+  const bag = p.skal ? ['#0d0a09', '#2a211d', '#0b0807'] : ['#6b371c', '#d08a5a', '#7a4122'], l = g.createLinearGradient(0, cy - ry, 0, cy + ry); l.addColorStop(0, bag[0]); l.addColorStop(.62, bag[1]); l.addColorStop(1, bag[2]);
+  g.fillStyle = l; g.fillRect(0, cy - ry - .5, X(ende), 2*ry + 1); g.fillRect(X(ende), cy - R - gab, X(74) - X(ende), 2*(R + gab)); g.fillRect(X(74) - 1, cy - ry - .5, B, 2*ry + 1);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(X(ende), cy - ry, 2.5, 2*ry);
+  if(p.skal) for(let i = 0; i < 46; i++){ const x = B*mtTal(i + 200), y = cy + (mtTal(i + 260) - .5)*2*ry*.94, r = 3 + 7*mtTal(i + 300); g.fillStyle = i % 3 ? '#0b0807' : '#4a3a33'; g.beginPath(); g.ellipse(x, y, r*1.5, r*.6, mtTal(i)*3, 0, 7); g.fill(); }
+  [-1, 1].forEach((t, j) => {
+    const y = q => cy + t*q, a = y(R + gab), b = y(Rm), ro = y(R), ri = y(ry), mel = (u, v) => [Math.min(u, v), Math.max(u, v)], fy = Math.min(p.fyld[j], ind), [g0, g1] = mel(ro, a);
+    /* muffen og røret videre til højre */
+    const muf = q => { q.moveTo(X(45), a); q.lineTo(X(45), b); q.lineTo(X(70), b); q.quadraticCurveTo(X(73.5), b, X(76), y(R)); q.lineTo(X(130), y(R)); q.lineTo(X(130), y(ry)); q.lineTo(X(74), y(ry)); q.quadraticCurveTo(X(71.5), y(ry + 2), X(70.8), a); q.closePath(); };
+    const [m0, m1] = mel(b, y(ry)), [r0, r1] = mel(ro, ri); lodMetal(g, muf, cu, m0, m1, {x0:X(45), x1:X(130), glat:true}); g.save(); g.beginPath(); muf(g); g.clip(); lsKorn(g, X(45), m0, X(130), m1, p.korn); g.restore();
+    const ror = q => q.rect(X(-6), r0, X(ende) - X(-6), r1 - r0); lodMetal(g, ror, cu, r0, r1, {x0:0, x1:X(ende), glat:true}); g.save(); g.beginPath(); ror(g); g.clip(); lsKorn(g, X(0) - 10, r0, X(ende), r1, p.korn); g.restore();
+    if(p.korn){ g.fillStyle = '#1a100d'; const [k0] = mel(b, b + t*3); g.fillRect(X(45), k0, X(70) - X(45), 3); const [k2] = mel(ro, ro + t*3); g.fillRect(X(22), k2, X(45) - X(22), 3); for(let i = 0; i < 9; i++){ g.beginPath(); g.arc(X(25 + 43*mtTal(i + 20)), i % 2 ? b + t*1 : ro + t*1, 2 + 2.4*mtTal(i + 50), 0, 7); if(X(25 + 43*mtTal(i + 20)) > X(45) === !!(i % 2)) g.fill(); } }
+    if(p.skal){ g.fillStyle = '#0b0807'; const [k0] = mel(ri, ri - t*3.5); g.fillRect(X(14), k0, X(ende) - X(14), 3.5); }
+    /* spalten: tom eller fyldt */
+    g.fillStyle = spor; g.fillRect(X(45), g0, X(ende) - X(45), g1 - g0);
+    if(fy > .3){ const f = X(45 + fy), fuld = fy > ind - .5; g.beginPath(); g.moveTo(X(45), g0); g.lineTo(f + (fuld ? 0 : 5), g0); g.quadraticCurveTo(f - (fuld ? 0 : 6), (g0 + g1)/2, f + (fuld ? 0 : 5), g1); g.lineTo(X(45), g1); g.closePath(); const q = g.createLinearGradient(0, g0, 0, g1); q.addColorStop(0, '#ffe8c4'); q.addColorStop(1, '#f0b56e'); g.fillStyle = q; g.fill(); }
+    /* kanten udenpå */
+    const kl = p.klump || 0, k = fy > .3 ? mtKlem(5 + kl*.35, 5, 16) : 0; if(k){ g.beginPath(); g.moveTo(X(45), b - t*2); g.quadraticCurveTo(X(45) - k*.3, ro + t*3, X(45) - k*1.25, ro); g.lineTo(X(45) + 1, ro); g.closePath(); g.fillStyle = lod; g.fill(); }
+    if(!j && kl > 6 || j && kl > 18 && fy > .3){ const r = Math.min(7 + kl*.3, 19); g.beginPath(); g.moveTo(X(45) - r*2.1, ro); g.bezierCurveTo(X(45) - r*2.1, ro + t*r*1.1, X(45) - r*.6, b + t*r*.35, X(45) + 2, b - t*1); g.lineTo(X(45) + 1, ro); g.closePath(); g.fillStyle = lod; g.fill(); g.strokeStyle = 'rgba(122,78,34,.8)'; g.lineWidth = 1; g.stroke(); }
+    if(!j && p.loeb > 1){ const L = Math.min(p.loeb*(smal ? 2.4 : 4), X(45) - X(12)); g.beginPath(); g.moveTo(X(45), b + 2); g.bezierCurveTo(X(45) - 10, ro - 9, X(45) - L*.7, ro - 9, X(45) - L, ro); g.lineTo(X(45), ro); g.closePath(); g.fillStyle = lod; g.fill(); g.strokeStyle = 'rgba(122,78,34,.8)'; g.lineWidth = 1; g.stroke(); }
+    if(o.pct){ const v = Math.round(100*fy/ind), god = v >= 92; lodMrk(g, `${j ? 'under' : 'over'}: ${v} % fyldt`, X(58), b + t*18, {px:smal ? 12 : 13.5, fed:700, farve:god ? '#5ad19a' : '#ff9d83', kant:god ? '#5ad19a' : '#ff9d83'}); }
+  });
+  if(p.job === 'ventil'){ lsVentil(g, G, true); const h = R*1.5, x = X(104); g.fillStyle = 'rgba(10,20,32,.9)'; g.fillRect(x, cy - ry, X(132) - x, 2*ry); const oed = p.ventil > LS_T.pakning; [-1, 1].forEach(t => { const y = cy + t*(ry + (h - ry)*.42); g.fillStyle = oed ? '#ff9d83' : '#1c2733'; g.strokeStyle = oed ? '#7a2414' : '#7fa0bd'; g.lineWidth = 1.5; korrRund(g, X(109), y - 7, 16, 14, oed ? 2 : 6); g.fill(); g.stroke(); });
+    lodMrk(g, `pakning ${mbNum(p.ventil, 0)}\u00a0°C`, Math.min(X(110), B - 66), cy, {px:12.5, farve:oed ? '#ff9d83' : '#5ad19a'}); }
+  lodMrk(g, 'rør', X(smal ? 27 : 12), cy - R - 15, {px:12.5}); lodMrk(g, 'muffe', X(smal ? 85 : 82), cy - Rm - 4, {px:12.5});
+  /* hvad er hvad? */
+  const y = G.H - 17, L = [[lod, 'lod'], [spor, 'tom spalte']], bs = L.map(([f, n]) => { g.font = '600 12.5px Inter, system-ui, sans-serif'; return g.measureText(n).width + 44; }); let x = (B - bs.reduce((a, b) => a + b, 0))/2;
+  L.forEach(([f, n], i) => { g.fillStyle = f; korrRund(g, x, y - 5, 18, 10, 3); g.fill(); g.strokeStyle = 'rgba(159,182,210,.7)'; g.lineWidth = 1; g.stroke(); mtSkrift(g, n, x + 25, y + .5, 12.5, '#c8d6e8', 'left'); x += bs[i]; });
+}
+function lsSelvTegn(g, s, B, H){
+  const S = LS.S, G = lsGeo(B, H), u = LS.fase === 'snit' && !S.hul ? LS.snit : 0; lodBag(g, B, H);
+  if(u < 1) lsUdefra(g, G, S, s.ur);
+  if(u > 0){ const x = B*mtBlid(u); g.save(); g.beginPath(); g.rect(0, 0, x, H); g.clip(); lodBag(g, B, H); lsSnit(g, G, {fyld:S.fyld, klump:S.klump, loeb:S.loeb, korn:S.maks >= LS_T.hed, job:S.job, ventil:S.ventilMaks}, {pct:u >= 1}); g.restore();
+    if(u < 1){ g.fillStyle = 'rgba(223,240,255,.9)'; g.fillRect(x - 1.5, 0, 3, H); } }
+}
+
+/* ---------- lod selv: spillet ---------- */
+function lsDom(S){
+  const dyb = LS_X.bund - LS_X.kant, f = S.fyld.map(q => q/dyb), fuld = f[0] > .92 && f[1] > .92, klud = S.job === 'ventil' && !S.klud;
+  if(S.hul) return {h:'Hul i røret', t:`Flammen stod for længe på ét sted. Kobberet nåede ${mbNum(LS_T.smelt, 0)}\u00a0°C og smeltede. Hold flammen i bevægelse.`};
+  if(S.stang < .5) return {h:'Der er ikke noget lod i fugen', t:S.maks < LS_T.bloed ? 'Samlingen blev aldrig varm nok til at smelte loddet.' : 'Samlingen var varm nok, men du gav ikke noget lod.'};
+  if(S.loeb > 8 && !fuld) return {h:'Loddet løb ud ad røret', t:'Røret var varmere uden for muffen end inde i den. Loddet løber hen, hvor der er varmest.'};
+  if(f[0] < .2 && f[1] < .2) return {h:'Loddet blev siddende i kanten', t:'Muffen lyste måske, men røret inde i den var for koldt. Så størkner loddet, lige når det kommer ind.'};
+  if(f[0] > .8 && f[1] < .8) return {h:'Fugen er kun fyldt foroven', t:'Undersiden var ikke varm nok. Flammen skal hele vejen rundt om røret.'};
+  if(!fuld) return {h:'Fugen er ikke fuld', t:'Loddet nåede ikke ind til bunden. Bunden af muffen skal også være varm, når loddet kommer.'};
+  if(S.maks >= LS_T.hed) return {h:'Fugen er fuld, men kobberet har været for varmt', t:`Det nåede ${mbNum(Math.round(S.maks/10)*10, 0)}\u00a0°C. Så vokser krystallerne i kobberet sig store, og røret bliver svagere.`};
+  if(S.job === 'ventil' && S.ventilMaks > LS_T.pakning) return {h:'Fugen er fuld, men pakningen er ødelagt', t:`Varmen løb gennem kobberet ud i ventilen. Pakningen blev ${mbNum(S.ventilMaks, 0)}\u00a0°C, og den tåler kun ${LS_T.pakning}\u00a0°C.` + (klud ? ' Hvad kan du gøre for at holde den kold?' : '')};
+  return {god:1, h:'Fugen er fuld hele vejen rundt', t:S.klump > 22 ? 'Den holder tæt. Men du brugte for meget lod. Resten sidder som en klump udenpå.' : 'Røret og muffen var lige varme, da loddet kom, og du stoppede i tide.'};
+}
+/* hvad sker der lige nu? */
+const LS_NU = {
+  klar:'Før flammen hen over samlingen.', varm:'Se på farven. Hvor er kobberet koldest?', hed:'<b>Kobberet er orange.</b> Flyt flammen nu.',
+  haard:'<b>Loddet smelter ikke.</b> Kobberet ved kanten er ikke varmt nok endnu.', groed:'<b>Loddet er blødt som grød,</b> men det flyder ikke.',
+  ind:'<b>Loddet bliver suget ind i fugen.</b>', klump:'<b>Loddet bliver liggende i kanten.</b> Det kan ikke komme længere ind.', loeb:'<b>Loddet løber ud ad røret,</b> væk fra fugen.', kant:'<b>Der ligger en kant af lod uden om røret.</b>', koel:'Samlingen køler af.'};
+function lsNu(S, foer){
+  const nu = Math.max(...[0, 1].flatMap(j => [38, 50, 58, 66].map(x => lsYdre(S, j, x))));
+  if(S.giver) return !S.smelter ? 'haard' : lsFuge(S, 0, .1) < LS_T.flyd && (S.P[0][17] + S.M[0][0])/2 < LS_T.flyd ? 'groed' : S.loeb > foer.loeb ? 'loeb' : S.fyld[0] + S.fyld[1] > foer.fyld ? 'ind' : S.fyld[0] > 24 && S.fyld[1] > 24 ? 'kant' : S.klump > 4 ? 'klump' : 'ind';
+  return nu >= LS_T.hed - 20 ? 'hed' : S.x !== null ? 'varm' : nu > 60 ? 'koel' : 'klar';
+}
+function lsUd(){
+  const S = LS.S, u = lodE('lodSelvUd'), snit = LS.fase === 'snit'; lodVaelgKnap('lodSelvJob', LS.job); const k = lodE('lodSelvKlud'), gr = lodE('lodSelvGr'), gi = lodE('lodSelvGiv');
+  k.hidden = LS.job !== 'ventil'; [[k, LS.klud], [gr, LS.grader], [gi, S.giver]].forEach(([b, v]) => { b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', v ? 'true' : 'false'); });
+  gi.disabled = snit; lodE('lodSelvSkaer').disabled = snit;
+  let h; if(snit){ const d = lsDom(S), pk = S.job === 'ventil' ? `<li>Pakningen: ${mbNum(S.ventilMaks, 0)}\u00a0°C</li>` + (S.klud ? `<li>Fordampet fra kluden: ${mbNum(S.vand, 1)} g vand</li>` : '') : ''; u.className = 'lod-dom' + (d.god ? ' god' : ' skidt');
+    h = `<p><b class="lod-dh">${d.god ? '✓' : '✗'} ${d.h}.</b> ${d.t}</p><ul class="ls-tal"><li>Varmeste sted: ${mbNum(Math.round(Math.min(S.maks, LS_T.smelt)/5)*5, 0)}\u00a0°C</li>${pk}</ul>`;
+  } else { u.className = 'lod-dom'; h = '<p>Loddet flyder godt fra ca. 700\u00a0°C. Kobber smelter ved 1.085\u00a0°C. <b>Du har ikke noget termometer, kun kobberets farve.</b></p>' + (LS.job === 'ventil' ? `<p>Inde i ventilen sidder en pakning, der højst må blive ${LS_T.pakning}\u00a0°C.</p>` : ''); }
+  if(u.dataset.h !== h){ u.dataset.h = h; u.innerHTML = h; }
+  lodE('lodSelvCv').setAttribute('aria-label', snit ? 'Samlingen er skåret op på langs. ' + lsDom(S).h + '.' : 'Et kobberrør i en muffe set udefra. Piletasterne flytter flammen, op og ned skifter mellem oversiden og undersiden, mellemrum giver lod, Escape fjerner flammen.');
+}
+function lsTxt(foer){
+  const S = LS.S, a = LS.fase === 'snit' ? 'faerdig' : lsNu(S, foer || {loeb:S.loeb, fyld:S.fyld[0] + S.fyld[1]}); if(a === LS.art){ LS.nyArt = ''; return; }
+  if(foer){ if(LS.nyArt !== a){ LS.nyArt = a; LS.nyTid = S.tid; } if(S.tid - LS.nyTid < .2) return; }              // skriften må ikke flimre
+  LS.art = a; lodE('lodSelvTxt').innerHTML = a === 'faerdig' ? 'Tryk på <b>Ny samling</b> for at prøve igen.' : LS_NU[a];
+}
+function lsNyt(){ LS.S = lsNy(LS.job, LS.job === 'ventil' && LS.klud); LS.fase = 'lod'; LS.maal = null; LS.under = false; LS.snit = 0; LS.su = 0; LS.art = ''; lsUd(); lsTxt(); lodTegn('lodSelvCv'); }
+function lsSkaer(){ const S = LS.S; if(LS.fase === 'snit') return; S.x = null; LS.maal = null; S.giver = false; LS.fase = 'snit'; LS.snit = ggRoligt() || S.hul ? 1 : 0; lsUd(); lsTxt(); lodTegn('lodSelvCv'); lsVaek(); }
+function lsGiv(ja){ const S = LS.S; if(LS.fase !== 'lod' || S.giver === !!ja) return; S.giver = !!ja; lsUd(); lsVaek(); }
+function lsFlyt(mm, under){                                             // mm = null: flammen væk
+  const S = LS.S; if(LS.fase !== 'lod') return;
+  if(mm === null){ LS.maal = null; S.x = null; lsTxt(); lodTegn('lodSelvCv'); return; }
+  LS.maal = mtKlem(mm, 6, 116); LS.under = !!under; if(S.x === null){ S.x = LS.maal; S.fi = under ? Math.PI : 0; } lsVaek();
+}
+function lsFrem(d){                                                     // d sekunder frem
+  const S = LS.S; if(LS.fase === 'snit'){ LS.snit = Math.min(1, LS.snit + d/1.1); return; }
+  const t = d*1.3, n = Math.max(1, Math.ceil(t/.01)), foer = {loeb:S.loeb, fyld:S.fyld[0] + S.fyld[1]};
+  for(let i = 0; i < n && !S.hul; i++){ const e = t/n; if(S.x !== null){ S.x += (LS.maal - S.x)*Math.min(1, e*14); const m = LS.under ? Math.PI : 0; S.fi += mtKlem(m - S.fi, -9*e, 9*e); } lsTrin(S, e); }
+  LS.su += ((S.giver ? 1 : 0) - LS.su)*Math.min(1, d*12); if(S.hul) lsSkaer(); else lsTxt(foer);
+}
+function lsVaagen(){ const S = LS.S; return LS.fase === 'snit' ? LS.snit < 1 : S.x !== null || S.giver || LS.su > .02 || lsYdre(S, 0, 38) > 45 || lsYdre(S, 0, 58) > 45; }
+function lsVaek(){ if(!LS.raf){ LS.sidst = 0; LS.raf = requestAnimationFrame(lsLoekke); } }
+function lsLoekke(nu){
+  LS.raf = 0; const cv = lodE('lodSelvCv'); if(!cv || !cv.offsetParent){ LS.S.x = LS.maal = null; LS.S.giver = false; return; }
+  const d = LS.sidst ? Math.min(.05, (nu - LS.sidst)/1000) : 0; LS.sidst = nu; lsFrem(d); if(!LOD.raf) lodTegn('lodSelvCv');
+  if(lsVaagen()) LS.raf = requestAnimationFrame(lsLoekke);
+}
+function lsByg(){
+  LS.S = lsNy(LS.job, false); const cv = lodE('lodSelvCv');
+  lodScene('lodSelvCv', {hoejde:lodHoej(330, 372, 500), tegn:lsSelvTegn, koer:false});
+  lodScene('lodOpCv', {hoejde:B => B < 560 ? 210 : mtKlem(window.innerHeight*.36, 230, 330), tegn:lsOpTegn, koer:false});
+  lodKnapper('lodSelvJob', [['muffe', 'rør i rør'], ['ventil', 'rør i ventil']], v => { LS.job = v; lsNyt(); });
+  lodE('lodSelvKlud').addEventListener('click', () => { LS.klud = !LS.klud; lsNyt(); });
+  lodE('lodSelvGr').addEventListener('click', () => { LS.grader = !LS.grader; lsUd(); lodTegn('lodSelvCv'); });
+  lodE('lodSelvGiv').addEventListener('click', () => lsGiv(!LS.S.giver)); lodE('lodSelvSkaer').addEventListener('click', lsSkaer); lodE('lodSelvNy').addEventListener('click', lsNyt);
+  const sted = e => { const r = cv.getBoundingClientRect(), s = LOD.sc.lodSelvCv, G = lsGeo(s.B, s.H); lsFlyt(G.mm((e.clientX - r.left)*s.B/r.width), (e.clientY - r.top)*s.H/r.height > G.cy); };
+  cv.addEventListener('pointermove', e => { if(e.pointerType === 'mouse' || e.pressure > 0 || e.buttons) sted(e); });
+  cv.addEventListener('pointerdown', e => { LS.tast = false; if(e.pointerType === 'mouse'){ if(e.button === 0){ sted(e); lsGiv(true); } } else sted(e); });
+  cv.addEventListener('pointerup', e => { if(e.pointerType === 'mouse') lsGiv(false); });
+  cv.addEventListener('pointerleave', e => { if(e.pointerType === 'mouse'){ lsGiv(false); lsFlyt(null); } });
+  cv.addEventListener('keydown', e => { const k = e.key, x = LS.maal === null ? 40 : LS.maal, S = LS.S; if(e.ctrlKey || e.altKey || e.metaKey) return;
+    if(k === 'ArrowLeft' || k === 'ArrowRight') lsFlyt(LS.maal === null ? x : x + (k === 'ArrowLeft' ? -4 : 4), LS.under); else if(k === 'ArrowUp' || k === 'ArrowDown') lsFlyt(x, k === 'ArrowDown'); else if(k === ' '){ if(!e.repeat) lsGiv(true); } else if(k === 'Escape' && S.x !== null) lsFlyt(null); else return; LS.tast = true; e.preventDefault(); });
+  cv.addEventListener('keyup', e => { if(e.key === ' '){ lsGiv(false); e.preventDefault(); } });
+  cv.addEventListener('blur', () => { if(LS.tast){ lsGiv(false); lsFlyt(null); } });                 // med en finger skal flammen blive stående, mens man trykker på Giv lod
+  lodE('lodOpOpg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.dataset.nr !== undefined) LS.op = +b.dataset.nr; else LS.opSvar[LS.op] = +b.dataset.v; lsOpUd(); if(!e.detail && b.classList.contains('nyt-link')) lodE('lodOpOpg').querySelector('.vak-svar button').focus({preventScroll:true}); });
+}
+
+/* ---------- skær den op: hvad er der sket? ---------- */
+const LS_SPM = 'Hvad er der sket med denne samling?', LS_OK = 'Ikke noget, den er i orden';
+const LS_OP = [
+  {p:{fyld:[2, 2], klump:26}, set:'Loddet sidder kun i kanten. Resten af spalten er tom.', spm:LS_SPM, ok:'Røret inde i muffen var for koldt', svar:[
+    ['Der var for lidt lod', 'Se på klumpen udenpå. Der er rigeligt med lod. Det kom bare ikke ind.'], ['Røret inde i muffen var for koldt', 'Flammen stod på muffen. Udefra så det varmt ud, men loddet størknede, da det mødte det kolde rør.'], ['Kobberet blev for varmt', 'Så ville loddet være løbet hele vejen ind.'], [LS_OK, 'Udefra ligner den en god samling. Men hele fugen er tom bag kanten.']]},
+  {p:{fyld:[25, 25], klump:3, skal:true}, set:'Fugen er fuld, og røret er sort indvendigt.', spm:LS_SPM, ok:'Der manglede nitrogen i røret', svar:[
+    [LS_OK, 'Fugen er fuld. Men se inde i røret.'], ['Flammen sodede', 'Sod sætter sig udenpå, hvor flammen er. Her er det indersiden, der er sort.'], ['Der manglede nitrogen i røret', 'Der var luft i røret: 2 Cu + O₂ → 2 CuO. Den sorte skal falder af og ender i filteret og ventilen.'], ['Loddet er løbet ind i røret', 'Loddet er lyst og sidder i spalten. Det sorte er kobberoxid.']]},
+  {p:{fyld:[25, 3], klump:9}, set:'Fugen er fuld foroven og næsten tom forneden.', spm:LS_SPM, ok:'Flammen varmede kun oversiden', svar:[
+    ['Loddet kan ikke løbe nedad', 'Det kan det godt. Kapillarkraften trækker loddet både op og ned.'], ['Flammen varmede kun oversiden', 'Undersiden var for kold. Før flammen hele vejen rundt om røret.'], ['Røret var ikke skubbet i bund', 'Røret når helt ind til bunden af muffen. Det er kun loddet, der mangler.'], ['Der manglede nitrogen i røret', 'Indersiden er blank, så der har været nitrogen i røret.']]},
+  {p:{fyld:[25, 25], klump:3}, set:'Fugen er fuld hele vejen rundt, og røret er blankt indvendigt.', spm:LS_SPM, ok:LS_OK, svar:[
+    ['Der er for lidt lod udenpå', 'En smal, jævn kant er det, du skal gå efter. Mere lod udenpå gør ikke samlingen stærkere.'], ['Røret var ikke skubbet i bund', 'Røret når helt ind til bunden af muffen.'], ['Flammen varmede kun oversiden', 'Så ville fugen være tom forneden. Her er den fuld begge steder.'], [LS_OK, 'Loddet fylder hele spalten, kanten er smal, og nitrogenet har holdt indersiden blank.']]},
+  {p:{fyld:[1, 0], klump:5, loeb:24}, set:'Loddet ligger uden på røret, og spalten er tom.', spm:LS_SPM, ok:'Flammen stod på røret, væk fra muffen', svar:[
+    ['Flammen stod på røret, væk fra muffen', 'Loddet løber hen, hvor der er varmest. Træk varmen ind over muffen, så følger loddet med.'], ['Der var for meget lod', 'Loddet ville stadig løbe ind i spalten, hvis der var varmest derinde.'], ['Muffen blev for varm', 'Tværtimod. Loddet løb væk fra muffen, fordi den var koldere end røret.'], ['Loddet var forkert', 'Fosforlod er det rigtige til kobber mod kobber. Det løb bare den forkerte vej.']]},
+  {p:{fyld:[2, 2], klump:3, indstik:2}, set:'Røret når kun 2 mm ind i muffen.', spm:LS_SPM, ok:'Røret var ikke skubbet i bund', svar:[
+    ['Der var for lidt lod', 'Spalten er fuld. Den er bare alt for kort.'], [LS_OK, 'Fugen er fuld, men loddet har kun 2 mm at holde fast i. Reglen er mindst 3 gange godstykkelsen, her 3 mm.'], ['Røret var ikke skubbet i bund', 'Loddet har kun 2 mm at holde fast i. Sæt et mærke på røret, før du lodder. Så kan du se, om det er i bund.'], ['Røret inde i muffen var for koldt', 'Loddet er løbet så langt ind, som der er rør.']]},
+  {p:{fyld:[25, 25], klump:4, korn:true}, set:'Fugen er fuld. Krystallerne i kobberet er store, og overfladen er sort og ujævn.', spm:LS_SPM, ok:'Kobberet blev for varmt', svar:[
+    ['Der manglede nitrogen i røret', 'Indersiden er blank. Det er ydersiden, der er sort og ujævn.'], ['Flammen sodede', 'Sod kan tørres af. Den ændrer ikke krystallerne inde i kobberet.'], [LS_OK, 'Fugen er fuld. Men sammenlign krystallerne i kobberet med dem på de andre billeder.'], ['Kobberet blev for varmt', 'Når kobberet er meget varmt, vokser krystallerne sammen til nogle få store. Så er røret svagere og revner lettere.']]}
+];
+function lsOpTegn(g, s, B, H){ lodBag(g, B, H); const G = lsGeo(B, H); G.R = Math.min(H*.27, G.smal ? 48 : 84); G.Rm = G.R + G.gab + G.w; G.cy = Math.round(H/2); lsSnit(g, G, LS_OP[LS.op].p); }
+function lsOpUd(){ sbOpgaver('lodOpOpg', LS_OP, LS.op, LS.opSvar, 'lodop'); lodE('lodOpCv').setAttribute('aria-label', `Samling ${LS.op + 1} skåret op på langs. ${LS_OP[LS.op].set}`); lodTegn('lodOpCv'); }
+
+/* ============================================================
+   LODDETS SMELTEOMRÅDE: kobber og fosfor
+   ------------------------------------------------------------
+   Kurven går gennem kobbers smeltepunkt (1.085 °C), 795 °C ved 7,2 % fosfor (BCuP-2, liquidus 1.460 °F)
+   og det laveste punkt, 714 °C ved 8,4 %. Fast kobber kan højst have 1,75 % fosfor i sig.
+   Hvor meget der er smeltet, er regnet med vægtstangsreglen.
+============================================================ */
+const LGR = {P:7.2, T:750, cel:null, eu:714, maks:8.4, fast:1.75};
+const lgrTop = p => 1085 - p*(11.32 + p*(4.9607 - .1251*p));              // over kurven er alt flydende
+const lgrBund = p => p >= LGR.fast ? LGR.eu : 1085 - (1085 - LGR.eu)*p/LGR.fast;   // under kurven er alt fast
+function lgrFlyd(p, T){                                                 // den del, der er smeltet, 0–1
+  if(p < .05) return T >= 1085 ? 1 : 0; if(T >= lgrTop(p)) return 1; if(T < lgrBund(p) || T <= LGR.eu) return 0;
+  let a = 0, b = LGR.maks; for(let i = 0; i < 30; i++){ const m = (a + b)/2; if(lgrTop(m) > T) a = m; else b = m; }
+  const cs = LGR.fast*(1085 - T)/(1085 - LGR.eu); return mtKlem((p - cs)/(a - cs), 0, 1);
+}
+function lgrGeo(B, H){ const smal = B < 560, x0 = smal ? 62 : 70, x1 = smal ? B - 14 : B*.62, y0 = 16, y1 = smal ? 226 : H - 44; return {smal, x0, x1, y0, y1, X:p => x0 + p/8.8*(x1 - x0), Y:T => y1 - (T - 600)/520*(y1 - y0), P:x => (x - x0)/(x1 - x0)*8.8, T:y => 600 + (y1 - y)/(y1 - y0)*520}; }
+function lgrTegn(g, s, B, H){
+  lodBag(g, B, H); const G = lgrGeo(B, H), {smal, x0, x1, y0, y1, X, Y} = G, {P, T} = LGR, fl = lgrFlyd(P, T), px = smal ? 11.5 : 12.5;
+  /* de tre områder */
+  g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
+  g.fillStyle = '#3a2114'; g.fillRect(x0, y0, x1 - x0, y1 - y0);
+  const top = () => { for(let p = 0; p <= 8.401; p += .2) g.lineTo(X(p), Y(lgrTop(Math.min(p, 8.4)))); }, hoej = () => { g.lineTo(X(8.8), Y(736)); };
+  let l = g.createLinearGradient(0, y0, 0, Y(714)); l.addColorStop(0, '#c9782a'); l.addColorStop(1, '#8f3f16'); g.beginPath(); g.moveTo(x0, y0); top(); hoej(); g.lineTo(x1, y0); g.closePath(); g.fillStyle = l; g.fill();
+  g.beginPath(); top(); hoej(); g.lineTo(X(8.8), Y(714)); g.lineTo(X(1.75), Y(714)); g.closePath(); g.fillStyle = '#64331a'; g.fill(); g.save(); g.clip(); for(let i = 0; i < 150; i++){ const x = x0 + (x1 - x0)*mtTal(i + 400), y = y0 + (y1 - y0)*mtTal(i + 620); g.beginPath(); g.arc(x, y, 2 + 3*mtTal(i), 0, 7); g.fillStyle = i % 2 ? 'rgba(235,150,82,.3)' : 'rgba(255,196,120,.16)'; g.fill(); } g.restore();
+  g.strokeStyle = '#ffd9a0'; g.lineWidth = 2.4; g.beginPath(); top(); hoej(); g.stroke(); g.strokeStyle = '#e59a63'; g.beginPath(); g.moveTo(X(0), Y(1085)); g.lineTo(X(1.75), Y(714)); g.lineTo(X(8.8), Y(714)); g.stroke(); g.restore();
+  /* akserne */
+  g.strokeStyle = '#6f88a8'; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0, y1); g.lineTo(x1, y1); g.stroke();
+  [600, 700, 800, 900, 1000, 1100].forEach(t => { mtSkrift(g, mbNum(t, 0) + ' °C', x0 - 7, Y(t), px, '#a9bdd9', 'right'); g.fillStyle = 'rgba(159,184,214,.4)'; g.fillRect(x0 - 4, Y(t) - .5, 4, 1); });
+  [0, 2, 4, 6, 8].forEach(p => mtSkrift(g, p + ' %', X(p), y1 + 13, px, '#a9bdd9')); mtSkrift(g, smal ? 'fosfor' : 'fosfor i loddet', (x0 + x1)/2, y1 + 31, px, '#8fa6c6');
+  /* det valgte punkt */
+  g.setLineDash([5, 4]); g.strokeStyle = 'rgba(241,199,94,.85)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, Y(T)); g.lineTo(X(P), Y(T)); g.lineTo(X(P), y1); g.stroke(); g.setLineDash([]);
+  [['flydende', 6.3, 1000, '#fff0d4'], ['grød', 3.6, 800, '#ffe0b8'], ['fast', 3.6, 650, '#e3b793']].forEach(([n, p, t, f]) => lodMrk(g, n, X(p), Y(t), {px:smal ? 12.5 : 14.5, farve:f, bag:'rgba(30,14,6,.62)', fed:700}));
+  g.beginPath(); g.arc(X(P), Y(T), 8, 0, 7); g.fillStyle = '#f1c75e'; g.fill(); g.strokeStyle = '#1a2230'; g.lineWidth = 2; g.stroke();
+  /* mikroskopet */
+  const r = smal ? 72 : Math.min((B - x1)*.42, H*.38), cx = smal ? B/2 : x1 + (B - x1)*.5 + 4, cy = smal ? H - r - 42 : H*.45; lgrLup(g, cx, cy, r, P, T, fl, s.ur);
+  mtSkrift(g, fl >= 1 ? 'alt er flydende' : fl <= 0 ? 'alt er fast' : `${Math.round(fl*100)} % er smeltet`, cx, cy + r + 22, smal ? 13.5 : 15, '#f1c75e', 'center', 700);
+}
+function lgrLup(g, cx, cy, r, P, T, fl, ur){
+  if(!LGR.cel){ const p = []; for(let i = 0; i < 5; i++) for(let j = 0; j < 5; j++) p.push([-1 + (i + .5 + .62*(mtTal(i*5 + j) - .5) + (j % 2 ? .22 : -.22))*.4, -1 + (j + .5 + .62*(mtTal(i*3 + j*7 + 9) - .5))*.4]); LGR.cel = lsCeller(p, -1.1, -1.1, 1.1, 1.1).map((L, i) => ({L, m:p[i], l:mtTal(i + 15)})); }
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip();
+  const fast = T <= lgrBund(P) || fl <= 0, al = fast ? P <= LGR.fast ? 1 : mtKlem((LGR.maks - P)/(LGR.maks - LGR.fast), 0, 1) : 1 - fl;   // den del, der er krystaller af kobber
+  if(fast){ g.fillStyle = '#8b98a8'; g.fillRect(cx - r, cy - r, 2*r, 2*r); g.strokeStyle = '#c97744'; g.lineWidth = r*.034; for(let q = -2*r; q < 2*r; q += r*.075){ g.beginPath(); for(let k = -8; k <= 8; k++) g.lineTo(cx + k*r/7, cy + q + k*r/9 + 3*Math.sin(k*1.1 + q*.05)); g.stroke(); } }
+  else { const l = g.createRadialGradient(cx - r*.3, cy - r*.3, 4, cx, cy, r*1.2); l.addColorStop(0, '#ffe7a8'); l.addColorStop(.6, '#ffb84e'); l.addColorStop(1, '#ef7f22'); g.fillStyle = l; g.fillRect(cx - r, cy - r, 2*r, 2*r); for(let i = 0; i < 7; i++){ const y = cy - r + ((mtTal(i + 5)*2*r + ur*9*(1 + mtTal(i))) % (2*r)); g.strokeStyle = 'rgba(255,246,214,.35)'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - r, y); g.bezierCurveTo(cx - r*.3, y + 13*Math.sin(ur + i), cx + r*.3, y - 13*Math.sin(ur + i), cx + r, y); g.stroke(); } }
+  if(al > .004) LGR.cel.forEach(({L, m, l}, i) => { const k = Math.sqrt(al)*(al >= 1 ? 1 : 1.02 - .1*l*(1 - al)*2), q = L.map(v => [cx + (m[0] + (v[0] - m[0])*k)*r, cy + (m[1] + (v[1] - m[1])*k)*r]), n = q.length; if(n < 3) return; g.beginPath();
+    if(al > .985) q.forEach(v => g.lineTo(v[0], v[1])); else for(let a = 0; a < n; a++){ const b = q[(a + 1) % n], c = q[(a + 2) % n], u = [(q[a][0] + b[0])/2, (q[a][1] + b[1])/2], w = [(b[0] + c[0])/2, (b[1] + c[1])/2]; if(!a) g.moveTo(u[0], u[1]); g.quadraticCurveTo(b[0], b[1], w[0], w[1]); }
+    g.closePath(); g.fillStyle = korrBland(LOD_M.Cu, l > .5 ? 255 : 0, .05 + .2*Math.abs(l - .5)); g.fill(); g.strokeStyle = 'rgba(70,28,10,.75)'; g.lineWidth = 1.4; g.stroke(); });
+  const gl = !fast && lodGloed(T, .35); if(gl){ g.fillStyle = gl; g.fillRect(cx - r, cy - r, 2*r, 2*r); } g.restore();
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.strokeStyle = '#9fb6d2'; g.lineWidth = 3; g.stroke();
+}
+function lgrUd(){
+  const {P, T} = LGR, fl = lgrFlyd(P, T), u = lodE('lgrUd'), a = Math.round(lgrBund(P)/5)*5, b = Math.round(lgrTop(P)/5)*5, tal = v => mbNum(v, 0) + '\u00a0°C'; lodE('lgrPud').textContent = mbNum(P, 1) + ' %'; lodE('lgrTud').textContent = tal(T); lodE('lgrP').value = P; lodE('lgrT').value = T;
+  lodE('lgrP').setAttribute('aria-valuetext', mbNum(P, 1) + ' procent fosfor'); lodE('lgrT').setAttribute('aria-valuetext', mbNum(T, 0) + ' grader'); lodE('lgrV').querySelectorAll('button').forEach(k => { const on = Math.abs(+k.dataset.v - P) < .05; k.classList.toggle('on', on); k.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const navn = P < .05 ? 'Rent kobber' : `Kobber med ${mbNum(P, 1)} % fosfor`, et = P < .05 || P > 8.35;
+  const h = `<p><b class="lod-dh">${navn}</b> ${et ? `smelter ved <b>${P < .05 ? '1.085\u00a0°C' : '714\u00a0°C'}</b>. Det går direkte fra fast til flydende.` : `begynder at smelte ved ca. <b>${tal(a)}</b> og er helt flydende ved ca. <b>${tal(b)}</b>.`}</p><p>Ved ${tal(T)} er ${fl >= 1 ? 'det hele flydende.' : fl <= 0 ? 'det hele fast.' : `${Math.round(fl*100)} % smeltet. Resten er krystaller af kobber, og blandingen er som grød.`}</p>`;
+  if(u.dataset.h !== h){ u.dataset.h = h; u.innerHTML = h; } lodE('lgrCv').setAttribute('aria-label', `${navn} ved ${tal(T)}: ${fl >= 1 ? 'flydende' : fl <= 0 ? 'fast' : Math.round(fl*100) + ' procent smeltet'}.`); if(ggRoligt() || !LOD.raf) lodTegn('lgrCv');
+}
+function lgrByg(){
+  lodScene('lgrCv', {hoejde:B => B < 560 ? 460 : mtKlem(window.innerHeight - 360, 300, 430), tegn:lgrTegn, koer:false});
+  lodE('lgrP').addEventListener('input', e => { LGR.P = +e.target.value; lgrUd(); }); lodE('lgrT').addEventListener('input', e => { LGR.T = +e.target.value; lgrUd(); });
+  lodKnapper('lgrV', [[0, 'rent kobber'], [7.2, 'fosforlod'], [8.4, '8,4 %']], v => { LGR.P = +v; lgrUd(); });
+  const cv = lodE('lgrCv'); let fat = false; const paa = e => { const r = cv.getBoundingClientRect(), s = LOD.sc.lgrCv, G = lgrGeo(s.B, s.H), x = (e.clientX - r.left)*s.B/r.width, y = (e.clientY - r.top)*s.H/r.height; if(!fat && (x > G.x1 + 8 || y > G.y1 + 8 || x < G.x0 - 12)) return false; LGR.P = mtKlem(Math.round(G.P(x)*5)/5, 0, 8.4); LGR.T = mtKlem(Math.round(G.T(y)/5)*5, 600, 1120); lgrUd(); return true; };
+  cv.addEventListener('pointerdown', e => { if(paa(e)){ fat = true; cv.setPointerCapture(e.pointerId); } }); cv.addEventListener('pointermove', e => { if(fat) paa(e); }); ['pointerup', 'pointercancel'].forEach(n => cv.addEventListener(n, () => { fat = false; }));
+}
+
+/* ============================================================
    opbygning
 ============================================================ */
 function lodKnapper(id, liste, paa){
@@ -31680,13 +32178,13 @@ function lodKnapper(id, liste, paa){
   h.addEventListener('click', e => { const b = e.target.closest('button'); if(b) paa(b.dataset.v); });
 }
 function lodVaelgKnap(id, v){ lodE(id).querySelectorAll('button').forEach(b => { const on = b.dataset.v === String(v); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-const LOD_GAET = ['lodmaal', 'lodfuge', 'lodnitro', 'lodflamme', 'lodmetode', 'lodsvejs', 'lodlys', 'lodgas'];
+const LOD_GAET = ['lodmaal', 'lodfuge', 'lodgroed', 'lodnitro', 'lodflamme', 'lodselv', 'lodmetode', 'lodsvejs', 'lodlys', 'lodgas'];
 function lodByg(){
   lodScene('lodMaalCv', {hoejde:lodHoej(480, 330, 520), tegn:lodMaalTegn});
   lodScene('lodFugeCv', {hoejde:lodHoej(300, 340, 440), tegn:lodFugeTegn, slut:8, koer:false, paaTid:lodFugeUd});
   lodScene('lodValgCv', {hoejde:B => B < 560 ? 250 : mtKlem(window.innerHeight - 444, 220, 330), tegn:lodValgTegn, slut:7.4, koer:false, paaTid:lodValgUd});
   lodScene('lodNiCv', {hoejde:lodHoej(340, 370, 540), tegn:lodNiTegn, slut:18, koer:false, paaTid:lodNiUd});
-  lodScene('lodFlamCv', {hoejde:lodHoej(290, 290, 460), tegn:lodFlamTegn});
+  lodScene('lodFlamCv', {hoejde:lodHoej(290, 300, 460), tegn:lodFlamTegn});
   lodScene('lodMetCv', {hoejde:B => B < 560 ? 280 : mtKlem(window.innerHeight - 462, 195, 420), tegn:lodMetTegn, slut:7.8, koer:false, paaTid:lodMetUd});
   lodScene('lodSvCv', {hoejde:lodHoej(330, 336, 480), tegn:lodSvTegn, slut:8.8, koer:false, paaTid:lodSvUd});
   lodScene('lodLyCv', {hoejde:lodHoej(400, 300, 500), tegn:lodLyTegn, slut:6, koer:false, paaTid:lodLyUd});
@@ -31702,13 +32200,14 @@ function lodByg(){
   lodKnapper('lodRen', [['ren', 'blankt'], ['sort', 'anløbet']], v => { LOD.ren = v; lodFugeNy(); });
   lodE('lodFugeGo').addEventListener('click', () => lodForfra('lodFugeCv'));
 
-  lodSkemaByg();
+  lodSkemaByg(); lgrByg(); lsByg();
 
   lodKnapper('lodNiGas', LOD_BAGGAS.map(q => [q.k, q.n]), v => { const s = LOD.sc.lodNiCv; LOD.baggas = v; s.koer = false; s.t = 0; lodNiUd(); lodTegn('lodNiCv'); });
   lodKnapper('lodNiTrin', LOD_NI.map((n, i) => [i, `${i + 1} · ${n.n}`]), v => { const s = LOD.sc.lodNiCv, i = +v; s.slut = LOD_NT[i + 1] - (i < 3 ? .02 : 0); s.koer = true; s.t = ggRoligt() ? s.slut : LOD_NT[i] || .01; lodNiUd(); lodTegn('lodNiCv'); });
   lodE('lodNiGo').addEventListener('click', () => { LOD.sc.lodNiCv.slut = 18; lodForfra('lodNiCv'); });
 
   lodE('lodO2').addEventListener('input', e => { LOD.o2 = +e.target.value; lodFlamUd(); });
+  lodKnapper('lodEmne', [['cu', 'kobber'], ['fe', 'stål']], v => { LOD.emne = v; lodFlamUd(); });
   lodE('lodVarmeTab').innerHTML = [['Acetylen + oxygen', 3160, 'ca. 3.160 °C'], ['Propan + oxygen', 2830, 'ca. 2.830 °C'], ['Propan + luft', 1980, 'ca. 1.980 °C'], ['Kobber smelter', 1085, '1.085 °C']].map(([n, v, s], i) => `<span>${n}</span><i style="--b:${(v/31.6).toFixed(1)}%" class="${i === 3 ? 'cu' : ''}"></i><b>${s}</b>`).join('');
 
   lodKnapper('lodSvRor', [['sort', 'sort stål'], ['rustfri', 'rustfrit']], v => { LOD.ror = v; lodSvNy(); });
@@ -31737,7 +32236,7 @@ function initLod(){
   if(!LOD.klar){
     if(!lodE('view-lod')) return;
     LOD.klar = true; lodByg(); LOD_GAET.forEach(pfasGaetFokus);
-    lodSaetT(20); lodFugeUd(); lodValgUd(); lodNiUd(); lodFlamUd(); lodMetUd(); lodOpgUd(); lodSvUd(); lodLyUd(); lodGasUd(); lodGasOpgUd(); lodFindUd(); lodKmUd();
+    lodSaetT(20); lodFugeUd(); lodValgUd(); lgrUd(); lsNyt(); lsOpUd(); lodNiUd(); lodFlamUd(); lodMetUd(); lodOpgUd(); lodSvUd(); lodLyUd(); lodGasUd(); lodGasOpgUd(); lodFindUd(); lodKmUd();
     lodE('view-lod').addEventListener('click', e => { /* gætteboksen bliver tegnet om af klikket, så e.target er ikke længere på siden: brug vejen, klikket kom ad */ if(e.composedPath().some(q => q.matches && q.matches('#gaet-lodflamme,#gaet-lodmetode,.gaet-vent'))){ lodFlamUd(); lodMetUd(); } });
     window.addEventListener('resize', () => { clearTimeout(LOD.str); LOD.str = setTimeout(() => { if(LOD.klar) lodStart(); }, 120); });
   }
@@ -41881,15 +42380,16 @@ const UNDERFANER = {
   ],
   lod: [
     ['maal',   'Lod eller svejs?',         [1]],
-    ['fuge',   'Loddefugen',               [2]],
-    ['valg',   'Vælg loddet',              [3]],
-    ['nitro',  'Baggas',                   [4]],
-    ['flamme', 'Flammen',                  [5]],
-    ['metode', 'Svejsemetoder',            [6]],
-    ['svejs',  'TIG',                      [7]],
-    ['lys',    'Lysbuen',                  [8]],
-    ['gas',    'Farlige gasser',           [9]],
-    ['foer',   'Før du tænder',            [10, 11]]
+    ['fuge',   'Fugen',                    [2]],
+    ['valg',   'Loddet',                   [3, 4]],
+    ['nitro',  'Baggas',                   [5]],
+    ['flamme', 'Flammen',                  [6]],
+    ['selv',   'Lod selv',                 [7, 8]],
+    ['metode', 'Svejsning',                [9]],
+    ['svejs',  'TIG',                      [10]],
+    ['lys',    'Lysbuen',                  [11]],
+    ['gas',    'Farlige gasser',           [12]],
+    ['foer',   'Før du tænder',            [13, 14]]
   ],
   vak: [
     ['gas',    'Hvilken gas?',             [1]],
