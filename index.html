@@ -1058,46 +1058,6 @@
 
 
 
-  /* ===== neutralisations-animation ===== */
-  .neu-vaelg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-  @media(max-width:700px){.neu-vaelg{grid-template-columns:1fr}}
-  .neu-vaelg .vt-lbl{display:block;margin-bottom:6px}
-  .neu-glas{position:relative;height:400px;border:1px solid var(--line);border-radius:12px;
-    background:#0b1726;overflow:hidden;margin-bottom:14px}
-
-  .neu-linje{height:4px;border-radius:3px;background:var(--line);margin-bottom:12px;overflow:hidden}
-  .neu-bar{height:100%;background:var(--gold);width:0%;border-radius:3px}
-
-  .neu-ov{border:1px solid var(--line);border-radius:12px;background:#0b1726;padding:6px;margin-bottom:14px}
-  .neu-zoomkort{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:16px;align-items:center;
-    margin-top:14px;padding:14px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line)}
-  @media(max-width:760px){.neu-zoomkort{grid-template-columns:1fr}}
-  .neu-zoom{border-radius:10px;background:#0b1726;border:1px solid var(--line);padding:4px}
-  .neu-zoomtxt{font-size:calc(13.5px + var(--tekst));line-height:1.65;color:var(--muted);margin:0}
-  .neu-zoomtxt b{color:var(--ink)}
-
-  .neu-note{display:block;margin-top:8px;padding:9px 12px;border-radius:9px;font-size:calc(12.5px + var(--tekst));
-    background:rgba(63,169,245,.08);border:1px solid rgba(63,169,245,.3)}
-  .neu-note b{color:#9fd0ff}
-  .neu-lup{display:inline-block;font-size:calc(9.5px + var(--lille));letter-spacing:.09em;font-weight:700;color:#3a2c00;
-    background:var(--gold);padding:3px 9px;border-radius:20px;margin-right:8px;vertical-align:2px}
-  .neu-faser{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-  .neu-faser button{display:flex;align-items:center;gap:7px;font-size:calc(11.5px + var(--lille));padding:7px 13px;
-    border-radius:20px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);
-    cursor:pointer;font-family:inherit;transition:.12s}
-  .neu-faser button span{display:inline-flex;width:17px;height:17px;border-radius:50%;
-    background:var(--line);color:var(--muted);align-items:center;justify-content:center;
-    font-size:calc(10px + var(--lille));font-weight:700}
-  .neu-faser button:hover{border-color:var(--gold)}
-  .neu-faser button.on{border-color:var(--gold);background:rgba(241,199,94,.12);color:var(--gold);font-weight:600}
-  .neu-faser button.on span{background:var(--gold);color:#3a2c00}
-  .neu-faser button.klaret span{background:var(--ok);color:#053b26}
-  .neu-txt{font-size:calc(13.5px + var(--tekst));line-height:1.65;color:var(--muted);margin:0 0 12px}
-  .neu-txt b{color:var(--ink)}
-  .neu-obs{font-size:calc(12.5px + var(--tekst));line-height:1.6;color:var(--muted);padding:10px 13px;border-radius:11px;
-    background:rgba(241,199,94,.08);border:1px dashed rgba(241,199,94,.45);margin-bottom:12px}
-  .neu-obs b{color:var(--gold)}
-  .neu-knap{display:flex;gap:8px;flex-wrap:wrap}
   /* ===== regn med aftagende hjælp ===== */
   .rg-typer{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .rg-intro{font-size:calc(13px + var(--tekst));line-height:1.6;color:var(--muted);margin:0 0 14px}
@@ -1530,7 +1490,7 @@
   #view-gw .nyt-et h3{margin:0 0 .3em}
   #view-gw .nyt-et p{margin:0 0 .6em;color:var(--daemp);font-size:.93rem}
   #view-gw .nyt-et > :last-child{margin-bottom:0}
-  :is(#view-gw,#view-lod,#view-vak) button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
+  :is(#view-gw,#view-lod,#view-vak,#view-sb) button.nyt-link{padding:0;border:0;border-radius:0;background:none;color:var(--teal);text-decoration:underline;font-size:inherit;font-weight:inherit}
   #view-gw .nyt-valg{display:flex;flex-wrap:wrap;gap:8px}
   #view-gw .nyt-valg button[aria-pressed="true"]:disabled{opacity:1}
   #view-gw .nyt-valg button.ok{border-color:var(--groen);box-shadow:inset 0 -2px 0 var(--groen)}
@@ -2248,106 +2208,47 @@
 
   /* ===== syrer og baser ===== */
   .ph-skala{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
-  .ph-trin{aspect-ratio:1/1.5;border:none;border-radius:7px;cursor:pointer;position:relative;
-    display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;transition:.14s;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
-  .ph-trin span{font-family:var(--serif);font-weight:700;font-size:calc(14px + var(--tekst))}
-  .ph-trin:hover{transform:translateY(-3px)}
-  .ph-trin.on{outline:3px solid var(--gold);outline-offset:2px;transform:translateY(-3px)}
-  .ph-ender{display:flex;justify-content:space-between;font-size:calc(11px + var(--lille));color:var(--muted);margin:7px 2px 16px}
-  .ph-kort{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-  .ph-tal{width:96px;height:96px;border-radius:18px;display:flex;align-items:center;justify-content:center;
-    font-family:var(--serif);font-size:44px;font-weight:700;flex-shrink:0}
-  .ph-txt{flex:1;min-width:220px}
-  .ph-txt h3{font-family:var(--serif);font-size:19px;font-weight:600;margin:2px 0 6px}
-  .ph-txt p{margin:0 0 7px;font-size:calc(13.5px + var(--tekst));line-height:1.55;color:var(--muted)}
-  .ph-txt p b{color:var(--ink)}
-  .ph-aets{font-size:calc(12.5px + var(--tekst));padding:7px 11px;border-radius:9px;margin-top:9px;color:var(--muted)}
-  .ph-aets b{text-transform:uppercase;letter-spacing:.04em}
+  .ph-trin{height:46px;border:none;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .14s;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+  .ph-trin span{font-family:var(--serif);font-weight:700;font-size:calc(16px + var(--tekst))}
+  .ph-trin:hover{transform:translateY(-2px)}
+  .ph-trin.on{outline:3px solid var(--gold);outline-offset:2px}
+  .ph-mrkr{position:relative;height:19px;margin-top:4px} .ph-mrkr span{position:absolute;top:0;transform:translateX(-50%);font-size:12px;line-height:1.2;color:var(--ok);font-weight:600;white-space:nowrap}
+  .ph-ender{display:flex;justify-content:space-between;font-size:calc(12.5px + var(--lille));color:var(--muted);margin:0 2px 9px}
+  .ph-hoved{display:flex;gap:12px;align-items:center;margin-bottom:9px;line-height:1.45}
+  .ph-tal{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:28px;font-weight:700;flex:none}
+  .ph-aets{font-size:calc(13px + var(--tekst));line-height:1.5;padding:7px 11px;border-radius:9px;color:var(--muted)}
   .ph-aets.lille{background:rgba(90,209,154,.1);border:1px solid rgba(90,209,154,.3)}
   .ph-aets.lille b{color:var(--ok)}
   .ph-aets.nogen{background:rgba(241,199,94,.1);border:1px solid rgba(241,199,94,.35)}
   .ph-aets.nogen b{color:var(--gold)}
   .ph-aets.stor{background:rgba(232,83,63,.12);border:1px solid rgba(232,83,63,.4)}
   .ph-aets.stor b{color:#ff9d83}
-  .ph-aets .ph-clp{margin-top:5px;font-size:calc(12px + var(--tekst));line-height:1.5}
-  .ph-aets .ph-clp b{color:var(--ink);text-transform:none;letter-spacing:0}
-  .ph-clp a{color:#9fd0ff}
-  .ph-koel{margin-top:9px;font-size:calc(13px + var(--tekst));line-height:1.55;padding:9px 12px;border-radius:10px;
-    background:rgba(241,199,94,.08);border:1px dashed rgba(241,199,94,.5);color:var(--muted)}
+  .ph-aets .ph-clp{margin-top:4px;font-size:calc(12px + var(--tekst));line-height:1.45}
+  .ph-aets .ph-clp b{color:var(--ink)}
+  .ph-koel{margin-top:9px;font-size:calc(13.5px + var(--tekst));line-height:1.5;padding:7px 11px;border-radius:9px;background:rgba(241,199,94,.08);border:1px dashed rgba(241,199,94,.5)}
   .ph-koel b{color:var(--gold)}
-  .ph-note{font-size:calc(12px + var(--tekst));line-height:1.55;color:var(--muted);margin:10px 0 0;
-    padding-top:9px;border-top:1px solid var(--line)}
-  .ph-txt .ph-note{margin:12px 0 0}
-  .ph-note b{color:var(--ink)}
-  .fort-raekke{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
-    padding:10px 0 4px;min-height:120px;align-items:flex-end}
-  .fg{display:flex;flex-direction:column;align-items:center;gap:3px;animation:rxpop .4s cubic-bezier(.22,1.4,.4,1)}
-  .fg-glas{width:38px;height:56px;border:2px solid #4a6a95;border-top:none;
-    border-radius:0 0 10px 10px;display:flex;align-items:flex-end;overflow:hidden;background:rgba(255,255,255,.03)}
-  .fg-vaeske{width:100%;height:72%;border-radius:0 0 7px 7px}
-  .fg-ph{font-family:var(--serif);font-weight:700;font-size:calc(13px + var(--tekst));color:var(--ink)}
-  .fg-nr{font-size:calc(9.5px + var(--lille));color:var(--muted)}
-  .sb-fort-txt{font-size:calc(13.5px + var(--tekst));line-height:1.6;color:var(--muted);margin:12px 0 0}
-  .sb-fort-txt b{color:var(--ink)}
-  .sb-ligning{font-family:var(--serif);font-size:26px;font-weight:700;text-align:center;
-    padding:20px 4px;letter-spacing:.01em;line-height:1.5}
-  .sb-ligning sub{font-size:.62em;vertical-align:-.18em}
-  .sb-ligning .ne-op{color:var(--muted);font-size:22px;padding:0 2px}
-  .sb-ligning .ne-pil{color:var(--gold);font-size:26px;padding:0 8px}
-  .sb-ligning .ne-tal{color:var(--gold)}
-  .sb-fakta{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-  .sb-fakta div{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
-    padding:9px 12px;font-size:calc(12.5px + var(--tekst));line-height:1.55;color:var(--muted)}
-  .sb-fakta b{color:var(--ink)}
-  .sb-om{font-size:calc(12.5px + var(--tekst));line-height:1.55;color:var(--muted);margin-top:7px}
-  .sb-om b{color:var(--gold)}
-  .sbm-liste{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
-  .sbm-gruppe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .sbm-lbl{font-size:calc(10.5px + var(--lille));letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
-    min-width:170px;flex-shrink:0}
-  @media(max-width:620px){.sbm-lbl{min-width:100%}}
-  .sbm-kort{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.2fr);gap:22px;align-items:start}
-  @media(max-width:820px){.sbm-kort{grid-template-columns:1fr}}
-  @media(min-width:821px){.sbm-fig{min-height:352px;display:flex;flex-direction:column}}   /* samme højde, så teksten ikke hopper */
-  .sbm-fig{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:10px}
-  .sbm{max-width:100%;height:auto;display:block;margin:auto}
-  .sbm-head{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:10px}
-  .sbm-head h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:0}
-  .sbm-formel{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--gold)}
-  .sbm-formel sub{font-size:.62em;vertical-align:-.18em}
-  .sbm-art{font-size:calc(10px + var(--lille));letter-spacing:.07em;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap}
+  #sbPHkort+#gaet-sbph{margin-top:12px} #sbPhOpg .mb-tasks{gap:5px;margin-bottom:7px} #sbPhOpg .mb-task{padding:5px 9px} #sbPhOpg p{margin:0} #view-sb .mb-task sub{font-size:.72em}
+  .sbm-head{display:flex;align-items:center;gap:8px 11px;flex-wrap:wrap;margin-bottom:7px} .sbm-head .lod-dh{font-size:calc(17px + var(--tekst))}
+  .sbm-art{font-size:calc(11px + var(--lille));letter-spacing:.05em;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
   .art-syre{background:rgba(232,83,63,.18);color:#ff9d83;border:1px solid rgba(232,83,63,.45)}
   .art-base{background:rgba(63,169,245,.18);color:#9fd0ff;border:1px solid rgba(63,169,245,.45)}
-  .art-ingen{background:var(--panel-2);color:var(--muted);border:1px solid var(--line)}
+  .art-ingen{background:var(--panel-2);color:#c6d5e8;border:1px solid var(--line)}
   .art-begge{background:rgba(123,224,196,.18);color:var(--noble);border:1px solid rgba(123,224,196,.45)}
-  .sbm-fakta{margin:0 0 12px;padding-left:20px;font-size:calc(13px + var(--tekst));line-height:1.6;color:var(--muted)}
-  .sbm-fakta li{margin-bottom:3px}
-  .sbm-txt{font-size:calc(14px + var(--tekst));line-height:1.65;color:var(--ink);margin:0 0 14px}
-  .sbm-txt b{color:var(--gold)}
-  .sbm-note{font-size:calc(12.5px + var(--tekst));line-height:1.6;color:var(--muted);margin:0 0 14px;
-    padding:10px 13px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
-  .sbm-note b{color:var(--ink)}
-  .sbm-skift{display:flex;gap:4px;margin-bottom:8px}
-  .sbm-skift button{flex:1;font-size:calc(11.5px + var(--lille));padding:6px 8px;border:1px solid var(--line);
-    background:#0e1d31;color:var(--muted);cursor:pointer;transition:.12s}
-  .sbm-skift button:first-child{border-radius:8px 0 0 8px}
-  .sbm-skift button:last-child{border-radius:0 8px 8px 0;border-left:none}
-  .sbm-skift button.on{background:var(--gold);color:#3a2c00;border-color:var(--gold);font-weight:600}
-  .sbm-alt{font-size:calc(13.5px + var(--tekst));line-height:1.65;color:var(--muted);margin:0 0 14px;padding:12px 14px;
-    border-radius:12px;background:rgba(63,169,245,.08);border:1px solid rgba(63,169,245,.35)}
-  .sbm-alt>b{display:block;color:#9fd0ff;font-family:var(--serif);font-size:16px;margin-bottom:6px}
-  .sbm-alt p{margin:0}
-  .sbm-alt b{color:var(--ink)}
-  .sbm-noegle{display:flex;flex-direction:column;gap:7px}
-  .sbm-r{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--line);
-    border-radius:10px;padding:8px 12px;font-size:calc(12.5px + var(--tekst));line-height:1.5;color:var(--muted)}
-  .sbm-r-navn{display:block;font-weight:700;color:var(--ink);margin-bottom:2px}
-  .sbm-r.sur{border-left-color:#e8533f}   .sbm-r.sur .sbm-r-navn{color:#ff9d83}
-  .sbm-r.ohion{border-left-color:#3fa9f5} .sbm-r.ohion .sbm-r-navn{color:#8ecbff}
-  .sbm-r.par{border-left-color:#7be0c4}   .sbm-r.par .sbm-r-navn{color:var(--noble)}
-  .sbm-r.ikke{border-left-color:#8fa6c6}
-  .sbm-r.ohkov{border-left-color:#8fa6c6}
+  .sbm-skift{display:flex} .sbm-skift[hidden]{display:none} .sbm-skift button{font:600 calc(13px + var(--tekst)) var(--sans);padding:6px 10px;border:1px solid var(--line);background:#0e1d31;color:var(--muted);cursor:pointer}
+  .sbm-skift button:first-child{border-radius:8px 0 0 8px} .sbm-skift button:last-child{border-radius:0 8px 8px 0;border-left:none} .sbm-skift button.on{background:var(--gold);color:#3a2c00;border-color:var(--gold)}
+  .sb-nej{margin-top:10px!important} .sb-nej b{color:#ffb39f} #sbMolKort .sb-naeste{margin-top:10px} #sbMolKort .vak-svar button.nej{border-color:#ff9d83;color:#ffb39f} #sbMolGo:disabled{opacity:.45;cursor:default}
+  .sb-tabel{width:100%;border-collapse:collapse;margin-bottom:9px} .sb-tabel th{font-weight:600;color:#c6d5e8;text-align:right;padding:3px 0 3px 8px} .sb-tabel tbody th{text-align:left;font-weight:400;padding-left:0} .sb-tabel td{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;padding:3px 0 3px 8px} .sb-tabel tbody tr{border-top:1px solid var(--line)}
+  .sb-vaelg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 11px;align-items:center;margin-bottom:10px} .sb-salte{margin-bottom:11px}
+  .sb-tael{display:inline-flex;align-items:center;gap:2px} .sb-tael button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#0e1d31;color:var(--ink);font:700 18px/1 var(--sans);cursor:pointer} .sb-tael button:hover:not(:disabled){border-color:var(--gold)} .sb-tael button:disabled{opacity:.4;cursor:default} .sb-tael output{min-width:26px;text-align:center;font:700 18px var(--serif);color:var(--gold)}
+  .sb-ligning{font-family:var(--serif);font-size:21px;font-weight:700;text-align:center;padding:12px 10px;line-height:1.5;background:#0b1726;border:1px solid var(--line);border-radius:12px}
+  .sb-ligning sub{font-size:.62em;vertical-align:-.18em}
+  .sb-ligning .ne-op{color:var(--muted)}
+  .sb-ligning .ne-pil{color:var(--gold);padding:0 5px}
+  .sb-ligning .ne-tal{color:var(--gold)} .sb-tom{color:var(--muted);font:500 15px var(--sans);border:1px dashed #4a6d97;border-radius:8px;padding:3px 10px}
+  .vak-opg.klar{border-left-color:var(--ok)} #sbOpgBox p:last-child{margin-bottom:0} .sb-anl{margin:14px 0 10px}
+  @media(max-width:700px){.ph-mrkr{display:none} .ph-ender{margin-top:6px} .sb-vaelg{grid-template-columns:minmax(0,1fr) auto} .sb-vaelg .lod-lbl{grid-column:1/-1;margin-bottom:-3px} #view-sb .sv-job .vak-svar button{white-space:normal}}
+  .sb-salte .mb-task{padding-left:9px;padding-right:9px}
+  @media(min-width:1180px) and (max-height:700px){#sbSkala .ph-trin{height:38px} #sbPhOpg{padding-top:8px;padding-bottom:8px}}
 
   /* ===== quiz ===== */
   .qz-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -2590,9 +2491,9 @@
   /* og selve kortet får kanten, så det kan ses, når man scroller forbi */
   .card.opg-kort{border-left:3px solid var(--gold)}
   .card.opg-kort.klar{border-left-color:var(--ok)}
-  .sb-opg.opg-kort,.rnr-opgfelt.opg-kort{border-left:3px solid var(--gold);
+  .rnr-opgfelt.opg-kort{border-left:3px solid var(--gold);
     padding-left:14px;border-radius:0 12px 12px 0}
-  .sb-opg.opg-kort.klar,.rnr-opgfelt.opg-kort.klar{border-left-color:var(--ok)}
+  .rnr-opgfelt.opg-kort.klar{border-left-color:var(--ok)}
   .mb-opgind.opg-kort{border-left:3px solid var(--gold)}
   .mb-opgind.opg-kort.klar{border-left-color:var(--ok)}
   .mb-taskbox{margin-top:12px;font-size:calc(13.5px + var(--tekst));line-height:1.5;padding:11px 13px;border-radius:11px;
@@ -3356,11 +3257,6 @@
   .rnr-raekke b{color:var(--ink);font-family:var(--mono)}   /* mono: Cl må ikke ligne CI */
   .rnr-tip{margin-top:6px;font-size:calc(12px + var(--tekst));color:var(--muted)}
   .rnr-skidt b{color:var(--ink)}
-  /* byg-opgaver i syre-base-skemaet */
-  .sb-opg{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;
-    padding:12px 14px;margin-bottom:18px}
-  .sb-opg h3{font-family:var(--serif);font-size:15.5px;font-weight:600;color:var(--ink);margin:0 0 5px}
-  .sb-opg .mb-taskbox{margin-top:10px}
   .mb-taskbox b{color:var(--ink)}
   .mb-3d{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
   .nb .nb-stor-knap{display:none}
@@ -3645,15 +3541,17 @@
     .pfas-pulje{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding:8px} .pfas-pulje .qo-brik{padding:6px 10px;font-size:13.5px;line-height:1.36} .pfas-pulje .pfas-hvem{margin-top:2px;line-height:1.3} .pfas-pulje .qo-brik[hidden]{display:none} .pfas-pulje .qs-tip{grid-column:1/-1}
     #view-pfas .pfas-kasser{gap:9px;margin-top:9px} .pfas-kasser .qs-kasse{padding:8px 9px} .pfas-kasser button.pfas-stempel{min-height:34px} .pfas-bunke-forkl{margin:5px 0 4px} .pfas-domfb{margin-top:9px;min-height:4.4em}
     /* Lodning og svejsning: billedet til venstre, spørgsmål og forklaring ved siden af */
-    :is(#view-lod,#view-vak) .card{padding-top:12px} :is(#view-lod,#view-vak) .lod-kort>h2{margin-bottom:2px} :is(#view-lod,#view-vak) .lod-kort>.sub{max-width:none;margin-bottom:10px}
+    :is(#view-lod,#view-vak,#view-sb) .card{padding-top:12px} :is(#view-lod,#view-vak,#view-sb) .lod-kort>h2{margin-bottom:2px} :is(#view-lod,#view-vak,#view-sb) .lod-kort>.sub{max-width:none;margin-bottom:10px}
     .lod-to{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:0 20px;align-items:start} .lod-om{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)} .lod-halv{grid-template-columns:1fr 1fr}
-    :is(#view-lod,#view-vak) .gaet{padding:10px 13px 11px;margin-bottom:12px} :is(#view-lod,#view-vak) .gaet-svar{grid-template-columns:minmax(0,1fr);gap:6px} :is(#view-lod,#view-vak) .gaet-und{display:none} :is(#view-lod,#view-vak) .gaet-spm{line-height:1.5} :is(#view-lod,#view-vak) .gaet-svar button{padding:7px 11px;line-height:1.4}
+    :is(#view-lod,#view-vak,#view-sb) .gaet{padding:10px 13px 11px;margin-bottom:12px} :is(#view-lod,#view-vak,#view-sb) .gaet-svar{grid-template-columns:minmax(0,1fr);gap:6px} :is(#view-lod,#view-vak,#view-sb) .gaet-und{display:none} :is(#view-lod,#view-vak,#view-sb) .gaet-spm{line-height:1.5} :is(#view-lod,#view-vak,#view-sb) .gaet-svar button{padding:7px 11px;line-height:1.4}
     .lod-styr{gap:7px 14px;margin-bottom:9px} .lod-kort .gaet-forkl p{margin-bottom:8px}
     .lod-styr .mb-tasks{gap:5px} .lod-styr .mb-task{padding:5px 9px} .lod-styr .btn{padding:7px 13px;min-height:0}
     /* forklaringen ligger under tegningen, så pladsen ved siden af svarene bliver brugt */
     .lod-to:has(>.lod-f){grid-template-rows:auto 1fr} .lod-to>.lod-v{grid-column:1} .lod-to>.lod-h{grid-column:2} .lod-to:has(>.lod-f)>.lod-h{grid-row:1/span 2} .lod-f{grid-column:1;grid-row:2;margin-top:12px;display:flex;flex-wrap:wrap;gap:0 24px;align-items:baseline} .lod-f>:is(.gaet-forkl,.gaet-vent,details[open]){flex:1 0 100%} .lod-f>:is(.gaet-forkl,.gaet-vent){margin-bottom:8px}
     .lod-f>.gaet-forkl{columns:2;column-gap:28px} .lod-f>.gaet-forkl>*{break-inside:avoid} .lod-f .lod-raad li{break-inside:avoid} .lod-f>details{margin-bottom:6px}
     @media(max-width:1349px){#lodSpg:has([data-v="1"])>p{flex:1 0 100%} .lod-styr{gap:7px 9px} .lod-styr .mb-tasks{gap:3px} .lod-styr .mb-task{padding:5px 7px} .lod-styr .btn{padding:7px 10px}}
+    /* Syrer og baser */
+    #ufp-sb-moed .gaet-svar{grid-template-columns:1fr 1fr}
     /* Tæthedsprøvning og evakuering */
     .vak-job{grid-template-columns:1fr 1fr} .lod-f .vak-hinde{break-inside:avoid;margin-bottom:8px}
     .vak-plan{gap:6px} .vak-plan li{min-height:39px;padding-top:5px;padding-bottom:5px} .vak-valg{gap:6px}
@@ -4480,37 +4378,140 @@
 
   <!-- ============ SYRER OG BASER ============ -->
   <section id="view-sb" style="display:none">
-    <p class="sub">En <b>syre</b> kan afgive H⁺, og en <b>base</b> kan optage H⁺. Det er hele definitionen —
-      alt andet følger af den. Hvor mange H⁺ der er i en væske, måles med <b>pH</b>, og skalaen er
-      <b>logaritmisk</b>: ét trin svarer til ti gange så mange H⁺. Møder en syre og en base hinanden,
-      neutraliserer de gensidigt og efterlader et <b>salt</b> — og som regel også <b>vand</b>. Ammoniak er
-      undtagelsen: den optager H⁺ direkte, så der dannes intet vand.</p>
+    <p class="sub">En <b>syre</b> kan afgive H⁺, og en <b>base</b> kan tage H⁺. Resten af siden handler om, hvad det betyder i vand,
+      i laboratoriet og ude i køleanlægget.</p>
 
-    <div class="card">
-      <h2>pH-skalaen</h2>
-      <p class="sub" style="margin:0 0 14px">Klik på et trin. Farverne er universalindikatorens —
-        dem I ser på indikatorpapiret i laboratoriet.</p>
-      <div class="ph-skala" id="sbSkala"></div>
-      <div class="ph-ender"><span>surt · mange H⁺</span><span>neutralt</span><span>basisk · mange OH⁻</span></div>
-      <div class="ph-kort" id="sbPHkort"></div>
+    <!-- [1] pH-skalaen -->
+    <div class="card lod-kort">
+      <h2>pH-skalaen <span class="opg-mrk" id="opgmrk-sbph"></span></h2>
+      <p class="sub">Farverne er dem, I ser på indikatorpapiret. Klik på et trin, og find ud af, hvor de otte væsker hører til.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="ph-skala" id="sbSkala" role="group" aria-label="pH-skalaen fra 0 til 14"></div>
+          <div class="ph-mrkr" id="sbSkalaMrk" aria-hidden="true"></div>
+          <div class="ph-ender"><span>surt</span><span>neutralt</span><span>basisk</span></div>
+          <div class="vak-opg sv-job" id="sbPhOpg" aria-live="polite"></div>
+          <div class="lod-scene"><canvas id="sbPhCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div class="lod-dom" id="sbPHkort" aria-live="polite"></div>
+          <div id="gaet-sbph"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="sbph">
+            <p><b>Hvert trin er en faktor 10.</b> Går pH ét ned, er der 10 gange så mange H⁺. To ned er 10&nbsp;·&nbsp;10&nbsp;=&nbsp;100 gange så mange.
+              Derfor er et fald fra 9 til 7 en stor ændring, selv om tallet ser lille ud.</p>
+            <p><b>H⁺ og OH⁻ følges ad.</b> Når der kommer 10 gange flere af den ene, bliver der 10 gange færre af den anden. I rent vand er der lige mange,
+              og så er pH&nbsp;7.</p>
+          </div>
+          <p class="lod-lille">Tallene ved væskerne er typiske måleværdier. H⁺ sidder i virkeligheden på et vandmolekyle som H₃O⁺.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card" style="margin-top:18px">
-      <h2>Hvad gør et molekyle surt eller basisk?</h2>
-      <p class="sub" style="margin:0 0 14px">Det er ikke nok at indeholde brint for at være en syre, og det
-        er ikke nok at have en OH-gruppe for at være en base. Det afgørende er, <b>hvad brinten sidder på</b>,
-        og <b>om OH-gruppen kan rive sig løs</b>. Klik dig igennem molekylerne — også dem der ligner en syre
-        eller en base uden at være det.</p>
-      <div class="sbm-liste" id="sbMolListe"></div>
-      <div class="sbm-kort" id="sbMolKort"></div>
+    <!-- [2] Syre eller base? -->
+    <div class="card lod-kort">
+      <h2>Syre eller base? <span class="opg-mrk" id="opgmrk-sbmol"></span></h2>
+      <p class="sub">Vælg et stof, og se godt på, hvad hvert H sidder på. Hvad gør stoffet, når det møder vand?</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="mb-tasks" id="sbMolListe" role="group" aria-label="Vælg stof"></div>
+            <span class="sbm-skift" id="sbMolSkift" hidden></span>
+            <button type="button" class="btn" id="sbMolGo" disabled>▶ Se igen</button>
+          </div>
+          <div class="lod-scene"><canvas id="sbMolCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h"><div class="lod-dom" id="sbMolKort" aria-live="polite"></div></div>
+        <div class="lod-f">
+          <details class="pfas-mere"><summary>Få et hint</summary>
+            <ul class="lod-raad">
+              <li><b>Sidder H på et atom, der trækker hårdt</b> i elektronerne, som O, F eller Cl? Så kan det måske slippe som H⁺.</li>
+              <li><b>Sidder H på C?</b> Så bliver det siddende.</li>
+              <li><b>Er der en OH⁻-ion,</b> der kan slippe fri? Eller sidder OH fast på et C?</li>
+              <li><b>Er der et frit elektronpar</b> på N, som et H⁺ kan sætte sig på?</li>
+            </ul></details>
+          <details class="pfas-mere" id="sbMolNote" hidden><summary>Hvorfor er nogle af bindingerne dobbelte?</summary>
+            <p>De to O med <b>dobbeltbinding</b> har brugt begge deres pladser på S. De to med <b>enkeltbinding</b> har én plads tilbage, og dér sidder H.</p>
+            <p>S har her 12 elektroner yderst og ikke 8. <b>Oktet-strukturen</b> viser det samme molekyle med 8 elektroner om S, men så får atomerne ladninger.
+              Beregninger viser, at den ligger tættest på virkeligheden. Den med dobbeltbindinger er lettest at arbejde med, og begge er rigtige modeller.</p></details>
+        </div>
+      </div>
     </div>
 
+    <!-- [3] Stærk eller svag? -->
+    <div class="card lod-kort">
+      <h2>Stærk eller svag?</h2>
+      <p class="sub">To glas med 100&nbsp;mL syre. Over dem hænger der natriumhydroxid, NaOH. Træk i skyderen, og hold øje med pH og de frie H⁺.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="lod-valg"><span class="lod-lbl" id="sbStCH">Saltsyren er</span><div class="mb-tasks" id="sbStC" role="group" aria-labelledby="sbStCH"></div></div>
+            <label class="lod-skyd" for="sbStN">NaOH hældt i <output id="sbStNud" for="sbStN"></output><input type="range" id="sbStN" min="0" max="110" step="1" value="0"></label>
+          </div>
+          <div class="lod-scene"><canvas id="sbStCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h">
+          <div class="lod-dom" id="sbStUd" aria-live="polite"></div>
+          <div id="gaet-sbstyrke"></div>
+        </div>
+        <div class="lod-f">
+          <div class="ell-afsnit gaet-forkl" data-gaet="sbstyrke">
+            <p><b>Stærk eller svag</b> handler om, hvor mange af molekylerne der har afgivet deres H⁺. I saltsyre er det dem alle. I eddikesyre er det kun
+              ca. 1 ud af 100. Resten afgiver først deres, når basen tager dem, der er frie.</p>
+            <p><b>Derfor måler man ikke syre i olie med pH.</b> Olien kan være fuld af svag, organisk syre. Man måler, hvor meget base der skal til, før al syren er
+              brugt. Det kaldes <b>syretallet</b> og måles i mg KOH pr. gram olie.</p>
+          </div>
+          <details class="pfas-mere"><summary>Er en svag syre ufarlig?</summary><p>Nej. <b>HF</b> er en svag syre, men en af de farligste, du kan møde. Den går gennem huden, og det er F⁻,
+            der er giftigt. Svag betyder kun, at få af molekylerne er delt.</p></details>
+          <details class="pfas-mere"><summary>Hvorfor ender eddikesyren over 7?</summary><p>Når al syren er brugt, er der CH₃COO⁻ i vandet. Den er en svag base, for den kan tage et H⁺ igen.
+            Derfor bliver pH ca. 8,7. Med saltsyre bliver den 7.</p></details>
+          <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">pH er regnet ud med eddikesyrens styrke, pK<sub>s</sub>&nbsp;4,76, ved 25&nbsp;°C, og vandet fra NaOH er regnet med.
+            Hver partikel på tegningen er 1&nbsp;% af syren i 100&nbsp;mL 0,1&nbsp;M. Vandet og Na⁺ er ikke tegnet. Syretal: ARTI, <a href="https://www.osti.gov/biblio/823889" target="_blank" rel="noopener">Using Acid Number as a Leading Indicator of Refrigeration and Air Conditioning System Performance</a>. HF: Merck Manual, <a href="https://www.merckmanuals.com/professional/special-subjects/occupational-and-environmental-medicine/hydrofluoric-acid-exposure" target="_blank" rel="noopener">Hydrofluoric Acid Exposure</a>.</div></details>
+        </div>
+      </div>
+    </div>
+
+    <!-- [4] Fortynding -->
+    <div class="card lod-kort">
+      <h2>Fortyndingsrækken fra Forsøg I <span class="opg-mrk" id="opgmrk-sbfort"></span></h2>
+      <p class="sub">Tag 1&nbsp;mL fra glasset, og hæld det i det næste, hvor der står 9&nbsp;mL vand. Gør det igen og igen.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr">
+            <div class="lod-valg"><span class="lod-lbl" id="sbFoSH">Start med</span><div class="mb-tasks" id="sbFoS" role="group" aria-labelledby="sbFoSH"></div></div>
+            <button type="button" class="btn primary" id="fortBtn">Flyt 1 mL</button>
+            <button type="button" class="btn" id="fortForfra">Forfra</button>
+          </div>
+          <div class="lod-scene"><canvas id="sbFoCv" role="img"></canvas></div>
+          <p class="lod-trintxt" id="fortTxt" aria-live="polite"></p>
+          <div class="vak-opg sv-job" id="sbFoOpg" aria-live="polite"></div>
+        </div>
+        <div class="lod-h"><div id="gaet-ph"></div></div>
+      </div>
+    </div>
+    <div class="card lod-kort">
+      <h2>Syren i vandet eller vandet i syren?</h2>
+      <p class="sub">Du skal fortynde koncentreret svovlsyre til afkalkning. Hvad hælder du i hvad?</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="lod-styr"><div class="lod-valg"><span class="lod-lbl" id="sbSiVH">Jeg hælder</span><div class="mb-tasks" id="sbSiV" role="group" aria-labelledby="sbSiVH"></div></div></div>
+          <div class="lod-scene"><canvas id="sbSiCv" role="img"></canvas></div>
+        </div>
+        <div class="lod-h"><div class="lod-dom" id="sbSiUd" aria-live="polite"></div></div>
+      </div>
+    </div>
+
+    <!-- [6] Syre møder base -->
     <div class="card">
-      <h2>Hvad sker der, når syre møder base?</h2>
-      <p class="sub" style="margin:0 0 14px">Følg de samme 24 ioner gennem tre faser — før, under og
-        efter blandingen. Til venstre ser du bægerglassene, til højre ét molekylært nærbillede ad
-        gangen. Læg især mærke til, at <b>saltet ikke bliver til et fast stof, så længe der er vand nok</b>: ionerne bliver
-        ved med at svømme frit rundt i vandet.</p>
+      <h2>Syre møder base</h2>
+      <p class="sub" style="margin:0 0 14px">Følg de samme 24 ioner gennem tre faser: før, under og efter blandingen. Til venstre ser du bægerglassene, til højre ét
+        nærbillede ad gangen.</p>
+      <div id="gaet-sbmoed"></div>
+      <div class="gaet-forkl" data-gaet="sbmoed">
+        <p>H₃O⁺ og OH⁻ bliver til vand. Na⁺ og Cl⁻ gør ingenting: De svømmer rundt hver for sig, både før og efter. <b>Saltet bliver først til et fast stof, når vandet er
+          dampet væk.</b></p>
+      </div>
       <div class="nb">
 <div class="nb-controls">
   <div class="nb-stages" role="group" aria-label="Vælg fase">
@@ -4601,9 +4602,8 @@
 
     <div>
       <section class="card">
-        <h2>Syre i køleanlægget</h2>
-        <p class="sub" style="margin:0 0 14px">Den reaktion, du lige har set i bægerglasset, er den, du
-          står med ude i anlægget. Her er de fire steder, den dukker op. Klik på et nummer.</p>
+        <h2>Syre i køleanlægget <span class="opg-mrk" id="opgmrk-sbanl"></span></h2>
+        <p class="sub" style="margin:0 0 14px">Her er de fire steder, hvor du møder syre og base ude i anlægget. Klik på et nummer, og løs de seks opgaver under tegningen.</p>
         <div class="anl">
           <div id="anlTegn"></div>
           <ol class="anl-steder" id="anlSteder">
@@ -4617,47 +4617,30 @@
               <p>HF og koncentreret HCl er ætsende på hud, øjne og luftveje. Brug handsker og briller, når du tapper olie af et brændt anlæg – præcis de regler I bruger i laboratoriet.</p></li>
           </ol>
         </div>
+        <div class="vak-opg sv-job sb-anl" id="sbAnOpg" aria-live="polite"></div>
+        <details class="pfas-mere pfas-kilde"><summary>Kilder</summary><div class="ig-kilde">Syre i olie: ARTI, <a href="https://www.osti.gov/biblio/823889" target="_blank" rel="noopener">Using Acid Number as a Leading Indicator of Refrigeration and Air Conditioning System Performance</a>.
+          CO₂ og NH₃ i en kaskadeveksler: ACHR News, <a href="https://www.achrnews.com/articles/91553-co2-in-industrial-refrigeration" target="_blank" rel="noopener">CO₂ in Industrial Refrigeration</a>.
+          pH i ammoniakvand: ATSDR, <a href="https://www.atsdr.cdc.gov/ToxProfiles/tp126-c4.pdf" target="_blank" rel="noopener">Toxicological Profile for Ammonia</a>. Grænserne for olie og brine står i leverandørens vejledning.</div></details>
       </section>
     </div>
 
-    <div class="grid" style="margin-top:18px">
-      <div class="card">
-        <h2>Fortyndingsrækken fra Forsøg I</h2>
-        <div id="gaet-ph"></div>
-        <div class="vc-toggle" style="margin-bottom:14px">
-          <button class="on" id="fortSyreBtn" onclick="fortSaetType(true);document.getElementById('fortSyreBtn').classList.add('on');document.getElementById('fortBaseBtn').classList.remove('on')">Start med en syre</button>
-          <button id="fortBaseBtn" onclick="fortSaetType(false);document.getElementById('fortBaseBtn').classList.add('on');document.getElementById('fortSyreBtn').classList.remove('on')">Start med en base</button>
+    <!-- [7] Neutralisation -->
+    <div class="card lod-kort">
+      <h2>Neutralisation i skema <span class="opg-mrk" id="opgmrk-sb"></span></h2>
+      <p class="sub">Vælg et salt, og find den syre og den base, det kommer af. Find også ud af, hvor mange der skal være af hver, så alle H⁺ og OH⁻ går op.</p>
+      <div class="lod-to">
+        <div class="lod-v">
+          <div class="mb-tasks sb-salte" id="sbOpgListe" role="group" aria-label="Vælg opgave"></div>
+          <div class="sb-vaelg">
+            <span class="lod-lbl" id="sbSyrH">Syre</span><div class="mb-tasks" id="sbSyrer" role="group" aria-labelledby="sbSyrH"></div><span class="sb-tael" id="sbAntA" role="group" aria-label="Antal syre"></span>
+            <span class="lod-lbl" id="sbBasH">Base</span><div class="mb-tasks" id="sbBaser" role="group" aria-labelledby="sbBasH"></div><span class="sb-tael" id="sbAntB" role="group" aria-label="Antal base"></span>
+          </div>
+          <div class="lod-scene"><canvas id="sbNeCv" role="img"></canvas></div>
         </div>
-        <div class="fort-raekke" id="fortGlas"></div>
-        <p class="sb-fort-txt" id="fortTxt"></p>
-        <div class="row" style="margin-top:14px">
-          <button class="btn primary" id="fortBtn" onclick="fortMere()">Tilsæt 9 dele vand</button>
-          <button class="btn" onclick="fortNulstil()">Forfra</button>
+        <div class="lod-h">
+          <div class="vak-opg" id="sbOpgBox" aria-live="polite"></div>
+          <div class="sb-ligning" id="sbLigning" aria-live="polite"></div>
         </div>
-        <p class="hint">
-          <b>Husk sikkerheden:</b> når man fortynder en koncentreret syre, hælder man <b>altid syren i
-          vandet</b> — aldrig omvendt. Vandet kan optage den varme, der udvikles. Hælder man vand i syre,
-          lægger vandet sig øverst og kan sprutkoge, så varm syre sprøjter ud.
-        </p>
-      </div>
-
-      <div class="card">
-        <h2>Neutralisation i skema</h2>
-
-        <div class="sb-opg">
-          <h3><span class="opg-mrk" id="opgmrk-sb">OPGAVER</span>Byg-opgaver</h3>
-          <p class="sub" style="margin:0 0 10px">Her er produktet. Find den syre og den base, der giver
-            netop det salt — den <b>negative</b> ion kommer fra syren, den <b>positive</b> fra basen.</p>
-          <div class="mb-tasks" id="sbOpgListe"></div>
-          <div class="mb-taskbox" id="sbOpgBox">Vælg en opgave — så tjekker jeg, om syren og basen giver det rigtige salt.</div>
-        </div>
-
-        <div class="vt-lbl" style="display:block;margin-bottom:7px">Syre</div>
-        <div class="mb-tasks" id="sbSyrer"></div>
-        <div class="vt-lbl" style="display:block;margin:14px 0 7px">Base</div>
-        <div class="mb-tasks" id="sbBaser"></div>
-        <div class="sb-ligning" id="sbLigning"></div>
-        <div id="sbNeuTxt"></div>
       </div>
     </div>
   </section>
@@ -6937,7 +6920,7 @@
             <p>• Den er en <b>stærk syre</b>. De tre F trækker i elektronerne, så H⁺ sidder løst.<br>• Den <b>nedbrydes ikke</b> i naturen. C–F-bindingen er en af de
             stærkeste i kemien.<br>• Den <b>binder sig ikke</b> til jorden. Den følger vandet helt ned i
             grundvandet – og almindelig vandbehandling, fx kulfiltre, fjerner den dårligt.</p></div>
-          <button type="button" class="btn" onclick="visUnderfane('sb','stof'); showTab('sb')">Stærke og svage syrer →</button>
+          <button type="button" class="btn" onclick="visUnderfane('sb','styrke'); showTab('sb')">Stærke og svage syrer →</button>
         </div>
       </div>
       <div class="ell-afsnit" style="margin-top:20px">
@@ -13712,7 +13695,6 @@ if(typeof showTab==='function'){
     if(n==='rx') initRX();
     if(n==='salt'){ initSalt(); ibInit(); }
     if(n==='sb'){ initSB();
-                  if(typeof gaetInit==='function') gaetInit('ph');
                   initNeutralisation(); }
     if(n==='phlogp') initPHLOGP();
     if(n==='olie') initOlie();
@@ -17570,7 +17552,7 @@ function rxMaal(m){
     if(a.rolle !== 'par') return;
     /* parret peger væk fra bindingerne. Vandets oxygen har to, ammoniaks nitrogen ét */
     let v = [0, 0]; m.b.forEach(b => { const n = b[0] === i ? b[1] : b[1] === i ? b[0] : -1; if(n >= 0) v = v.map((t, k) => t - (m.at[n].p[k] - a.p[k])); });
-    const g = Math.hypot(...v) > 0.05 ? Math.atan2(v[1], v[0]) : Math.PI/2, R = a.r + 0.21;
+    const g = a.parV != null ? a.parV : Math.hypot(...v) > 0.05 ? Math.atan2(v[1], v[0]) : Math.PI/2, R = a.r + 0.21;
     a.prik = (a.par === 2 ? [g - 0.62, g + 0.62] : [g]).flatMap(w => [-0.13, 0.13].map(d => [a.p[0] + Math.cos(w)*R - Math.sin(w)*d, a.p[1] + Math.sin(w)*R + Math.cos(w)*d]));
     a.prik.forEach(q => med(q[0], q[1], 0.12, 0.12));
   });
@@ -17899,79 +17881,362 @@ function rpInit(){
 
 /* ============================================================
    SYRER OG BASER
-   pH-skalaen · fortyndingsrækken fra Forsøg I · neutralisation
+   Syv afsnit: pH-skalaen · syre eller base? · stærk eller svag? · fortynding ·
+   syre møder base (nb_…) · syre i køleanlægget · neutralisation i skema.
+   Lærrederne kører i scene-løkken fra Lodning og svejsning (LOD.sc).
 ============================================================ */
+const SBA = {klar:false, str:0,
+  ph:null, phLoest:{}, phFejl:null, pv:7, pu:0,
+  mol:0, molSvar:{}, molLoest:{}, alt:false, geo:{}, hj:null,
+  c:0.1, ml:0,
+  syre:true, trin:0, fo:0, foSvar:{}, si:null,
+  a:1, b:1, an:0, anSvar:{}};
+const SB_GAET = ['sbph', 'sbstyrke', 'sbmoed', 'ph'];
+const SB_KS = 1.74e-5;                                /* eddikesyre, pKs 4,76 */
+const sbTal = (x, d) => mbNum(x, d == null ? 0 : d);
+
+/* ---------- 1. pH-skalaen ---------- */
 const PH_FARVE = ["#c62828","#e53935","#f4511e","#ef6c00","#f9a825","#fdd835","#c0ca33","#43a047",
                   "#26a69a","#1e88e5","#3949ab","#5e35b1","#7b1fa2","#4a148c","#311b92"];
 const PH_INFO = [
-  {t:"Ekstremt surt",   e:"Koncentreret saltsyre (under 0) · batterisyre (0,5)"},
-  {t:"Meget surt",      e:"0,1 M saltsyre (1,0) · stærkt afkalkningsmiddel (1–2)"},
-  {t:"Meget surt",      e:"Mavesyre (1,5–2) · citronsaft (2,2) · eddike (2,5)"},
-  {t:"Surt",            e:"Cola (2,5) · vin (3,2) · appelsinjuice (3,5)"},
-  {t:"Surt",            e:"Øl (4,3) · tomat (4,3) · sur nedbør (4,2)"},
-  {t:"Svagt surt",      e:"Kaffe (4,9) · huden (5,5)"},
-  {t:"Næsten neutralt", e:"Regnvand uden forurening (5,6) · spyt (6,5) · mælk (6,6)"},
-  {t:"Neutralt",        e:"Rent vand (7,0) · blod (7,4)"},
-  {t:"Næsten neutralt", e:"Æggehvide (8,0) · havvand (8,1) · natron opløst i vand (8,3)"},
-  {t:"Svagt basisk",    e:"Tandpasta (8–9) · sæbe (9,5)"},
-  {t:"Basisk",          e:"Vaskepulver-opløsning (10) · antacida mod halsbrand (10,5)"},
-  {t:"Basisk",          e:"Ammoniakvand, også kaldet salmiakspiritus (11,6)"},
-  {t:"Meget basisk",    e:"Kalkvand (12,4) · frisk beton (12,5)"},
-  {t:"Meget basisk",    e:"Afløbsrens (13–14)"},
-  {t:"Ekstremt basisk", e:"1 M natriumhydroxid (14,0)"}
+  {t:"Meget surt",      e:"koncentreret saltsyre (under 0) og batterisyre (0,5)"},
+  {t:"Meget surt",      e:"0,1 M saltsyre (1,0)"},
+  {t:"Meget surt",      e:"mavesyre (1,5–2) og husholdningseddike (2,5)"},
+  {t:"Surt",            e:"vin (3,2) og appelsinjuice (3,5)"},
+  {t:"Surt",            e:"sur nedbør (4,2) og øl (4,3)"},
+  {t:"Svagt surt",      e:"huden (5,5)"},
+  {t:"Næsten neutralt", e:"ren regn (5,6), spyt (6,5) og mælk (6,6)"},
+  {t:"Neutralt",        e:"rent vand (7,0) og blod (7,4)"},
+  {t:"Næsten neutralt", e:"æggehvide (8,0) og natron i vand (8,3)"},
+  {t:"Svagt basisk",    e:"tandpasta (8–9) og sæbe (9,5)"},
+  {t:"Basisk",          e:"vaskepulver i vand (10)"},
+  {t:"Basisk",          e:""},
+  {t:"Meget basisk",    e:"kalkvand (12,4) og frisk beton (12,5)"},
+  {t:"Meget basisk",    e:"0,1 M natriumhydroxid (13,0)"},
+  {t:"Meget basisk",    e:"1 M natriumhydroxid (14,0)"}
 ];
+/* de otte væsker, eleven selv skal placere. Ét trin til hver side godtages */
+const PH_VAESKE = {
+  cola   :{n:'Cola',                         m:'cola',     v:2.5,  t:'2,5'},
+  hav    :{n:'Havvand',                      m:'havvand',  v:8.1,  t:'8,1'},
+  afkalk :{n:'Afkalker', l:'et stærkt afkalkningsmiddel', m:'afkalker', v:1.4,  t:'1–2'},
+  kondens:{n:'Kondensvand', l:'kondensvandet fra en fordamper', m:'kondens',  v:5.6,  t:'ca. 5–6'},
+  kaffe  :{n:'Kaffe',                        m:'kaffe',    v:4.9,  t:'4,9'},
+  amm    :{n:'Ammoniakvand',                 m:'ammoniak', v:11.6, t:'11,6'},
+  citron :{n:'Citronsaft',                   m:'citron',   v:2.2,  t:'2,2'},
+  afloeb :{n:'Afløbsrens',                   m:'afløb',    v:13.4, t:'13–14'}
+};
+/* k: væsken, linjen røber. Den vises først, når væsken er placeret */
+const PH_KALK = 'Kalk i køletårne og varmevekslere er <b>basisk</b> og fjernes med syre. Bagefter skal der neutraliseres og skylles, ellers tærer resten af syren videre.';
+const PH_AMM = '<b>Ammoniak (R717)</b> i vand giver en base her. Derfor kan et udslip også ætse huden og øjnene.';
 const PH_KOEL = {
-  1:"Afkalkning: kalkaflejringer i køletårne, fordampere og varmevekslere er <b>basiske</b> og fjernes derfor med syre. Bagefter skal der neutraliseres og skylles, ellers tærer syreresterne videre.",
-  2:"Afkalkning: kalkaflejringer i køletårne, fordampere og varmevekslere er <b>basiske</b> og fjernes derfor med syre. Bagefter skal der neutraliseres og skylles, ellers tærer syreresterne videre.",
-  4:"<b>Sur nedbør</b> ligger her. Den tærer på aluminiumlameller, galvaniserede flader og udendørs kondensatorer.",
-  5:"Huden har selv en pH omkring 5,5 — derfor føles stoffer i dette område milde.",
-  6:"Kondensvandet fra fordamperen ligger typisk her. Blødt, let surt vand er mere aggressivt over for kobber end neutralt vand — derfor skal dryppanden kunne aflede det.",
-  9:"Vandet i lukkede køle- og varmekredse holdes ofte svagt basisk (pH 8,5–9,5) med inhibitorer, netop for at bremse korrosionen.",
-  11:"<b>Ammoniak (R717)</b> opløst i vand giver en base netop her. En ammoniaklækage er derfor også et ætsningsproblem, ikke kun et giftproblem.",
-  12:"<b>Ammoniak (R717)</b> opløst i vand giver en base netop her. En ammoniaklækage er derfor også et ætsningsproblem, ikke kun et giftproblem.",
-  13:"Afløbsrens og industriel affedtning. En base ætser mindst lige så voldsomt som en syre."
+  1:{k:'afkalk', t:PH_KALK}, 2:{k:'afkalk', t:PH_KALK},
+  4:{t:'<b>Sur nedbør</b> tærer på aluminiumlameller, galvaniserede flader og udendørs kondensatorer.'},
+  5:{k:'kondens', t:'Kondensvandet fra fordamperen er svagt surt. Bliver det stående i drypbakken, tærer det på metallet.'},
+  6:{k:'kondens', t:'Kondensvandet fra fordamperen er svagt surt. Bliver det stående i drypbakken, tærer det på metallet.'},
+  9:{t:'Vandet i lukkede kredse holdes ofte svagt basisk med inhibitorer, så det tærer mindre.'},
+  11:{k:'amm', t:PH_AMM}, 12:{k:'amm', t:PH_AMM},
+  13:{t:'Stærke affedtningsmidler ligger her. En base ætser mindst lige så slemt som en syre.'}
 };
 
 /* EU's grænse for hudætsende blandinger. Reglen om 3 og 11 er tommelfingerreglen fra undervisningen */
 const CLP_PH = `EU's grænse står i CLP-forordningen (EF) nr. 1272/2008, bilag I, <a href="https://eur-lex.europa.eu/legal-content/DA/TXT/HTML/?uri=CELEX:02008R1272-20260701#anx_I" target="_blank" rel="noopener">punkt 3.2.3.1.2</a>: uden andre oplysninger regnes en blanding for hudætsende ved <b>pH 2 og derunder</b> og ved <b>pH 11,5 og derover</b>.`;
 
-let sbPH = 1;
-function sbVaelgPH(p){ sbPH=p; sbRenderPH(); }
+let sbPH = 7;
+function sbVaelgPH(p){
+  sbPH = p; const v = PH_VAESKE[SBA.ph]; SBA.phFejl = null;
+  if(v && !SBA.phLoest[SBA.ph]){ if(Math.abs(p - v.v) <= 1) SBA.phLoest[SBA.ph] = true; else SBA.phFejl = p; }
+  sbRenderPH(); lodTegn('sbPhCv');
+}
+function sbVaelgVaeske(k){ SBA.ph = k; SBA.phFejl = null; if(SBA.phLoest[k]) sbPH = Math.round(PH_VAESKE[k].v); sbRenderPH(); lodTegn('sbPhCv'); }
 
 /* sort eller hvidt tal — det, der er lettest at læse på farven */
 function phBlaek(h){
   const f = i => { const v = parseInt(h.slice(i, i+2), 16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); };
   return .2126*f(1) + .7152*f(3) + .0722*f(5) > 0.19 ? '#0d1119' : '#ffffff';
 }
+/* 1 liter vand er 55,3 mol, så ved pH p er der ét H⁺ for hver 55,3/10^−p vandmolekyler */
+function phVand(p){
+  const n = 55*Math.pow(10, p);
+  return n < 1e6 ? sbTal(n) : n < 1e9 ? sbTal(n/1e6, n < 1e7 ? 1 : 0) + ' mio.' : n < 1e12 ? sbTal(n/1e9, n < 1e10 ? 1 : 0) + ' mia.' : sbTal(n/1e12, n < 1e13 ? 1 : 0) + ' billioner';
+}
 function sbRenderPH(){
-  const p=sbPH, i=PH_INFO[p], farve=PH_FARVE[p];
-  document.getElementById('sbSkala').innerHTML = PH_FARVE.map((c,n)=>
-    `<button class="ph-trin${n===p?' on':''}" style="background:${c};color:${phBlaek(c)}" onclick="sbVaelgPH(${n})">
-       <span>${n}</span></button>`).join('');
+  const p = sbPH, i = PH_INFO[p], farve = PH_FARVE[p], sk = lodE('sbSkala'), L = SBA.phLoest;
+  if(!sk.children.length) sk.innerHTML = PH_FARVE.map((c, n) => `<button type="button" class="ph-trin" style="background:${c};color:${phBlaek(c)}" aria-label="pH ${n}" onclick="sbVaelgPH(${n})"><span>${n}</span></button>`).join('');
+  [...sk.children].forEach((b, n) => { b.classList.toggle('on', n === p); b.setAttribute('aria-pressed', n === p); });
+  lodE('sbSkalaMrk').innerHTML = Object.keys(L).map(k => { const v = PH_VAESKE[k]; return `<span style="left:${((Math.round(v.v) + .5)/15*100).toFixed(2)}%">${v.m}</span>`; }).join('');
 
-  const gange = Math.pow(10, Math.abs(7-p));
-  const txtH = p===7
-    ? 'Der er lige mange H⁺ og OH⁻ — væsken er <b>neutral</b>.'
-    : p<7 ? `Der er <b>${gange.toLocaleString('da-DK')}</b> gange så mange <b>H⁺</b> som i rent vand.`
-          : `Der er <b>${gange.toLocaleString('da-DK')}</b> gange så få <b>H⁺</b> som i rent vand — til gengæld tilsvarende flere OH⁻.`;
-  const aets = (p<=2 || p>=12) ? 'stor' : (p<=3 || p>=11) ? 'nogen' : 'lille';
+  const gange = sbTal(Math.pow(10, Math.abs(7 - p))), aets = (p <= 2 || p >= 12) ? 'stor' : (p <= 3 || p >= 11) ? 'nogen' : 'lille', K = PH_KOEL[p];
+  lodE('sbPHkort').innerHTML = `
+    <div class="ph-hoved"><span class="ph-tal" style="background:${farve};color:${phBlaek(farve)}">${p}</span><div><b class="lod-dh">${i.t}</b>${i.e ? `<br>Her ligger ${i.e}.` : ''}</div></div>
+    <p>${p === 7 ? 'Der er lige mange H⁺ og OH⁻.' : p < 7 ? `<b>${gange} gange flere H⁺</b> end i rent vand.` : `<b>${gange} gange færre H⁺</b> end i rent vand.`} Det er ét H⁺ for hver ca. ${phVand(p)} vandmolekyler.</p>
+    <div class="ph-aets ${aets}">Ætsningsfare: <b>${aets}</b>${
+      aets === 'stor' ? `. Huden ætses ved pH under 3 og over 11.<div class="ph-clp">Det er tommelfingerreglen. ${CLP_PH}</div>`
+      : aets === 'nogen' ? '. Brug handsker og briller.' : ''}</div>
+    ${K && (!K.k || L[K.k]) ? `<div class="ph-koel"><b>KØL:</b> ${K.t}</div>` : ''}`;
 
-  document.getElementById('sbPHkort').innerHTML = `
-    <div class="ph-tal" style="background:${farve};color:${inkForHex(farve)}">${p}</div>
-    <div class="ph-txt">
-      <h3>${i.t}</h3>
-      <p>${i.e}</p>
-      <p>${txtH}</p>
-      <div class="ph-aets ${aets}">Ætsningsfare: <b>${aets}</b>${
-        aets==='stor' ? ` — huden ætses ved pH under 3 og over 11<div class="ph-clp">Det er tommelfingerreglen. ${CLP_PH}</div>`
-        : aets==='nogen' ? ' — brug handsker og briller' : ''}</div>
-      ${PH_KOEL[p]?`<div class="ph-koel"><b>KØL:</b> ${PH_KOEL[p]}</div>`:''}
-      <p class="ph-note">pH fortæller, <b>hvor mange H⁺ der er i væsken</b> — ikke om syren er stærk eller
-        svag. En stærk syre kan sagtens have pH 5, hvis den er tilpas fortyndet, og en svag syre kan have
-        pH 3, hvis den er koncentreret nok. Tallene i parentes er typiske måleværdier.</p>
-    </div>`;
+  const stor = x => x[0].toUpperCase() + x.slice(1), v = PH_VAESKE[SBA.ph], antal = Object.keys(L).length, naeste = Object.keys(PH_VAESKE).find(k => !L[k]);
+  lodE('sbPhOpg').innerHTML = `<div class="mb-tasks" role="group" aria-label="Vælg væske">${Object.entries(PH_VAESKE).map(([k, q]) => `<button type="button" class="mb-task${k === SBA.ph ? ' on' : ''}${L[k] ? ' done' : ''}" data-k="${k}" aria-pressed="${k === SBA.ph}"${L[k] ? ` aria-label="${q.n}, løst"` : ''}>${q.n}</button>`).join('')}</div><p>`
+    + (!v ? 'Vælg en væske, og klik på det trin, du tror, den har.'
+      : L[SBA.ph] ? `<b class="god">${stor(v.l || v.n)} har pH ${v.t}.</b>${naeste ? '' : ' Du har placeret alle otte.'}`
+      : SBA.phFejl === null ? `Hvor ligger <b>${v.l || v.n.toLowerCase()}</b>? Klik på skalaen.`
+      : `<b class="skidt">Ikke pH ${SBA.phFejl}.</b> Prøv længere mod den ${v.v < SBA.phFejl ? 'sure' : 'basiske'} ende.`) + '</p>';
+  opgMrk('sbph', Object.keys(PH_VAESKE).length, antal);
+  lodE('sbPhCv').setAttribute('aria-label', p === 7 ? 'Bægerglas med neutral væske. Der er lige mange H⁺ og OH⁻, og der ligger ingen klodser.'
+    : `Bægerglas med pH ${p}. ${p < 7 ? 'H⁺' : 'OH⁻'} har ${Math.abs(7 - p)} klodser med gange 10 til højre for rent vand, og ${p < 7 ? 'OH⁻' : 'H⁺'} mangler lige så mange.`);
+}
+/* væskens farve mellem to trin */
+function phMellem(p){
+  p = mtKlem(p, 0, 14); const i = Math.min(13, Math.floor(p)), u = p - i, a = PH_FARVE[i], b = PH_FARVE[i + 1], v = (h, n) => parseInt(h.slice(n, n + 2), 16);
+  return '#' + [1, 3, 5].map(n => Math.round(v(a, n) + (v(b, n) - v(a, n))*u).toString(16).padStart(2, '0')).join('');
+}
+/* et bægerglas set fra siden: (x,y) er øverste venstre hjørne, f er hvor fuldt det er */
+function sbGlas(g, x, y, b, h, f, farve, klar){
+  const r = Math.min(16, b*.14), top = y + h*(1 - f), form = (yy) => { g.beginPath(); g.moveTo(x, yy); g.lineTo(x, y + h - r); g.quadraticCurveTo(x, y + h, x + r, y + h); g.lineTo(x + b - r, y + h); g.quadraticCurveTo(x + b, y + h, x + b, y + h - r); g.lineTo(x + b, yy); };
+  if(f > 0){ form(top); g.closePath(); const l = g.createLinearGradient(0, top, 0, y + h); l.addColorStop(0, korrBland(farve, 255, .12)); l.addColorStop(1, korrBland(farve, 0, .25)); g.globalAlpha = klar || 1; g.fillStyle = l; g.fill(); g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x + 2, top); g.lineTo(x + b - 2, top); g.stroke(); }
+  form(y - 2); g.strokeStyle = 'rgba(206,224,244,.9)'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.moveTo(x - 5, y - 4); g.quadraticCurveTo(x, y - 4, x, y + 3); g.moveTo(x + b + 5, y - 4); g.quadraticCurveTo(x + b, y - 4, x + b, y + 3); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.13)'; g.fillRect(x + b*.09, y + 8, Math.max(3, b*.05), h - r - 14);
+  return top;
+}
+function sbPhTegn(g, s, B, H){
+  const d = Math.max(0, Math.min(.06, s.ur - SBA.pu)); SBA.pu = s.ur; if(ggRoligt()) SBA.pv = sbPH; else SBA.pv += mtKlem(sbPH - SBA.pv, -d*9, d*9);
+  const p = SBA.pv, smal = B < 560, gb = smal ? 74 : mtKlem(B*.2, 110, 190), gx = smal ? 12 : 24, gh = Math.min(H - 50, gb*1.25), gy = (H - gh)/2 + 4, farve = phMellem(p);
+  lodBag(g, B, H); sbGlas(g, gx, gy, gb, gh, .82, farve);
+  mtSkrift(g, 'pH ' + sbPH, gx + gb/2, gy + gh*.6, smal ? 19 : 28, phBlaek(farve), 'center', 700);
+  const x0 = gx + gb + (smal ? 40 : 74), x1 = B - (smal ? 10 : 24), m = (x0 + x1)/2, k = (x1 - m)/7, n = 7 - p, hk = mtKlem(H*.17, 28, 46), Y = [H*.36, H*.76];
+  /* midterlinjen: så mange er der i rent vand */
+  g.strokeStyle = 'rgba(200,217,236,.75)'; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(m, 26); g.lineTo(m, H - 10); g.stroke(); g.setLineDash([]);
+  const px = smal ? 11.5 : 13.5; mtSkrift(g, smal ? 'rent vand' : 'som i rent vand', m, 14, px, '#dfeaf8'); mtSkrift(g, 'færre', x0, 14, px, '#a9bdd9', 'left'); mtSkrift(g, 'flere', x1, 14, px, '#a9bdd9', 'right');
+  [['H⁺', n, ATOM_COL.H, '#e8533f'], ['OH⁻', -n, ATOM_COL.O, '#3fa9f5']].forEach(([navn, v, kugle, fv], r) => {
+    const y = Y[r], hel = Math.abs(v), t = Math.pow(10, Math.round(hel));
+    lodAtom(g, x0 - (smal ? 20 : 38), y, smal ? 14 : 19, kugle); mtSkrift(g, navn, x0 - (smal ? 20 : 38), y + .5, smal ? 11 : 14, korrPaa(kugle), 'center', 700);
+    g.fillStyle = 'rgba(200,217,236,.10)'; g.fillRect(x0, y - 1, x1 - x0, 2);
+    for(let i = 0; i < Math.ceil(hel - .001); i++){
+      const del = Math.min(1, hel - i), bx = v > 0 ? m + i*k + 1.5 : m - i*k - k*del + 1.5, bb = k*del - 3; if(bb < 1.5) continue;
+      korrRund(g, bx, y - hk/2, bb, hk, Math.min(6, bb/2));
+      if(v > 0){ const l = g.createLinearGradient(0, y - hk/2, 0, y + hk/2); l.addColorStop(0, korrBland(fv, 255, .22)); l.addColorStop(1, korrBland(fv, 0, .2)); g.fillStyle = l; g.fill(); }
+      else { g.strokeStyle = 'rgba(169,189,217,.6)'; g.lineWidth = 1.3; g.setLineDash([4, 3]); g.stroke(); g.setLineDash([]); }
+      if(bb > 24) mtSkrift(g, v > 0 ? '·10' : ':10', bx + bb/2, y + .5, Math.min(14, k*.38), v > 0 ? '#fff' : '#a9bdd9', 'center', 700);
+    }
+    const tx = `${sbTal(t)} gange ${v > 0 ? 'flere' : 'færre'}`; g.font = `700 ${px}px Inter, system-ui, sans-serif`; const tb = g.measureText(tx).width;
+    if(Math.round(hel)) mtSkrift(g, tx, v > 0 ? Math.min(m + 8, B - 8 - tb) : m - 8, y - hk/2 - 11, px, v > 0 ? '#fff' : '#c8d6e8', v > 0 ? 'left' : 'right', 700);
+  });
 }
 
+/* ---------- 2. syre eller base? ---------- */
+/* Rækkefølgen er blandet, og knapperne viser kun formlen, så navnet ikke røber svaret.
+   rolle bruges først, når eleven har svaret: 'sur' kan afgives, 'ikke' og 'ohkov' bliver siddende, 'par' er frie elektronpar.
+   h: det H, der flytter i animationen. ion: formlen på det, der er tilbage. */
+const SB_NEJ = {
+  sur:o => `Se på det H, der sidder på ${o}. ${o} trækker så hårdt i elektronerne, at H kan slippe som H⁺.`,
+  begge:'Stoffet kan afgive H⁺, men det tager ikke H⁺ fra vand.'
+};
+const SB_MOL = [
+ {id:'HCl', navn:'Hydrogenchlorid', f:'HCl', art:'syre', h:0,
+  el:['H','Cl'], b:[[0,1]], rolle:{0:'sur'}, lign:'HCl + H₂O → H₃O⁺ + Cl⁻',
+  nej:{base:SB_NEJ.sur('Cl'), ingen:SB_NEJ.sur('Cl'), begge:SB_NEJ.begge},
+  txt:'H sidder på <b>Cl</b>, der trækker hårdt i elektronerne. I vand slipper H helt. Opløsningen hedder <b>saltsyre</b>.',
+  koel:'Dannes sammen med HF, når et kølemiddel med klor, som R22, brænder af i en kompressor.'},
+ {id:'CH4', navn:'Methan', f:'CH4', art:'ingen',
+  el:['C','H','H','H','H'], b:[[0,1],[0,2],[0,3],[0,4]], rolle:{1:'ikke',2:'ikke',3:'ikke',4:'ikke'},
+  nej:{syre:'Alle fire H sidder på C. C og H trækker næsten lige hårdt i elektronerne, så H bliver siddende.', base:'Der er hverken OH⁻ eller et frit elektronpar, som et H⁺ kan sætte sig på.', begge:'Alle H sidder fast på C, og der er ikke noget frit elektronpar.'},
+  txt:'Der er fire H, men de sidder alle på <b>C</b>. C og H trækker næsten lige hårdt i elektronerne, så H bliver siddende. Det er altså ikke nok, at der er H i formlen.'},
+ {id:'NaOH', navn:'Natriumhydroxid', f:'NaOH', art:'base',
+  el:['Na','O','H'], b:[[1,2]], rolle:{}, lign:'NaOH → Na⁺ + OH⁻<br>OH⁻ + H₃O⁺ → 2 H₂O',
+  nej:{syre:'Det H, der er, sidder i OH⁻. Den har allerede for mange elektroner og slipper ikke sit H.', ingen:'Se på den blå sky. OH⁻ er en ion for sig selv, og i vand slipper den fri.', begge:'OH⁻ tager H⁺, men den giver ikke sit eget H fra sig i vand.'},
+  txt:'Na⁺ og OH⁻ holdes kun sammen af plus og minus. I vand går de fra hinanden, og den frie <b>OH⁻</b> tager et H⁺ og bliver til vand.'},
+ {id:'CH3COOH', navn:'Eddikesyre', f:'CH3COOH', art:'syre', h:7, ion:'CH3COO',
+  el:['C','H','H','H','C','O','O','H'], b:[[0,1],[0,2],[0,3],[0,4],[4,5,2],[4,6],[6,7]], rolle:{1:'ikke',2:'ikke',3:'ikke',7:'sur'}, lign:'CH₃COOH + H₂O ⇌ H₃O⁺ + CH₃COO⁻',
+  nej:{base:SB_NEJ.sur('O'), ingen:'Tre af de fire H sidder på C og bliver siddende. Men se på det sidste. Det sidder på O.', begge:SB_NEJ.begge},
+  txt:'Der er fire H, men kun <b>ét</b> er surt: det, der sidder på <b>O</b>. De tre på C bliver siddende. Formlen skrives CH₃COOH, så man kan se, hvilket H det er.',
+  koel:'Er der vand i POE-olie, dannes der syrer med samme ende, –COOH.'},
+ {id:'NH3', navn:'Ammoniak, R717', f:'NH3', art:'base',
+  el:['N','H','H','H'], b:[[0,1],[0,2],[0,3]], rolle:{0:'par'}, lign:'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻',
+  nej:{syre:'N holder godt fast på sine tre H. Men N har også et frit elektronpar, som ikke sidder i en binding.', ingen:'Der er ikke noget OH, men N har et frit elektronpar. Det kan et H⁺ sætte sig på.', begge:'N har et frit elektronpar til et H⁺, men holder for godt på sine egne H til at give dem fra sig i vand.'},
+  txt:'Der er slet ikke noget OH i formlen. Men N har et <b>frit elektronpar</b>, og dér sætter et H⁺ sig. Vandet mangler så et H⁺ og bliver til <b>OH⁻</b>.',
+  koel:'Derfor bliver vand basisk og ætsende, når det optager ammoniak.'},
+ {id:'C2H5OH', navn:'Ethanol, sprit', f:'C2H5OH', art:'ingen',
+  el:['C','C','O','H','H','H','H','H','H'], b:[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]], rolle:{2:'ohkov',3:'ohkov',4:'ikke',5:'ikke',6:'ikke',7:'ikke',8:'ikke'},
+  nej:{syre:'Der er et H på O, men her sidder det så godt fast, at det bliver siddende i vand.', base:'OH sidder fast på C med en almindelig binding. Det er ikke en OH⁻-ion, så det slipper ikke fri.', begge:'OH sidder fast på C, og H sidder godt fast på O. Der sker ingen af delene i vand.'},
+  txt:'Der er et OH, ligesom i NaOH. Men her sidder det fast på <b>C</b> med en almindelig binding og kan ikke slippe fri som OH⁻. Derfor er sprit neutralt.'},
+ {id:'H2SO4', navn:'Svovlsyre', f:'H2SO4', art:'syre', h:6, ion:'HSO4',
+  el:['S','O','O','O','O','H','H'], b:[[0,1,2],[0,2,2],[0,3],[0,4],[3,5],[4,6]], rolle:{5:'sur',6:'sur'}, lign:'H₂SO₄ + H₂O → H₃O⁺ + HSO₄⁻',
+  nej:{base:SB_NEJ.sur('O'), ingen:SB_NEJ.sur('O'), begge:SB_NEJ.begge},
+  txt:'Begge H sidder på <b>O</b>, og begge kan afgives. Det første slipper let. Det andet sidder bedre fast, men en base kan tage det. Derfor skal der <b>to</b> NaOH til én H₂SO₄.',
+  alt:{navn:'Oktet-strukturen', b:[[0,1],[0,2],[0,3],[0,4],[3,5],[4,6]], ladning:{0:'2+', 1:'−', 2:'−'},
+    txt:'Her er alle fire bindinger enkelte, så S har 8 elektroner yderst. Til gengæld står der ladninger på atomerne: 2+ på S og − på to af O. Tilsammen giver de 0, så molekylet er stadig neutralt.'}},
+ {id:'H2O', navn:'Vand', f:'H2O', art:'begge', h:1,
+  el:['O','H','H'], b:[[0,1],[0,2]], rolle:{0:'par',1:'sur',2:'sur'}, par:{0:2}, lign:'H₂O + H₂O ⇌ H₃O⁺ + OH⁻',
+  nej:{syre:'Det kan det, men ikke kun det. Hvad bliver vand til, når HCl har været der?', base:'Det kan det, men ikke kun det. Hvad bliver vand til, når NH₃ har taget et H⁺?', ingen:'H sidder på O, og O har to frie elektronpar. Begge dele kan bruges.'},
+  txt:'Vand kan <b>begge dele</b>. Det ene molekyle giver et H⁺ til det andet. I rent vand sker det kun for ganske få, og der kommer lige mange H₃O⁺ og OH⁻. Derfor er pH 7.'},
+ {id:'Ca(OH)2', navn:'Calciumhydroxid', f:'Ca(OH)2', art:'base',
+  el:['Ca','O','H','O','H'], b:[[1,2],[3,4]], rolle:{}, lign:'Ca(OH)₂ → Ca²⁺ + 2 OH⁻<br>OH⁻ + H₃O⁺ → 2 H₂O',
+  nej:{syre:'De to H sidder i hver sin OH⁻. Den slipper ikke sit H.', ingen:'Se på de blå skyer. Der er to OH⁻, og i vand slipper de fri.', begge:'OH⁻ tager H⁺, men den giver ikke sit eget H fra sig i vand.'},
+  txt:'Ca²⁺ holder på <b>to</b> OH⁻, og hver af dem kan tage et H⁺. Stoffet hedder også læsket kalk, og opløst i vand er det kalkvandet fra Forsøg II.'},
+ {id:'C3H8', navn:'Propan, R290', f:'C3H8', art:'ingen',
+  el:['C','C','C','H','H','H','H','H','H','H','H'], b:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8],[2,9],[2,10]],
+  rolle:{3:'ikke',4:'ikke',5:'ikke',6:'ikke',7:'ikke',8:'ikke',9:'ikke',10:'ikke'},
+  nej:{syre:'Alle otte H sidder på C. Dér bliver de siddende.', base:'Der er hverken OH⁻ eller et frit elektronpar, som et H⁺ kan sætte sig på.', begge:'Alle H sidder fast på C, og der er ikke noget frit elektronpar.'},
+  txt:'Der er otte H, og alligevel er propan hverken surt eller basisk. De sidder alle på <b>C</b>.',
+  koel:'R290 er brandfarligt, men det er ikke en syre.'},
+ {id:'H2CO3', navn:'Kulsyre', f:'H2CO3', art:'syre', h:5, ion:'HCO3',
+  el:['C','O','O','O','H','H'], b:[[0,1,2],[0,2],[0,3],[2,4],[3,5]], rolle:{4:'sur',5:'sur'}, lign:'H₂CO₃ + H₂O ⇌ H₃O⁺ + HCO₃⁻',
+  nej:{base:SB_NEJ.sur('O'), ingen:SB_NEJ.sur('O'), begge:SB_NEJ.begge},
+  txt:'De to H sidder på hver sit <b>O</b>. Kulsyre dannes, når CO₂ bliver opløst i vand. Det er derfor, danskvand er svagt surt, og derfor, havet bliver mere surt.',
+  koel:'Er der vand i et CO₂-anlæg (R744), dannes der også kulsyre, og den tærer på stål.'}
+];
+const SB_SVAR = [['syre', 'Det afgiver H⁺'], ['base', 'Det tager H⁺'], ['begge', 'Det kan begge dele'], ['ingen', 'Der sker ingen af delene']];
+const SB_ART = {syre:['SYRE','art-syre'], base:['BASE','art-base'], ingen:['HVERKEN SYRE ELLER BASE','art-ingen'], begge:['BÅDE SYRE OG BASE','art-begge']};
+
+function sbVaelgMol(i){ SBA.mol = i; SBA.alt = false; const s = LOD.sc.sbMolCv; s.koer = false; s.t = SBA.molLoest[SB_MOL[i].id] ? s.slut : 0; sbRenderMol(); lodTegn('sbMolCv'); }
+function sbSaetAlt(v){ SBA.alt = v; sbRenderMol(); const s = LOD.sc.sbMolCv; s.koer = false; s.t = 0; lodTegn('sbMolCv'); }
+function sbMolSvar(v){
+  const m = SB_MOL[SBA.mol], ny = v === m.art && !SBA.molLoest[m.id]; SBA.molSvar[m.id] = v; if(ny) SBA.molLoest[m.id] = true;
+  sbRenderMol(); if(ny) lodForfra('sbMolCv');
+}
+function sbRenderMol(){
+  const m = SB_MOL[SBA.mol], loest = !!SBA.molLoest[m.id], sv = SBA.molSvar[m.id], L = lodE('sbMolListe'), n = Object.keys(SBA.molLoest).length;
+  if(!L.children.length) L.innerHTML = SB_MOL.map((x, i) => `<button type="button" class="mb-task" data-i="${i}" onclick="sbVaelgMol(${i})">${mbFmt(x.f)}</button>`).join('');
+  [...L.children].forEach((b, i) => { b.classList.toggle('on', i === SBA.mol); b.classList.toggle('done', !!SBA.molLoest[SB_MOL[i].id]); b.setAttribute('aria-pressed', i === SBA.mol); });
+  lodE('sbMolGo').disabled = !loest;
+  const sk = lodE('sbMolSkift'); sk.hidden = !(m.alt && loest); lodE('sbMolNote').hidden = !(m.alt && loest);
+  if(!sk.hidden) sk.innerHTML = [[false, 'Som i lærebogen'], [true, m.alt.navn]].map(([v, t]) => `<button type="button" class="${SBA.alt === v ? 'on' : ''}" aria-pressed="${SBA.alt === v}" onclick="sbSaetAlt(${v})">${t}</button>`).join('');
+  const naeste = SB_MOL.findIndex(x => !SBA.molLoest[x.id]), [aT, aK] = SB_ART[m.art], k = lodE('sbMolKort');
+  k.className = 'lod-dom' + (loest ? ' god' : sv ? ' skidt' : '');
+  k.innerHTML = !loest
+    ? `<p>Hvad gør <b>${mbFmt(m.f)}</b>, når det møder vand?</p><div class="vak-svar">${SB_SVAR.map(([v, t]) => `<button type="button" data-v="${v}" class="${sv === v ? 'nej' : ''}">${t}</button>`).join('')}</div>${sv ? `<p class="sb-nej"><b>Nej.</b> ${m.nej[sv]}</p>` : ''}`
+    : `<div class="sbm-head"><b class="lod-dh">${m.navn}</b><span class="sbm-art ${aK}">${aT}</span></div><p>${SBA.alt ? m.alt.txt : m.txt}</p>${m.lign ? `<div class="lod-form">${m.lign}</div>` : '<p>Vandet og stoffet lader hinanden være.</p>'}`
+      + (m.koel && !SBA.alt ? `<div class="ph-koel"><b>KØL:</b> ${m.koel}</div>` : '') + (naeste >= 0 ? `<p class="sb-naeste"><button type="button" class="btn" data-naeste="${naeste}">Næste stof</button></p>` : '<p class="lod-alle"><b>Du har fundet alle elleve.</b></p>');
+  opgMrk('sbmol', SB_MOL.length, n);
+  lodE('sbMolCv').setAttribute('aria-label', `Model af ${mbFmt(m.f).replace(/<[^>]*>/g, '')}` + (!loest ? '.' : m.art === 'ingen' ? ' og et vandmolekyle, der ikke reagerer.' : `. ${m.lign.replace(/<br>/g, '. ')}.`));
+}
+
+/* Atomerne står i samme rækkefølge som i SB_MOL. Det H, der skal flytte, vender mod højre, hvor vandet kommer fra. */
+const SB_FORM = {
+  H2O    :() => ({at:[rxAt('O', 0, 0), rxAt('H', 1.12, 0), rxAt('H', -0.28, 1.085)]}),
+  NH3    :() => ({at:[rxAt('N', 0, 0)].concat([10, 130, 250].map(v => { const w = v*Math.PI/180; return rxAt('H', ...rxVip([-0.42, 1.08*Math.cos(w), 1.08*Math.sin(w)], 30, 0)); }))}),
+  H2CO3  :() => ({at:rxCarbonat().map(a => rxAt(a.el, ...a.p)).concat(rxAt('H', -2.09, 0.01), rxAt('H', 2.09, 0.01))}),
+  CH3COOH:() => sbFraBind('CH3COOH', -152, 8),
+  C2H5OH :() => sbFraBind('C2H5OH', 140, 12)
+};
+function sbFraBind(id, ry, rx){
+  const m = SB_MOL.find(x => x.id === id);
+  return rxFra3D(kmMolekyle(m.el, m.b, mbRelax(m.el.map(e => ({el:e})), m.b, 3)), ry, rx);
+}
+function sbForm(m, alt){
+  const nr = m.id + (alt ? '+' : ''); if(SBA.geo[nr]) return SBA.geo[nr];
+  const f = (SB_FORM[m.f] || RX_MODEL[m.f])(), q = alt ? m.alt.ladning : {};
+  if(!f.b || alt) f.b = (alt ? m.alt.b : m.b).map(b => [b[0], b[1], b[2] || 1]);
+  const h = m.h == null ? m.id === 'C2H5OH' ? 3 : -1 : m.h, d = h < 0 ? 0 : f.b.find(b => b[0] === h || b[1] === h), don = d ? d[0] === h ? d[1] : d[0] : 0;
+  if(d && f.at[h].p[0] < f.at[don].p[0]) f.at.forEach(a => { a.p = [-a.p[0], a.p[1], a.p[2]]; });
+  f.at.forEach((a, i) => { if(q[i]) a.q = q[i]; });
+  return SBA.geo[nr] = {f, h, don, v:{}};
+}
+/* hele billedet til tiden t. Trin: 1 vandet kommer · 2 H⁺ skifter plads · 3 ionerne går fra hinanden */
+function sbMolBillede(m, t, loest, alt){
+  const G = sbForm(m, alt), at = G.f.at.map((a, i) => ({el:a.el, p:a.p.slice(), q:a.q || '', rolle:loest ? (m.rolle || {})[i] : undefined, par:m.par && m.par[i], parV:m.id === 'NH3' ? 0 : undefined}));
+  const b = G.f.b.map(x => x.slice()), io = (G.f.ioner || []).map(x => Object.assign({}, x, {t:x.t && x.t.slice()})), ud = {at, b, ioner:io};
+  if(!loest) return ud;
+  const k = (a, l) => mtBlid((t - a)/l), k1 = k(.3, 1.5), k2 = k(2.1, 1.1), k3 = k(3.6, 1.7), sky = k(2.7, .7), N = at.length, O = 1.125;
+  const plus = (p, d, u) => p.map((x, i) => x + d[i]*u), retn = v => [Math.cos(v), Math.sin(v), 0], lerp = (p, q, u) => p.map((x, i) => x + (q[i] - x)*u);
+  const flyt = (L, x, y) => L.forEach(i => { at[i].p[0] += x; at[i].p[1] += y || 0; });
+  const bund = L => Math.min(...L.map(i => at[i].p[1])) - .82, midt = L => (Math.min(...L.map(i => at[i].p[0])) + Math.max(...L.map(i => at[i].p[0])))/2;
+  const alle = [...Array(N).keys()];
+  if(m.art === 'syre' || m.art === 'begge'){
+    const h = G.h, D = at[G.don].p, P = at[h].p.slice(), d = P.map((x, i) => x - D[i]), L = Math.hypot(...d), e = d.map(x => x/L), v = Math.atan2(e[1], e[0]);
+    const W = plus(plus(P, e, 1.75), [1, 0, 0], 2.4*(1 - k1)), a = (52.25 + 7.75*k2)*Math.PI/180;
+    at.push({el:'O', p:W, q:'+', qa:k2}, {el:'H', p:plus(W, retn(v + a), O), q:''}, {el:'H', p:plus(W, retn(v - a), O), q:''});
+    at[h].p = lerp(P, plus(W, e, -O), k2); if(k2 > .4){ at[h].rolle = at[G.don].rolle = undefined; if(m.art === 'begge') at[2].rolle = undefined; }
+    if(at[G.don].q !== '−'){ at[G.don].q = '−'; at[G.don].qa = k2; }
+    b.forEach(x => { if(x.includes(h)) x[3] = 1 - mtBlid(k2*2.2); }); b.push([N, h, 1, mtBlid(k2*2.2 - 1.2)], [N, N + 1, 1], [N, N + 2, 1]);
+    const rest = alle.filter(i => i !== h), ox = [N, N + 1, N + 2, h]; flyt(rest, -.5*k3); flyt(ox, 1.3*k3);
+    io.push({i:rest, q:'−', f:m.art === 'begge' ? 'OH' : m.ion, t:m.ion || m.art === 'begge' ? [midt(rest), bund(rest)] : undefined, a:sky, ta:k3}, {i:ox, q:'+', f:'H3O', t:[midt(ox), bund(ox)], a:sky, ta:k3});
+  } else if(m.id === 'NH3'){
+    const e = rxVip([1, 0, 0], 30, 0), W = plus([0, 0, 0], e, 3.05 + 2.2*(1 - k1)), hp = plus(W, e, -O);
+    at.push({el:'O', p:W, q:'−', qa:k2}, {el:'H', p:lerp(hp, plus([0, 0, 0], e, 1.16), k2), q:''}, {el:'H', p:plus(W, retn(Math.PI - 104.5*Math.PI/180), O), q:''});
+    at[0].q = '+'; at[0].qa = k2; if(k2 > .4) at[0].rolle = undefined;
+    b.push([N, N + 1, 1, 1 - mtBlid(k2*2.2)], [0, N + 1, 1, mtBlid(k2*2.2 - 1.2)], [N, N + 2, 1]);
+    const am = [0, 1, 2, 3, N + 1], oh = [N, N + 2]; flyt(am, -.4*k3); flyt(oh, 1.2*k3);
+    io.push({i:am, q:'+', f:'NH4', t:[midt(am), bund(am)], a:sky, ta:k3}, {i:oh, q:'−', f:'OH', t:[midt(oh), bund(oh)], a:sky, ta:k3});
+  } else if(m.art === 'base'){
+    /* ionerne slipper hinanden først. Så drejer OH⁻ sit H væk, og H₃O⁺ kommer og afgiver et H⁺ */
+    const to = m.f !== 'NaOH', o = to ? 3 : 1, h = o + 1, x0 = at[o].p[0]; flyt([0], to ? 0 : -1.5*k1); if(to) flyt([1, 2], -1.3*k1); at[o].p[0] = x0 + (to ? 1.3 : .3)*k1;
+    at[h].p = plus(at[o].p, retn((19 + 101*k1)*Math.PI/180), O); const C = at[o].p, W = [C[0] + 2.95 + 5*(1 - k(1, 1.3)) + 1.1*k3, 0, 0], hq = [C[0] + 2.95 - O, 0, 0];
+    const ind = k(1, 1.3), w = (60 - 7.75*k2)*Math.PI/180, hs = [W[0] - O, 0, 0];
+    at.push({el:'O', p:W, q:'+', qa:1 - k2}, {el:'H', p:k2 > 0 ? lerp(hq, [C[0] + O, 0, 0], k2) : hs, q:''}, {el:'H', p:plus(W, retn(w), O), q:''}, {el:'H', p:plus(W, retn(-w), O), q:''});
+    at[o].qa = 1 - k2; b.push([N, N + 1, 1, 1 - mtBlid(k2*2.2)], [o, N + 1, 1, mtBlid(k2*2.2 - 1.2)], [N, N + 2, 1], [N, N + 3, 1]);
+    const oh = io.find(x => x.i.includes(o)); oh.t = [midt([o, h]), -.82]; oh.a = 1 - sky; oh.ta = 1 - k2; if(to){ const n1 = io.find(x => x.i.includes(1)); n1.t = [midt([1, 2]), -.82]; }
+    io.push({i:[N, N + 1, N + 2, N + 3], q:'+', f:'H3O', t:[W[0] - .1, -1.75], a:(1 - sky)*(ind > 0 ? 1 : 0), ta:1 - k2});
+  } else {
+    const hoejre = Math.max(...at.map(a => a.p[0])), gaa = mtBlid((t - .3)/1.8) - .75*mtBlid((t - 2.7)/2), W = [hoejre + 1.55 + 2.4*(1 - gaa), .25*Math.sin(gaa*2), 0], v = .5*(1 - gaa);
+    at.push({el:'O', p:W, q:''}, {el:'H', p:plus(W, retn(v + .91), O), q:''}, {el:'H', p:plus(W, retn(v - .91), O), q:''}); b.push([N, N + 1, 1], [N, N + 2, 1]);
+  }
+  return ud;
+}
+function sbMolTegn(g, s, B, H){
+  const m = SB_MOL[SBA.mol], loest = !!SBA.molLoest[m.id], alt = SBA.alt, G = sbForm(m, alt), maal = t => rxMaal(sbMolBillede(m, t, loest, alt)).maal.slice();
+  if(!G.a) G.a = rxMaal(sbMolBillede(m, 0, false, alt)).maal.slice();
+  if(loest && !G.b){ const M = [2, 3.4, s.slut].map(maal); G.b = [0, 1, 2, 3].map(i => (i < 2 ? Math.min : Math.max)(...M.map(z => z[i]))); }
+  const kam = v => [(v[0] + v[2])/2, (v[1] + v[3])/2, Math.min(88, (B - 36)/(v[2] - v[0]), (H - 26)/(v[3] - v[1]))], a = kam(G.a), b = loest ? kam(G.b) : a, u = mtBlid(s.t/.7), c = a.map((x, i) => x + (b[i] - x)*u);
+  const M = rxMaal(sbMolBillede(m, s.t, loest, alt)); M.zmax = 1.4; if(!SBA.hj) SBA.hj = document.createElement('canvas').getContext('2d');
+  lodBag(g, B, H, '#0f2138', '#0c1828'); rxMal(g, M, q => ({x:B/2 + (q[0] - c[0])*c[2], y:H/2 - (q[1] - c[1])*c[2], k:c[2]}), c[2], g.korrK, SBA.hj);
+}
+
+/* ---------- 3. stærk eller svag? ---------- */
+/* 100 mL syre (c M) i hvert glas og ml mL 0,1 M NaOH. pH findes ved, at plus- og minus-ladningerne skal gå op:
+   Na⁺ + H⁺ = syrens ion + OH⁻. Ks = 0 betyder stærk syre: den er delt helt */
+function sbTitrer(c, Ks, ml){
+  const V = 100 + ml, C = c*100/V, na = .1*ml/V, f = h => na + h - (Ks ? C*Ks/(Ks + h) : C) - 1e-14/h;
+  let a = 0, b = 14; for(let i = 0; i < 60; i++){ const m = (a + b)/2; if(f(Math.pow(10, -m)) > 0) a = m; else b = m; }
+  const h = Math.pow(10, -(a + b)/2);                               /* én prik er 1 % af 100 mL 0,1 M, altså 0,1 mmol */
+  return {pH:(a + b)/2, h:h*V*10, oh:1e-14/h*V*10, n:c*1000, delt:(Ks ? C*Ks/(Ks + h)/C : 1)*c*1000};
+}
+function sbStUd(){
+  const s = sbTitrer(SBA.c, 0, SBA.ml), w = sbTitrer(.1, SB_KS, SBA.ml), sv = lodGaettet('sbstyrke'), cT = SBA.c === .1 ? '0,1' : '0,001', tyn = SBA.c !== .1, g = Math.pow(10, w.pH - s.pH);
+  lodVaelgKnap('sbStC', SBA.c); lodE('sbStNud').textContent = SBA.ml + ' mL';
+  const antal = x => x >= .5 ? sbTal(Math.round(x)) : 'under 1';
+  let t = SBA.ml === 0 ? (tyn ? '<b>Næsten samme pH, men slet ikke lige meget syre.</b> I eddikesyren er der 100 gange flere molekyler, og næsten alle har deres H endnu. pH kan altså ikke fortælle, hvor meget syre der er i alt.'
+                              : `<b>Lige mange molekyler, men ${sbTal(Math.round(g/5)*5)} gange flere H⁺ i saltsyren.</b> Den har delt sig helt. I eddikesyren er kun ca. 1 af 100 delt.`)
+    : tyn ? 'Saltsyren er brugt op efter 1 mL. Eddikesyren har meget mere at give af, selv om pH var næsten den samme fra start.'
+    : SBA.ml < 97 ? 'Basen tager H⁺ i begge glas. I eddikesyren afgiver nye molekyler deres H⁺, efterhånden som de frie bliver taget.'
+    : sv ? 'Begge syrer er brugt op ved <b>100 mL</b>. Der var lige mange molekyler, og så skal der lige meget NaOH til.' : 'Hold øje med, hvornår de to glas skifter farve.';
+  lodE('sbStUd').innerHTML = `<table class="sb-tabel"><thead><tr><th></th><th>Saltsyre</th><th>Eddikesyre</th></tr></thead><tbody>
+    <tr><th>pH</th><td>${sbTal(s.pH, 1)}</td><td>${sbTal(w.pH, 1)}</td></tr>
+    <tr><th>frie H⁺</th><td>${antal(s.h)}</td><td>${antal(w.h)}</td></tr>
+    <tr><th>H, der stadig sidder fast</th><td>0</td><td>${sbTal(Math.round(w.n - w.delt))}</td></tr></tbody></table><p>${t}</p>`;
+  lodE('sbStCv').setAttribute('aria-label', `To bægerglas med hver sin burette. ${SBA.ml} mL NaOH er hældt i. Saltsyren, ${cT} M, har pH ${sbTal(s.pH, 1)} og ${antal(s.h)} frie H⁺. Eddikesyren, 0,1 M, har pH ${sbTal(w.pH, 1)} og ${antal(w.h)} frie H⁺.`);
+}
+/* felterne i en fast, blandet orden med det midterste først, så én enkelt partikel ikke gemmer sig i et hjørne */
+function sbBland(kol, rk){
+  const nr = kol + 'x' + rk; if(SBA.geo[nr]) return SBA.geo[nr];
+  const c = Math.floor(rk/2)*kol + Math.floor(kol/2); return SBA.geo[nr] = [...Array(kol*rk).keys()].sort((a, b) => (a === c ? -1 : mtTal(a*11 + 5)) - (b === c ? -1 : mtTal(b*11 + 5)));
+}
+function sbStTegn(g, s, B, H){
+  lodBag(g, B, H); const smal = B < 560, hb = B/2, bt = smal ? 78 : mtKlem(H*.24, 74, 120), bund = smal ? 62 : 30;
+  [[sbTitrer(SBA.c, 0, SBA.ml), `Saltsyre, ${SBA.c === .1 ? '0,1' : '0,001'} M`, false], [sbTitrer(.1, SB_KS, SBA.ml), 'Eddikesyre, 0,1 M', true]].forEach(([T, navn, svag], nr) => {
+    const cx = hb*(nr + .5), gb = Math.min(hb - (smal ? 22 : 56), 330), gx = cx - gb/2, gy = bt + 16, gh = H - gy - bund, fuld = .7 + .22*SBA.ml/110, top = sbGlas(g, gx, gy, gb, gh, fuld, phMellem(T.pH), .5);
+    /* buretten: 110 mL i alt */
+    const bh = bt - 26, br = smal ? 9 : 12, bx = cx - br, niv = 8 + bh*SBA.ml/110; g.fillStyle = 'rgba(126,190,240,.55)'; g.fillRect(bx, niv, 2*br, 8 + bh - niv);
+    g.strokeStyle = 'rgba(206,224,244,.9)'; g.lineWidth = 1.8; g.strokeRect(bx, 6, 2*br, bh + 2); g.beginPath(); g.moveTo(cx - 3, bh + 8); g.lineTo(cx - 3, bh + 24); g.moveTo(cx + 3, bh + 8); g.lineTo(cx + 3, bh + 24); g.stroke();
+    g.fillStyle = '#c6892f'; korrRund(g, cx - 12, bh + 12, 24, 6, 3); g.fill(); mtSkrift(g, 'NaOH', cx - br - 8, 16, smal ? 11.5 : 13, '#cfe0f4', 'right'); if(!smal) mtSkrift(g, '0,1 M', cx - br - 8, 33, 12, '#a9bdd9', 'right');
+    const pf = PH_FARVE[Math.round(mtKlem(T.pH, 0, 14))], pb = smal ? 56 : 84, pl = cx + br + (smal ? 7 : 12); korrRund(g, pl, 8, pb, smal ? 28 : 34, 9); g.fillStyle = pf; g.fill(); mtSkrift(g, 'pH ' + sbTal(T.pH, 1), pl + pb/2, smal ? 22.5 : 25.5, smal ? 13 : 17, phBlaek(pf), 'center', 700);
+    /* mindst 100 felter i blandet orden: syrens ion øverst til venstre i sit felt, H⁺ eller OH⁻ nederst til højre */
+    const bi = gb - 14, hi = gy + gh - top - 14, kol = Math.round(Math.sqrt(100*bi/hi)), rk = Math.ceil(100/kol), dx = bi/kol, dy = hi/rk, r = mtKlem(Math.min(dx, dy)*.28, 3, 8), orden = sbBland(kol, rk);
+    const plads = (i, fri) => { const j = orden[i], q = Math.floor(j/kol), a = mtTal(j*3 + (fri ? 50 : 0)) - .5, b = mtTal(j*5 + (fri ? 90 : 7)) - .5; return [gx + 7 + dx*((j % kol) + (fri ? .76 : .3) + a*.26) + Math.sin(s.ur*1.3 + j*1.9)*dx*.07, top + 7 + dy*(q + (fri ? .76 : .3) + b*.26) + Math.cos(s.ur*1.1 + j*2.7)*dy*.07]; };
+    const frie = Math.round(T.h), delt = Math.round(T.delt), oh = Math.round(T.oh);
+    for(let i = 0; i < T.n; i++){ const [x, y] = plads(i); if(svag){ if(i >= delt) korrKugle(g, x + r*.95, y - r*.55, r*.62, ATOM_COL.H); korrKugle(g, x, y, r, i >= delt ? '#d7a55a' : '#8d7450'); } else korrKugle(g, x, y, r*.92, ATOM_COL.Cl); }
+    for(let i = 0; i < Math.min(100, frie); i++){ const [x, y] = plads(i, true); korrKugle(g, x, y, r*.8, ATOM_COL.H); g.beginPath(); g.arc(x, y, r*1.12, 0, 7); g.strokeStyle = '#ff6a4d'; g.lineWidth = Math.max(1.3, r*.28); g.stroke(); }
+    for(let i = 0; i < Math.min(100, oh); i++){ const [x, y] = plads(99 - i, true); korrKugle(g, x + r*.8, y - r*.3, r*.55, ATOM_COL.H); korrKugle(g, x, y, r*.9, ATOM_COL.O); }
+    /* tekst under glasset: navn og tegnforklaring */
+    const L = [[navn, null, '#fff']].concat(svag ? [['CH₃COOH', 'hel', '#dfeaf8'], ['CH₃COO⁻', 'rest', '#dfeaf8']] : [['Cl⁻', 'cl', '#dfeaf8']], oh ? [['OH⁻', 'oh', '#dfeaf8']] : [['H⁺', 'h', '#dfeaf8']]), px = smal ? 11 : 13;
+    const linje = (l, y) => { g.font = `600 ${px}px Inter, system-ui, sans-serif`; const br2 = l.map(q => g.measureText(q[0]).width + (q[1] ? 17 : 0)), luft = smal ? 7 : 12; let x = cx - (br2.reduce((a, b) => a + b, 0) + luft*(l.length - 1))/2;
+      l.forEach((q, i) => { if(q[1]){ const X = x + 6; if(q[1] === 'hel'){ korrKugle(g, X + 4, y - 3, 3, ATOM_COL.H); korrKugle(g, X, y, 4.8, '#d7a55a'); } else if(q[1] === 'rest') korrKugle(g, X, y, 4.8, '#8d7450'); else if(q[1] === 'cl') korrKugle(g, X, y, 4.6, ATOM_COL.Cl); else if(q[1] === 'oh'){ korrKugle(g, X + 4, y - 1.5, 2.8, ATOM_COL.H); korrKugle(g, X, y, 4.6, ATOM_COL.O); } else { korrKugle(g, X, y, 3.8, ATOM_COL.H); g.beginPath(); g.arc(X, y, 5.2, 0, 7); g.strokeStyle = '#ff6a4d'; g.lineWidth = 1.4; g.stroke(); } }
+        mtSkrift(g, q[0], x + (q[1] ? 15 : 0), y + .5, px, q[2], 'left', q[1] ? 600 : 700); x += br2[i] + luft; }); };
+    if(smal){ linje(L.slice(0, 1), H - 48); linje(L.slice(1, -1), H - 30); linje(L.slice(-1), H - 12); } else linje(L, H - 14);
+  });
+}
 /* ============================================================
    SYRE I KØLEANLÆGGET — de fire steder på et tegnet anlæg
    Knapperne til højre og numrene i tegningen vælger det samme.
@@ -18020,190 +18285,264 @@ function anlInit(){
   h.innerHTML = ANL_TEGN(); anlVaelg(0);
 }
 
-/* ---------- fortyndingsrækken fra Forsøg I ---------- */
-let fortSyre = true, fortTrin = 0;
-function fortSaetType(s){ fortSyre=s; fortTrin=0; sbRenderFort(); }
-function fortMere(){ if(fortTrin<5) fortTrin++; sbRenderFort(); }
-function fortNulstil(){ fortTrin=0; sbRenderFort(); }
-
+/* ---------- 4. fortynding ---------- */
+const SB_FO = [
+  {spm:'Glasset har pH 2. Du tager 1 mL og fylder op med vand til 1.000 mL. Hvad bliver pH?', ok:'5',
+   svar:[['3', 'Ét trin er 10 gange. Her er det 1.000 gange, altså 10 · 10 · 10.'], ['5', '1.000 er 10 · 10 · 10. Det er tre trin, og 2 + 3 = 5.'], ['7', 'Så skulle der fortyndes meget mere. Fra 2 til 7 er der fem trin, og det er 100.000 gange.']]},
+  {spm:'Saltsyre med pH 6 bliver fortyndet 1.000 gange. Hvad bliver pH?', ok:'lige under 7',
+   svar:[['9', 'Så ville syren være blevet til en base, og det kan den ikke af at få vand i.'], ['lige under 7', 'Der er næsten ingen syre tilbage. Nu er det vandets egne H⁺, der bestemmer, og de giver pH 7.'], ['6', 'Der er kommet meget mere vand til, så der er færre H⁺ pr. liter end før.']]},
+  {spm:'En liter afløbsrens med pH 13 er løbet ud. Hvor meget vand skal der til, før pH er 10?', ok:'ca. 1.000 liter',
+   svar:[['ca. 3 liter', 'Der er tre trin, men hvert trin er 10 gange så meget vand.'], ['ca. 30 liter', 'Trinnene skal ganges og ikke lægges sammen: 10 · 10 · 10.'], ['ca. 1.000 liter', 'Tre trin er 10 · 10 · 10. Derfor er det bedre at samle det op eller neutralisere det end bare at skylle.']]}
+];
+const sbFoPH = j => SBA.syre ? 1 + j : 13 - j;
+function sbFoSaet(v){ SBA.syre = v === 'syre'; sbFoForfra(); }
+function sbFoForfra(){ SBA.trin = 0; const s = LOD.sc.sbFoCv; s.koer = false; s.t = 0; sbRenderFort(); lodTegn('sbFoCv'); }
+function sbFoFlyt(){ if(SBA.trin >= 5) return; SBA.trin++; lodForfra('sbFoCv'); sbRenderFort(); }
 function sbRenderFort(){
-  const start = fortSyre ? 1 : 13;
-  const glas=[];
-  for(let n=0;n<=fortTrin;n++){
-    const p = fortSyre ? Math.min(6, start+n) : Math.max(8, start-n);
-    glas.push({n, p});
+  const n = SBA.trin, ion = SBA.syre ? 'H⁺' : 'OH⁻', p = sbFoPH(n), antal = [1000, 100, 10, 1][n]; lodVaelgKnap('sbFoS', SBA.syre ? 'syre' : 'base');
+  lodE('fortTxt').innerHTML = n === 0 ? `Det første glas er en stærk ${SBA.syre ? 'syre' : 'base'}, og der er tegnet 1.000 ${ion}. Hvor mange er der i det næste?`
+    : `1 mL og 9 mL vand giver 10 mL, så der er <b>10 gange færre</b> ${ion}${antal ? `: ${sbTal(antal)}` : ''}. pH går ét trin mod 7 og er nu <b>${p}</b>.`
+      + (n > 3 ? ` Nu er der så få, at der kun er ét ${ion} i hvert ${n === 4 ? '10' : '100'}. glas.` : '');
+  lodE('fortBtn').disabled = n >= 5; lodE('sbFoCv').setAttribute('aria-label', `Seks glas på række. ${n + 1} af dem har ${SBA.syre ? 'syre' : 'base'} i: pH ${[...Array(n + 1).keys()].map(sbFoPH).join(', ')}. Hvert glas har 10 gange færre ${ion} end det forrige.`);
+}
+function sbFoTegn(g, s, B, H){
+  lodBag(g, B, H); const smal = B < 560, n = SBA.trin, pr = smal ? 3 : 6, rk = 6/pr, W = B/pr, HH = H/rk, gb = Math.min(W - (smal ? 22 : 30), 118), gh = Math.min(HH - (smal ? 92 : 124), 230), u = s.t/s.slut, fv = SBA.syre ? ATOM_COL.H : ATOM_COL.O;
+  const plads = j => [W*(j % pr) + (W - gb)/2, HH*Math.floor(j/pr) + HH - gh - (smal ? 42 : 48)];
+  for(let j = 0; j < 6; j++){
+    const [x, y] = plads(j), fyldt = j < n || j === n && (n === 0 || u > .72), f = fyldt ? .86 : .775, p = sbFoPH(j), top = sbGlas(g, x, y, gb, gh, f, fyldt ? PH_FARVE[p] : '#7fb4d8', fyldt ? .62 : .3), antal = [1000, 100, 10, 1, 0, 0][j];
+    if(fyldt){
+      const h = y + gh - top - 10, b = gb - 12, kol = Math.max(1, Math.round(Math.sqrt(antal*b/h))), rkk = Math.ceil(antal/kol), r = antal > 500 ? 1.35 : antal > 50 ? 2.2 : antal > 5 ? 3.4 : 5;
+      for(let i = 0; i < antal; i++){ const q = Math.floor(i/kol), px = x + 6 + b*((i % kol) + .5 + (mtTal(i*7 + 3) - .5)*.7)/kol, py = top + 6 + h*(q + .5 + (mtTal(i*5 + 1) - .5)*.7)/rkk; if(antal > 50){ g.fillStyle = korrBland(fv, 255, .35); g.fillRect(px - r, py - r, 2*r, 2*r); } else korrKugle(g, px, py, r, fv); }
+      if(!antal){ mtSkrift(g, '1 i hvert', x + gb/2, y + gh*.52, 12, '#fff'); mtSkrift(g, j === 4 ? '10. glas' : '100. glas', x + gb/2, y + gh*.52 + 16, 12, '#fff'); }
+    }
+    mtSkrift(g, fyldt ? 'pH ' + p : '9 mL vand', x + gb/2, y + gh + 17, fyldt ? (smal ? 14 : 16) : 12.5, fyldt ? '#fff' : '#a9bdd9', 'center', fyldt ? 700 : 500);
+    if(fyldt && antal && !smal) mtSkrift(g, `${sbTal(antal)} ${SBA.syre ? 'H⁺' : 'OH⁻'}`, x + gb/2, y + gh + 36, 13, '#c8d6e8');
+    if(!smal && j < 5){ g.strokeStyle = 'rgba(169,189,217,.45)'; g.lineWidth = 1.5; const a = x + gb + 8, b = x + W - 8, yy = y + gh*.55; g.beginPath(); g.moveTo(a, yy); g.lineTo(b, yy); g.moveTo(b - 5, yy - 4); g.lineTo(b, yy); g.lineTo(b - 5, yy + 4); g.stroke(); }
   }
-  document.getElementById('fortGlas').innerHTML = glas.map(g=>`
-    <div class="fg">
-      <div class="fg-glas"><div class="fg-vaeske" style="background:${PH_FARVE[g.p]}"></div></div>
-      <div class="fg-ph">pH ${g.p}</div>
-      <div class="fg-nr">${g.n===0?'start':g.n+'. fortynding'}</div>
-    </div>`).join('');
+  /* pipetten: ned i glasset, op, over i det næste og ud igen */
+  if(n > 0 && u < 1){
+    const [x0, y0] = plads(n - 1), [x1, y1] = plads(n), k = (a, b) => mtBlid((u - a)/(b - a)), dyk = u < .5 ? k(0, .16)*(1 - k(.28, .44)) : k(.52, .62)*(1 - k(.86, 1)), X = x0 + gb/2 + (x1 - x0)*k(.4, .56), Y = (y0 + (y1 - y0)*k(.4, .56)) - 6 + dyk*gh*.4, i = k(.12, .28)*(1 - k(.62, .74)), L = smal ? 28 : 46;
+    if(i > 0){ g.fillStyle = korrBland(PH_FARVE[sbFoPH(n - 1)], 255, .15); g.fillRect(X - 3, Y - 4 - L*.7*i, 6, L*.7*i + 2); }
+    g.strokeStyle = 'rgba(226,238,250,.95)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(X - 1.5, Y + 6); g.lineTo(X - 4, Y - 6); g.lineTo(X - 4, Y - L); g.lineTo(X + 4, Y - L); g.lineTo(X + 4, Y - 6); g.lineTo(X + 1.5, Y + 6); g.stroke();
+    g.fillStyle = '#e06a4b'; korrRund(g, X - 7, Y - L - 18, 14, 19, 7); g.fill();
+  }
+}
+/* opgaver med svar og begrundelse: bruges både ved fortyndingen og i køleanlægget */
+function sbOpgaver(vaert, liste, nr, svar, mrk){
+  const o = liste[nr], sv = svar[nr], ok = sv !== undefined && o.svar[sv][0] === o.ok, loest = i => svar[i] !== undefined && liste[i].svar[svar[i]][0] === liste[i].ok, n = liste.filter((q, i) => loest(i)).length, naeste = liste.findIndex((q, i) => !loest(i));
+  lodE(vaert).innerHTML = `<div class="sv-hoved"><b>${o.spm}</b><span role="group" aria-label="Vælg opgave">${liste.map((q, i) => `<button type="button" data-nr="${i}" class="${i === nr ? 'on' : ''}" aria-pressed="${i === nr}" aria-label="Opgave ${i + 1}${loest(i) ? ', løst' : ''}">${loest(i) ? '✓' : i + 1}</button>`).join('')}</span></div>
+    <div class="vak-svar">${o.svar.map(([t], i) => `<button type="button" data-v="${i}" class="${sv === i ? ok ? 'ja' : 'nej' : ''}">${t}</button>`).join('')}</div>`
+    + (sv === undefined ? '' : `<p style="margin-top:8px"><b class="${ok ? 'god' : 'skidt'}">${ok ? 'Rigtigt' : 'Nej'}.</b> ${o.svar[sv][1]}${ok && naeste >= 0 ? ` <button type="button" class="nyt-link" data-nr="${naeste}">Næste opgave</button>` : ok ? ' Du har løst dem alle.' : ''}</p>`);
+  opgMrk(mrk, liste.length, n);
+}
+const sbFoOpg = () => sbOpgaver('sbFoOpg', SB_FO, SBA.fo, SBA.foSvar, 'sbfort');
+const sbAnOpg = () => sbOpgaver('sbAnOpg', SB_AN, SBA.an, SBA.anSvar, 'sbanl');
 
-  const sidst = glas[glas.length-1];
-  const naaet = fortSyre ? sidst.p>=6 : sidst.p<=8;
-  document.getElementById('fortTxt').innerHTML = fortTrin===0
-    ? `Vi starter med en <b>${fortSyre?'stærk syre':'stærk base'}</b> med pH <b>${start}</b>.
-       Tryk på knappen for at tage <b>1 mL</b> af den og hælde <b>9 mL vand</b> i.`
-    : `Hver gang tager du <b>1 mL</b> fra det forrige glas og fylder op med <b>9 mL vand</b> — i alt 10 mL.
-       Koncentrationen bliver <b>10 gange mindre</b>, og fordi pH-skalaen er <b>logaritmisk</b>,
-       flytter pH sig præcis <b>ét trin</b> mod 7. Efter ${fortTrin} fortynding${fortTrin===1?'':'er'} er
-       du på <b>pH ${sidst.p}</b>.` +
-      (naaet ? ` <b>Læg mærke til, at skridtene bliver mindre herfra:</b> næste fortynding giver kun ca.
-         pH ${fortSyre?'6,8':'7,2'} — for nu begynder vandets egne H⁺ og OH⁻ at tælle med. pH nærmer sig 7,
-         men ${fortSyre?'syren':'basen'} kan aldrig blive ${fortSyre?'basisk':'sur'} af at blive fortyndet.` : '');
-  document.getElementById('fortBtn').disabled = naaet;
+/* syren i vandet eller vandet i syren? */
+const SB_SI = {
+  syre:['god', 'Rigtigt. Syren i vandet.', 'Svovlsyre er næsten dobbelt så tung som vand. Den synker ned og bliver blandet, og <b>alt vandet</b> er med til at tage varmen. Hæld langsomt, og rør rundt.'],
+  vand:['skidt', 'Nej. Det koger og sprutter.', 'Vandet er lettest og bliver liggende <b>øverst</b>. Al varmen ender i et tyndt lag vand. Det koger med det samme og slynger varm syre op i hovedet på dig.']
+};
+function sbSiVaelg(v){ SBA.si = v; sbSiUd(); lodForfra('sbSiCv'); }
+function sbSiUd(){
+  const v = SB_SI[SBA.si], u = lodE('sbSiUd'); lodVaelgKnap('sbSiV', SBA.si); u.className = 'lod-dom' + (v ? ' ' + v[0] : '');
+  u.innerHTML = v ? `<p><b class="lod-dh">${v[1]}</b></p><p>${v[2]}</p>${SBA.si === 'syre' ? '<p>Husk: <b>først vandet, så syren.</b> Brug briller og handsker.</p>' : ''}` : '<p>Når svovlsyre møder vand, bliver der udviklet meget varme. Vælg, hvad du vil hælde.</p>';
+  lodE('sbSiCv').setAttribute('aria-label', !v ? 'Et bægerglas, før der bliver hældt noget i.' : SBA.si === 'syre' ? 'Syren løber ned i vandet, synker til bunds og bliver blandet. Vandet bliver lidt varmt.' : 'Vandet bliver liggende oven på syren, koger og sprøjter ud af glasset.');
+}
+function sbSiTegn(g, s, B, H){
+  lodBag(g, B, H); const smal = B < 560, v = SBA.si, t = v ? s.t : 0, gb = Math.min(smal ? 170 : Math.max(250, H*.75), B*.5), gh = Math.min(H*.56, 230), x = B/2 - gb/2 - (smal ? 0 : 10), y = H - gh - 14, vand = '#4a9bd8', syre = '#d9b45a', px = smal ? 12.5 : 14;
+  const haeld = mtBlid((t - .5)/.5)*(1 - mtBlid((t - 3.4)/.4)), ind = mtKlem((t - .9)/2.5, 0, 1), f0 = v === 'vand' ? .42 : .55, f = v ? f0 + .16*ind : .55, bunden = y + gh;
+  if(!v){                                            /* før valget: et tomt glas mellem de to flasker */
+    sbGlas(g, x, y, gb, gh, 0, vand); mtSkrift(g, '?', x + gb/2, y + gh*.55, 54, 'rgba(200,217,236,.5)', 'center', 700);
+    [[syre, 'svovlsyre', -1], [vand, 'vand', 1]].forEach(([f, n, d]) => { const fb = smal ? 44 : 78, fh = smal ? 84 : 128, fx = x + gb/2 + d*(gb/2 + (smal ? 40 : 100)) - fb/2, fy = H - fh - 38; korrRund(g, fx + 3, fy + fh*.22, fb - 6, fh*.78 - 3, 9); g.fillStyle = f; g.globalAlpha = .8; g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = 'rgba(226,238,250,.95)'; g.lineWidth = 2; korrRund(g, fx, fy, fb, fh, 11); g.stroke(); g.fillStyle = '#c9d5e0'; korrRund(g, fx + fb*.26, fy - 13, fb*.48, 12, 3); g.fill(); mtSkrift(g, n, fx + fb/2, H - 18, px, '#dfeaf8'); });
+    return;
+  }
+  const top = sbGlas(g, x, y, gb, gh, f, v === 'vand' ? syre : vand, .72);
+  g.save(); korrRund(g, x + 2, y, gb - 4, gh - 2, 14); g.clip();
+  if(v === 'syre'){
+    /* den tunge syre synker i slør og bliver blandet */
+    const ud = mtBlid((t - 3)/3); for(let i = 0; i < 26; i++){ const a = mtKlem((t - 1 - i*.09)/1.3, 0, 1); if(a <= 0) continue; const xx = x + gb/2 + (mtTal(i) - .5)*gb*(.18 + .75*mtBlid((t - 1.8)/4)), yy = top + 8 + (bunden - top - 22)*(a*(1 - .55*ud*mtTal(i + 40))), r = (16 + 14*mtTal(i + 9))*(1 + .9*ud), q = g.createRadialGradient(xx, yy, 0, xx, yy, r); q.addColorStop(0, `rgba(240,196,92,${(.34*(1 - ud)).toFixed(3)})`); q.addColorStop(1, 'rgba(240,196,92,0)'); g.fillStyle = q; g.fillRect(xx - r, yy - r, 2*r, 2*r); }
+  } else {
+    /* vandet ligger øverst; varmen samler sig i grænsen */
+    const h = (bunden - y)*.16*ind, l = g.createLinearGradient(0, top, 0, top + h + 8); l.addColorStop(0, '#5fb0ea'); l.addColorStop(1, 'rgba(95,176,234,.85)'); g.globalAlpha = .9; g.fillStyle = l; g.fillRect(x, top, gb, h); g.globalAlpha = 1;
+    const gl = ind*(.55 + .2*Math.sin(s.ur*9)), q = g.createLinearGradient(0, top + h - 14, 0, top + h + 20); q.addColorStop(0, 'rgba(255,90,40,0)'); q.addColorStop(.45, `rgba(255,110,50,${gl.toFixed(3)})`); q.addColorStop(1, 'rgba(255,90,40,0)'); g.fillStyle = q; g.fillRect(x, top + h - 14, gb, 34);
+    if(ind > .25) for(let i = 0; i < 22; i++){ const a = (s.ur*1.6 + mtTal(i)*3) % 1; g.beginPath(); g.arc(x + gb*(.06 + .88*mtTal(i + 5)), top + h - a*h, 2 + 3.4*mtTal(i + 8), 0, 7); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); }
+  }
+  g.restore();
+  if(v === 'vand' && ind > .3){
+    for(let i = 0; i < 30; i++){ const a = (s.ur*.95 + mtTal(i*3)) % 1, r = mtTal(i + 60) - .5, xx = x + gb/2 + r*gb*(.7 + 1.5*a), yy = top - (H*1.5*a - H*1.7*a*a)*(.5 + .7*mtTal(i + 21)); if(yy < 5 || yy > top - 3 && xx > x - 6 && xx < x + gb + 6 || yy > H - 6) continue; korrKugle(g, xx, yy, 2.4 + 2.6*mtTal(i + 4), i % 3 ? syre : '#7cc0ee'); }
+    for(let i = 0; i < 7; i++){ const a = (s.ur*.3 + i/7) % 1, r = 12 + 30*a; const q = g.createRadialGradient(x + gb*(.2 + .6*mtTal(i)), top - 10 - a*H*.3, 0, x + gb*(.2 + .6*mtTal(i)), top - 10 - a*H*.3, r); q.addColorStop(0, `rgba(226,238,250,${(.22*(1 - a)).toFixed(3)})`); q.addColorStop(1, 'rgba(226,238,250,0)'); g.fillStyle = q; g.fillRect(0, 0, B, H); }
+  }
+  /* kanden og strålen */
+  if(haeld > 0){ const fv = v === 'syre' ? syre : vand, kx = x + gb/2, ky = Math.max(26, y - (smal ? 34 : 46)); if(haeld > .8){ g.strokeStyle = fv; g.lineWidth = smal ? 4 : 5.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(kx + 6, ky + 6); g.quadraticCurveTo(kx, ky + 10, kx, ky + 26); g.lineTo(kx, top + 3); g.stroke(); g.lineCap = 'butt'; }
+    g.save(); g.globalAlpha = haeld; g.translate(kx + 8, ky + 4); g.rotate(-1.12*haeld); g.fillStyle = korrBland(fv, 0, .1); korrRund(g, 6, 6, 40, 50, 6); g.fill(); g.strokeStyle = 'rgba(226,238,250,.95)'; g.lineWidth = 2; korrRund(g, 2, 0, 48, 60, 7); g.stroke(); g.restore(); }
+  const lx = smal ? 8 : x - 14, T = v === 'syre' ? 20 + 45*mtBlid((t - 1.4)/3.5) : 20 + 80*mtBlid((t - 1.1)/1.6);
+  if(smal){ if(haeld > .5) mtSkrift(g, v === 'syre' ? 'syre' : 'vand', B - 10, 18, px, '#dfeaf8', 'right'); } else {
+    if(haeld > .5) mtSkrift(g, v === 'syre' ? 'koncentreret svovlsyre' : 'vand', x + gb/2 + 96, 24, px, '#dfeaf8', 'left');
+    if(v === 'vand'){ mtSkrift(g, 'vand øverst', lx, top + 8, px, '#9fd0ff', 'right'); mtSkrift(g, 'syre nederst', lx, bunden - 24, px, '#f0cf86', 'right'); } else if(t < 5.6){ mtSkrift(g, 'vand', lx, top + 14, px, '#9fd0ff', 'right'); if(t > 1.6) mtSkrift(g, 'syren synker', lx, bunden - 24, px, '#f0cf86', 'right'); } else mtSkrift(g, 'fortyndet syre', lx, top + 14, px, '#dfeaf8', 'right'); }
+  if(t > (v === 'syre' ? 3.4 : 1.2)) lodMrk(g, v === 'syre' ? 'hele glasset bliver varmt' : T > 98 ? 'det øverste lag koger' : 'grænsen bliver varm', smal ? B/2 : x + gb + 18, smal ? y - 6 : y + gh*.5, {px, til:smal ? 'center' : 'left', farve:v === 'syre' ? '#ffe0b0' : '#ffc0ae'});
 }
 
-/* ---------- neutralisation ---------- */
+/* ---------- 6. syre i køleanlægget: seks situationer ---------- */
+const SB_AN = [
+  {spm:'En kompressor med <b>R410A</b> er brændt af. Hvilken syre er dannet af kølemidlet?', ok:'HF',
+   svar:[['HF', 'R410A er R32 og R125, og de består kun af C, H og F. Der er ikke noget Cl til at danne HCl.'], ['HCl', 'Der er ikke noget Cl i R410A. HCl kommer af ældre kølemidler med klor, som R22.'], ['H₂SO₄', 'Der er ikke noget S i kølemidlet, så svovlsyre kan der ikke komme.']]},
+  {spm:'Syretesten af olien slår ud efter et motorbrænd. Hvad gør du?', ok:'Skifter olien, sætter et burnout-filter i og tester igen senere',
+   svar:[['Hælder NaOH i olien, så syren bliver neutraliseret', 'Der bliver dannet vand og salt inde i anlægget. Det giver ny syre og snavs i ventilen.'], ['Skifter olien, sætter et burnout-filter i og tester igen senere', 'Det meste syre går ud med olien. Resten sætter sig på filteret, og testen viser, om det er nok.'], ['Skifter kun kompressoren', 'Syren sidder i olien og rørene. Den ætser også den nye motor.']]},
+  {spm:'Du har afkalket en vandkølet kondensator med syre. Hvad gør du med væsken bagefter?', ok:'Neutraliserer den og måler pH',
+   svar:[['Hælder den direkte i afløbet', 'Der er syre tilbage i den. Den tærer på rørene og skader rensningsanlægget.'], ['Neutraliserer den og måler pH', 'En base tager resten af H⁺. Mål pH, til den er omkring 7, og skyl også kondensatoren. Spørg kommunen, hvor væsken må ende.'], ['Lader den stå i kondensatoren', 'Når kalken er væk, går syren videre til metallet.']]},
+  {spm:'pH i en glykolbrine er faldet fra <b>8,5 til 6,8</b> på et år. Hvad er der sket?', ok:'Glykolen er ved at blive nedbrudt til syre',
+   svar:[['Glykolen er ved at blive nedbrudt til syre', 'Glykol bliver langsomt til organiske syrer, og inhibitoren er brugt op. Få brinen kontrolleret, og følg leverandørens grænser.'], ['Der er fordampet lidt vand', 'Det gør brinen stærkere, men det kan ikke give 50 gange flere H⁺.'], ['Ingenting, for 6,8 er næsten neutralt', 'Det er 1,7 trin og ca. 50 gange flere H⁺. Under ca. 7 begynder stål og lodninger at tære.']]},
+  {spm:'I en kaskadeveksler er der gået hul mellem <b>CO₂</b> og <b>NH₃</b>. Hvad sker der?', ok:'De reagerer og danner et hvidt, fast salt',
+   svar:[['De blander sig uden at reagere', 'NH₃ er en base, og CO₂ opfører sig som en syre. De reagerer let.'], ['De brænder', 'CO₂ kan ikke brænde. Den bliver brugt til at slukke ild med.'], ['De reagerer og danner et hvidt, fast salt', 'Det er en syre-base-reaktion. Saltet kan stoppe ventiler, filtre og rør.']]},
+  {spm:'Beredskabet slår en sky af <b>ammoniak</b> ned med vand. Hvad er der i vandet bagefter?', ok:'En base, der ætser',
+   svar:[['En syre, der ætser', 'NH₃ tager H⁺ fra vandet. Tilbage er OH⁻, så det bliver basisk og ikke surt.'], ['En base, der ætser', 'NH₃ + H₂O ⇌ NH₄⁺ + OH⁻. pH kan komme over 11. Vandet skal samles op og må ikke løbe ud i åer og søer, for ammoniak er giftigt for fisk.'], ['Rent vand, for gassen er væk', 'Gassen er ikke væk. Den er bare opløst i vandet.']]}
+];
+
+/* ---------- 7. neutralisation ---------- */
 const SB_SYRER = [
-  {navn:"Saltsyre",     f:"HCl",     nH:1, ion:{f:"Cl",  q:-1, ion:"Cl⁻",   navn:"chlorid"},  staerk:true,
-   om:"Findes i mavesyre og i afkalkningsmidler. Dannes også når PVC brænder."},
-  {navn:"Svovlsyre",    f:"H2SO4",   nH:2, ion:{f:"SO4", q:-2, ion:"SO₄²⁻", navn:"sulfat", sam:true}, staerk:true,
-   om:"Batterisyre. Kan afgive <b>to</b> H⁺, så der skal dobbelt så meget base til."},
-  {navn:"Salpetersyre", f:"HNO3",    nH:1, ion:{f:"NO3", q:-1, ion:"NO₃⁻",  navn:"nitrat", sam:true}, staerk:true,
-   om:"Bruges til gødning og sprængstof. Meget stærkt oxiderende."},
-  {navn:"Eddikesyre",   f:"CH3COOH", nH:1, ion:{f:"CH3COO", q:-1, ion:"CH₃COO⁻", navn:"acetat", sam:true}, staerk:false,
-   om:"Husholdningseddike. En <b>svag</b> syre — kun en lille del af molekylerne afgiver deres H⁺."},
-  {navn:"Kulsyre",      f:"H2CO3",   nH:2, ion:{f:"CO3", q:-2, ion:"CO₃²⁻", navn:"carbonat", sam:true}, staerk:false,
-   om:"Dannes når CO₂ opløses i vand — derfor er sodavand svagt sur, og derfor gør CO₂ i luften havet surere."}
+  {navn:"Saltsyre",     f:"HCl",     nH:1, ion:{f:"Cl",  q:-1, ion:"Cl⁻",   navn:"chlorid"}},
+  {navn:"Svovlsyre",    f:"H2SO4",   nH:2, ion:{f:"SO4", q:-2, ion:"SO₄²⁻", navn:"sulfat", sam:true}},
+  {navn:"Salpetersyre", f:"HNO3",    nH:1, ion:{f:"NO3", q:-1, ion:"NO₃⁻",  navn:"nitrat", sam:true}},
+  {navn:"Eddikesyre",   f:"CH3COOH", nH:1, ion:{f:"CH3COO", q:-1, ion:"CH₃COO⁻", navn:"acetat", sam:true}},
+  {navn:"Kulsyre",      f:"H2CO3",   nH:2, ion:{f:"CO3", q:-2, ion:"CO₃²⁻", navn:"carbonat", sam:true}}
 ];
 const SB_BASER = [
-  {navn:"Natriumhydroxid", f:"NaOH",     nOH:1, ion:{f:"Na", q:1, ion:"Na⁺", navn:"natrium"}, staerk:true,
-   om:"Kaustisk soda, afløbsrens. Stærkt ætsende."},
-  {navn:"Kaliumhydroxid",  f:"KOH",      nOH:1, ion:{f:"K",  q:1, ion:"K⁺",  navn:"kalium"},  staerk:true,
-   om:"Bruges i sæbefremstilling og i batterier."},
-  {navn:"Calciumhydroxid", f:"Ca(OH)2",  nOH:2, ion:{f:"Ca", q:2, ion:"Ca²⁺", navn:"calcium"}, staerk:true,
-   om:"Læsket kalk. Opløst i vand er det <b>kalkvandet fra Forsøg II</b>."},
-  {navn:"Ammoniak",        f:"NH3",      nOH:1, ion:{f:"NH4", q:1, ion:"NH₄⁺", navn:"ammonium", sam:true},
-   staerk:false, ingenVand:true,
-   om:"Kølemidlet <b>R717</b>. Den har ingen OH-gruppe — den optager H⁺ direkte og bliver til ammonium."}
+  {navn:"Natriumhydroxid", f:"NaOH",     nOH:1, ion:{f:"Na", q:1, ion:"Na⁺", navn:"natrium"}},
+  {navn:"Kaliumhydroxid",  f:"KOH",      nOH:1, ion:{f:"K",  q:1, ion:"K⁺",  navn:"kalium"}},
+  {navn:"Calciumhydroxid", f:"Ca(OH)2",  nOH:2, ion:{f:"Ca", q:2, ion:"Ca²⁺", navn:"calcium"}},
+  {navn:"Ammoniak",        f:"NH3",      nOH:1, ion:{f:"NH4", q:1, ion:"NH₄⁺", navn:"ammonium", sam:true}, ingenVand:true}
 ];
-let sbSyre=0, sbBase=0;
-/* Foerste byg-opgave er koekkensalt, og syre- og basevaelgerne staar i
-   forvejen paa Saltsyre og Natriumhydroxid — altsaa netop det rigtige
-   svar. Uden det her flag var opgaven loest, i samme oejeblik eleven
-   valgte den. */
-let sbRoert=false;
-function sbVaelgSyre(i){ sbRoert=true; sbSyre=i; sbRenderNeu(); neuVaelgere(); neuNyScene(); }
-function sbVaelgBase(i){ sbRoert=true; sbBase=i; sbRenderNeu(); neuVaelgere(); neuNyScene(); }
+/* null: ikke valgt endnu. En ny opgave begynder altid uden syre og base, så svaret ikke står der i forvejen */
+let sbSyre = null, sbBase = null;
+function sbVaelgSyre(i){ sbSyre = i; sbNeuUd(); }
+function sbVaelgBase(i){ sbBase = i; sbNeuUd(); }
+function sbAntal(h, d){ SBA[h] = mtKlem(SBA[h] + d, 1, 3); sbNeuUd(); }
 
-/* ---------- byg-opgaver: hvilken syre og hvilken base giver dette salt? ----------
-   Formlen regnes med den samme funktion, skemaet selv bruger, så opgavens
-   facit ikke kan komme til at afvige fra den ligning, eleven ser nedenunder. */
+/* saltets formel. Den regnes med den samme funktion, som ligningen bruger */
 function sbSaltFormel(si, bi){
-  const s = SB_SYRER[si], b = SB_BASER[bi];
-  const g = rxGcd(s.nH, b.nOH);
+  const s = SB_SYRER[si], b = SB_BASER[bi], g = rxGcd(s.nH, b.nOH);
   return ionDel(b.ion, s.nH/g) + ionDel(s.ion, b.nOH/g);
 }
-
-/* s = indeks i SB_SYRER, b = indeks i SB_BASER. Rækkefølgen går fra de
-   lige-til 1:1-salte til dem, hvor koefficienterne skal gå op. */
+/* s = indeks i SB_SYRER, b = indeks i SB_BASER. Numrene bliver gemt i elevens fremdrift, så rækkefølgen skal blive stående */
 const SB_OPG = [
-  {navn:"køkkensalt",       s:0, b:0, om:"Bordsalt — og det simpleste salt i en brine."},
-  {navn:"salpeter",         s:2, b:1, om:"Gødning og konserveringsmiddel."},
-  {navn:"salmiak",          s:0, b:3, om:"Lakridssalt. Dannes, hvor ammoniakdamp møder saltsyre."},
-  {navn:"natriumacetat",    s:3, b:0, om:"Saltet i varmepuder — og i salt &amp; vinegar-chips. Bemærk, at eddikesyre er en <b>svag</b> syre; saltet dannes alligevel."},
-  {navn:"calciumchlorid",   s:0, b:2, om:"Den klassiske <b>brine</b> i indirekte køleanlæg — og vejsalt."},
-  {navn:"natriumsulfat",    s:1, b:0, om:"Med krystalvand, Na₂SO₄·10H₂O, hedder det <b>glaubersalt</b> og bruges i varmelagre, fordi det smelter i sit eget krystalvand omkring 32 °C."},
-  {navn:"calciumsulfat",    s:1, b:2, om:"Med krystalvand, CaSO₄·2H₂O, er det <b>gips</b> — væggene i klasselokalet. Her går det op 1:1, fordi svovlsyre afgiver to H⁺ og calciumhydroxid to OH⁻."},
-  {navn:"soda",             s:4, b:0, om:"Vaskesoda. Kulsyren kommer fra CO₂, der er opløst i vand."},
-  {navn:"kalk",             s:4, b:2, om:"Bundfaldet i kalkvandet fra Forsøg II — og belægningen i en kondensator med hårdt vand."},
-  {navn:"ammoniumsulfat",   s:1, b:3, om:"Kvælstofgødning. Der skal to ammoniak til én svovlsyre."}
+  {navn:"køkkensalt",       s:0, b:0, om:"Det er bordsalt, og det kan også bruges i en brine."},
+  {navn:"salpeter",         s:2, b:1, om:"Det bruges i gødning og til at konservere kød."},
+  {navn:"salmiak",          s:0, b:3, om:"Det giver smag til lakrids. Røgen er hvid, når damp af ammoniak møder saltsyre."},
+  {navn:"natriumacetat",    s:3, b:0, om:"Det sidder i varmepuder. Eddikesyre er svag, men saltet bliver dannet alligevel."},
+  {navn:"calciumchlorid",   s:0, b:2, om:"Det er den klassiske brine i køleanlæg, og det bruges også som vejsalt."},
+  {navn:"natriumsulfat",    s:1, b:0, om:"Med vand i krystallen hedder det glaubersalt. Det smelter ved ca. 32 °C og bruges til at gemme varme."},
+  {navn:"calciumsulfat",    s:1, b:2, om:"Med vand i krystallen er det gips. Svovlsyre giver to H⁺, og calciumhydroxid giver to OH⁻, så det går op med én af hver."},
+  {navn:"soda",             s:4, b:0, om:"Det er vaskesoda. Kulsyren kommer fra CO₂, der er opløst i vand."},
+  {navn:"kalk",             s:4, b:2, om:"Det er bundfaldet i kalkvandet fra Forsøg II og belægningen i en vandkølet kondensator med hårdt vand."},
+  {navn:"ammoniumsulfat",   s:1, b:3, om:"Det er kvælstofgødning."}
 ];
 let sbOpg = null;
 const sbOpgLoest = new Set();
+function sbNyOpg(i){ sbOpg = i; sbSyre = sbBase = null; SBA.a = SBA.b = 1; }
+function sbVaelgOpg(i){ sbNyOpg(i); sbNeuUd(); }
 
-function sbVaelgOpg(i){ sbOpg = (sbOpg===i) ? null : i; sbRoert=false; sbOpgBrikker(); sbTjekOpg(); }
-
-function sbOpgBrikker(){
-  const rk = document.getElementById('sbOpgListe');
-  if(!rk) return;
-  rk.innerHTML = SB_OPG.map((o,i)=>
-    `<button class="mb-task opg${sbOpg===i?' on':''}${sbOpgLoest.has(i)?' done':''}"
-       onclick="sbVaelgOpg(${i})" title="${o.navn}">${sbOpgLoest.has(i)?'✓ ':''}${
-       mbFmt(sbSaltFormel(o.s,o.b))}</button>`).join('');
+/* kaldes, når de løste opgaver er hentet frem fra sidste gang */
+function sbOpgBrikker(){ if(SBA.klar) sbNeuUd(); else opgMrk('sb', SB_OPG.length, sbOpgLoest.size); }
+/* hvor langt er eleven? ioner: rigtige stoffer · op: lige mange H⁺ og OH⁻ · kort: tallene kan ikke forkortes */
+function sbStatus(){
+  if(sbSyre === null || sbBase === null) return {valgt:false};
+  const s = SB_SYRER[sbSyre], b = SB_BASER[sbBase], H = SBA.a*s.nH, O = SBA.b*b.nOH, o = SB_OPG[sbOpg];
+  return {valgt:true, s, b, H, O, op:H === O, kort:rxGcd(SBA.a, SBA.b) === 1, syre:!o || o.s === sbSyre, base:!o || o.b === sbBase};
+}
+function sbNeuUd(){
+  const S = sbStatus(), o = SB_OPG[sbOpg], rigtig = o && S.valgt && S.syre && S.base && S.op && S.kort;
+  if(rigtig && !sbOpgLoest.has(sbOpg)) sbOpgLoest.add(sbOpg);
+  const loest = sbOpgLoest.has(sbOpg), L = lodE('sbOpgListe'), knap = (l, valgt, fn) => l.map((x, i) => `<button type="button" class="mb-task${i === valgt ? ' on' : ''}" aria-pressed="${i === valgt}" onclick="${fn}(${i})" title="${mbFmt(x.f).replace(/<[^>]*>/g, '')}">${x.navn}</button>`).join('');
+  L.innerHTML = SB_OPG.map((q, i) => `<button type="button" class="mb-task opg${sbOpg === i ? ' on' : ''}${sbOpgLoest.has(i) ? ' done' : ''}" aria-pressed="${sbOpg === i}" onclick="sbVaelgOpg(${i})" title="${q.navn}${sbOpgLoest.has(i) ? ', løst' : ''}">${mbFmt(sbSaltFormel(q.s, q.b))}</button>`).join('');
   opgMrk('sb', SB_OPG.length, sbOpgLoest.size);
-}
+  lodE('sbSyrer').innerHTML = knap(SB_SYRER, sbSyre, 'sbVaelgSyre'); lodE('sbBaser').innerHTML = knap(SB_BASER, sbBase, 'sbVaelgBase');
+  [['sbAntA', 'a', 'syre'], ['sbAntB', 'b', 'base']].forEach(([id, h, n]) => { lodE(id).innerHTML = `<button type="button" onclick="sbAntal('${h}',-1)" aria-label="En ${n} færre"${SBA[h] === 1 ? ' disabled' : ''}>−</button><output>${SBA[h]}</output><button type="button" onclick="sbAntal('${h}',1)" aria-label="En ${n} mere"${SBA[h] === 3 ? ' disabled' : ''}>+</button>`; });
 
-function sbTjekOpg(){
-  const box = document.getElementById('sbOpgBox');
-  if(!box) return;
-  if(sbOpg===null){
-    box.className = 'mb-taskbox';
-    box.innerHTML = 'Vælg en opgave — så tjekker jeg, om syren og basen giver det rigtige salt.';
-    return;
+  /* ligningen med elevens egne tal. Højre side kommer først, når det går op */
+  const led = (n, f) => `${n > 1 ? `<b class="ne-tal">${n}</b> ` : ''}${mbFmt(f)}`, op = '<span class="ne-op">+</span>', tom = t => `<span class="sb-tom">${t}</span>`, lg = lodE('sbLigning');
+  const k = S.valgt ? S.H/(S.s.nH*S.b.nOH/rxGcd(S.s.nH, S.b.nOH)) : 0, vand = S.valgt && !S.b.ingenVand ? S.H : 0;
+  lg.innerHTML = `${sbSyre === null ? tom('syre') : led(SBA.a, SB_SYRER[sbSyre].f)} ${op} ${sbBase === null ? tom('base') : led(SBA.b, SB_BASER[sbBase].f)} <span class="ne-pil">→</span> ${S.valgt && S.op ? led(k, sbSaltFormel(sbSyre, sbBase)) + (vand ? ` ${op} ${led(vand, 'H2O')}` : '') : tom('?')}`;
+
+  const box = lodE('sbOpgBox'), tager = S.valgt && S.b.ingenVand ? `plads til ${S.O} på NH₃` : `${S.O} OH⁻`;
+  let t = ''; box.className = 'vak-opg' + (rigtig ? ' klar' : '');
+  if(!o) t = 'Vælg et salt øverst.';
+  else {
+    const navn = `<b>${mbFmt(sbSaltFormel(o.s, o.b))}</b>, ${o.navn}`;
+    if(rigtig){ const naeste = SB_OPG.findIndex((q, i) => !sbOpgLoest.has(i)); t = `<p><b class="god">Rigtigt: ${navn}.</b> ${o.om}</p>` + (S.b.ingenVand ? '<p>Der kommer ikke noget vand. H⁺ sætter sig direkte på NH₃ og gør det til NH₄⁺.</p>' : '') + (naeste >= 0 ? `<p><button type="button" class="btn" data-naeste="${naeste}">Næste salt</button></p>` : '<p class="lod-alle"><b>Du har lavet alle ti.</b></p>'); }
+    else {
+      t = `<p>Lav ${navn}.${loest ? ' Den har du løst før.' : ''}</p><p>`;
+      if(!S.valgt) t += sbSyre === null && sbBase === null ? 'Den negative ion kommer fra syren, og den positive kommer fra basen.' : sbSyre === null ? 'Nu mangler du syren.' : 'Nu mangler du basen.';
+      else if(!S.syre && !S.base) t += '<b class="skidt">Ingen af ionerne passer endnu.</b> Begynd med syren. Den giver den negative ion.';
+      else if(!S.syre) t += `<b class="skidt">Ikke den syre.</b> Den giver ${S.s.ion.ion}, men du skal bruge ${SB_SYRER[o.s].ion.ion}.`;
+      else if(!S.base) t += `<b class="skidt">Ikke den base.</b> Den giver ${S.b.ion.ion}, men du skal bruge ${SB_BASER[o.b].ion.ion}.`;
+      else if(!S.op) t += `<b>Stofferne passer.</b> Men der er ${S.H} H⁺ og ${tager}. Det skal gå op, så ret på antallet.`;
+      else t += `<b>Det går op,</b> men du kan nøjes med færre. ${rxGcd(SBA.a, SBA.b) === 3 ? 'Del begge tal med 3' : 'Halvér begge tal'}.`;
+      t += '</p>';
+    }
   }
-  const o = SB_OPG[sbOpg];
-  const maal = sbSaltFormel(o.s, o.b), nu = sbSaltFormel(sbSyre, sbBase);
-  if(nu === maal){
-    if(sbRoert && !sbOpgLoest.has(sbOpg)){ sbOpgLoest.add(sbOpg); sbOpgBrikker(); }
-    box.className = 'mb-taskbox ok';
-    box.innerHTML = `<b>${mbFmt(maal)}</b> — løst ✓ ${SB_SYRER[o.s].navn} og ${
-      SB_BASER[o.b].navn.toLowerCase()} giver ${o.navn}. ${o.om}`;
-    return;
+  box.innerHTML = t;
+  lodE('sbNeCv').setAttribute('aria-label', !S.valgt ? 'Tom plads til syrens H⁺ til venstre og basens OH⁻ til højre.' : `${SBA.a} ${S.s.navn.toLowerCase()} med i alt ${S.H} H⁺ og ${SBA.b} ${S.b.navn.toLowerCase()} med ${tager}. ${S.op ? 'Alle går sammen to og to.' : S.H > S.O ? `${S.H - S.O} H⁺ bliver til overs.` : `${S.O - S.H} ${S.b.ingenVand ? 'NH₃' : 'OH⁻'} bliver til overs.`}`);
+  lodForfra('sbNeCv');
+}
+function sbNeTegn(g, s, B, H){
+  lodBag(g, B, H); const smal = B < 560, S = sbStatus(), nh = sbBase !== null && SB_BASER[sbBase].ingenVand, bundH = 38, nH = sbSyre === null ? 0 : SBA.a*SB_SYRER[sbSyre].nH, nO = sbBase === null ? 0 : SBA.b*SB_BASER[sbBase].nOH, y0 = smal ? 34 : 36, dy = Math.min((H - y0 - bundH - 4)/Math.max(4, nH, nO), 76), r = Math.min(dy*.4, smal ? 14 : 18), xh = B*.31, xo = B*.69, px = smal ? 12 : 14, u = mtBlid((s.t - .3)/1.2);
+  mtSkrift(g, 'syren giver', xh, 17, px, '#dfeaf8'); mtSkrift(g, nh ? 'basen tager' : 'basen giver', xo, 17, px, '#dfeaf8'); if(S.valgt) mtSkrift(g, nh ? '' : 'vand', B/2, 17, px, '#dfeaf8');
+  const enhed = (x, retning, antal, pr, navn, i0) => { for(let e = 0; e < antal; e++){ const a = y0 + dy*(e*pr), b = dy*pr - 5; korrRund(g, retning < 0 ? 10 : x - r - 12, a, retning < 0 ? x + r + 2 : B - 10 - (x - r - 12), b, 10); g.fillStyle = 'rgba(94,134,180,.16)'; g.fill(); g.strokeStyle = 'rgba(120,156,198,.5)'; g.lineWidth = 1.2; g.stroke(); mtSkrift(g, navn, retning < 0 ? 20 : B - 20, a + b/2, smal ? 12 : 16, '#fff', retning < 0 ? 'left' : 'right', 700); } };
+  const sub = f => f.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  if(sbSyre !== null) enhed(xh, -1, SBA.a, SB_SYRER[sbSyre].nH, sub(SB_SYRER[sbSyre].f)); else lodMrk(g, 'vælg en syre', xh, H/2, {px, farve:'#a9bdd9'});
+  if(sbBase !== null) enhed(xo, 1, SBA.b, SB_BASER[sbBase].nOH, sub(SB_BASER[sbBase].f)); else lodMrk(g, 'vælg en base', xo, H/2, {px, farve:'#a9bdd9'});
+  const par = Math.min(nH, nO), yy = i => y0 + dy*(i + .5) - 2.5;
+  const hp = (x, y) => { korrKugle(g, x, y, r*.8, ATOM_COL.H); mtSkrift(g, 'H⁺', x, y + .5, r*.78, korrPaa(ATOM_COL.H), 'center', 700); };
+  const base = (x, y, tekst) => { if(nh){ [-2.5, 2.5].forEach(d => { g.beginPath(); g.arc(x - r*1.18, y + d*1.3, 2.4, 0, 7); g.fillStyle = '#7be0c4'; g.fill(); }); lodAtom(g, x, y, r*.95, ATOM_COL.N, 'N'); } else { korrKugle(g, x + r*.95, y - r*.35, r*.55, ATOM_COL.H); korrKugle(g, x, y, r*.95, ATOM_COL.O); mtSkrift(g, 'OH⁻', x, y + .5, r*.7, korrPaa(ATOM_COL.O), 'center', 700); } };
+  for(let i = 0; i < Math.max(nH, nO); i++){
+    const y = yy(i), m = i < par;
+    if(m){ const v = nh ? xo - r*1.5 : B/2, tom = x => { g.beginPath(); g.arc(x, y, r*.72, 0, 7); g.setLineDash([3, 3]); g.strokeStyle = 'rgba(169,189,217,.55)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]); };
+      if(nh){ base(xo, y); hp(xh + (xo - r*1.45 - xh)*u, y); if(u > .5) tom(xh); if(u > .96) mtSkrift(g, 'NH₄⁺', xo - r*2.5 - 8, y, smal ? 12 : 15, '#ffb4a6', 'right', 700); }
+      else if(u < .96){ hp(xh + (v - r*.75 - xh)*u, y); base(xo + (v + r*.35 - xo)*u, y); }
+      else { korrKugle(g, v - r*.7, y - r*.35, r*.55, ATOM_COL.H); korrKugle(g, v + r*.7, y - r*.35, r*.55, ATOM_COL.H); korrKugle(g, v, y, r*.9, ATOM_COL.O); if(!smal) mtSkrift(g, 'H₂O', v + r*1.5 + 6, y, 14, '#dfeaf8', 'left', 700);
+        tom(xh); tom(xo); } }
+    else { const x = i < nH ? xh : xo; if(i < nH) hp(x, y); else base(x, y); if(S.valgt && u > .5){ g.beginPath(); g.arc(x, y, r*1.22, 0, 7); g.strokeStyle = '#ff9d83'; g.lineWidth = 2; g.stroke(); mtSkrift(g, smal ? 'til overs' : 'har ingen makker', i < nH ? x + r*1.4 + 14 : x - r*1.4 - 22, y, px, '#ffb39f', i < nH ? 'left' : 'right', 600); } }
   }
-  /* Sporet peger på den halvdel, der er gal — det er hele reglen:
-     syren leverer den negative ion, basen den positive. */
-  const galSyre = SB_SYRER[sbSyre].ion.f !== SB_SYRER[o.s].ion.f;
-  const galBase = SB_BASER[sbBase].ion.f !== SB_BASER[o.b].ion.f;
-  const spor = (galSyre && galBase)
-    ? 'Både den positive og den negative ion er forkert endnu. Start med syren: den leverer den negative.'
-    : galSyre
-      ? `Den positive ion passer. Det er den <b>negative</b>, der mangler — og den kommer fra <b>syren</b>.
-         Du skal bruge ${SB_SYRER[o.s].ion.ion}; hvilken syre efterlader den?`
-      : `Den negative ion passer. Det er den <b>positive</b>, der mangler — og den kommer fra <b>basen</b>.
-         Du skal bruge ${SB_BASER[o.b].ion.ion}; hvilken base efterlader den — eller bliver selv til den?`;
-  box.className = 'mb-taskbox';
-  box.innerHTML = `<b>Opgave:</b> lav <b>${mbFmt(maal)}</b> — ${o.navn}.<br>
-    Lige nu giver ${SB_SYRER[sbSyre].navn.toLowerCase()} og ${SB_BASER[sbBase].navn.toLowerCase()}
-    <b>${mbFmt(nu)}</b>. ${spor}`;
+  /* når det går op: de ioner, der bliver til saltet */
+  g.fillStyle = 'rgba(6,14,24,.45)'; g.fillRect(0, H - bundH, B, bundH); const faerdig = S.valgt && S.op && u > .96, k = n => n > 1 ? n + ' ' : '';
+  mtSkrift(g, !S.valgt ? 'Her kommer saltets ioner.' : faerdig ? `Saltets ioner: ${k(SBA.b)}${S.b.ion.ion} og ${k(SBA.a)}${S.s.ion.ion}` : S.op ? '' : `${S.H} H⁺ og ${S.O} ${nh ? 'NH₃' : 'OH⁻'}. Det går ikke op.`, B/2, H - bundH/2 + 1, smal ? 13 : 15, faerdig ? '#fff' : '#a9bdd9', 'center', faerdig ? 700 : 500);
 }
 
-function sbRenderNeu(){
-  const s=SB_SYRER[sbSyre], b=SB_BASER[sbBase];
-  document.getElementById('sbSyrer').innerHTML = SB_SYRER.map((x,i)=>
-    `<button class="mb-task${i===sbSyre?' on':''}" onclick="sbVaelgSyre(${i})">${x.navn}</button>`).join('');
-  document.getElementById('sbBaser').innerHTML = SB_BASER.map((x,i)=>
-    `<button class="mb-task${i===sbBase?' on':''}" onclick="sbVaelgBase(${i})">${x.navn}</button>`).join('');
+/* ---------- opstart ---------- */
+function sbByg(){
+  lodScene('sbPhCv', {hoejde:B => B < 560 ? 230 : mtKlem(window.innerHeight - 484, 168, 320), tegn:sbPhTegn});
+  lodScene('sbMolCv', {hoejde:lodHoej(290, 330, 500), tegn:sbMolTegn, slut:5.6, koer:false});
+  lodScene('sbStCv', {hoejde:lodHoej(380, 330, 520), tegn:sbStTegn});
+  lodScene('sbFoCv', {hoejde:B => B < 560 ? 430 : mtKlem(window.innerHeight - 395, 240, 380), tegn:sbFoTegn, slut:2.2, koer:false});
+  lodScene('sbSiCv', {hoejde:lodHoej(290, 380, 380), tegn:sbSiTegn, slut:7, koer:false});
+  lodScene('sbNeCv', {hoejde:B => B < 560 ? 300 : mtKlem(window.innerHeight - 384, 250, 460), tegn:sbNeTegn, slut:1.6, koer:false});
 
-  const g=rxGcd(s.nH, b.nOH), a=b.nOH/g, c=s.nH/g;      // a syre + c base
-  const vand = b.ingenVand ? 0 : a*s.nH;
-  const salt = sbSaltFormel(sbSyre, sbBase);
-  const saltNavn = b.ion.navn + s.ion.navn;
-  const led = (n,f)=> `${n>1?`<b class="ne-tal">${n}</b> `:''}${mbFmt(f)}`;
-
-  document.getElementById('sbLigning').innerHTML =
-    `${led(a,s.f)} <span class="ne-op">+</span> ${led(c,b.f)} <span class="ne-pil">→</span>
-     ${mbFmt(salt)}${vand?` <span class="ne-op">+</span> ${led(vand,'H2O')}`:''}`;
-
-  document.getElementById('sbNeuTxt').innerHTML = `
-    <div class="sb-fakta">
-      <div><b>${s.navn}</b> (${mbFmt(s.f)}) afgiver <b>${s.nH}</b> H⁺ pr. molekyle og efterlader
-        <b>${s.ion.ion}</b>. ${s.staerk?'Det er en <b>stærk</b> syre — næsten alle molekyler afgiver deres H⁺.'
-        :'Det er en <b>svag</b> syre — kun en lille del af molekylerne afgiver deres H⁺.'}</div>
-      <div><b>${b.navn}</b> (${mbFmt(b.f)}) ${b.ingenVand
-        ? `optager en H⁺ <b>direkte</b> og bliver til <b>${b.ion.ion}</b> — den har ingen OH-gruppe at aflevere.`
-        : `afgiver <b>${b.nOH}</b> OH⁻ pr. formel-enhed og efterlader <b>${b.ion.ion}</b>.`}</div>
-      <div>${b.ingenVand
-        ? `Der dannes <b>intet vand</b> her — H⁺ sætter sig direkte på ammoniak-molekylet. Produktet er
-           saltet <b>${mbFmt(salt)}</b>, ${saltNavn}.`
-        : `H⁺ fra syren og OH⁻ fra basen går sammen til <b>vand</b>. Tilbage bliver ionerne
-           <b>${b.ion.ion}</b> og <b>${s.ion.ion}</b> — og de udgør saltet <b>${mbFmt(salt)}</b>, ${saltNavn}.`}</div>
-      ${(a>1||c>1)?`<div>Læg mærke til koefficienterne: ${s.navn.toLowerCase()} afgiver ${s.nH} H⁺ og
-        ${b.navn.toLowerCase()} ${b.ingenVand ? 'optager 1 H⁺' : 'afgiver '+b.nOH+' OH⁻'}, så der skal <b>${a}</b> ${mbFmt(s.f)} til
-        <b>${c}</b> ${mbFmt(b.f)}, før det går op.</div>`:''}
-    </div>
-    <div class="sb-om"><b>${s.navn}:</b> ${s.om}</div>
-    <div class="sb-om"><b>${b.navn}:</b> ${b.om}</div>`;
-
-  sbTjekOpg();          /* nyt valg af syre eller base — se om opgaven går op nu */
+  const fokus = (id, q) => { const n = lodE(id).querySelector(q); if(n) n.focus({preventScroll:true}); };
+  lodE('sbPhOpg').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if(b) sbVaelgVaeske(b.dataset.k); });
+  lodE('sbMolKort').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.naeste){ sbVaelgMol(+b.dataset.naeste); if(!e.detail) fokus('sbMolKort', '.vak-svar button'); } else if(b.dataset.v){ sbMolSvar(b.dataset.v); if(!e.detail && SBA.molLoest[SB_MOL[SBA.mol].id]) fokus('sbMolKort', 'button'); } });
+  lodE('sbMolGo').addEventListener('click', () => lodForfra('sbMolCv'));
+  lodKnapper('sbStC', [[0.1, '0,1 M'], [0.001, '0,001 M']], v => { SBA.c = +v; sbStUd(); lodTegn('sbStCv'); });
+  lodE('sbStN').addEventListener('input', e => { SBA.ml = +e.target.value; sbStUd(); lodTegn('sbStCv'); });
+  lodKnapper('sbFoS', [['syre', 'en syre'], ['base', 'en base']], sbFoSaet);
+  lodE('fortBtn').addEventListener('click', sbFoFlyt); lodE('fortForfra').addEventListener('click', sbFoForfra);
+  [['sbFoOpg', 'fo', 'foSvar', sbFoOpg], ['sbAnOpg', 'an', 'anSvar', sbAnOpg]].forEach(([id, nr, svar, tegn]) => lodE(id).addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.nr !== undefined) SBA[nr] = +b.dataset.nr; else SBA[svar][SBA[nr]] = +b.dataset.v; tegn(); if(!e.detail && b.classList.contains('nyt-link')) fokus(id, '.vak-svar button'); }));
+  lodKnapper('sbSiV', [['syre', 'syren i vandet'], ['vand', 'vandet i syren']], sbSiVaelg);
+  lodE('sbOpgBox').addEventListener('click', e => { const b = e.target.closest('[data-naeste]'); if(b){ window.sbVaelgOpg(+b.dataset.naeste); if(!e.detail) fokus('sbSyrer', 'button'); } });
 }
-
-let sbInit=false;
 function initSB(){
-  if(!sbInit){ sbInit=true; }
-  sbRenderPH(); sbRenderMol(); sbRenderFort(); sbOpgBrikker(); sbRenderNeu(); anlInit();
+  if(!lodE('view-sb')) return;
+  if(!SBA.klar){
+    SBA.klar = true; sbByg(); SB_GAET.forEach(pfasGaetFokus);
+    if(sbOpg === null) sbNyOpg(Math.max(0, SB_OPG.findIndex((q, i) => !sbOpgLoest.has(i))));
+    sbRenderPH(); sbRenderMol(); sbStUd(); sbRenderFort(); sbFoOpg(); sbSiUd(); sbAnOpg(); sbNeuUd();
+    lodE('view-sb').addEventListener('click', e => { if(e.composedPath().some(q => q.matches && q.matches('.gaet,.gaet-vent'))) requestAnimationFrame(() => { sbStUd(); lodStart(); }); });
+    window.addEventListener('resize', () => { clearTimeout(SBA.str); SBA.str = setTimeout(() => { if(SBA.klar) lodStart(); }, 120); });
+  }
+  anlInit(); SB_GAET.forEach(gaetInit); lodStart();
 }
 
 /* ============================================================
@@ -18350,178 +18689,6 @@ QZ.push(
  e:"GWP og ODP handler om selve kølemidlet, TEWI om hele anlægget i hele dets levetid — inklusive strømforbruget."}
 );
 
-/* ============================================================
-   SYRE-BASE TRIN 2 — hvad gør et molekyle surt eller basisk?
-   Brinten skal sidde på et STÆRKT elektronegativt atom for at
-   kunne afgives. Sidder den på carbon, bliver den siddende.
-   Og en OH-gruppe er kun en base, hvis den kan rive sig løs
-   som en fri OH⁻-ion.
-============================================================ */
-const SB_MOL = [
- {id:"HCl", navn:"Saltsyre", f:"HCl", art:"syre",
-  el:['H','Cl'], b:[[0,1]], rolle:{0:'sur'},
-  fakta:["1 brintatom — og det er surt","H sidder på klor: Δ elektronegativitet 0,9","Stærk syre: næsten alle molekyler afgiver deres H⁺"],
-  txt:"Brinten sidder på <b>klor</b>, som er langt mere elektronegativt end brint (3,0 mod 2,1). Bindingen bliver så polær, at brinten kan slippe helt som <b>H⁺</b>, når stoffet kommer i vand. Tilbage bliver Cl⁻."},
-
- {id:"H2SO4", navn:"Svovlsyre", f:"H2SO4", art:"syre",
-  el:['S','O','O','O','O','H','H'],
-  b:[[0,1,2],[0,2,2],[0,3],[0,4],[3,5],[4,6]], rolle:{5:'sur',6:'sur'},
-  fakta:["2 brintatomer — begge sure","Begge sidder på et oxygen med enkeltbinding","Derfor skal der 2 NaOH til 1 H₂SO₄"],
-  alt:{
-    navn:"Oktet-strukturen",
-    el:['S','O','O','O','O','H','H'],
-    b:[[0,1],[0,2],[0,3],[0,4],[3,5],[4,6]],
-    ladning:{0:'2+', 1:'–', 2:'–'},
-    rolle:{5:'sur',6:'sur'},
-    txt:`Her er <b>alle fire bindinger enkelte</b>, og så har svovl kun otte elektroner yderst —
-      ædelgas-reglen holder. Til gengæld står der nu <b>ladninger</b> på atomerne: svovl har afgivet
-      to elektroner og er <b>S²⁺</b>, mens de to oxygen uden brint hver har fået en ekstra og er
-      <b>O⁻</b>. Molekylet er stadig neutralt udadtil — 2+ og to gange 1− går op.<br><br>
-      <b>Hvilken af de to er den rigtige?</b> Regner man efter med moderne metoder, ligger virkeligheden
-      tættest på <b>denne</b>: svovl bruger ikke d-orbitaler, som ældre lærebøger ellers forklarer det med.
-      Bindingen til de to oxygen uden brint er dog stærkere og kortere end en almindelig enkeltbinding —
-      så sandheden ligger et sted imellem de to tegninger.<br><br>
-      I praksis bruges <b>dobbeltbindings-tegningen</b> alligevel næsten altid, fordi den er lettere at
-      arbejde med og viser tydeligt, hvilke oxygen der bærer de sure brintatomer. Begge tegninger er
-      accepterede — de er to <b>modeller</b> af det samme molekyle.`
-  },
-  txt:"Begge brintatomer sidder på hver sit <b>oxygen</b>, og begge kan afgives. Derfor kaldes svovlsyre en <b>to-protonsyre</b> — og derfor skal der dobbelt så meget base til at neutralisere den.",
-  note:"<b>De to slags bindinger er ikke tilfældige.</b> De to oxygen med <b>dobbeltbinding</b> har begge deres pladser brugt på svovl — der er ingen plads til brint. De to med <b>enkeltbinding</b> har én plads tilbage, og dér sidder brinten. Man kan altså aflæse direkte på bindingerne, hvor de sure brintatomer sidder.<br><br>Alle stregerne er ganske almindelige <b>elektronpar-bindinger</b> — en dobbeltbinding er bare to par i stedet for ét. Det usædvanlige er <b>antallet</b>: svovl holder på seks par og har dermed 12 elektroner yderst, ikke 8.<br><br>Det må grundstofferne fra <b>3. periode og nedefter</b> godt. Du møder det samme i <b>fosforsyre H₃PO₄</b> (fosfor med fem bindinger), i <b>sulfat SO₄²⁻</b> og i <b>SF₆</b> — isolationsgassen i højspændingsanlæg, som med et GWP på 24.300 (forordning (EU) 2024/573, bilag I, del 3; før 22.800) er den kraftigste drivhusgas overhovedet og reguleres sammen med F-gasserne.<br><br>Carbon, nitrogen, oxygen og fluor fra <b>2. periode</b> kan derimod ikke. Og eftersom stort set alle kølemidler er bygget af netop dem, holder ædelgas-reglen uden undtagelse i alt det, I ellers arbejder med."},
-
- {id:"CH3COOH", navn:"Eddikesyre", f:"CH3COOH", art:"syre",
-  note:"Læg mærke til de to oxygen: det med <b>dobbeltbinding</b> har ingen brint, for begge dets pladser er brugt på carbon. Kun det med <b>enkeltbinding</b> har en plads tilbage til brint — og det er dét brint, der kan afgives.",
-  el:['C','H','H','H','C','O','O','H'],
-  b:[[0,1],[0,2],[0,3],[0,4],[4,5,2],[4,6],[6,7]],
-  rolle:{1:'ikke',2:'ikke',3:'ikke',7:'sur'},
-  fakta:["4 brintatomer — men kun ét er surt","De 3 sidder på carbon og bliver siddende","Det ene sidder på oxygen og kan afgives"],
-  txt:"Det her er det vigtigste eksempel af dem alle. Eddikesyre har <b>fire</b> brintatomer, men kun <b>ét</b> af dem er surt. De tre sidder på et carbon-atom, hvor forskellen i elektronegativitet kun er 0,4 — der slipper brinten aldrig. Det fjerde sidder på et <b>oxygen</b>, og det er kun dét, der afgives som H⁺. Derfor skrives formlen CH₃COOH og ikke C₂H₄O₂: skrivemåden viser, hvilket brintatom der er det sure."},
-
- {id:"H2CO3", navn:"Kulsyre", f:"H2CO3", art:"syre",
-  el:['C','O','O','O','H','H'],
-  b:[[0,1,2],[0,2],[0,3],[2,4],[3,5]], rolle:{4:'sur',5:'sur'},
-  fakta:["Dannes når CO₂ opløses i vand","2 sure brintatomer på oxygen","En svag syre — kun få molekyler afgiver H⁺"],
-  txt:"Når CO₂ opløses i vand, dannes kulsyre. Det er derfor sodavand er svagt sur — og derfor bliver havet surere, når CO₂-indholdet i luften stiger. En <b>svag</b> syre: kun en lille del af molekylerne afgiver deres brint."},
-
- {id:"NaOH", navn:"Natriumhydroxid", f:"NaOH", art:"base",
-  el:['Na','O','H'], b:[[1,2]], ion:[[0,1]], ladning:{0:'+',1:'–'}, rolle:{1:'ohion',2:'ohion'},
-  fakta:["Ion-binding mellem Na⁺ og OH⁻","OH⁻ kan rive sig helt løs i vand","Den frie OH⁻ griber en H⁺ og bliver til vand"],
-  txt:"Natrium og hydroxid holdes sammen af en <b>ion-binding</b>: der er ingen pind imellem dem, kun plus og minus, der trækker i hinanden. Den blå sky viser, at <b>OH⁻</b> er én samlet ion. I vand går de fra hinanden, og den frie <b>OH⁻</b> kan gribe fat i en H⁺ og blive til vand. Det er dét, der gør NaOH til en stærk base."},
-
- {id:"Ca(OH)2", navn:"Calciumhydroxid", f:"Ca(OH)2", art:"base",
-  el:['Ca','O','H','O','H'], b:[[1,2],[3,4]], ion:[[0,1],[0,3]], ladning:{0:'2+',1:'–',3:'–'},
-  rolle:{1:'ohion',2:'ohion',3:'ohion',4:'ohion'},
-  fakta:["To hydroxid-ioner pr. calcium","Kan derfor optage 2 H⁺","Læsket kalk — kalkvandet fra Forsøg II"],
-  txt:"Calcium afgiver to elektroner og holder derfor på <b>to</b> hydroxid-ioner. Begge kan rive sig løs og optage hver sin H⁺ — derfor skal der to saltsyre til at neutralisere én Ca(OH)₂."},
-
- {id:"NH3", navn:"Ammoniak — R717", f:"NH3", art:"base",
-  el:['N','H','H','H'], b:[[0,1],[0,2],[0,3]], rolle:{0:'par'},
-  fakta:["Ingen OH-gruppe overhovedet","Nitrogen har et frit elektronpar","Parret griber en H⁺ → NH₄⁺"],
-  txt:"Ammoniak er en base <b>uden</b> en eneste OH-gruppe. Nitrogen har et <b>frit elektronpar</b>, som ikke bruges til nogen binding — og det kan gribe fat i en H⁺ og holde på den. Så bliver molekylet til ammonium, NH₄⁺. Netop derfor dannes der <b>intet vand</b>, når ammoniak neutraliserer en syre. Og det er samtidig kølemidlet R717."},
-
- {id:"CH4", navn:"Methan", f:"CH4", art:"ingen",
-  el:['C','H','H','H','H'], b:[[0,1],[0,2],[0,3],[0,4]],
-  rolle:{1:'ikke',2:'ikke',3:'ikke',4:'ikke'},
-  fakta:["4 brintatomer — ingen af dem sure","Alle sidder på carbon","Δ elektronegativitet kun 0,4"],
-  txt:"Fire brintatomer, og alligevel er methan <b>hverken syre eller base</b>. Alle fire sidder på carbon, hvor forskellen i elektronegativitet kun er 0,4. Elektronparret deles næsten ligeligt, og brinten har ingen grund til at slippe. <b>Det er ikke nok at indeholde brint for at være en syre.</b>"},
-
- {id:"C3H8", navn:"Propan — R290", f:"C3H8", art:"ingen",
-  el:['C','C','C','H','H','H','H','H','H','H','H'],
-  b:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8],[2,9],[2,10]],
-  rolle:{3:'ikke',4:'ikke',5:'ikke',6:'ikke',7:'ikke',8:'ikke',9:'ikke',10:'ikke'},
-  fakta:["8 brintatomer — ingen af dem sure","Alle sidder på carbon","Kølemiddel R290, ikke en syre"],
-  txt:"Propan er proppet med brint — otte atomer — og er alligevel fuldstændig neutralt. Samme forklaring som methan: alle brintatomer sidder på carbon. Det er værd at holde fast i, når man arbejder med kulbrinte-kølemidler: de er <b>brandfarlige</b>, men de er ikke syrer."},
-
- {id:"C2H5OH", navn:"Ethanol — sprit", f:"C2H5OH", art:"ingen",
-  el:['C','C','O','H','H','H','H','H','H'],
-  b:[[0,1],[1,2],[2,3],[0,4],[0,5],[0,6],[1,7],[1,8]],
-  rolle:{2:'ohkov',3:'ohkov',4:'ikke',5:'ikke',6:'ikke',7:'ikke',8:'ikke'},
-  fakta:["Har en OH-gruppe — men er ikke en base","OH sidder KOVALENT på et carbon","Kan ikke rive sig løs som OH⁻"],
-  txt:"Her er den anden store fælde. Ethanol har en <b>OH-gruppe</b> ligesom natriumhydroxid — men den er bundet <b>kovalent</b> til et carbon-atom, ikke med en ion-binding. Den kan ikke rive sig løs som en fri OH⁻, og brinten på oxygen sidder også for godt fast til at blive afgivet i vand. Derfor er sprit <b>neutralt</b>. <b>En OH-gruppe gør ikke i sig selv et stof basisk — den skal kunne slippe fri som ion.</b>"},
-
- {id:"H2O", navn:"Vand", f:"H2O", art:"begge",
-  el:['O','H','H'], b:[[0,1],[0,2]], rolle:{0:'par',1:'sur',2:'sur'}, par:{0:2},
-  fakta:["Kan både afgive og optage H⁺","Brinten sidder på oxygen","Oxygen har frie elektronpar"],
-  txt:"Vand kan <b>begge dele</b>. Det kan afgive en H⁺ og blive til OH⁻, og det kan optage en H⁺ på oxygens frie elektronpar og blive til H₃O⁺. I rent vand sker begge dele lige meget, og derfor er pH præcis 7. Stoffer, der kan begge dele, kaldes <b>amfolytter</b>."}
-];
-
-const SB_ART = {syre:["SYRE","art-syre"], base:["BASE","art-base"],
-                ingen:["HVERKEN SYRE ELLER BASE","art-ingen"], begge:["BÅDE SYRE OG BASE","art-begge"]};
-const SB_ROLLE_TXT = {
-  sur   :["H⁺ kan afgives","Brinten sidder på et stærkt elektronegativt atom (O, F eller Cl). Bindingen er så polær, at brinten kan slippe som en fri H⁺."],
-  ikke  :["Bliver siddende","Brinten sidder på carbon. Forskellen i elektronegativitet er kun 0,4, så elektronparret deles næsten ligeligt — brinten slipper ikke."],
-  ohion :["OH⁻ frigives","Hydroxid-ionen holdes af en ion-binding og river sig helt løs i vand. Den frie OH⁻ kan optage en H⁺."],
-  ohkov :["OH bliver siddende","Hydroxygruppen (OH) er bundet kovalent til carbon. Den kan ikke rive sig løs som ion — derfor er stoffet ikke en base."],
-  par   :["Frit elektronpar","Et elektronpar, der ikke bruges til nogen binding. Det kan gribe fat i en H⁺ — og det er dét, der gør stoffet basisk."]
-};
-
-let sbMolValgt = 0, sbAltVis = false;
-function sbVaelgMol(i){ sbMolValgt=i; sbAltVis=false; sbRenderMol(); }
-function sbSaetAlt(v){ sbAltVis=v; sbRenderMol(); }
-
-/* figuren til "Syre eller base?": samme tegner som i reaktions-skemaerne. Atomerne står i samme
-   rækkefølge som i SB_MOL, så rolle, par og ladning passer til de samme numre (i propan er brint blot byttet
-   indbyrdes, derfor følger bindingerne med modellen) */
-const SB_FORM = {
-  H2CO3  :() => ({at:rxCarbonat().map(a => rxAt(a.el, ...a.p)).concat(rxAt('H', -2.09, 0.01), rxAt('H', 2.09, 0.01))}),
-  CH3COOH:() => sbFraBind('CH3COOH', -152, 8),
-  C2H5OH :() => sbFraBind('C2H5OH', 140, 12)
-};
-function sbFraBind(id, ry, rx){
-  const m = SB_MOL.find(x => x.id === id);
-  return rxFra3D(kmMolekyle(m.el, m.b, mbRelax(m.el.map(e => ({el:e})), m.b, 3)), ry, rx);
-}
-function sbTegnMol(m, alt){
-  const f = (SB_FORM[m.f] || RX_MODEL[m.f])(), ladning = m.ladning || {};
-  if(!f.b || alt) f.b = m.b.map(b => [b[0], b[1], b[2] || 1]);       /* oktet-strukturen har sine egne bindinger */
-  f.at.forEach((a, i) => { a.q = (ladning[i] || '').replace('–', '−'); a.rolle = (m.rolle || {})[i]; a.par = m.par && m.par[i]; });
-  rxMaal(f);
-  const b = rxTegn(f, Math.min(92, 530/f.b0, 316/f.h0), Math.max(2, Math.min(3, window.devicePixelRatio || 1))), cv = b.cv;
-  cv.className = 'sbm'; cv.style.width = b.b + 'px'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Model af ' + m.navn.toLowerCase());
-  return cv;
-}
-
-function sbRenderMol(){
-  const m=SB_MOL[sbMolValgt];
-  const grupper=[['syre','Syrer'],['base','Baser'],['ingen','Hverken syre eller base'],['begge','Både og']];
-  const lst = document.getElementById('sbMolListe'), skift = document.activeElement && document.activeElement.closest('.sbm-skift');
-  if(lst.children.length) lst.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === sbMolValgt));
-  else lst.innerHTML = grupper.map(([k,lbl])=>{
-    const liste=SB_MOL.map((x,i)=>({x,i})).filter(o=>o.x.art===k);
-    if(!liste.length) return '';
-    return `<div class="sbm-gruppe"><span class="sbm-lbl">${lbl}</span>
-      ${liste.map(o=>`<button data-i="${o.i}" class="mb-task${o.i===sbMolValgt?' on':''}"
-        onclick="sbVaelgMol(${o.i})">${o.x.navn}</button>`).join('')}</div>`;
-  }).join('');
-
-  const [artTxt, artKl]=SB_ART[m.art];
-  const alt = m.alt;
-  const vis = (alt && sbAltVis) ? Object.assign({}, m, alt) : m;
-  const roller=[...new Set(Object.values(vis.rolle||{}))];
-  document.getElementById('sbMolKort').innerHTML = `
-    <div class="sbm-fig">
-      ${alt?`<div class="sbm-skift">
-        <button class="${!sbAltVis?'on':''}" onclick="sbSaetAlt(false)">Som i lærebogen</button>
-        <button class="${sbAltVis?'on':''}" onclick="sbSaetAlt(true)">${alt.navn}</button>
-      </div>`:''}
-    </div>
-    <div class="sbm-info">
-      <div class="sbm-head">
-        <h3>${m.navn}</h3><span class="sbm-formel">${mbFmt(m.f)}</span>
-        <span class="sbm-art ${artKl}">${artTxt}</span>
-      </div>
-      <ul class="sbm-fakta">${m.fakta.map(f=>`<li>${f}</li>`).join('')}</ul>
-      ${(alt && sbAltVis)
-        ? `<div class="sbm-alt"><b>${alt.navn}</b><p>${alt.txt}</p></div>`
-        : `<p class="sbm-txt">${m.txt}</p>${m.note?`<div class="sbm-note">${m.note}</div>`:''}`}
-      <div class="sbm-noegle">
-        ${roller.map(r=>`<div class="sbm-r ${r}">
-            <span class="sbm-r-navn">${SB_ROLLE_TXT[r][0]}</span>
-            <span>${SB_ROLLE_TXT[r][1]}</span></div>`).join('')}
-      </div>
-    </div>`;
-  document.querySelector('#sbMolKort .sbm-fig').appendChild(sbTegnMol(vis, vis !== m));
-  if(skift) document.querySelectorAll('#sbMolKort .sbm-skift button')[sbAltVis ? 1 : 0].focus({preventScroll:true});
-}
 Object.assign(VAPT, {"R452A":[[183.3,0.1007,1.817],[176.5,0.06839,2.728],[169.2,0.04778,3.956],[161.3,0.03417,5.568],[152.7,0.02489,7.634],[143.1,0.01837,10.236],[132.3,0.01368,13.459]],"R507A":[[185.7,0.08865,2.128],[178.4,0.06094,3.144],[170.6,0.04301,4.493],[162.1,0.03101,6.24],[152.7,0.02271,8.453],[142.2,0.01683,11.209],[130.3,0.01253,14.587]]});
 Object.assign(PH, {"R452A":{"Tc":69.4,"dome":[[1.1123,143.2,338.4],[1.1929,145.0,339.3],[1.3267,147.8,340.6],[1.5023,151.1,342.3],[1.7211,154.9,344.1],[1.9875,159.1,346.0],[2.3076,163.5,348.1],[2.6888,168.3,350.3],[3.1396,173.4,352.6],[3.6698,178.8,354.9],[4.2902,184.4,357.3],[5.013,190.3,359.7],[5.8512,196.5,362.1],[6.8194,202.9,364.5],[7.9333,209.6,366.8],[9.2099,216.6,369.1],[10.6677,223.9,371.3],[12.3266,231.5,373.3],[14.2078,239.4,375.1],[16.3345,247.7,376.7],[18.7313,256.4,377.9],[21.425,265.6,378.7],[24.4446,275.5,378.8],[27.8219,286.0,378.0]],"cyc":{"-30|20":[344.8,380.4,227.5,0.10074,1.817,11.451,[353.4,362.2,371.3],31.6,66.7],"-30|30":[344.8,385.5,242.1,0.10074,1.817,14.885,[354.6,364.8,375.2],42.4,80.7],"-30|40":[344.8,390.3,257.4,0.10074,1.817,19.019,[355.8,367.2,378.8],53.2,93.8],"-30|50":[344.8,394.7,273.8,0.10074,1.817,23.938,[356.9,369.5,382.2],64.1,106.3],"-20|20":[350.5,378.2,227.5,0.06839,2.728,11.451,[357.3,364.2,371.2],29.5,56.6],"-20|30":[350.5,383.3,242.1,0.06839,2.728,14.885,[358.6,366.8,375.0],40.4,70.8],"-20|40":[350.5,388.0,257.4,0.06839,2.728,19.019,[359.7,369.1,378.6],51.3,84.2],"-20|50":[350.5,392.3,273.8,0.06839,2.728,23.938,[360.8,371.4,382.0],62.3,96.9],"-10|20":[356.1,376.5,227.5,0.04778,3.956,11.451,[361.1,366.2,371.4],27.9,47.7],"-10|30":[356.1,381.5,242.1,0.04778,3.956,14.885,[362.4,368.8,375.2],38.8,62.2],"-10|40":[356.1,386.1,257.4,0.04778,3.956,19.019,[363.6,371.1,378.7],49.8,75.8],"-10|50":[356.1,390.4,273.8,0.04778,3.956,23.938,[364.7,373.3,382.0],61.0,88.7],"0|20":[361.3,375.1,227.5,0.03417,5.568,11.451,[364.8,368.2,371.7],26.7,39.9],"0|30":[361.3,380.1,242.1,0.03417,5.568,14.885,[366.0,370.7,375.4],37.6,54.5],"0|40":[361.3,384.7,257.4,0.03417,5.568,19.019,[367.2,373.1,378.9],48.7,68.4],"0|50":[361.3,388.9,273.8,0.03417,5.568,23.938,[368.3,375.3,382.2],59.9,81.6],"10|20":[366.2,373.9,227.5,0.02489,7.634,11.451,[368.2,370.1,372.0],25.6,32.8],"10|30":[366.2,378.9,242.1,0.02489,7.634,14.885,[369.4,372.6,375.7],36.6,47.8],"10|40":[366.2,383.4,257.4,0.02489,7.634,19.019,[370.6,374.9,379.2],47.7,61.9],"10|50":[366.2,387.5,273.8,0.02489,7.634,23.938,[371.7,377.1,382.4],58.9,75.3],"20|30":[370.7,377.7,242.1,0.01837,10.236,14.885,[372.4,374.2,375.9],35.5,41.6],"20|40":[370.7,382.2,257.4,0.01837,10.236,19.019,[373.6,376.5,379.3],46.7,56.0],"20|50":[370.7,386.3,273.8,0.01837,10.236,23.938,[374.7,378.6,382.5],58.1,69.6],"30|40":[374.4,380.7,257.4,0.01368,13.459,19.019,[376.0,377.6,379.2],45.6,50.5],"30|50":[374.4,384.8,273.8,0.01368,13.459,23.938,[377.1,379.7,382.3],57.0,64.4]}},"R507A":{"Tc":65.1,"dome":[[1.1011,141.2,337.1],[1.1771,143.0,337.9],[1.303,145.8,339.2],[1.4675,149.1,340.8],[1.6715,152.8,342.5],[1.9189,157.0,344.4],[2.2147,161.4,346.4],[2.5656,166.2,348.5],[2.9788,171.2,350.7],[3.4629,176.6,353.0],[4.0275,182.1,355.3],[4.6831,188.0,357.6],[5.4413,194.1,359.9],[6.3151,200.5,362.3],[7.3183,207.1,364.5],[8.4665,214.1,366.8],[9.7763,221.3,368.9],[11.2661,228.8,370.9],[12.9557,236.7,372.7],[14.8671,245.0,374.3],[17.0245,253.6,375.6],[19.4547,262.8,376.4],[22.1882,272.5,376.7],[25.2605,283.0,376.1],[28.7153,294.7,374.0],[32.6119,308.4,368.9]],"cyc":{"-30|20":[345.9,378.6,228.6,0.08865,2.128,11.218,[353.8,362.0,370.3],26.8,57.4],"-30|30":[345.9,383.8,243.8,0.08865,2.128,14.6,[355.1,364.6,374.2],37.8,71.4],"-30|40":[345.9,388.6,260.0,0.08865,2.128,18.696,[356.3,367.1,377.9],48.9,84.7],"-30|50":[345.9,393.1,277.4,0.08865,2.128,23.612,[357.5,369.4,381.4],60.2,97.3],"-20|20":[351.5,376.5,228.6,0.06094,3.144,11.218,[357.7,363.9,370.2],24.9,48.0],"-20|30":[351.5,381.6,243.8,0.06094,3.144,14.6,[359.0,366.5,374.1],36.0,62.2],"-20|40":[351.5,386.3,260.0,0.06094,3.144,18.696,[360.2,369.0,377.7],47.2,75.7],"-20|50":[351.5,390.7,277.4,0.06094,3.144,23.612,[361.3,371.3,381.2],58.6,88.6],"-10|20":[357.0,374.8,228.6,0.04301,4.493,11.218,[361.4,365.9,370.3],23.5,39.7],"-10|30":[357.0,379.9,243.8,0.04301,4.493,14.6,[362.7,368.4,374.2],34.6,54.2],"-10|40":[357.0,384.6,260.0,0.04301,4.493,18.696,[363.9,370.9,377.8],45.9,68.0],"-10|50":[357.0,388.9,277.4,0.04301,4.493,23.612,[365.0,373.1,381.1],57.3,81.1],"0|20":[362.1,373.4,228.6,0.03101,6.24,11.218,[364.9,367.8,370.6],22.3,32.4],"0|30":[362.1,378.4,243.8,0.03101,6.24,14.6,[366.2,370.3,374.4],33.4,47.2],"0|40":[362.1,383.1,260.0,0.03101,6.24,18.696,[367.4,372.7,377.9],44.8,61.2],"0|50":[362.1,387.3,277.4,0.03101,6.24,23.612,[368.5,374.9,381.2],56.3,74.6],"10|20":[366.7,372.2,228.6,0.02271,8.453,11.218,[368.1,369.5,370.8],21.2,25.9],"10|30":[366.7,377.1,243.8,0.02271,8.453,14.6,[369.4,372.0,374.6],32.4,40.9],"10|40":[366.7,381.7,260.0,0.02271,8.453,18.696,[370.5,374.3,378.1],43.8,55.2],"10|50":[366.7,385.9,277.4,0.02271,8.453,23.612,[371.7,376.5,381.3],55.5,68.8],"20|30":[370.8,375.8,243.8,0.01683,11.209,14.6,[372.1,373.3,374.5],31.3,35.3],"20|40":[370.8,380.3,260.0,0.01683,11.209,18.696,[373.2,375.6,378.0],42.8,49.8],"20|50":[370.8,384.4,277.4,0.01683,11.209,23.612,[374.3,377.8,381.1],54.5,63.7],"30|40":[374.1,378.6,260.0,0.01253,14.587,18.696,[375.2,376.4,377.5],41.6,44.8],"30|50":[374.1,382.7,277.4,0.01253,14.587,23.612,[376.3,378.4,380.6],53.5,58.9]}}});
 
@@ -25795,6 +25962,33 @@ korr:{
        f:"Varme får det til at gå hurtigere, men er ikke en betingelse. Rust dannes fint ved 5 °C, bare der er vand og ilt."}],
     efter:"Skift mellem tørt, fugtigt og saltvand i modellen nedenfor."
   },
+  sbph:{
+    spm:"pH i en brine er faldet fra 9 til 7. Hvor mange gange flere H⁺ er der nu?",
+    svar:[
+      {t:"2 gange flere", ok:false, f:"Tallet er faldet med 2, men hvert trin er en faktor 10."},
+      {t:"20 gange flere", ok:false, f:"Det er tæt på tanken, men to trin er 10 · 10 og ikke 10 + 10."},
+      {t:"100 gange flere", ok:true, f:"Rigtigt. Hvert trin er en faktor 10, og 10 · 10 = 100."},
+      {t:"Lige så mange, for 7 er neutralt", ok:false, f:"Neutralt betyder, at der er lige mange H⁺ og OH⁻. Der er stadig kommet mange flere H⁺, end der var ved pH 9."}],
+    efter:"Klik på 9 og derefter 7, og tæl klodserne ud for H⁺."
+  },
+  sbstyrke:{
+    spm:"Du har 100 mL saltsyre og 100 mL eddikesyre, begge 0,1 M. Hvilken skal der mest NaOH til at neutralisere?",
+    svar:[
+      {t:"Saltsyren, for den er stærk", ok:false, f:"Der er flest frie H⁺ i saltsyren lige nu. Men eddikesyren bliver ved med at afgive flere, når basen tager dem."},
+      {t:"Eddikesyren, for den er svag", ok:false, f:"Den er svag, men der er lige så mange molekyler i den som i saltsyren."},
+      {t:"De skal have lige meget", ok:true, f:"Rigtigt. Der er lige mange molekyler i de to glas, og hvert af dem kan afgive ét H⁺."},
+      {t:"Eddikesyre kan ikke neutraliseres", ok:false, f:"Det kan den godt. En svag syre afgiver også sine H⁺, når der er en base til at tage dem."}],
+    efter:"Træk i skyderen, og se, hvornår de to glas når over 7."
+  },
+  sbmoed:{
+    spm:"Du blander lige meget saltsyre og natriumhydroxid. Hvad er der i glasset bagefter?",
+    svar:[
+      {t:"Fast salt på bunden", ok:false, f:"Der er salt i, men det er opløst. Der er rigeligt med vand til at holde ionerne fri af hinanden."},
+      {t:"Na⁺ og Cl⁻ i vand", ok:true, f:"Rigtigt. H₃O⁺ og OH⁻ er blevet til vand, og Na⁺ og Cl⁻ svømmer stadig frit rundt."},
+      {t:"HCl og NaOH ved siden af hinanden", ok:false, f:"Nej. H₃O⁺ og OH⁻ reagerer, så snart de mødes."},
+      {t:"Kun rent vand", ok:false, f:"Der bliver dannet vand, men Na⁺ og Cl⁻ er der også stadig."}],
+    efter:"Tryk på »Afspil hele forløbet«, og følg Na⁺ og Cl⁻."
+  },
   ph:{
     spm:"Du har 1 mL stærk syre med pH 1 og blander den med 9 mL vand. Hvad tror du, pH bliver?",
     svar:[
@@ -27326,599 +27520,6 @@ function rgMaerkat(alleLoest){
 }
 
 
-/* ============================================================
-   NEUTRALISATION SOM KOREOGRAFERET LOOP
-   Ikke en partikel-simulation, men en fast fortælling på en
-   tidslinje. Den kører ens hver gang, så man kan pege på
-   skærmen og sige "der" — og spole tilbage til netop det sted.
-============================================================ */
-
-/* ============================================================
-   TRIN 3 — HVAD SKER DER, NÅR SYRE MØDER BASE?
-   Partikel-simulation. Ionerne bevæger sig frit, vandet
-   hydratiserer dem, og reaktionen sker, når H⁺ og OH⁻ mødes.
-   Den vigtigste pointe er, at saltet IKKE dannes som krystal
-   med det samme: ionerne svømmer frit rundt i vandet, og først
-   når vandet fordamper, sætter de sig sammen i et gitter.
-============================================================ */
-/* ============================================================
-   TRIN 3 — SYRE MØDER BASE
-   To billeder pr. trin: et OVERSIGTSBILLEDE, der viser den store
-   sammenhæng, og en ZOOM, der viser trinnets ene pointe isoleret
-   med ganske få molekyler. Erfaringen fra de tidligere forsøg er,
-   at én animation, der skal vise alt på én gang, bliver rodet —
-   uanset hvor godt fysikken virker.
-============================================================ */
-const NEU_FASE = [
-  {navn:"Før blandingen",
-   kort:"Begge stoffer er allerede spaltet i ioner",
-   txt:"Syren og basen står hver for sig. Begge er <b>opløst i vand</b>, og derfor er de allerede spaltet i ioner — syren har afgivet sin <b>H⁺</b>, og basen har sluppet sin <b>OH⁻</b>. Det er ionerne, ikke molekylerne, der senere møder hinanden.",
-   zoom:"Se, hvordan vandet vender sig <b>forskelligt</b> om de to ioner. Vand er polært: oxygen-siden er svagt negativ (δ−), brint-siden svagt positiv (δ+). Derfor vender oxygen ind mod den <b>positive</b> ion og brinterne ind mod den <b>negative</b>.<br><br><span class=\"neu-note\"><b>En forenkling:</b> en fri H⁺ er bare en proton, og den findes ikke alene i vand — den sætter sig straks på et vandmolekyle og bliver til <b>H₃O⁺</b>. Vi tegner den som H⁺, fordi det gør reaktionen lettere at følge.</span>"},
-  {navn:"Hældes sammen og reagerer",
-   kort:"H⁺ + OH⁻ → H₂O",
-   txt:"Nu blandes de fire slags ioner. <b>H⁺ og OH⁻ finder hinanden</b> og danner vand — det er hele reaktionen. De to andre ioner laver ikke noget som helst; de driver rundt i vandet og bliver til sidst til saltet.",
-   zoom:"Her er reaktionen alene: én <b>H⁺</b> og én <b>OH⁻</b>. Den positive brintion tiltrækkes af hydroxid-ionens negative ladning, og sammen bliver de til ét neutralt <b>H₂O</b>-molekyle."},
-  {navn:"Efter reaktionen",
-   kort:"Saltet er dannet — men usynligt",
-   txt:"Tilbage er der <b>vand</b> og to slags ioner, der stadig svømmer frit rundt. De to ioner <b>er</b> saltet — men der er endnu ikke noget saltkrystal. Væsken er nu neutral, fordi de sure og de basiske ioner er brugt op.",
-   zoom:"Her er begge saltets ioner med hver sin <b>kappe af vandmolekyler</b>. Læg mærke til, at vandet vender <b>modsat</b> om dem: oxygen ind mod den positive, brint ind mod den negative. Det er de to kapper, der forhindrer ionerne i at mødes igen — og derfor saltet bliver ved med at være opløst. De grå streger mellem vandmolekylerne er <b>hydrogenbindinger</b>."},
-  {navn:"Hvis vandet fordamper",
-   kort:"Nu kan man se saltet",
-   txt:"Når vandet forsvinder, har ionerne ikke længere plads til at svømme rundt. Så trækker de positive og negative sammen i et <b>krystalgitter</b> — og nu kan man endelig se saltet.",
-   zoom:"Et vandmolekyle skal først <b>rive sig løs</b> fra hydrogenbindingerne til sine naboer, før det kan slippe væk. Det koster energi — og det er derfor, vand har så <b>høj fordampningsvarme</b>. Præcis den egenskab udnytter et kølemiddel i fordamperen."}
-];
-
-let neuFase=0, neuRaf=0, neuUr=0, neuSidst=0;
-let neuForhold={syre:2, base:2};
-
-/* SVG kan ikke gengive HTML-tags, så formlerne skrives med unicode-sænkning */
-function neuFmt(f){
-  const sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
-  return String(f).replace(/([A-Za-z\)])(\d+)/g,(m,a,d)=>a+d.split('').map(c=>sub[c]).join(''));
-}
-function neuSaetFase(f){ neuFase=f; neuTegnAlt(); }
-function neuNaeste(){ neuSaetFase(Math.min(3, neuFase+1)); }
-function neuForfra(){ neuSaetFase(0); }
-
-/* ---------- byggeklodser ---------- */
-
-/* et vandmolekyle: bøjet, med markeret polaritet. gr = grader, 0 = O nedad */
-function nwVand(x,y,gr,vis){
-  return `<g transform="translate(${x},${y}) rotate(${gr})">
-    <line x1="0" y1="0" x2="-12.5" y2="-10" stroke="#8fa6c6" stroke-width="3"/>
-    <line x1="0" y1="0" x2="12.5" y2="-10" stroke="#8fa6c6" stroke-width="3"/>
-    <circle cx="-12.5" cy="-10" r="8" fill="#fff" stroke="rgba(6,14,24,.6)" stroke-width="1"/>
-    <circle cx="12.5" cy="-10" r="8" fill="#fff" stroke="rgba(6,14,24,.6)" stroke-width="1"/>
-    <circle r="14" fill="#e8533f" stroke="rgba(6,14,24,.6)" stroke-width="1.2"/>
-    <text text-anchor="middle" dominant-baseline="central" font-size="13"
-          font-family="Georgia,serif" font-weight="700" fill="#fff">O</text>
-    <text x="-12.5" y="-10" text-anchor="middle" dominant-baseline="central" font-size="9"
-          font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">H</text>
-    <text x="12.5" y="-10" text-anchor="middle" dominant-baseline="central" font-size="9"
-          font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">H</text>
-    ${vis?`<text x="0" y="21" text-anchor="middle" font-size="9.5" fill="#ff9d83">δ−</text>
-       <text x="0" y="-23" text-anchor="middle" font-size="9.5" fill="#9fd0ff">δ+</text>`:''}
-  </g>`;
-}
-/* Hydroxid tegnet som en rigtig model: ét oxygen med ét brint og de tre
-   frie elektronpar. Det er ét af parrene, brintionen sætter sig på — og
-   derfor bliver OH⁻ til H₂O uden at oxygenet skifter ud. */
-function nwHydroxid(cx, cy, gr, fremhaevPar){
-  const S=1.45;                                    // stor nok til en projektor
-  /* Oxygen i OH⁻ har fire elektronpar-domæner: ét bindende til brintet og
-     tre frie. De fordeles jævnt hele vejen rundt, så brintet ikke lander
-     oven i et af parrene. Brintet sidder opad, parrene ved 90°, 190° og 350°. */
-  const parVink=[90, 190, 350];
-  let g='';
-  parVink.forEach((v,i)=>{
-    const a=(v+gr)*Math.PI/180;
-    const px=Math.cos(a)*30*S, py=Math.sin(a)*30*S;
-    const lys = (fremhaevPar===i);
-    const kl = lys ? '#f1c75e' : '#9fd0ff';
-    /* Et elektronpar er to prikker ved siden af hinanden. Det par, protonen
-       binder sig til, får en ring om sig, så man kan se præcis hvilket. */
-    if(lys) g+=`<circle cx="${(cx+px).toFixed(1)}" cy="${(cy+py).toFixed(1)}" r="17"
-                  fill="rgba(241,199,94,.16)" stroke="#f1c75e" stroke-width="1.4"/>`;
-    [-7,7].forEach(off=>{
-      const ox=Math.cos(a+Math.PI/2)*off, oy=Math.sin(a+Math.PI/2)*off;
-      g+=`<circle cx="${(cx+px+ox).toFixed(1)}" cy="${(cy+py+oy).toFixed(1)}"
-            r="${lys?5.5:4.4}" fill="${kl}" opacity="${lys?1:.85}"/>`;
-    });
-  });
-  // brintet sidder i den fjerde retning, fri af alle tre par
-  const ah=(270+gr)*Math.PI/180;
-  const hx=cx+Math.cos(ah)*26*S, hy=cy+Math.sin(ah)*26*S;
-  g+=`<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}"
-        stroke="#8fa6c6" stroke-width="4"/>`;
-  g+=`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="11.5" fill="#fff"
-        stroke="rgba(6,14,24,.6)" stroke-width="1"/>`;
-  g+=`<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-        font-size="12" font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">H</text>`;
-  g+=`<circle cx="${cx}" cy="${cy}" r="21" fill="#e8533f" stroke="rgba(6,14,24,.6)" stroke-width="1.2"/>`;
-  g+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="18"
-        font-family="Georgia,serif" font-weight="700" fill="#fff">O</text>`;
-  g+=`<text x="${cx+27}" y="${cy-23}" font-size="15" font-weight="700" fill="#5ad19a">−</text>`;
-  return g;
-}
-/* Ammoniak: nitrogen med tre brint og ÉT frit elektronpar. Netop det par
-   er grunden til, at NH₃ er basisk — den kan optage en brintion uden at
-   have en OH⁻ at give fra sig. */
-function nwAmmoniak(cx, cy, gr, fremhaev){
-  const S=1.45;
-  let g='';
-  const a=(gr)*Math.PI/180;
-  const px=Math.cos(a)*30*S, py=Math.sin(a)*30*S;
-  if(fremhaev) g+=`<circle cx="${(cx+px).toFixed(1)}" cy="${(cy+py).toFixed(1)}" r="17"
-                     fill="rgba(241,199,94,.16)" stroke="#f1c75e" stroke-width="1.4"/>`;
-  [-7,7].forEach(off=>{
-    const ox=Math.cos(a+Math.PI/2)*off, oy=Math.sin(a+Math.PI/2)*off;
-    g+=`<circle cx="${(cx+px+ox).toFixed(1)}" cy="${(cy+py+oy).toFixed(1)}"
-          r="${fremhaev?5.5:4.4}" fill="${fremhaev?'#f1c75e':'#9fd0ff'}"/>`;
-  });
-  [110,230,350].forEach(v=>{                    // tre brint
-    const b=(v+gr)*Math.PI/180;
-    const hx=cx+Math.cos(b)*26*S, hy=cy+Math.sin(b)*26*S;
-    g+=`<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}"
-          stroke="#8fa6c6" stroke-width="4"/>`;
-    g+=`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="11.5" fill="#fff"
-          stroke="rgba(6,14,24,.6)" stroke-width="1"/>`;
-    g+=`<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-          font-size="12" font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">H</text>`;
-  });
-  g+=`<circle cx="${cx}" cy="${cy}" r="21" fill="#5b7cfa" stroke="rgba(6,14,24,.6)" stroke-width="1.2"/>`;
-  g+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="18"
-        font-family="Georgia,serif" font-weight="700" fill="#fff">N</text>`;
-  return g;
-}
-
-/* Ammonium: samme nitrogen, men nu med fire brint. Det frie elektronpar er
-   brugt til den nye binding, og derfor er ionen positiv. */
-function nwAmmonium(cx, cy){
-  const S=1.45;
-  let g='';
-  [45,135,225,315].forEach(v=>{
-    const b=v*Math.PI/180;
-    const hx=cx+Math.cos(b)*26*S, hy=cy+Math.sin(b)*26*S;
-    g+=`<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}"
-          stroke="#8fa6c6" stroke-width="4"/>`;
-    g+=`<circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="11.5" fill="#fff"
-          stroke="rgba(6,14,24,.6)" stroke-width="1"/>`;
-    g+=`<text x="${hx.toFixed(1)}" y="${hy.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-          font-size="12" font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">H</text>`;
-  });
-  g+=`<circle cx="${cx}" cy="${cy}" r="21" fill="#5b7cfa" stroke="rgba(6,14,24,.6)" stroke-width="1.2"/>`;
-  g+=`<text x="${cx}" y="${cy}" text-anchor="middle" dominant-baseline="central" font-size="18"
-        font-family="Georgia,serif" font-weight="700" fill="#fff">N</text>`;
-  g+=`<text x="${cx+34}" y="${cy-30}" font-size="16" font-weight="700" fill="#c084fc">+</text>`;
-  return g;
-}
-
-/* Brintionen er en BAR proton — ingen elektroner, ingen sky omkring sig.
-   Derfor tegnes den lille og uden skal. */
-function nwProton(cx, cy, puls){
-  const r=11*(puls||1);
-  return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}"
-            fill="#e8533f" stroke="#ff9d83" stroke-width="1.4"/>
-          <text x="${cx.toFixed(1)}" y="${(cy+0.5).toFixed(1)}" text-anchor="middle"
-            dominant-baseline="central" font-size="${(12*(puls||1)).toFixed(1)}"
-            font-family="Georgia,serif" font-weight="700" fill="#fff">+</text>`;
-}
-
-/* en ion som farvet kugle */
-function nwIon(x,y,txt,farve,r){
-  r=r||(txt.length>3?20:txt.length>2?17:15);
-  return `<g transform="translate(${x},${y})">
-    <circle r="${r}" fill="${farve}" stroke="rgba(6,14,24,.6)" stroke-width="1.3"/>
-    <text text-anchor="middle" dominant-baseline="central" font-size="${(r*0.66).toFixed(1)}"
-          font-family="Georgia,serif" font-weight="700" fill="#0d1b2a">${txt}</text></g>`;
-}
-/* stiplet binding mellem to punkter, forkortet i begge ender */
-function nwBinding(x1,y1,x2,y2,kl,ind1,ind2){
-  const d=Math.hypot(x2-x1,y2-y1)||1, ux=(x2-x1)/d, uy=(y2-y1)/d;
-  return `<line x1="${(x1+ux*ind1).toFixed(1)}" y1="${(y1+uy*ind1).toFixed(1)}"
-                x2="${(x2-ux*ind2).toFixed(1)}" y2="${(y2-uy*ind2).toFixed(1)}"
-          stroke="${kl}" stroke-width="1.8" stroke-dasharray="4 3" opacity=".8"/>`;
-}
-/* en ion med sin vandkappe — n vandmolekyler jævnt fordelt */
-function nwHydratiseret(cx,cy,txt,farve,q,n,drej,bindinger){
-  let s='', R=54;
-  const pos=[];
-  for(let i=0;i<n;i++){
-    const a=drej + (i/n)*2*Math.PI;
-    const x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
-    pos.push({x,y,a});
-    /* Molekylet tegnes med O-siden pegende mod (rot + 180°). Vandet ligger i
-       retning a fra ionen, så fra vandet mod ionen er retningen a+π.
-       O ind mod PLUS  → rot+π = a+π → rot = a
-       H ind mod MINUS → rot   = a+π */
-    const gr=(q>0 ? a : a+Math.PI)*180/Math.PI + 90;
-    s+=nwVand(x.toFixed(1), y.toFixed(1), gr.toFixed(1), true);
-  }
-  let f='';
-  pos.forEach(p=>{
-    const kl = q>0 ? '#9fd0ff' : '#5ad19a';
-    // fra vandets rette ende ind mod ionen
-    const gr=(q>0 ? p.a+Math.PI : p.a);
-    const fx = q>0 ? p.x : p.x+Math.cos(gr+Math.PI/2)*10;
-    const fy = q>0 ? p.y : p.y+Math.sin(gr+Math.PI/2)*10;
-    f+=nwBinding(fx,fy,cx,cy,kl,12,18);
-  });
-  if(bindinger){                       // hydrogenbindinger mellem nabovandene
-    for(let i=0;i<n;i++){
-      const a=pos[i], b=pos[(i+1)%n];
-      if(n<3) break;
-      f+=nwBinding(a.x,a.y,b.x,b.y,'#cbd5e1',20,20);
-    }
-  }
-  return f + s + nwIon(cx,cy,txt,farve);
-}
-
-/* ---------- OVERSIGTSBILLEDET: den store sammenhæng ---------- */
-function neuOversigt(){
-  const sy=SB_SYRER[sbSyre], ba=SB_BASER[sbBase];
-  const W=980, H=210;
-  // Luftrummet over vandet er kun nødvendigt i sidste fase, hvor dampen
-  // stiger op. Ellers skal vandet fylde billedet.
-  const yV = neuFase===3 ? 78 : 52, yB=H-26;
-  let s='';
-
-  /* Hvor ionerne lander i et kar — beregnes med samme formel som spred(),
-     så baggrundsvandet kan holde sig fri af dem. */
-  const ionPladser=(x0,x1,antal)=>{
-    const kol=Math.ceil(antal/2), ud=[];
-    for(let i=0;i<antal;i++){
-      const c=i%kol, r=Math.floor(i/kol);
-      ud.push({x:x0+22+(x1-x0-44)*((c+0.5)/kol),
-               y:yV+18+(yB-yV-36)*(antal<=kol?0.5:(r+0.5)/2)});
-    }
-    return ud;
-  };
-  const kar=(x0,x1,fyld,stroke,label,labelKl,karIoner)=>{
-    let g=`<rect x="${x0}" y="34" width="${x1-x0}" height="${H-58}" rx="10"
-             fill="${fyld}" stroke="${stroke}"/>`;
-    g+=`<rect x="${x0+2}" y="${yV}" width="${x1-x0-4}" height="${yB-yV}" rx="7"
-          fill="rgba(63,169,245,.11)"/>`;
-    g+=`<line x1="${x0+2}" y1="${yV}" x2="${x1-2}" y2="${yV}" stroke="rgba(63,169,245,.45)" stroke-width="1.4"/>`;
-    /* Vandmolekyler i baggrunden — de er der hele tiden, stofferne er jo
-       opløst. Pladser, hvor der står en ion, springes over: med et ulige antal
-       ioner flytter søjlerne sig, og så landede vandet oven i dem. */
-    if(neuFase<2 && karIoner){
-      const kolB=Math.max(4, Math.round((x1-x0)/92)), raekB=2;
-      for(let r=0;r<raekB;r++) for(let c=0;c<kolB;c++){
-        const x=x0+20+(x1-x0-40)*((c+0.5+(r?0.5:0))/kolB);
-        // Ionerne ligger i to rækker midt i karret; vandet lægges OVER og
-        // UNDER dem, ellers falder rækkerne sammen og alt bliver blokeret.
-        const y = r ? yB-20 : yV+20;
-        if(x > x1-30) continue;
-        if(karIoner.some(o=>Math.pow((o.x-x)/40,2)+Math.pow((o.y-y)/26,2) < 1)) continue;
-        g+=`<g opacity=".16">${nwVand(x.toFixed(1), y.toFixed(1), ((c*97+r*53)%360).toFixed(0), false)}</g>`;
-      }
-    }
-    g+=`<text x="${(x0+x1)/2}" y="24" text-anchor="middle" font-size="11" fill="${labelKl}">${label}</text>`;
-    return g;
-  };
-  /* fordel n mærker jævnt i et kar */
-  const spred=(x0,x1,liste)=>{
-    let g='';
-    const kol=Math.ceil(liste.length/2);
-    liste.forEach((it,i)=>{
-      const c=i%kol, r=Math.floor(i/kol);
-      const x=x0+22+(x1-x0-44)*((c+0.5)/kol);
-      // en let lodret variation, så rækkerne ikke ligner en opstilling
-      const vip=((i*37)%11-5)*1.6;
-      const y=yV+18+(yB-yV-36)*(liste.length<=kol?0.5:(r+0.5)/2)+vip;
-      g+=nwIon(Math.min(x, x1-30).toFixed(1), y.toFixed(1), it.t, it.f);
-    });
-    return g;
-  };
-
-  const nH=sy.nH||1, nOH=ba.ingenVand?1:(ba.nOH||1);
-  const fmul=(x,y)=>{const g=(p,q)=>q?g(q,p%q):p; return x*y/g(x,y);};
-  const fael=fmul(nH,nOH), gange=fael===1?3:2;
-  const nIon=fael*gange, nSyre=fael/nH*gange, nBase=fael/nOH*gange;
-  neuForhold={syre:nSyre, base:nBase};
-
-  const Hion={t:'H⁺',f:'#e8533f'}, OHion={t:ba.ingenVand?'NH₃':'OH⁻',f:ba.ingenVand?'#7be0c4':'#5ad19a'};
-  const An={t:sy.ion.ion,f:'#3fa9f5'}, Ka={t:ba.ingenVand?'NH₄⁺':ba.ion.ion,f:'#c084fc'};
-
-  if(neuFase===0){
-    const v=[], b=[];
-    for(let i=0;i<nIon;i++) v.push(Hion);
-    for(let i=0;i<nSyre;i++) v.push(An);
-    for(let i=0;i<nIon;i++) b.push(OHion);
-    for(let i=0;i<nBase;i++) b.push(Ka);
-    s+=kar(14, W/2-12, 'rgba(232,83,63,.06)', 'rgba(232,83,63,.34)', 'SYRE · '+neuFmt(sy.f), '#ff9d83',
-              ionPladser(14, W/2-12, v.length));
-    s+=kar(W/2+12, W-14, 'rgba(63,169,245,.06)', 'rgba(63,169,245,.34)', 'BASE · '+neuFmt(ba.f), '#9fd0ff',
-              ionPladser(W/2+12, W-14, b.length));
-    s+=spred(14, W/2-12, v);
-    s+=spred(W/2+12, W-14, b);
-  } else if(neuFase===1){
-    const alle=[];
-    for(let i=0;i<nIon;i++){ alle.push(Hion); alle.push(An.t?An:An); }
-    const bl=[];
-    for(let i=0;i<nIon;i++){ bl.push(Hion); bl.push(OHion); }
-    for(let i=0;i<nSyre;i++) bl.push(An);
-    for(let i=0;i<nBase;i++) bl.push(Ka);
-    s+=kar(14, W-14, 'rgba(63,169,245,.05)', 'rgba(63,169,245,.32)', 'HÆLDT SAMMEN', '#9fd0ff',
-              ionPladser(14, W-14, bl.length));
-    s+=spred(14, W-14, bl);
-    /* Ring om de par, der faktisk reagerer: H⁺ og OH⁻ står som naboer i den
-       øverste række, så ringen skal ligge midt mellem to nabo-celler. */
-    const kol=Math.ceil(bl.length/2);
-    const x0=14+22, bredde=W-28-44, celle=bredde/kol;
-    for(let i=0;i+1<Math.min(bl.length,kol);i+=2){
-      if(bl[i]!==Hion || bl[i+1]!==OHion) continue;
-      const xa=x0+bredde*((i+0.5)/kol), xb=x0+bredde*((i+1.5)/kol);
-      const y=yV+18+(yB-yV-36)*(bl.length<=kol?0.5:0.25);
-      s+=`<ellipse cx="${((xa+xb)/2).toFixed(1)}" cy="${y.toFixed(1)}"
-            rx="${((xb-xa)/2+26).toFixed(1)}" ry="30" fill="none"
-            stroke="#f1c75e" stroke-width="1.7" stroke-dasharray="5 4" opacity=".65"/>`;
-    }
-    s+=`<text x="${W/2}" y="${yB+18}" text-anchor="middle" font-size="10" fill="#f1c75e">
-          de ringede par reagerer og bliver til vand</text>`;
-  } else if(neuFase===2){
-    /* Flet anioner og kationer. Ligger alle Cl⁻ i én række og alle Na⁺ i den
-       næste, står de parvis over hinanden og ligner ionpar — stik modsat
-       pointen om, at de svømmer frit hver for sig. */
-    const an0=[], ka0=[];
-    for(let i=0;i<nSyre;i++) an0.push(An);
-    for(let i=0;i<nBase;i++) ka0.push(Ka);
-    const bl=[];
-    for(let i=0;i<Math.max(an0.length,ka0.length);i++){
-      if(an0[i]) bl.push(an0[i]);
-      if(ka0[i]) bl.push(ka0[i]);
-    }
-    s+=kar(14, W-14, 'rgba(63,169,245,.05)', 'rgba(63,169,245,.32)', 'IONERNE SVØMMER FRIT RUNDT — DER ER INTET KRYSTAL', '#9fd0ff');
-    s+=spred(14, W-14, bl);
-    const kol2=Math.ceil(bl.length/2), x02=14+22, br2=W-28-44;
-    /* Det svage baggrundsvand — det er der hele tiden, ligesom i de foregående
-       trin. Det lægges ud i et jævnt gitter over hele karret, og pladser, der
-       er optaget af en ion eller af reaktionens eget vand, springes over. */
-    {
-      const optaget=[];
-      // ionernes pladser
-      for(let c=0;c<kol2;c++) for(let r=0;r<2;r++)
-        optaget.push({x:x02+br2*((c+0.5)/kol2), y:yV+18+(yB-yV-36)*((r+0.5)/2)});
-      // reaktionsvandets pladser
-      for(let i=0;i+1<kol2;i++)
-        optaget.push({x:x02+br2*((i+1)/kol2), y:(yV+yB)/2});
-      /* To rækker som i de foregående trin, med den nederste forskudt en halv
-         celle — ellers står molekylerne i lodrette søjler og ser opstillede ud. */
-      const kolB=7, raekB=2;
-      for(let r=0;r<raekB;r++) for(let c=0;c<kolB;c++){
-        const x=x02+4+(br2-8)*((c+0.5+(r?0.5:0))/kolB);
-        const y=yV+22+(yB-yV-44)*(r?0.82:0.18);
-        if(x > x02+br2-16) continue;
-        if(optaget.some(o=>Math.pow((o.x-x)/44,2)+Math.pow((o.y-y)/28,2) < 1)) continue;
-        s+=`<g opacity=".15">${nwVand(x.toFixed(1), y.toFixed(1), ((c*67+r*113)%360).toFixed(0), false)}</g>`;
-      }
-    }
-    /* Vandet fra reaktionen står tydeligt i midten af mellemrummene, med
-       δ-mærkerne synlige — det er reaktionens produkt. */
-    for(let i=0;i+1<kol2;i++){
-      const xa=x02+br2*((i+0.5)/kol2), xb=x02+br2*((i+1.5)/kol2);
-      s+=nwVand(((xa+xb)/2).toFixed(1), ((yV+yB)/2).toFixed(1), ((i*73)%360).toFixed(0), true);
-    }
-    s+=`<text x="${W/2}" y="${yB+18}" text-anchor="middle" font-size="10" fill="#8fa6c6">
-          ionerne er saltet — men de sidder ikke sammen, så man kan ikke se det som salt</text>`;
-  } else {
-    s+=kar(14, W-14, 'rgba(241,199,94,.05)', 'rgba(241,199,94,.32)', 'VANDET ER FORDAMPET — SALTET ER TILBAGE', '#f1c75e');
-    // damp på vej ud
-    for(let i=0;i<5;i++)
-      s+=`<g opacity="${(0.5-i*0.08).toFixed(2)}">${nwVand(150+i*160, 56-i*4, (i*47)%360, false)}</g>`;
-    // krystallen
-    const an=[], ka=[];
-    for(let i=0;i<nSyre;i++) an.push(An);
-    for(let i=0;i<nBase;i++) ka.push(Ka);
-    const flet=[];
-    for(let i=0;i<Math.max(an.length,ka.length);i++){ if(ka[i])flet.push(ka[i]); if(an[i])flet.push(an[i]); }
-    let kol=Math.ceil(Math.sqrt(flet.length)); if(kol%2===0) kol++;
-    const rk=Math.ceil(flet.length/kol);
-    flet.forEach((it,k)=>{
-      const x=W/2+((k%kol)-(kol-1)/2)*40, y=(yV+yB)/2+(Math.floor(k/kol)-(rk-1)/2)*40;
-      s+=nwIon(x.toFixed(1), y.toFixed(1), it.t, it.f, 18);
-    });
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
-}
-
-/* ---------- ZOOM: trinnets ene pointe, isoleret ---------- */
-function neuZoom(t){
-  const sy=SB_SYRER[sbSyre], ba=SB_BASER[sbBase];
-  const W=520, H=300, cx=W/2, cy=H/2;
-  const puls=Math.sin(t*0.0016);
-  let s='';
-
-  if(neuFase===0){
-    /* Én positiv og én negativ ion side om side — vandet vender forskelligt.
-       Her bruges basens kation og syrens anion, ikke H⁺: en bar proton har
-       ikke en almindelig vandkappe, den binder sig til ét vandmolekyle og
-       bliver til H₃O⁺. Den nuance hører til i trin 2, hvor den er pointen. */
-    const drej=t*0.00013;
-    const kaNavn = ba.ingenVand ? 'NH₄⁺' : ba.ion.ion;
-    s+=nwHydratiseret(146, cy, kaNavn, '#c084fc', 1, 3, drej, false);
-    s+=nwHydratiseret(W-146, cy, sy.ion.ion, '#3fa9f5', -1, 3, -drej+1.1, false);
-    s+=`<text x="146" y="${cy+104}" text-anchor="middle" font-size="10.5" fill="#9fd0ff">
-          positiv ion — <tspan fill="#ff9d83">oxygen</tspan> vender ind</text>`;
-    s+=`<text x="${W-146}" y="${cy+104}" text-anchor="middle" font-size="10.5" fill="#5ad19a">
-          negativ ion — <tspan fill="#fff">brint</tspan> vender ind</text>`;
-    if(ba.ingenVand)
-      s+=`<text x="${cx}" y="${cy+134}" text-anchor="middle" font-size="9.5" fill="#8fa6c6">
-            ammoniak er ikke selv en ion, men i vand danner en del af den NH₄⁺ og OH⁻</text>`;
-
-  } else if(neuFase===1){
-    /* Reaktionen alene, tegnet som kemi og ikke som to kugler:
-       H⁺ er en bar proton, OH⁻ er et oxygen med ét brint og tre frie
-       elektronpar — og protonen sætter sig på ét bestemt af de par. */
-    const P=8000, f=(t%P)/P;
-    const ba2=SB_BASER[sbBase];
-    const erNH3=ba2.ingenVand;
-
-    // svagt baggrundsvand, så det ikke foregår i tomrum
-    [[62,72],[W-64,64],[52,H-70],[W-58,H-58],[cx-140,H-46],[cx+150,52]].forEach((p,i)=>{
-      s+=`<g opacity=".13">${nwVand(p[0], p[1], (i*71)%360, false)}</g>`;
-    });
-
-    const yM=cy-6;
-    if(f<0.40){
-      /* protonen nærmer sig — den styrer mod ét bestemt frit elektronpar */
-      const k=f/0.40, e=k*k*(3-2*k);
-      const px=cx-165+(165-62)*e;
-      if(erNH3) s+=nwAmmoniak(cx+62, yM, 180, e>0.45);
-      else      s+=nwHydroxid(cx+62, yM, 180, e>0.45?1:null);
-      s+=nwProton(px, yM, 1);
-      s+=`<text x="${px.toFixed(1)}" y="${(yM+26).toFixed(1)}" text-anchor="middle"
-            font-size="9.5" fill="#ff9d83">bare en proton</text>`;
-      s+=`<text x="${cx}" y="34" text-anchor="middle" font-size="11.5" fill="#f1c75e">${
-            e>0.45 ? 'protonen søger mod et <tspan fill="#f1c75e">frit elektronpar</tspan>'
-                   : 'plus tiltrækkes af minus'}</text>`;
-      if(e>0.45)
-        s+=`<text x="${cx+62}" y="${(yM+74).toFixed(1)}" text-anchor="middle" font-size="9.5"
-              fill="#9fd0ff">${erNH3?'nitrogen har ét frit elektronpar':'oxygen har tre frie elektronpar'}</text>`;
-
-    } else if(f<0.56){
-      /* elektronparret bliver til bindingen */
-      const k=(f-0.40)/0.16;
-      const px=cx+46-Math.cos(0)*23 - (1-k)*23;
-      if(erNH3) s+=nwAmmoniak(cx+62, yM, 180, true);
-      else      s+=nwHydroxid(cx+62, yM, 180, 1);
-      s+=nwProton(cx+62-34-(1-k)*26, yM, 1);
-      const o=(0.4+0.45*Math.abs(Math.sin(k*8))).toFixed(2);
-      s+=`<circle cx="${(cx+62-34).toFixed(1)}" cy="${yM}" r="${(26-9*k).toFixed(1)}"
-            fill="none" stroke="#f1c75e" stroke-width="2.4" opacity="${o}"/>`;
-      s+=`<text x="${cx}" y="34" text-anchor="middle" font-size="11.5" fill="#f1c75e">
-            elektronparret bliver til en <tspan font-weight="700">binding</tspan></text>`;
-
-    } else {
-      /* resultatet — samme oxygen, nu med to brint */
-      const k=Math.min(1,(f-0.56)/0.14);
-      const sk=(1+0.24*Math.sin(k*Math.PI)).toFixed(2);
-      if(erNH3){
-        /* Ammonium tegnes som model: samme nitrogen, nu med fire brint og
-           ingen frie elektronpar tilbage — derfor den positive ladning. */
-        s+=`<g transform="translate(${cx},${yM}) scale(${sk})">${nwAmmonium(0,0)}</g>`;
-        s+=`<text x="${cx}" y="34" text-anchor="middle" font-size="13" font-weight="700"
-              fill="#c084fc">→ NH₄⁺</text>`;
-        s+=`<text x="${cx}" y="${(yM+72).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#8fa6c6">
-              ammoniak optager brintionen på sit frie elektronpar — der dannes intet vand</text>`;
-      } else {
-        s+=`<g transform="translate(${cx},${yM}) scale(${(+sk*1.5).toFixed(2)})">${nwVand(0,0,0,true)}</g>`;
-        s+=`<text x="${cx}" y="34" text-anchor="middle" font-size="13" font-weight="700"
-              fill="#7be0c4">→ H₂O</text>`;
-        s+=`<text x="${cx}" y="${(yM+74).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#8fa6c6">
-              <tspan fill="#ff9d83">samme oxygen</tspan> — det har bare fået ét brint mere</text>`;
-      }
-    }
-
-  } else if(neuFase===2){
-    /* BEGGE saltets ioner med hver sin vandkappe. Det er hele pointen: den
-       positive og den negative ion vender vandet hver sin vej, og det er
-       kapperne, der holder dem fra at mødes og danne krystal. */
-    const drej=t*0.00011;
-    const xK=cx-124, xA=cx+124;
-    s+=nwHydratiseret(xK, cy-14, ba.ingenVand?'NH₄⁺':ba.ion.ion, '#c084fc',  1, 3, drej, true);
-    s+=nwHydratiseret(xA, cy-14, sy.ion.ion,                      '#3fa9f5', -1, 3, -drej+1.2, true);
-    s+=`<text x="${xK}" y="${cy+86}" text-anchor="middle" font-size="10.5" fill="#c084fc">
-          positiv ion — <tspan fill="#ff9d83">oxygen</tspan> vender ind</text>`;
-    s+=`<text x="${xA}" y="${cy+86}" text-anchor="middle" font-size="10.5" fill="#3fa9f5">
-          negativ ion — <tspan fill="#fff">brint</tspan> vender ind</text>`;
-    s+=`<text x="${cx}" y="${cy+116}" text-anchor="middle" font-size="10.5" fill="#8fa6c6">
-          <tspan fill="#9fd0ff">blå</tspan>/<tspan fill="#5ad19a">grøn</tspan> = ionen trækker i vandet ·
-          <tspan fill="#cbd5e1">grå</tspan> = hydrogenbinding mellem vandmolekyler</text>`;
-    s+=`<text x="${cx}" y="${cy-96}" text-anchor="middle" font-size="11" fill="#f1c75e">
-          de to kapper holder ionerne fra hinanden</text>`;
-
-  } else {
-    /* Ét vandmolekyle river sig løs fra sine naboer og stiger op */
-    const P=6000, f=(t%P)/P;
-    const naboer=[{x:cx-84,y:cy+40},{x:cx+84,y:cy+40},{x:cx,y:cy+92}];
-    naboer.forEach((n,i)=>{ s+=nwVand(n.x, n.y, (120+i*84)%360, false); });
-    let mx=cx, my=cy-10, vis=true;
-    if(f<0.30){                                    // bundet
-      s+=`<text x="${cx}" y="42" text-anchor="middle" font-size="11.5" fill="#cbd5e1">
-            bundet til naboerne af hydrogenbindinger</text>`;
-      naboer.forEach(n=>{ s+=nwBinding(mx,my,n.x,n.y,'#cbd5e1',20,20); });
-    } else if(f<0.52){                             // bindingerne brydes
-      const k=(f-0.30)/0.22;
-      s+=`<text x="${cx}" y="42" text-anchor="middle" font-size="11.5" fill="#f1c75e">
-            bindingerne brydes — det koster energi</text>`;
-      naboer.forEach((n,i)=>{
-        if(k > (i+1)/4){
-          const gnist=(1-Math.min(1,(k-(i+1)/4)*5)).toFixed(2);
-          s+=`<circle cx="${((mx+n.x)/2).toFixed(1)}" cy="${((my+n.y)/2).toFixed(1)}" r="7"
-                fill="none" stroke="#f1c75e" stroke-width="2" opacity="${gnist}"/>`;
-        } else s+=nwBinding(mx,my,n.x,n.y,'#f1c75e',20,20);
-      });
-      my -= k*8;
-    } else {                                       // stiger op og ud
-      const k=(f-0.52)/0.48;
-      my = cy-10 - k*(cy+40);
-      mx = cx + Math.sin(k*7)*16;
-      s+=`<text x="${cx}" y="42" text-anchor="middle" font-size="11.5" fill="#7be0c4">
-            molekylet er frit — det er fordampet</text>`;
-      if(k>0.94) vis=false;
-    }
-    if(vis) s+=nwVand(mx.toFixed(1), my.toFixed(1), 0, true);
-    s+=`<line x1="30" y1="${cy+128}" x2="${W-30}" y2="${cy+128}"
-          stroke="rgba(63,169,245,.4)" stroke-width="1.4"/>`;
-    s+=`<text x="${W-34}" y="${cy+122}" text-anchor="end" font-size="9.5" fill="#9fd0ff" opacity=".8">vandoverflade</text>`;
-  }
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${s}</svg>`;
-}
-
-/* ---------- sammensætning ---------- */
-function neuTegnAlt(){
-  const ov=document.getElementById('neuOversigt');
-  if(ov) ov.innerHTML=neuOversigt();
-  neuTekst();
-  if(!neuRaf){ neuSidst=0; neuRaf=requestAnimationFrame(neuLoop); }
-}
-function neuLoop(ts){
-  const z=document.getElementById('neuZoom');
-  if(!z || !document.body.contains(z)){ neuRaf=0; return; }
-  const dt=neuSidst?Math.min(60,ts-neuSidst):16; neuSidst=ts;
-  neuUr+=dt;
-  z.innerHTML=neuZoom(neuUr);
-  neuRaf=requestAnimationFrame(neuLoop);
-}
-function neuTekst(){
-  const e=document.getElementById('neuTxt');
-  if(!e) return;
-  const s=SB_SYRER[sbSyre], b=SB_BASER[sbBase], f=NEU_FASE[neuFase];
-  const forhold=(neuForhold.syre!==neuForhold.base && neuFase===0) ? `<div class="neu-obs">
-     <b>Læg mærke til antallet.</b> Der er <b>${neuForhold.syre}</b> ${s.navn.toLowerCase()} mod
-     <b>${neuForhold.base}</b> ${b.navn.toLowerCase()} — og det er ikke tilfældigt.
-     ${neuForhold.syre>neuForhold.base
-       ? `${b.navn} leverer <b>${b.nOH||1} OH⁻</b> pr. molekyle, mens ${s.navn.toLowerCase()} kun har
-          <b>ét</b> surt brint.`
-       : `${s.navn} har <b>${s.nH||1} sure brintatomer</b> pr. molekyle, mens ${b.navn.toLowerCase()}
-          kun leverer <b>ét</b> OH⁻.`}
-     Det er præcis den afstemning, du finder i skemaet nederst på siden.</div>` : '';
-  e.innerHTML=`
-    <div class="neu-faser">
-      ${NEU_FASE.map((x,i)=>`<button class="${i===neuFase?'on':''}${i<neuFase?' klaret':''}"
-        onclick="neuSaetFase(${i})"><span>${i+1}</span>${x.navn}</button>`).join('')}
-    </div>
-    <p class="neu-txt">${f.txt}</p>
-    ${forhold}
-    <div class="neu-knap">
-      ${neuFase<3?`<button class="btn primary" onclick="neuNaeste()">${
-        neuFase===0?'Hæld dem sammen →':neuFase===2?'Damp vandet af →':'Videre →'}</button>`:''}
-      ${neuFase>0?`<button class="btn" onclick="neuForfra()">Forfra</button>`:''}
-    </div>`;
-  const zt=document.getElementById('neuZoomTxt');
-  if(zt) zt.innerHTML=`<span class="neu-lup">ZOOM</span> ${f.zoom}`;
-}
-function neuVaelgere(){
-  const a=document.getElementById('neuSyrer'), b=document.getElementById('neuBaser');
-  if(a) a.innerHTML=SB_SYRER.map((x,i)=>
-    `<button class="mb-task${i===sbSyre?' on':''}" onclick="sbVaelgSyre(${i})">${x.navn}</button>`).join('');
-  if(b) b.innerHTML=SB_BASER.map((x,i)=>
-    `<button class="mb-task${i===sbBase?' on':''}" onclick="sbVaelgBase(${i})">${x.navn}</button>`).join('');
-}
-function neuNyScene(){ neuTegnAlt(); }
-function initNeu(){ if(document.getElementById('neuOversigt')) neuTegnAlt(); }
 
 
 /* ============================================================
@@ -33750,7 +33351,7 @@ function nb_sceneA1(ctx, tt){
   }
   nb_txt(ctx, nb_ZW/2, 298, tr > 0.9
       ? 'saltsyre er en stærk syre – alle molekyler har afgivet deres H⁺'
-      : 'vandmolekylets O-side (δ−) trækker i syrens brintatom (δ+)', {size:13, col:'#8fbdb9'});
+      : 'vandmolekylets O-side (δ−) trækker i syrens hydrogenatom (δ+)', {size:13, col:'#8fbdb9'});
   nb_txt(ctx, xCl + (gaaet ? 0 : 10), y + 76, gaaet ? 'chlorid-ion  Cl⁻' : 'HCl-molekyle', {size:14, weight:700, col:'#a9d2ce'});
   nb_txt(ctx, xO,  y + 76, tr >= 1 ? 'oxonium-ion  H₃O⁺' : 'vand  H₂O', {size:14, weight:700, col:'#a9d2ce'});
   nb_zeq(ctx, 'HCl + H₂O → H₃O⁺ + Cl⁻', 'H₃O⁺ er i virkeligheden pyramideformet (∡H–O–H ≈ 113°) – her vist fladt');
@@ -33962,7 +33563,7 @@ const EQ = {
     <div class="eqbox">HCl(aq) + H<sub>2</sub>O(l) → H<sub>3</sub>O<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</div>
     <p class="eqline">Basen dissocierer fuldstændigt</p>
     <div class="eqbox">NaOH(s) → Na<sup>+</sup>(aq) + OH<sup>−</sup>(aq)</div>
-    <p class="eqnote">Begge er <b>stærke</b> – der er ingen HCl-molekyler og ingen NaOH-enheder tilbage. Kompendiet skriver ofte H<sup>+</sup> i stedet for H<sub>3</sub>O<sup>+</sup>; det er den samme brintion, bare bundet til et vandmolekyle.</p>`,
+    <p class="eqnote">Begge er <b>stærke</b> – der er ingen HCl-molekyler og ingen NaOH-enheder tilbage. Kompendiet skriver ofte H<sup>+</sup> i stedet for H<sub>3</sub>O<sup>+</sup>; det er den samme hydrogen-ion, bare bundet til et vandmolekyle.</p>`,
   under: `
     <p class="eqline">Det, der faktisk reagerer</p>
     <div class="eqbox">H<sub>3</sub>O<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → 2 H<sub>2</sub>O(l)</div>
@@ -39499,10 +39100,10 @@ const LR_KOMP = {
     raad:"En syre <b>afgiver</b> H⁺, en base <b>optager</b> H⁺. Sammen danner de vand og et salt. Se animationen i fanen <b>Syrer og baser</b> under <b>Syre møder base</b>."},
   "syre-ph": {omr:"syre", navn:"pH-skalaen",
     spor:"Skalaen er logaritmisk — ét trin er en faktor 10. Fortynding flytter pH mod 7, men aldrig forbi.",
-    raad:"Skalaen er <b>logaritmisk</b>: ét trin er en faktor 10. Fortynder du 10 gange, flytter pH sig ét trin mod 7 — aldrig forbi. Prøv skalaen i <b>Syrer og baser</b> under <b>pH-skalaen</b>."},
+    raad:"Skalaen er <b>logaritmisk</b>: ét trin er en faktor 10. Fortynder du 10 gange, flytter pH sig ét trin mod 7 — aldrig forbi. Prøv det i <b>Syrer og baser</b> under <b>Fortynding</b>."},
   "syre-praksis": {omr:"syre", navn:"Syrer og baser i praksis",
     spor:"Baser ætser lige så slemt som syrer. Og husk rækkefølgen ved fortynding: syre i vand, aldrig omvendt.",
-    raad:"Baser ætser lige så slemt som syrer — afløbsrens er værre end eddike. Og husk rækkefølgen ved fortynding: <b>syre i vand</b>, aldrig omvendt."},
+    raad:"Baser ætser lige så slemt som syrer — afløbsrens er værre end eddike. Og husk rækkefølgen ved fortynding: <b>syre i vand</b>, aldrig omvendt. Se hvorfor i <b>Syrer og baser</b> under <b>Fortynding</b>."},
   "gas-lov": {omr:"gas", navn:"Idealgasloven og enheder",
     spor:"p · V = n · R · T. Tjek enhederne først: temperaturen skal i kelvin, volumen i m³.",
     raad:"p·V = n·R·T. De to fejl, alle laver: temperaturen skal i <b>kelvin</b> (K = °C + 273) og volumen i <b>m³</b>. Regn med i fanen <b>Idealgasloven</b>."},
@@ -39645,7 +39246,7 @@ const LR_STED = {
   /* Beskyttelse handler om galvanisering, offeranoder og passivering —
      eleven skal ind paa det nye kort, ikke paa rust-kortet. */
   "ox-beskyttelse": {fane:'korr',   uf:'galv',      navn:'Galvanisering'},
-  "syre-begreb":    {fane:'sb',     uf:'opg',       navn:'Byg-opgaver i skemaet'},
+  "syre-begreb":    {fane:'sb',     uf:'opg',       navn:'Neutralisation i skema'},
   "syre-ph":        {fane:'sb',     uf:'ph',        navn:'pH-skalaen'},
   "syre-praksis":   {fane:'sb',     uf:'anlaeg',    navn:'Syre i køleanlægget'},
   "gas-lov":        {fane:'gas',    uf:'formel',    navn:'pV = nRT'},
@@ -42258,9 +41859,11 @@ const UNDERFANER = {
   sb: [
     ['ph',    'pH-skalaen',           [1]],
     ['stof',  'Syre eller base?',     [2]],
-    ['moed',  'Syre møder base',      [3]],
-    ['anlaeg','Syre i køleanlægget',  [4]],
-    ['opg',   'Opgaver',              [5]]
+    ['styrke','Stærk eller svag?',    [3]],
+    ['fort',  'Fortynding',           [4, 5]],
+    ['moed',  'Syre møder base',      [6]],
+    ['anlaeg','Syre i køleanlægget',  [7]],
+    ['opg',   'Neutralisation',       [8]]
   ],
   gw: [
     ['to',    'To forskellige problemer', [1]],

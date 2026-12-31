@@ -28,14 +28,16 @@ const MODELLER = () => {
       if(Math.hypot(a.p[0] - c.p[0], a.p[1] - c.p[1]) < c.r + .5*a.r) ud.push(navn + ': ' + a.el + i + ' er skjult bag ' + c.el + j); }));
   };
   const arter = new Set(RX.concat(RP_EKS).flatMap(rxArter)); arter.forEach(f => rxModel(f) ? proev(f, rxModel(f), rxParse(f)) : ud.push('mangler ' + f));
-  const tegn = rxTegn;
   SB_MOL.forEach(m => [m].concat(m.alt ? [Object.assign({}, m, m.alt)] : []).forEach((x, k) => {
-    let f = null; rxTegn = y => { f = y; return {cv:document.createElement('canvas'), b:1, h:1}; }; sbTegnMol(x, !!k); rxTegn = tegn;
+    const f = rxMaal(sbMolBillede(m, 0, false, !!k)); f.at.forEach((a, i) => { a.rolle = (m.rolle || {})[i]; });
     proev(k ? m.f + ' oktet' : m.f, f, rxParse(m.f), !!k);
     f.at.forEach((a, i) => { if(a.el !== m.el[i]) ud.push(m.f + ': atom ' + i + ' er ' + a.el + ', ikke ' + m.el[i]); });
-    /* sur brint sidder på O eller Cl, og den brint, der bliver siddende, på C */
+    /* surt hydrogen sidder på O eller Cl, og det hydrogen, der bliver siddende, på C */
     f.at.forEach((a, i) => { if(a.el !== 'H') return; const b = f.b.find(q => q[0] === i || q[1] === i), n = f.at[b[0] === i ? b[1] : b[0]].el;
       if(a.rolle === 'sur' && !'O Cl'.includes(n) || a.rolle === 'ikke' && n !== 'C') ud.push(m.f + ': H' + i + ' (' + a.rolle + ') sidder på ' + n); });
+    /* når H⁺ har skiftet plads: ingen binding er strakt, og ladningerne giver tilsammen 0. Til NaOH og Ca(OH)₂ kommer der et H₃O⁺ udefra, og dér giver de +1 */
+    const z = rxMaal(sbMolBillede(m, 5.6, true, !!k)); z.b.filter(q => q[3] === undefined || q[3] > .5).forEach(q => { const L = Math.hypot(...z.at[q[0]].p.map((t, j) => t - z.at[q[1]].p[j])); if(L < .85 || L > 2) ud.push(m.f + ' til sidst: en binding er ' + L.toFixed(2) + ' Å'); });
+    if(z.at.reduce((s, a) => s + (a.qa === undefined || a.qa > .5 ? tal(a.q) : 0), 0) !== (/OH$|OH\)2$/.test(m.f) && m.art === 'base' ? 1 : 0)) ud.push(m.f + ' til sidst: ladningerne går ikke op');
   }));
   return {antal:arter.size, ud};
 };
@@ -126,10 +128,10 @@ const TJEK = facit => {
     t.lig(await page.evaluate(TJEK, false).then(async x => [x.ud, await page.evaluate(() => rxBygget.bred === document.getElementById('rxEq').clientWidth)]), [[], true], 'skemaet tilpasses en ny bredde');
 
     await A.vis(page, ['sb', 'stof']);
-    await page.click('#sbMolListe button:has-text("Svovlsyre")');
-    t.lig(await page.evaluate(() => document.activeElement.textContent), 'Svovlsyre', 'syre eller base: knappen beholder fokus');
-    await page.click('text=Oktet-strukturen');
-    t.lig(await page.evaluate(() => [document.activeElement.textContent, document.querySelectorAll('#sbMolKort .sbm').length]), ['Oktet-strukturen', 1], 'syre eller base: skift tegning');
+    await page.click('#sbMolListe button:nth-child(7)');
+    t.lig(await page.evaluate(() => document.activeElement.textContent), 'H2SO4', 'syre eller base: knappen beholder fokus');
+    await page.click('#sbMolKort [data-v="syre"]'); await page.focus('#sbMolSkift button:nth-child(2)'); await page.keyboard.press('Enter'); await page.waitForTimeout(60);
+    t.lig(await page.evaluate(() => [document.activeElement.textContent, SBA.alt]), ['Oktet-strukturen', true], 'syre eller base: skift tegning');
     await ctx.close();
   }
 
