@@ -3920,7 +3920,10 @@ kkSkrift(window);
     #ufp-salt-byg{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:14px} #ufp-salt-byg>.grid>.card{column-gap:16px} #ufp-salt-byg .card{padding-left:16px;padding-right:16px}
     #saltMsg{font-size:13px;line-height:1.45;min-height:38px} #saltTal{gap:5px} #saltTal>*{padding-left:8px;padding-right:8px;font-size:13px}
     .fase-en{grid-template-columns:minmax(0,1.47fr) 230px minmax(0,1fr)}
-    #lodGasOpg .vak-svar{gap:5px} #lodGasOpg .vak-svar button{padding-left:7px;padding-right:7px;font-size:13px}
+    #lodGasOpg .vak-svar{gap:4px} #lodGasOpg .vak-svar button{padding-left:6px;padding-right:6px;font-size:12.5px}
+    .mbcell :is(.mc-val,.mc-eneg){font-size:calc(9*var(--u))} .mbcell .mc-val{padding-left:1px;padding-right:1px}
+    .pt-kort{gap:4px} .pt-kort p{font-size:13px;line-height:1.45} .pt-kort .btn{margin-left:5px;padding:1px 8px}
+    #mbSide .verdict{padding:8px 10px;font-size:12.5px;line-height:1.38} #mbSide .mb-need{margin-top:6px} #mbSide .mb-need-row{padding:3px 9px;font-size:12px}
   }
 </style>
 </head>
@@ -43404,6 +43407,7 @@ document.addEventListener('DOMContentLoaded', () => {
     table.ts-pts,#bEnhed button,.smal-tekst{font-size:13px}
     .ts-crow{font-size:13.5px}
     .ph-dia .phchip{padding:5px 9px;font-size:12.5px}
+    @media(max-width:1190px){ .ph-dia>.chips{gap:4px;flex-wrap:nowrap} .ph-dia .phchip{padding:4px 6px;font-size:12px;letter-spacing:0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap} .ph-dia .phchip .dotc{width:10px;height:10px;margin:0;flex:none} }
     .ph-dia{column-gap:18px}
     .ph-valg .comp-ab-row .field:last-child{flex-grow:1.7}
     .ph-valg .comp-ab-row .field:not(:last-child) .unit{display:none}   /* η har ingen enhed: giv pladsen til tallet */
