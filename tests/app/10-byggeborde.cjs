@@ -160,7 +160,7 @@ const SOEJLER = sel => {
     t.sand(Math.abs(top[0] / 0.636 - 1) < .03, 'solens kurve topper ved 0,64 µm (fik ' + top[0].toFixed(2) + ')');
     t.sand(Math.abs(top[1] / 12.74 - 1) < .03, 'jordens kurve topper ved 12,7 µm (fik ' + top[1].toFixed(1) + ')');
 
-    t.lig(await page.evaluate(() => [getComputedStyle(document.documentElement).colorScheme, getComputedStyle(document.body).backgroundRepeat.split(',')[0]]), ['dark', 'no-repeat'], 'mørk side uden gentaget baggrund');
+    t.lig(await page.evaluate(() => [getComputedStyle(document.documentElement).colorScheme, getComputedStyle(document.body).backgroundImage]), ['dark', 'none'], 'mørk side uden gentaget baggrund');
     t.lig(await page.evaluate(() => [...document.querySelectorAll('input[type=range]')].filter(e => ['auto', 'rgb(42, 85, 128)'].includes(getComputedStyle(e).accentColor)).length), 0, 'alle skydere har en synlig farve');
     await ctx.close();
   }

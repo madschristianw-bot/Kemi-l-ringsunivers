@@ -88,7 +88,7 @@ const komma = x => String(x).replace('.', ',');
     if(graense !== UNDER && !NATURLIG.includes(p.r)) t.sand(s.svar.includes('GWP skal være under ' + graense.toLocaleString('da-DK') + '.'), `${hvor}: grænsen skulle være ${graense}`);
   }
   t.sand(facit.ja >= 4 && facit.eu >= 3 && facit.dk >= 2 && facit.begge >= 1, 'svarene er for ens: ' + JSON.stringify(facit));
-  t.lig(await page.textContent('#opgmrk-nyt'), `ALLE ${n} LØST ✓`, 'mærkatet');
+  t.lig(await page.textContent('#opgmrk-nyt'), `Alle ${n} løst ✓`, 'mærkatet');
 
   /* progressionen: én hændelse pr. anlæg, tredje forsøg, og den overlever, at siden lukkes */
   const h = await historik();
@@ -96,7 +96,7 @@ const komma = x => String(x).replace('.', ',');
   t.sand(h.every(e => e[1] === 'gw-co2e' && e[2] === 1 && e[3] === 3), 'gemt forkert: ' + JSON.stringify(h.slice(0, 3)));
   await page.waitForTimeout(700);
   await page.reload(); await A.vis(page, ['gw', 'nyt']);
-  t.lig(await page.textContent('#opgmrk-nyt'), `ALLE ${n} LØST ✓`, 'mærkatet, når siden åbnes igen');
+  t.lig(await page.textContent('#opgmrk-nyt'), `Alle ${n} løst ✓`, 'mærkatet, når siden åbnes igen');
   t.lig((await historik()).length, n, 'svarene gemmes igen, når siden åbnes');
 
   /* en ny elev: hjælpen undervejs, og »Vis svaret« tæller ikke som løst */
@@ -116,7 +116,7 @@ const komma = x => String(x).replace('.', ',');
   t.lig(await q.evaluate(() => [document.activeElement.id, document.activeElement.value]), ['nytGwp', '3922'], 'markøren i GWP-feltet');
   await q.click('#nytVisK');
   t.lig(await q.textContent('#nytStempel'), 'MÅ IKKE SÆTTES OP', 'Vis svaret');
-  t.lig(await q.textContent('#opgmrk-nyt'), `OPGAVER · ${n}`, '»Vis svaret« tæller som løst');
+  t.lig(await q.textContent('#opgmrk-nyt'), `Opgaver · ${n}`, '»Vis svaret« tæller som løst');
   t.lig(await q.evaluate(() => LR._S.h.filter(e => e.a.startsWith('nyt:')).map(e => [e.ok, e.f])), [[0, 9]], '»Vis svaret« i historikken');
   const vedMitForloeb = await q.evaluate(() => { showTab('elev'); return document.getElementById('elevIndhold').innerText; });
   t.sand(!/nyt:/.test(vedMitForloeb), 'opgavens interne navn vises på elevens side');

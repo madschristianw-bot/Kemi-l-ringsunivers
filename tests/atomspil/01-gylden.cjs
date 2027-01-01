@@ -22,7 +22,7 @@ function samlGylden(){
     navn:$('elName').textContent, linje:$('elLine').textContent,
     vcls:$('verdict').className, vhtml:$('verdict').innerHTML,
     icls:$('isoDom').className, iskjult:$('isoDom').hidden, ihtml:$('isoDom').innerHTML,
-    stage:$('stage').innerHTML});
+    stage:$('stage').innerHTML.replace(/ font-family="[^"]*"/g, '')});      // skrifttypen er udseende, ikke opførsel
   const ud = tilst.map(s => { state = {p:s.p, n:s.n, e:s.e}; render(); return foto(); });
   // opgaveboksen med fire af byg-opgaverne
   const opg = [];

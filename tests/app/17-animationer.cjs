@@ -63,7 +63,7 @@ const ROEBER = {
     await A.vis(page, ['mol', 'kov']); await page.focus('#kb_scrub'); await page.keyboard.press('ArrowRight');
     t.sand(await page.evaluate(() => { const r = document.getElementById('kb_cv').getBoundingClientRect(); return r.top > 0 && r.bottom <= innerHeight; }), 'skyderen i Kovalent binding henter scenen frem med det samme');
     await page.setViewportSize({width:390, height:780}); await A.vis(page, ['salt', 'ion']); await page.evaluate(() => document.getElementById('ib_btnAll').scrollIntoView({block:'end'}));
-    const y = await ro(page); await page.click('#ib_btnAll'); t.lig(await ro(page), y, 'på en telefon flytter siden sig ikke');
+    const y = await ro(page); await page.click('#ib_btnAll'); const y1 = await ro(page); t.sand(Math.abs(y1 - y) <= 1, 'på en telefon flytter siden sig ikke (' + y + ' → ' + y1 + ')');   // knappen står helt nede ved kanten: én pixel er afrunding
     await ctx.close();
   };
 

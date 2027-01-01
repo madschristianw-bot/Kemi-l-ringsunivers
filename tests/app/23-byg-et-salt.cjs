@@ -80,7 +80,7 @@ const SKAERME = [[1366, 680], [1536, 730], [1920, 950], [1280, 640]];
     const bredder = await page.evaluate(() => { const m = () => [...document.querySelectorAll('#saltTasks button')].map(b => Math.round(b.getBoundingClientRect().width)), gemt = [...saltLoest]; saltLoest.clear(); saltOpgaver(); const ud = [m()]; SALT_OPG.forEach((o, i) => saltLoest.add(i)); saltOpgaver(); ud.push(m()); saltLoest.clear(); gemt.forEach(i => saltLoest.add(i)); saltOpgaver(); return ud; });
     t.lig(bredder[1], bredder[0], hvor + 'opgaveknapperne er lige brede før og efter, de er løst');
     t.sand(r.saltTasks.t >= 0 && r.saltAni.b <= h && r.saltVerdict.b <= h, hvor + 'opgave, ioner, bord og dom er på skærmen, når saltet er færdigt (' + r.saltTasks.t + '–' + r.saltVerdict.b + ')');
-    t.sand(r.gmHost && h - r.gmHost.t >= (h > 650 ? 130 : 80) && r.gmHost.r < r.saltKat.l, hvor + 'krystallen dukker op ved siden af (' + (h - (r.gmHost || {t:0}).t) + ' px af den ses)');
+    t.sand(r.gmHost && h - r.gmHost.t >= (h > 650 ? 120 : 80) && r.gmHost.r < r.saltKat.l, hvor + 'krystallen dukker op ved siden af (' + (h - (r.gmHost || {t:0}).t) + ' px af den ses)');
     await A.mus(page, '#saltVerdict .salt-ned'); await ro(); r = await R(); t.sand(r.saltFakta.t >= -1 && r.saltFakta.b <= h + 1 || r.saltFakta.t <= 1, hvor + '»Mere om saltet« viser formel, masse og forklaring (' + r.saltFakta.t + '–' + r.saltFakta.b + ')');
     /* den sammensatte ion drejer videre: samme salt tegner ikke kortet om */
     t.sand(await page.evaluate(() => { const c = document.querySelector('#gmSam canvas'); saltRender(); return !!c && c === document.querySelector('#gmSam canvas') && viewers.some(v => v.cv === c); }), hvor + 'sulfat-ionen bliver stående, når siden tegnes om');

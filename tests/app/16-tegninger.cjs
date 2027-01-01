@@ -102,7 +102,7 @@ const sammenstoed = (page, q) => page.evaluate(q => {
   await A.vis(page, ['sb', 'anlaeg']);
   for(let i = 0; i < 4; i++){
     if(i % 2) await page.click(`#anlTegn .anl-pkt[data-n="${i + 1}"]`); else await page.click(`#anlSteder li:nth-child(${i + 1}) button`);
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(100); await page.waitForFunction(() => !document.getElementById('anlTegn').getAnimations({subtree:true}).some(a => a.playState === 'running'), null, {timeout:5000}).catch(() => {});   // boksene toner ind og ud
     const s = await page.evaluate(() => ({li:[...document.querySelectorAll('#anlSteder li')].map(l => l.querySelector('p').getClientRects().length > 0), pkt:[...document.querySelectorAll('#anlTegn .anl-pkt')].map(e => e.classList.contains('on')),
       boks:[...document.querySelectorAll('#anlTegn .anl-boks')].map(e => getComputedStyle(e).visibility === 'visible'), aria:[...document.querySelectorAll('#anlSteder button')].map(b => b.getAttribute('aria-expanded') === 'true'),
       bund:Math.round(Math.max(document.querySelector('#anlTegn svg').getBoundingClientRect().bottom, document.getElementById('anlSteder').getBoundingClientRect().bottom))}));
