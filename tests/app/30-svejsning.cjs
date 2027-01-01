@@ -107,7 +107,7 @@ const spol = async (page, id) => { await page.evaluate(id => { const s = LOD.sc[
   const tekst = async () => {
     const {page, ctx, fejl} = await A.aaben(b, 1366, 680); await A.vis(page, ['lod', 'svejs']); const x = await page.evaluate(() => ['metode', 'svejs', 'lys'].map(k => document.getElementById('ufp-lod-' + k).textContent.replace(/\s+/g, ' ')));
     t.sand(/CaCO₃ → CaO \+ CO₂/.test(x[0]) && /Si \+ O₂ → SiO₂/.test(x[0]) && /3 O₂ → 2 O₃/.test(x[0]) && /chrom\(VI\), som giver kræft/.test(x[0]), 'kemien i slagge, glasøer, ozon og røg'); t.sand(/40 ampere pr\. millimeter/.test(x[1]) && /10–20 % mindre/.test(x[1]) && /COCl₂, som er dødeligt giftig/.test(x[1]) && /regneeksempel/.test(x[1]), 'tommelfingerreglen, fosgen og at grænserne er et regneeksempel');
-    for(let i = 0; i < 3; i++) t.sand(/Kilder.*(TWI|ESAB)/.test(x[i]), 'afsnit ' + (6 + i) + ' har kilder'); t.lig(await page.evaluate(() => [Object.keys(QZ_EMNE).length, QZ.filter(q => /^(lod|svejs)/.test(q.t)).length]), [13, 0], 'quizzen er ikke rørt'); A.ingenFejl(t, fejl); await ctx.close();
+    for(let i = 0; i < 3; i++) t.sand(/Kilder.*(TWI|ESAB)/.test(x[i]), 'afsnit ' + (6 + i) + ' har kilder'); A.ingenFejl(t, fejl); await ctx.close();
   };
 
   await Promise.all([metode(), (async () => { await job(); await tekst(); await gaet(); })(), strom(), lys(), (async () => { for(const s of SKAERME) await plads(s); })()]);

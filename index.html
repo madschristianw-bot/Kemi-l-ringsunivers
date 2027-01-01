@@ -15163,6 +15163,8 @@ const QZ_EMNE = {
            raad:"Gå igennem fanen <b>Kølemidler</b> og sammenlign GWP, ODP og sikkerhedsgruppe. Den korte version: <b>klor nedbryder ozon</b>, og GWP måles i forhold til CO₂. Kompendiet kapitel 9."},
   flaske: {navn:"Flasker og fyldning",  kort:"Flasker",    fane:"flaske", fanenavn:"Returflasker",
            raad:"Åbn fanen <b>Returflasker</b> og prøv en flaske igennem. Kernen er, at flasken aldrig må blive helt væskefyldt — væske kan ikke komprimeres, så trykket løber løbsk. Husk at <b>den strengeste af ADR og AT-reglen gælder</b>."},
+  lod:    {navn:"Lodning og svejsning", kort:"Lodning",    fane:"lod",    fanenavn:"Lodning og svejsning",
+           raad:"Åbn fanen <b>Lodning og svejsning</b>. Begynd med <b>Lod selv</b>, og skær samlingen op bagefter. Hold fast i tre ting: loddet løber hen, hvor <b>kobberet er varmt</b>, metallerne bestemmer, hvilket <b>lod</b> du skal bruge, og <b>nitrogen</b> i røret holder glødeskallen væk."},
   gw:     {navn:"Stråling og drivhuseffekt", kort:"Drivhus", fane:"gw",     fanenavn:"Stråling & drivhus",
            raad:"Gå igennem fanen <b>Stråling &amp; drivhus</b>. Hold de to problemer adskilt: <b>ozonhullet</b> handler om UV på vej ind og om klor, <b>drivhuseffekten</b> om varmestråling på vej ud og om molekyler, hvis dipol ændrer sig når de vibrerer."},
   sikker: {navn:"Sikkerhed og faresymboler", kort:"Sikkerhed", fane:"sik",   fanenavn:"Sikkerhed",
@@ -15604,6 +15606,115 @@ const QZ = [
  o:["Stoffet kan være kræftfremkaldende eller give organskader","Stoffet er ætsende","Stoffet eksploderer","Stoffet er giftigt for fisk"],c:0,
  e:"Symbolet med figuren og stjernen på brystet. Sidder blandt andet på benzin, lampeolie og terpentin. På lampeolie og terpentin betyder det, at væsken er livsfarlig, hvis den bliver slugt og kommer ned i lungerne. På benzin er det også kræftfaren."}
 ];
+
+/* ---------- LODNING OG SVEJSNING ----------
+   Hvert svar kan findes på fanen »Lodning og svejsning«. Kilderne står dér. */
+QZ.push(
+/* lodning, svejsning og fugen */
+{t:'lod',d:1,k:'lod-fuge',q:"Hvad er forskellen på lodning og svejsning?",
+ o:["Ved lodning smelter kun loddet, ved svejsning smelter også rørene","Ved lodning smelter rørene, ved svejsning smelter kun svejsetråden","Ved lodning bruges altid en flamme, ved svejsning bruges altid strøm","Ved lodning samles kun kobber, ved svejsning samles kun stål"],c:0,
+ hint:"Tænk på, om rørets egen kant bliver flydende.",
+ e:"Ved lodning er rørene faste hele tiden, og loddet binder sig til overfladen. Ved svejsning smelter kanterne og flyder sammen til ét stykke."},
+{t:'lod',d:1,k:'lod-fuge',type:'tal',q:"Ved hvilken temperatur går grænsen mellem blødlodning og hårdlodning?",svar:450,enhed:'°C',tol:1,
+ hint:"Tinlod smelter under grænsen, kobber-fosfor-lod over den.",
+ e:"Under 450 °C er det blødlodning, over 450 °C er det hårdlodning. Kølerør af kobber bliver normalt hårdloddet, for det er stærkere. Grænsen står i forordning (EF) nr. 1907/2006, bilag XVII, punkt 23, stk. 8."},
+{t:'lod',d:2,k:'lod-fuge',type:'orden',q:"Sæt metallerne i rækkefølge efter, hvornår de er helt smeltet. Det laveste først.",
+ o:["Tinlod","Hårdlod med kobber, fosfor og sølv","Kobber","Stål"],
+ hint:"Blødlodning foregår under 450 °C og hårdlodning over. Røret må ikke smelte, når du lodder.",
+ e:"Tinlod smelter ved ca. 230–250 °C. Hårdlod med 5 % sølv er helt flydende ved ca. 815 °C, kobber smelter ved 1.085 °C og stål ved ca. 1.500 °C. Derfor kan du hårdlodde kobber, uden at røret smelter."},
+{t:'lod',d:1,k:'lod-fuge',type:'tekst',q:"Hvad hedder den kraft, der trækker det flydende lod ind i den smalle spalte?",
+ svar:['kapillarkraft','kapillarkraften','kapillarkræfter','kapillar','kapillareffekt','kapillarvirkning','kapillærkraft','kapillærkraften','kapillærkræfter','kapillær','kapillæreffekt','kapillærvirkning','kapilarkraft','hårrørskraft','hårrørsvirkning'],facit:"Kapillarkraft",plads:"kraftens navn",
+ e:"Loddet binder sig til kobberet på begge sider af spalten og trækker sig selv frem. Derfor kan det også løbe opad."},
+{t:'lod',d:2,k:'lod-fuge',q:"Du halverer spalten mellem rør og fitting, fra 0,2 mm til 0,1 mm. Hvad sker der med suget i loddet?",
+ o:["Det bliver dobbelt så stærkt","Det bliver halvt så stærkt","Det bliver fire gange så stærkt","Det ændrer sig ikke"],c:0,
+ hint:"Jo tættere de to flader er på hinanden, jo bedre kan de trække i loddet.",
+ e:"Jo smallere spalte, jo stærkere sug. Omkring 0,1 mm passer godt. Under ca. 0,025 mm er der ikke plads til loddet."},
+{t:'lod',d:3,k:'lod-fuge',type:'tal',q:"Et kobberrør har en godstykkelse på 1,2 mm. Hvor langt ind i fugen skal loddet mindst nå efter tommelfingerreglen?",svar:3.6,enhed:'mm',tol:0.05,
+ hint:"Reglen bruger godstykkelsen, ikke rørets diameter.",
+ e:"Reglen er 3 gange godstykkelsen: 3 × 1,2 mm = 3,6 mm. Det er det laveste mål. Til kølerør kræver fabrikanten ofte mere, fx 10 mm til et 22 mm rør."},
+{t:'lod',d:3,k:'lod-fuge',q:"Du lodder to kobberrør sammen med fosforlod. Loddet bliver liggende som en ring i kanten. Spalten er 0,1 mm, og kobberet er blankt. Hvad er mest sandsynligt galt?",
+ o:["Røret var for koldt længere inde i samlingen","Spalten var for smal til, at loddet kunne løbe ind","Fosforlod binder sig kun til kobber med flusmiddel","Røret var skubbet for langt ind i fittingen"],c:0,
+ hint:"Tag mulighederne én ad gangen: Passer spalten? Kræver kobber mod kobber flusmiddel?",
+ e:"Loddet løber kun derhen, hvor kobberet er varmt nok. Varm røret først, så fittingen. Og husk: En pæn kant viser ikke, om fugen er fuld."},
+/* lod og flusmiddel */
+{t:'lod',d:2,k:'lod-valg',q:"Hvorfor kan fosforlod bruges til kobber mod kobber uden flusmiddel?",
+ o:["Fosforet tager oxygenet fra kobberoxidet","Fosforet smelter det yderste af kobberet","Fosforet bliver til en gas, der holder luften væk","Kobber danner ikke oxid, når det bliver varmt"],c:0,
+ hint:"Varmt kobber får en hinde af oxid. Den skal væk, før loddet kan binde sig.",
+ e:"Fosfor binder sig stærkere til oxygen, end kobber gør. Så er der blankt kobber, som loddet kan binde sig til. Det virker på en tynd hinde, men ikke på et tykt, sort lag."},
+{t:'lod',d:2,k:'lod-valg',q:"Hvorfor må du ikke bruge fosforlod til stål?",
+ o:["Fosfor og jern danner et sprødt lag, så samlingen revner","Fosfor får stålet til at ruste inde i samlingen","Fosforloddet smelter først, når stålet også er begyndt at smelte","Fosforet fordamper, så snart det rører ved stålet"],c:0,
+ hint:"Hvad kan fosfor og jern blive til sammen?",
+ e:"Laget hedder jernfosfid, Fe₃P. Flusmiddel hjælper ikke, for det fjerner ikke fosforet. Brug sølvlod uden fosfor. Pas også på kompressorens studse: De kan være stål med kobber udenpå."},
+{t:'lod',d:3,k:'lod-valg',type:'sorter',q:"Hvilket lod vælger du? Vælg det billigste, der holder.",kasser:['Fosforlod uden flusmiddel','Fosforlod med flusmiddel','Sølvlod med flusmiddel'],
+ brikker:[['Kobber mod kobber',0],['Kobber mod messing',1],['Kobber mod stål',2],['Stål mod stål',2],['Kobber mod rustfrit stål',2]],
+ e:"Fosforet renser selv kobber. Messing danner zinkoxid, og det kræver flusmiddel. Er der stål i samlingen, må der ikke være fosfor i loddet. Sølvlod kan også bruges til kobber og messing, men det er dyrere."},
+{t:'lod',d:2,k:'lod-valg',type:'multi',q:"Hvad gør flusmidlet under lodningen? Sæt kryds ved alle de rigtige.",
+ o:["Det opløser oxidet på metallet","Det beskytter den varme overflade mod luften","Det får kobberet til at smelte tidligere","Det gør det overflødigt med baggas i røret","Det gør fugen stærkere, hvis det ikke vaskes af"],c:[0,1],
+ hint:"Flusmidlet virker kun dér, hvor det er smurt på.",
+ e:"Det renser og beskytter dér, hvor det er smurt på, men ikke inde i røret. Resterne skal vaskes af, for de tærer på metallet og kan skjule en utæthed."},
+{t:'lod',d:3,k:'lod-valg',type:'afstem',q:"Afstem skemaet: P + CuO → P₂O₅ + Cu (fosforet i loddet renser kobberet).",skema:"___ P + ___ CuO → ___ P₂O₅ + ___ Cu",koef:[2,5,1,5],
+ hint:"Start med oxygen: der er 5 i P₂O₅.",
+ e:"2 P + 5 CuO → P₂O₅ + 5 Cu. Fosforet bliver oxideret, og kobberoxidet bliver til kobber igen."},
+{t:'lod',d:2,k:'lod-valg',type:'tekst',q:"Hvilket giftigt metal var der tidligere i mange sølvlod? Skriv navnet eller symbolet.",
+ svar:['cadmium','cd','kadmium'],facit:"Cadmium (Cd)",plads:"metallets navn",hint:"Det står lige under zink i det periodiske system.",
+ e:"Cadmium fordamper, når loddet bliver varmt, og røgen er livsfarlig at indånde. I dag skal lod indeholde under 0,01 %, med få undtagelser. Gammelt lod med Cd på pakken må du ikke bruge. Det står i forordning (EF) nr. 1907/2006, bilag XVII, punkt 23, stk. 8 og 9."},
+/* baggas */
+{t:'lod',d:1,k:'lod-baggas',q:"Hvorfor leder du nitrogen gennem røret, mens du hårdlodder?",
+ o:["For at holde oxygen væk fra det varme kobber","For at køle røret, så kobberet ikke smelter","For at presse loddet længere ind i fugen","For at se, om samlingen er tæt, mens du lodder"],c:0,
+ hint:"Hvad er der ellers i røret, når der ikke er nitrogen?",
+ e:"Uden oxygen kan kobberet ikke danne oxid. Nitrogen, N₂, reagerer ikke med kobberet, heller ikke når det gløder."},
+{t:'lod',d:1,k:'lod-baggas',q:"Et kobberrør er loddet uden baggas. Indvendigt er der kommet en sort skal. Hvad består den af?",
+ o:["Kobberoxid","Kobbernitrid","Sod fra flammen","Rester af flusmiddel"],c:0,
+ hint:"Hvilken gas i luften reagerer lettest med varmt metal?",
+ e:"Varmt kobber og oxygen bliver til kobberoxid: sort CuO yderst og rødt Cu₂O inderst. Skallen kaldes glødeskal."},
+{t:'lod',d:2,k:'lod-baggas',type:'orden',q:"Sæt trinene i rækkefølge, når du lodder med baggas.",
+ o:["Skyl røret igennem med nitrogen","Skru ned til en svag strøm","Varm samlingen op, og lod","Lad gassen løbe, mens røret køler","Luk for nitrogenet"],
+ e:"Luften skal være ude, før kobberet bliver varmt, og den må ikke komme ind, før det er kølet af. Den anden ende af røret skal være åben hele tiden."},
+{t:'lod',d:2,k:'lod-baggas',type:'sandt',q:"Jo højere tryk baggassen har, jo bedre bliver lodningen.",c:false,
+ hint:"Hvor skal gassen hen, hvis den ikke kan komme hurtigt nok ud af røret?",
+ e:"Nej. For højt tryk presser det flydende lod ud af fugen, så den bliver utæt. Der skal kun være en svag strøm, ca. 1–3 liter i minuttet til mindre rør, og den anden ende skal være åben. Følg altid fabrikantens tal."},
+{t:'lod',d:3,k:'lod-baggas',q:"Du lukker for nitrogenet, lige når loddet er løbet ind i fugen. Hvad kan der ske?",
+ o:["Der kommer luft ind, og kobberet får glødeskal","Loddet bliver suget ind i røret og stopper det","Nitrogenet i røret reagerer med det varme kobber","Loddet størkner for hurtigt, og fugen bliver sprød"],c:0,
+ e:"Kobberet er stadig varmt nok til at reagere med oxygen. Lad gassen løbe, til røret er kølet af."},
+{t:'lod',d:3,k:'lod-baggas',q:"Et nyt anlæg køler dårligt. Der sidder sorte flager i filteret og i ekspansionsventilen. Hvad er mest sandsynligt galt?",
+ o:["Rørene er loddet uden nitrogen indvendigt","Rørene er loddet med sølvlod i stedet for fosforlod","Rørene er loddet med en neutral flamme","Rørene er ikke vasket for flusmiddel udvendigt"],c:0,
+ hint:"Flagerne er dannet inde i rørene. Hvad skulle have forhindret det?",
+ e:"Flagerne er glødeskal af kobberoxid. Skallen revner, når kobberet køler, og kølemidlet tager den med rundt."},
+/* flamme og svejsning */
+{t:'lod',d:2,k:'lod-flamme',type:'sorter',q:"Sortér kendetegnene: karburerende, neutral eller oxiderende flamme?",kasser:['Karburerende','Neutral','Oxiderende'],
+ brikker:[['Acetylen til overs',0],['Lang, lys fjer uden om keglen',0],['Lige meget oxygen og acetylen fra flaskerne',1],['Ændrer ikke stålet',1],['Oxygen til overs',2],['Kort, spids kegle og høj hvæsen',2]],
+ e:"Med for lidt oxygen går der carbon ind i stålet, og det bliver hårdt og sprødt. Med for meget oxygen brænder stålet. Den neutrale flamme er den, du svejser stål med."},
+{t:'lod',d:2,k:'lod-flamme',type:'udfyld',q:"Udfyld: en neutral flamme får oxygen to steder fra.",tekst:"I keglen brænder acetylen med oxygen fra ___. I den blå kappe kommer resten af oxygenet fra ___.",
+ huller:[['flasken','flaske','oxygenflasken','oxygenflaske','flaskerne','iltflasken','iltflaske'],['luften','luft','omgivelserne','atmosfæren','rummet','rumluften','luften i rummet']],hint:"Tænk på, hvorfor der skal luftes ud i et lille rum.",
+ e:"Flasken giver kun ca. 2 af de 5 O₂, som 2 C₂H₂ skal bruge. Resten tager flammen fra luften i rummet, og det er den samme luft, du indånder."},
+{t:'lod',d:3,k:'lod-flamme',type:'tal',q:"2 C₂H₂ skal bruge 5 O₂ for at brænde helt. Flasken giver 1 O₂ for hver C₂H₂. Hvor mange O₂ skal komme fra luften?",svar:3,enhed:'O₂',tol:0.01,
+ hint:"Regn først ud, hvor mange O₂ flasken giver til 2 C₂H₂.",
+ e:"Flasken giver 2 × 1 = 2 O₂. Så mangler der 5 − 2 = 3 O₂, og dem tager flammen fra luften."},
+{t:'lod',d:2,k:'lod-flamme',q:"Hvorfor må acetylen aldrig løbe i kobberrør?",
+ o:["Der kan dannes et stof, som eksploderer ved slag","Der kan dannes et oxid, som stopper brænderen","Kobberet bliver blødt, så røret kan klappe sammen","Kobberet bliver så koldt, at røret kan revne"],c:0,
+ hint:"Acetylen og kobber kan reagere med hinanden.",
+ e:"Stoffet er kobberacetylid, Cu₂C₂. Brug kun slanger og fittings, der er godkendt til acetylen."},
+{t:'lod',d:2,k:'lod-flamme',q:"Hvorfor bruger man argon til at dække smelten, når man TIG-svejser?",
+ o:["Argon er en ædelgas og reagerer ikke med smelten","Argon brænder i lysbuen og gør den varmere","Argon køler stålet, så der ikke brænder hul i røret","Argon går ind i stålet og gør det rustfrit"],c:0,
+ hint:"Find argon i det periodiske system.",
+ e:"Argon har 8 elektroner i yderste skal og reagerer ikke med noget. Den holder oxygen og nitrogen fra luften væk, til smelten er størknet."},
+{t:'lod',d:3,k:'lod-flamme',type:'par',q:"Sæt fejlen sammen med den mest sandsynlige årsag.",
+ par:[["Små huller i en TIG-svejsning","Vinden blæste dækgassen væk"],["Sort rod i et rustfrit rør","Der var luft i røret under svejsningen"],["En loddet samling på stål revner, når røret ryster","Der var fosfor i loddet"],["Loddet løb ud ad røret og ikke ind i fugen","Røret var varmere end fittingen"]],
+ hint:"Spørg ved hver fejl: Kom der luft til? Var loddet forkert? Var varmen det rigtige sted?",
+ e:"Luft i smelten giver huller, og luft inde i røret giver oxid på rustfrit stål. Fosfor og jern bliver til sprødt jernfosfid. Og loddet løber altid hen, hvor der er varmest."},
+/* før du tænder */
+{t:'lod',d:3,k:'lod-sikker',type:'multi',q:"Der er lidt kølemiddel tilbage i røret, og flammen rammer det. Hvilke kølemidler giver ætsende, giftig røg?",
+ o:["R134a","R32","R22","R290","R600a","R744"],c:[0,1,2],
+ hint:"Tænk på formlerne. Hvilke af dem har fluor i?",
+ e:"De tre har fluor i molekylet og giver bl.a. flussyre, HF. R22 har også klor og kan give fosgen, COCl₂. R290 og R600a har hverken fluor eller klor, men de kan brænde eller eksplodere. R744 er CO₂ og brænder ikke."},
+{t:'lod',d:2,k:'lod-sikker',type:'multi',q:"Hvad skal være på plads, før du tænder brænderen? Sæt kryds ved alle de rigtige.",
+ o:["Kølemidlet er opsamlet","Brandslukkeren står inden for rækkevidde","Acetylenflasken står op og er spændt fast","Vinduet er lukket, så flammen brænder roligt","Baggassen er lukket, til loddet er størknet"],c:[0,1,2],
+ e:"Der skal luftes ud, for flammen laver CO og bruger oxygen. Nitrogenet skal løbe, før kobberet bliver varmt. Kravet om at opsamle fluorholdige kølemidler: forordning (EU) 2024/573, artikel 8, stk. 1."},
+{t:'lod',d:3,k:'lod-sikker',q:"Du skal svejse et stålrør for din arbejdsgiver. Hvad kræver bekendtgørelsen, før du går i gang?",
+ o:["At du har et uddannelsesbevis for svejsning","At din mester skriver under på opgaven","At du har svejst under opsyn i mindst et helt år","At du har et førstehjælpsbevis"],c:0,
+ hint:"Bekendtgørelsen hedder »Bekendtgørelse om arbejdsmiljøfaglige uddannelser«.",
+ e:"Det står i bekendtgørelse nr. 1978 af 27/10/2021, § 14, stk. 1. Lodning er ikke nævnt i paragraffen, men det er stadig varmt arbejde, og forsikringen kan stille krav."}
+);
 
 /* ============================================================
    QUIZ-MOTOR
@@ -22133,7 +22244,7 @@ function initIG(){ if(!igInit){ igInit=true; igSaetKM('R134a'); } else renderIG(
 /* ============================================================
    SIKKERHED
    ------------------------------------------------------------
-   Området var det eneste af de tretten, appen prøvede eleven i
+   Området var det eneste, appen prøvede eleven i
    uden nogensinde at undervise i det: seksten quizspørgsmål på
    sik-symboler, sik-praksis og sik-uheld — og ingen fane at gå til.
 
@@ -39527,7 +39638,7 @@ QZ.push(
 "use strict";
 
 /* ---------- datablokke indsættes her af byggescriptet ---------- */
-/* ---------- de 13 områder: fanerne, set med elevens øjne ---------- */
+/* ---------- de 14 områder: fanerne, set med elevens øjne ---------- */
 const LR_OMR = {
   atom:    {navn:"Atomets opbygning", kort:"Atomet", fane:"build", uf:"byg", fanenavn:"Byg et atom"},
   pt:      {navn:"Det periodiske system", kort:"Periodesystem", fane:"ptable", fanenavn:"Periodisk system"},
@@ -39540,11 +39651,12 @@ const LR_OMR = {
   flaske:  {navn:"Flasker og fyldning", kort:"Flasker", fane:"flaske", fanenavn:"Returflasker"},
   org:     {navn:"Organisk kemi", kort:"Organisk", fane:"mol", uf:"byg", fanenavn:"Byg molekyler"},
   koel:    {navn:"Kølemidler", kort:"Kølemidler", fane:"fridge", fanenavn:"Kølemidler"},
+  lod:     {navn:"Lodning og svejsning", kort:"Lodning", fane:"lod", uf:"maal", fanenavn:"Lodning og svejsning"},
   gw:      {navn:"Stråling og drivhuseffekt", kort:"Drivhus", fane:"gw", fanenavn:"Stråling & drivhus"},
   sikker:  {navn:"Sikkerhed", kort:"Sikkerhed", fane:"sik", fanenavn:"Sikkerhed"},
 };
 
-/* ---------- de 36 kompetencer ----------
+/* ---------- de 41 kompetencer ----------
    raad er det, eleven får at vide, når kompetencen halter. Det er
    skrevet til at kunne læses alene, uden resten af siden. */
 const LR_KOMP = {
@@ -39641,6 +39753,21 @@ const LR_KOMP = {
   "koel-egenskaber": {omr:"koel", navn:"Kølemidlernes fysiske egenskaber",
     spor:"Fordampningsvarmen afgør kulden pr. kg. En zeotrop blanding har glid og skal fyldes på som væske.",
     raad:"Fordampningsvarmen afgør, hvor meget kulde du får pr. kg. En <b>zeotrop</b> blanding fordamper over et temperaturinterval (glid) og skal derfor fyldes på som <b>væske</b>. Se fanen <b>Kølemidler</b>."},
+  "lod-fuge": {omr:"lod", navn:"Loddefugen og varmen",
+    spor:"Tænk på, hvad der smelter, og hvor der er varmt. Loddet løber hen, hvor kobberet er varmt nok.",
+    raad:"Ved <b>lodning</b> smelter kun loddet, ved <b>svejsning</b> smelter rørene også. Loddet bliver suget ind i en smal spalte på ca. <b>0,1 mm</b>, men kun hvis kobberet er varmt hele vejen ind. Prøv det i <b>Lodning og svejsning</b> under <b>Fugen</b> og <b>Lod selv</b>."},
+  "lod-valg": {omr:"lod", navn:"Lod og flusmiddel",
+    spor:"Se på metallerne først. Hvilket oxid danner de, og er der jern i?",
+    raad:"Fosforlod renser selv <b>kobber mod kobber</b>. <b>Messing</b> kræver også flusmiddel. Er der <b>stål</b> i samlingen, skal loddet være uden fosfor, ellers bliver fugen sprød. Prøv de 12 felter i <b>Lodning og svejsning</b> under <b>Loddet</b>."},
+  "lod-baggas": {omr:"lod", navn:"Baggas og glødeskal",
+    spor:"Så længe kobberet er varmt, kan det reagere med oxygen. Hvornår er der luft i røret?",
+    raad:"Varmt kobber og oxygen bliver til <b>glødeskal</b>. Nitrogenet skubber luften ud. Skyl først, hold så en <b>svag strøm</b> med den anden ende åben, og lad gassen løbe, til røret er <b>kølet af</b>. Se forskellen i <b>Lodning og svejsning</b> under <b>Baggas</b>."},
+  "lod-flamme": {omr:"lod", navn:"Flamme og svejsning",
+    spor:"Spørg, om der er oxygen til overs, eller om det mangler. Det afgør, hvad der sker med metallet.",
+    raad:"Den <b>neutrale</b> flamme har hverken acetylen eller oxygen til overs. En del af oxygenet tager den fra <b>luften i rummet</b>. Ved TIG holder <b>argon</b> luften væk fra smelten, for en ædelgas reagerer ikke. Se <b>Flammen</b> og <b>TIG</b> i <b>Lodning og svejsning</b>."},
+  "lod-sikker": {omr:"lod", navn:"Før du tænder brænderen",
+    spor:"Tænk på, hvad flammen bruger, hvad den laver, og hvad der kan være tilbage i røret.",
+    raad:"Tøm anlægget, luft ud, hav en brandslukker ved hånden, og lad nitrogenet løbe, før kobberet bliver varmt. Fluor i kølemidlet giver <b>flussyre</b> i flammen. Og til svejsning skal du have papirerne i orden. Find de syv fejl i <b>Lodning og svejsning</b> under <b>Før du tænder</b>."},
   "gw-drivhus": {omr:"gw", navn:"Drivhuseffekten",
     spor:"Et molekyle optager kun varmestråling, hvis dets dipol ændrer sig, når det vibrerer. Derfor er N₂ og O₂ udenfor.",
     raad:"Et molekyle kan kun optage varmestråling, hvis dets <b>dipol ændrer sig, når det vibrerer</b>. Derfor er N₂ og O₂ ikke drivhusgasser, mens CO₂ er det — den er symmetrisk i hvile, men ikke når den bøjer. Prøv molekylevælgeren i <b>Stråling &amp; drivhus</b>."},
@@ -39675,6 +39802,8 @@ const LR_KOMP = {
    i Studie+, og eleven taster den ind. Samme funktion bruges begge
    steder — bliver den rettet ét sted, skal den rettes begge.
 ============================================================ */
+/* Koden har 13 pladser til områder, og Kontrol Board bruger den samme liste. Derfor står 'lod' her ikke:
+   et nyt område kræver, at koden bliver lavet om begge steder på én gang. */
 const PAK_OMR = ['atom','pt','bind','mol','rx','ox','syre','gas','flaske','org','koel','gw','sikker'];
 const PAK_ANTAL = [5,10,15,20,30];
 const PAK_SVAER = ['alle','let','svaer'];
@@ -39766,6 +39895,11 @@ const LR_STED = {
   "koel-miljoe":    {fane:'gw',     uf:'spek',      navn:'Strålingen og vinduet'},
   "koel-sikkerhed": {fane:'fridge', uf:'vaelg',     navn:'Vælg kølemiddel'},
   "koel-egenskaber":{fane:'fridge', uf:'fordamp',   navn:'Fordampningsvarme'},
+  "lod-fuge":       {fane:'lod',    uf:'fuge',      navn:'Fugen'},
+  "lod-valg":       {fane:'lod',    uf:'valg',      navn:'Loddet'},
+  "lod-baggas":     {fane:'lod',    uf:'nitro',     navn:'Baggas'},
+  "lod-flamme":     {fane:'lod',    uf:'flamme',    navn:'Flammen'},
+  "lod-sikker":     {fane:'lod',    uf:'foer',      navn:'Før du tænder'},
   "gw-drivhus":     {fane:'gw',     uf:'spek',      navn:'Strålingen og vinduet'},
   "gw-ozon":        {fane:'gw',     uf:'scene',     navn:'Se det ske'},
   "gw-co2e":        {fane:'tewi',                   navn:'TEWI'},
@@ -40764,7 +40898,7 @@ const MAERKER = [
    txt:'Få 5 opgaver rigtigt, som du først missede to gange.', maal:5,
    tael:h => h.filter(e => e.ok && e.f >= 3).length},
   {id:'bredde',ikon:'🗺️', navn:'Hele vejen rundt',
-   txt:'Vær i gang med alle 13 områder.', maal:13,
+   txt:'Vær i gang med 13 af de 14 områder.', maal:13,
    tael:h => new Set(h.map(e => LR_KOMP[e.k] && LR_KOMP[e.k].omr).filter(Boolean)).size}
 ];
 
