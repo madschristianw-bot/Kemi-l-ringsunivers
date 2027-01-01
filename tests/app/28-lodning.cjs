@@ -59,13 +59,14 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
     await A.vis(page, ['lod', 'maal']); const dom = () => page.evaluate(() => document.getElementById('lodMaalCv').getAttribute('aria-label').split(/(?:Blødlodning|Hårdlodning|Svejsning): /).slice(1).map(q => q.trim().replace(/\.$/, '')));
     const T = async v => { await skyd(page, 'lodT', v); return dom(); };
     t.lig(await T(200), ['Alt er fast', 'Alt er fast', 'Stålet er fast'], '200 °C: intet smelter');
-    t.lig(await T(260), ['Loddet er flydende, kobberet er fast', 'Alt er fast', 'Stålet er fast'], '260 °C: kun tinloddet');
-    t.lig(await T(820), ['Loddet er flydende, kobberet er fast', 'Loddet er flydende, kobberet er fast', 'Stålet er fast'], '820 °C: hårdloddet flyder, kobberet er fast');
+    t.lig(await T(260), ['Loddet flyder, kobberet er fast', 'Alt er fast', 'Stålet er fast'], '260 °C: kun tinloddet');
+    await page.evaluate(() => document.getElementById('lodTny').click()); await T(750); t.lig((await dom())[1], 'Loddet flyder, kobberet er fast', '750 °C: hårdloddet flyder, før det hele er smeltet'); t.lig((await T(20))[1], 'Samlet: loddet er størknet i fugen', '750 °C var nok til hårdloddet'); await T(260);
+    t.lig(await T(820), ['Loddet flyder, kobberet er fast', 'Loddet flyder, kobberet er fast', 'Stålet er fast'], '820 °C: hårdloddet flyder, kobberet er fast');
     t.lig(await T(20), ['Samlet: loddet er størknet i fugen', 'Samlet: loddet er størknet i fugen', 'Stålet er fast'], 'kølet igen: de to loddede er samlet, stålet er ikke');
     const v = await T(1150); t.sand(/ødelagt/.test(v[0]) && /ødelagt/.test(v[1]) && v[2] === 'Stålet er fast', '1.150 °C: kobberet er smeltet, stålet er fast');
     t.lig((await T(1560))[2], 'Stålet smelter og flyder sammen', '1.560 °C: stålet smelter'); t.lig(await T(20), ['Hul i røret', 'Hul i røret', 'Svejst: nu er det ét stykke stål'], 'et smeltet kobberrør bliver ikke helt igen');
     await A.mus(page, '#lodTny'); t.lig(await dom(), ['Alt er fast', 'Alt er fast', 'Stålet er fast'], '»Nye samlinger« begynder forfra');
-    await A.mus(page, '#lodTvalg [data-v="250"]'); await page.waitForFunction(() => LOD.T === 250, null, {timeout:10000}); t.lig((await dom())[0], 'Loddet er flydende, kobberet er fast', 'knappen 250 °C fører temperaturen derop');
+    await A.mus(page, '#lodTvalg [data-v="250"]'); await page.waitForFunction(() => LOD.T === 250, null, {timeout:10000}); t.lig((await dom())[0], 'Loddet flyder, kobberet er fast', 'knappen 250 °C fører temperaturen derop');
     t.sand((await page.evaluate(LAES, 'lodMaalCv')).tekst.some(s => /450|blødlodning/.test(s)), 'grænsen mellem blødlodning og hårdlodning står på termometeret');
 
     /* flammen: 2 C₂H₂ skal have 5 O₂, uanset hvor de kommer fra */
@@ -95,9 +96,11 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   };
 
   /* ---------- vælg loddet: 12 felter ---------- */
+  const SKEMA = {'1-1':'ZnO + B₂O₃ → Zn(BO₂)₂', '1-2':'ZnO + B₂O₃ → Zn(BO₂)₂', '2-0':'3 Fe + P → Fe₃P', '2-2':'FeO + B₂O₃ → Fe(BO₂)₂', '0-0':'2 P + 5 CuO → P₂O₅ + 5 Cu'};
   const valg = async () => {
     const {page, ctx, fejl} = await A.aaben(b, 1366, 680); await A.vis(page, ['lod', 'valg']); await page.waitForTimeout(80); let n = 0, ret = 0;
     t.lig(await page.evaluate(() => [...document.querySelectorAll('#lodSkema button')].map(e => e.innerText).join('')), '?'.repeat(12), 'skemaet røber ikke noget fra starten');
+    t.lig(await page.evaluate(K => K.map(k => { const [i, j] = k.split('-'); return LOD_RX[LOD_SVAR[i][j][3]]; }), Object.keys(SKEMA)), Object.values(SKEMA), 'skemaet handler om det oxid, teksten nævner'); t.sand(/[Kk]ompressorens studse/.test(await page.evaluate(() => LOD_SVAR[2][0][2])), 'kompressorens studse kan være stål med kobber udenpå');
     for(let i = 0; i < 4; i++) for(let j = 0; j < 3; j++){
       const id = i + '-' + j, gaet = (i*3 + j) % 2, hvor = 'felt ' + id + ': '; await A.mus(page, '#lodSkema [data-v="' + id + '"]');
       t.sand(!/✓|✗/.test(await page.evaluate(() => document.getElementById('lodValgUd').innerText + document.querySelector('#lodSkema .on').innerText)), hvor + 'svaret venter på gættet');
