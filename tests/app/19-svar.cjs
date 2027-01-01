@@ -23,7 +23,7 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
     const tekst = await page.evaluate(() => [document.getElementById('mbTaskBox').innerText.replace(/\s+/g, ' '), document.getElementById('mbVerdict').innerText.replace(/\s+/g, ' ')]);
     t.sand(/Lige nu har du C3\./.test(tekst[0]) && /3 separate dele/.test(tekst[1]), hvor + 'opgave og dom passer til bordet (' + tekst.join(' / ').slice(0, 90) + ')');
     /* listen over det, der mangler, står ved dommen, til alt er på plads — kun hvor analysen ligger under bordet */
-    t.lig(await page.evaluate(() => document.getElementById('mbSide').contains(document.getElementById('mbNeed'))), w < 1500, hvor + 'det, der mangler, står ved dommen');
+    t.lig(await page.evaluate(() => document.getElementById('mbSide').contains(document.getElementById('mbNeed'))), w < 1690, hvor + 'det, der mangler, står ved dommen');
     await page.evaluate(() => { const [a, c, d] = mb.atoms.map(x => x.id); mb.bonds.push({a, b:c, order:1}, {a:c, b:d, order:1}); mbRender(); });
     await klik('.mb-toolbar .primary');
     t.sand(/løst ✓/.test(await page.textContent('#mbTaskBox')), hvor + 'propan er løst');
@@ -139,7 +139,7 @@ const BYG = ([a, bo]) => { mbClear(); a.forEach(mbAdd); const ids = mb.atoms.map
   {
     const {page, ctx} = await A.aaben(b, 1366, 768);
     await A.vis(page, ['mol', 'byg']); await page.click('#mbTasks button:nth-child(4)'); await page.click('#mbPalette .mbcell:has-text("Carbon")');
-    for(const [w, side, svar] of [[1600, false, true], [1366, true, true], [390, false, false], [1100, false, false], [1200, true, true], [1700, false, true]]){
+    for(const [w, side, svar] of [[1750, false, true], [1366, true, true], [390, false, false], [1100, false, false], [1200, true, true], [1600, true, true], [1700, false, true]]){
       await page.setViewportSize({width:w, height:768}); await page.waitForTimeout(80);
       t.lig(await page.evaluate(() => { const g = i => document.querySelectorAll('#' + i), s = document.getElementById('mbSide'); return [g('mbVerdict').length, g('mbNeed').length, g('mbTaskBox').length, s.contains(g('mbVerdict')[0]), s.contains(g('mbNeed')[0]), !!document.querySelector('#mbOpgSvar #mbTaskBox'), /ikke færdigt/.test(g('mbVerdict')[0].textContent), /Methan/.test(g('mbTaskBox')[0].textContent)]; }),
         [1, 1, 1, side, side, svar, true, true], w + ' px: dommen og opgaven står, hvor de skal');

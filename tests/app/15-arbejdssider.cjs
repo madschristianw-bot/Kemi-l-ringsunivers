@@ -12,10 +12,10 @@ const A = require('./app.cjs');
     const hvor = w + '×' + h + (bred ? ' (bred skrift)' : '') + ', ';
     const r = q => page.evaluate(q => { const e = document.querySelector(q); if(!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return {t:Math.round(r.top), b:Math.round(r.bottom), l:Math.round(r.left), r:Math.round(r.right)}; }, q);
 
-    /* topbjælken: navn, spor og progressionsfil på én linje */
+    /* topbjælken: navn, spor og progressionsfil på én linje. Fra 1350 px er det en menu i siden; den måles i 35-udtryk */
     const top = [await r('header.top h1'), await r('.nv-spor'), await r('.lr-fil-knapper')];
-    t.sand(top[2].b - top[2].t < 44 && top.every(x => x.b < 62), hvor + 'topbjælken er én linje (' + top.map(x => x.b) + ')');
-    t.sand(top[0].r <= top[1].l && top[1].r <= top[2].l && top[2].r <= w, hvor + 'topbjælken: intet dækker noget andet');
+    if(w < 1350) t.sand(top[2].b - top[2].t < 44 && top.every(x => x.b < 62), hvor + 'topbjælken er én linje (' + top.map(x => x.b) + ')');
+    if(w < 1350) t.sand(top[0].r <= top[1].l && top[1].r <= top[2].l && top[2].r <= w, hvor + 'topbjælken: intet dækker noget andet');
 
     /* Byg et atom */
     await A.vis(page, ['build', 'byg']);
@@ -28,7 +28,7 @@ const A = require('./app.cjs');
     await page.evaluate(() => { document.querySelectorAll('#mbTasks button')[3].click(); [...document.querySelectorAll('#mbPalette .mbcell')].find(b => /Carbon/.test(b.textContent)).click(); mbFillH(); });
     const vk = await r('#ufp-mol-byg .mb-toolbar .primary'), tal = await r('#mbCount');
     t.sand(vk.b <= h && tal.b <= h, hvor + 'Byg molekyler: knapperne og formlen er på skærmen (' + vk.b + ')');
-    if(w >= 1500){
+    if(w >= 1690){
       const an = await r('#mbFormula'), dom = await r('#mbMass'), bord = await r('#mbStage');
       t.sand(an.l > bord.r && dom.b <= h && an.t < bord.b, hvor + 'Byg molekyler: analysen står ved siden af bordet');
     } else t.sand(await page.evaluate(() => /^CH4 · 16,0 u · 5 af/.test(document.getElementById('mbCount').innerText)), hvor + 'Byg molekyler: massen står ved formlen');

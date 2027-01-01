@@ -45,7 +45,7 @@ const R = q => { const r = document.querySelector(q).getBoundingClientRect(); re
     const raekke = async (id, n) => { const q = await page.evaluate(id => [...document.querySelectorAll('#' + id + ' .pfas-raekke')].map(e => Math.round(e.getBoundingClientRect().top)), id); t.lig(new Set(q.slice(0, n)).size, 1, hvor + id + ': ' + n + ' spørgsmål på samme linje'); };
     await raekke('pfasForudsig', 2);
     await gaa(['pfas', 'kilde']); await raekke('pfasHvem', 3); await gaa(['pfas', 'krop']);
-    t.sand((await r('#pfasAdiUd')).l > (await r('#pfasAdiVaegt')).l + w * 0.3, hvor + 'Regn på din egen dag: resultatet står ved siden af');
+    t.sand(ved(await r('#pfasAdiVaegt'), await r('#pfasAdiUd')), hvor + 'Regn på din egen dag: resultatet står ved siden af');
     await gaa(['pfas', 'regler']); await raekke('pfasMyte', 2);
 
     /* flasken: et tryk på et punkt giver en forklaring på samme skærm */

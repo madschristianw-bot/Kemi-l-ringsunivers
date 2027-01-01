@@ -197,8 +197,8 @@ const klas = (page, id) => page.evaluate(id => document.getElementById(id).class
   const plads = async ([w, h]) => {
     const {page, ctx, fejl} = await A.aaben(b, w, h);
     for(const k of ['maal', 'fuge', 'valg', 'nitro', 'flamme', 'selv', 'metode', 'svejs', 'lys', 'gas', 'foer']){ await A.vis(page, ['lod', k]); await page.waitForTimeout(100);
-      const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), g = p.querySelector('.lod-kort').querySelector('.gaet-svar button:last-child'), s = p.querySelector('canvas,#lodRumSvg'); return {bund:Math.round(r(s).bottom), svar:g ? Math.round(r(g).bottom) : 0, side:document.documentElement.scrollWidth, b:Math.round(r(s).width), raek:new Set([...document.querySelectorAll('#faneraekke .tab')].filter(e => e.offsetParent).map(e => Math.round(r(e).top))).size}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
-      t.sand(m.bund <= h, hvor + 'tegningen er på skærmen (' + m.bund + ')'); t.sand(m.svar <= h, hvor + 'alle fire svar er på skærmen (' + m.svar + ')'); t.sand(m.side <= w && m.b > 300, hvor + 'siden er ikke bredere end skærmen'); t.lig(m.raek, 1, hvor + 'fanerne står på én linje'); }
+      const m = await page.evaluate(k => { const p = document.getElementById('ufp-lod-' + k), r = e => e.getBoundingClientRect(), g = p.querySelector('.lod-kort').querySelector('.gaet-svar button:last-child'), s = p.querySelector('canvas,#lodRumSvg'); return {bund:Math.round(r(s).bottom), svar:g ? Math.round(r(g).bottom) : 0, side:document.documentElement.scrollWidth, b:Math.round(r(s).width), raek:new Set([...document.querySelectorAll('#ufr-lod .uf-knap')].map(e => Math.round(r(e).top))).size}; }, k), hvor = w + '×' + h + ', ' + k + ': ';
+      t.sand(m.bund <= h, hvor + 'tegningen er på skærmen (' + m.bund + ')'); t.sand(m.svar <= h, hvor + 'alle fire svar er på skærmen (' + m.svar + ')'); t.sand(m.side <= w && m.b > 300, hvor + 'siden er ikke bredere end skærmen'); t.lig(m.raek, 1, hvor + 'afsnittene står på én linje'); }
     A.ingenFejl(t, fejl); await ctx.close();
   };
 
