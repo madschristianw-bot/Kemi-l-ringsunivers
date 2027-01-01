@@ -65,7 +65,7 @@ const volt = u => u.toFixed(2).replace('.', ',') + ' V';
       if(LAD[s] && m.ion) t.lig(m.n, LAD[s], s + ': ionens ladning'); if(m.slut[0]) t.lig(m.slut[1], m.slut[0]*m.n, s + ': når filmen er slut, går ladningerne op');
       t.lig(m.on, [s], s + ': rækken er markeret'); t.sand(m.aria.includes(m.linje) && m.linje.length > 15 && !/%/.test(m.linje), s + ': teksten under tegningen (' + m.linje + ')'); t.sand(m.b <= 680, s + ': feltet er på skærmen (' + m.b + ')');
     }
-    await A.mus(page, '#metalTabel [data-s="Zn"]'); await page.waitForTimeout(500); const t1 = await page.evaluate(() => MT.t); await A.mus(page, '#mtnIgen'); const t2 = await page.evaluate(() => MT.t); t.sand(t1 > .2 && t2 < t1, '»Se igen« begynder forfra (' + t1 + ', ' + t2 + ')');
+    await A.mus(page, '#metalTabel [data-s="Zn"]'); await page.waitForFunction(() => MT.t > .2, null, {timeout:20000}).catch(() => {}); const t1 = await page.evaluate(() => MT.t); await A.mus(page, '#mtnIgen'); const t2 = await page.evaluate(() => MT.t); t.sand(t1 > .2 && t2 < t1, '»Se igen« begynder forfra (' + t1 + ', ' + t2 + ')');
     await A.vis(page, ['korr', 'raek']); await page.waitForTimeout(120); t.lig(await page.evaluate(() => MT.raf), 0, 'tegningen står stille, når den ikke kan ses');
     await A.vis(page, ['korr', 'tabel']); await page.waitForTimeout(120); t.sand(await page.evaluate(() => MT.raf > 0), 'og går i gang igen');
     await A.mus(page, '#mtnModel'); t.lig(await page.evaluate(() => [korrParret()[0].s, document.getElementById('ufp-korr-par').getClientRects().length > 0]), ['Zn', true], '»Se zink i modellen« sætter zink ind som anode');
