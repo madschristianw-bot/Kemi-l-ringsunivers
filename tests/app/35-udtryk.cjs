@@ -40,9 +40,9 @@ const SIDEN = () => { const ud = {emoji:[], skrift:[], versal:[]}, w = document.
   /* ---------- tre menulag, ét fyldt guldpunkt ---------- */
   await A.vis(page, ['lod', 'maal']);
   t.lig(await page.evaluate(() => { const g = e => getComputedStyle(e).backgroundColor === 'rgb(241, 199, 94)'; return [...document.querySelectorAll('.nv-spor-knap,.tab,.uf-knap,.uf-nr')].filter(e => e.getClientRects().length && g(e)).map(e => e.className); }), ['uf-nr'], 'kun afsnittets nummer er fyldt med guld i menuen');
-  for(const [w, h] of [[1200, 680], [1366, 680], [1920, 950]]){ const o = await A.aaben(b, w, h); await A.vis(o.page, ['lod', 'maal']);
-    const r = await o.page.evaluate(() => ({bund:document.getElementById('faneraekke').getBoundingClientRect().bottom, bred:document.documentElement.scrollWidth - innerWidth, hjaelp:[...document.querySelectorAll('.nv-top button')].filter(e => e.scrollWidth > e.clientWidth + 1).length}));
-    t.sand(r.bund <= 96 && r.bred <= 0 && !r.hjaelp, w + ': topbjælken er lav (' + Math.round(r.bund) + ' px), og alt kan være der'); await o.ctx.close(); }
+  for(const [w, h] of [[1180, 680], [1200, 680], [1366, 680], [1920, 950]]){ const o = await A.aaben(b, w, h); await A.vis(o.page, ['lod', 'maal']);
+    const r = await o.page.evaluate(() => ({bund:document.getElementById('faneraekke').getBoundingClientRect().bottom, bred:document.documentElement.scrollWidth - innerWidth, luft:Math.round(document.getElementById('faneraekke').getBoundingClientRect().right - Math.max(...[...document.querySelectorAll('#faneraekke .tab')].map(e => e.getBoundingClientRect().right))), hjaelp:[...document.querySelectorAll('.nv-top button')].filter(e => e.scrollWidth > e.clientWidth + 1).length}));
+    t.sand(r.bund <= 96 && r.bred <= 0 && !r.hjaelp && r.luft >= 40, w + ': topbjælken er lav (' + Math.round(r.bund) + ' px), og fanerne kan være der, også hvis teksten bliver lidt bredere (' + r.luft + ' px luft)'); await o.ctx.close(); }
 
   /* ---------- forsiden: alle faner kan nås, også uden navn ---------- */
   await A.vis(page, ['elev', null]);

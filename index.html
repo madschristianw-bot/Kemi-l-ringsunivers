@@ -3804,6 +3804,8 @@ kkSkrift(window);
   .lr-mrk-n{grid-area:antal;margin:8px 0 0 2px}
   .mis-kort:hover{background:#1e3450}
   .qz-tal input::placeholder{font-weight:400;font-size:.8em}
+  /* teksten kan blive et par procent bredere på en anden computer: på de smalleste skærme skal de ni faner stadig stå på én linje */
+  @media(min-width:1180px) and (max-width:1279px){ #faneraekke .tab{padding-left:7px;padding-right:7px;font-size:15px} }
 </style>
 </head>
 <body>
