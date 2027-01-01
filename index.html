@@ -3812,6 +3812,8 @@ kkSkrift(window);
      side har en titel. Mellem 1180 og 1349 px ligger menuen øverst,
      for dér er der brug for hele bredden.
   ============================================================ */
+  /* bogstaverne får deres rigtige bredde på alle computere; ellers runder nogle dem til hele pixels, og så bliver små tekster op til 20 % bredere */
+  body,button,input,select,textarea{text-rendering:geometricPrecision}
   .side-hoved{display:none}
   @media(min-width:1350px){
     :root{--side:206px}
@@ -43264,6 +43266,7 @@ document.addEventListener('DOMContentLoaded', () => {
   #calcContent .lbl{color:var(--mut);font-size:calc(10.5px + var(--lille))}
   @media(max-width:760px){#calcContent .crow{grid-template-columns:1fr}}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  body,button,input,select{text-rendering:geometricPrecision}
   .phchip{font-family:var(--mono);font-size:calc(12px + var(--tekst));padding:6px 12px;border-radius:8px;border:1px solid #33495f;
     background:var(--plot);color:var(--mut2);cursor:pointer;display:flex;align-items:center;gap:7px;transition:all .12s}
   .phchip:hover{border-color:#475569}
