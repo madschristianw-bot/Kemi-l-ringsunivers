@@ -40,6 +40,9 @@ const SOEJLER = sel => {
     t.lig(await page.evaluate(() => document.getElementById('mbCount').textContent), 'H2O · 18,0 u · 3 af 50 atomer', hvor + 'formlen står ved bordet');
     t.lig(await page.evaluate(SOEJLER, '#mbPalette'), {n:20, hg:8, fejl:[]}, hvor + 'molekyler: søjlerne');
     t.lig(await page.evaluate(() => [...document.querySelectorAll('#mbPalette .mc-bot')].filter(e => e.scrollWidth > e.clientWidth + 1).length), 0, hvor + 'molekyler: valens og elektronegativitet kan være i felterne');
+    /* nogle computere tegner små bogstaver bredere: der skal være luft nok til det */
+    const fyld = await page.evaluate(() => Math.max(...[...document.querySelectorAll('#mbPalette .mc-bot')].map(e => [...e.children].reduce((s, c) => s + c.getBoundingClientRect().width, 0)/e.clientWidth)));
+    t.sand(fyld <= .92, hvor + 'molekyler: der er luft i felterne (' + Math.round(fyld*100) + ' %)');
 
     await A.vis(page, ['salt', 'byg']);
     await page.evaluate(() => { ['Ca', 'Cl'].forEach(s => ionLoest.add(s)); saltPalette(); saltIonListe(); saltVaelgOpg(2); });
