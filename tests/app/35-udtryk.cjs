@@ -13,7 +13,10 @@ const SIDEN = () => { const ud = {emoji:[], skrift:[], versal:[]}, w = document.
   const t = A.test('35 udtryk'), b = await A.browser(), html = fs.readFileSync(A.FIL || process.env.KEMI_FIL || require('path').join(__dirname, '../../index.html'), 'utf8');
 
   /* ---------- filen: skriften og ikonerne følger med, og licenserne står der ---------- */
-  t.lig((html.match(/@font-face/g) || []).length, 2, 'skriften ligger i filen, lige og kursiv');
+  t.lig((html.match(/'d09GMg[A-Za-z0-9+\/=]{20000,}'/g) || []).length, 2, 'skriften ligger i filen, lige og kursiv');
+  /* læst først bagefter nåede menuen og tegningerne at bruge en anden skrift på en langsom maskine */
+  { const c = await b.newContext(), p = await c.newPage(); await p.addInitScript(() => new MutationObserver((_, o) => { if(document.body){ window.__foerst = [...document.fonts].map(f => f.style + ' ' + f.status); o.disconnect(); } }).observe(document, {childList:true, subtree:true}));
+    await p.goto(A.SIDE); t.lig(await p.evaluate(() => window.__foerst), ['normal loaded', 'italic loaded'], 'skriften er klar, før siden bliver tegnet'); await c.close(); }
   t.sand(!/url\((?!data:|#|["']?data:|["']?#)/.test(html.slice(0, html.indexOf('</head>'))), 'ingen skrift eller billede hentes fra nettet');
   t.sand(/SIL Open Font License 1\.1/.test(html) && /Copyright © 2017 IBM Corp\./.test(html) && /ISC License, Copyright \(c\) 2026 Lucide/.test(html), 'licenserne for skrift og ikoner står i filen');
 

@@ -8,7 +8,7 @@ const {html, liste, linje} = A.scripts();
 
 t.sand(/^\s*<!doctype html>/i.test(html), 'index.html begynder ikke med <!DOCTYPE html>');
 t.sand(/<\/html>\s*$/i.test(html), 'index.html slutter ikke med </html> — filen er måske klippet over');
-t.lig(liste.map(s => s.navn), ['script 1', 'script 2', 'h log p'], 'de tre scripts');
+t.lig(liste.map(s => s.navn), ['script 1', 'script 2', 'script 3', 'h log p'], 'de fire scripts: skriften, appen, det sidste og h log p');
 
 liste.forEach(s => {
   try{ new vm.Script(s.kode, {filename:'index.html', lineOffset:s.linje - 1}); t.sand(true, ''); }

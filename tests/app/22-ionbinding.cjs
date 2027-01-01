@@ -53,7 +53,7 @@ const ROEBER = /afgive|optage|giver slip|overfør|tager imod|flytte|mangler|\bio
         if(f === 0.1) ud.radier[id + '0'] = kugler.slice(0, P.nm + P.nx).map(k => k.r); if(f === 0.42) ud.radier[id + '1'] = kugler.filter(k => k.f === ION_POS || k.f === ION_NEG).map(k => k.r);
         if(f === 0.62) ud.nabo[id] = kugler.filter(k => k.f === ION_POS || k.f === ION_NEG).map(k => [k.x, k.r]);
         /* kun billedets egne linjer — bogstaverne i kuglerne og skallerne måles ikke */
-        const L = tx.filter(l => l.s.length > 5).map(l => { const c = l.c === 1 ? c1 : c2; c.save(); c.font = (l.o.weight || 500) + ' ' + l.st + 'px system-ui, Segoe UI, sans-serif'; const w = c.measureText(l.s).width; c.restore(); const v = l.al === 'center' ? l.x - w / 2 : l.al === 'right' ? l.x - w : l.x; return Object.assign(l, {v, h:v + w}); });
+        const L = tx.filter(l => l.s.length > 5).map(l => { const c = l.c === 1 ? c1 : c2; c.save(); c.font = (l.o.weight || 500) + ' ' + l.st + 'px Koelekemi Sans,Segoe UI,sans-serif'; const w = c.measureText(l.s).width; c.restore(); const v = l.al === 'center' ? l.x - w / 2 : l.al === 'right' ? l.x - w : l.x; return Object.assign(l, {v, h:v + w}); });
         L.forEach(l => { if(l.v < 4 || l.h > 716) ud.tekst.push(id + ' ' + f + ': ' + l.s); L.forEach(m => { if(m !== l && m.c === l.c && Math.abs(m.y - l.y) < 14 && m.v < l.h && l.v < m.h) ud.tekst.push(id + ' ' + f + ': »' + l.s + '« og »' + m.s + '«'); }); });
       }
       window.kbPrik = Prik; window.kbTxt = Txt; ud.atom = IB_ATOM_PM; ud.par = IB_PAR; return ud;
