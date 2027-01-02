@@ -41,6 +41,7 @@ udgivet, hvis de alle består. Fejler en af dem, står der under fanen
 | `app/33-lodselv` | Lod selv mod et facit skrevet i testen: ni måder at føre flammen på og den dom, hver af dem skal give, at varmen opfører sig som varme, våd klud på ventilen, mus, tastatur, telefon og færre bevægelser, de syv opskårne samlinger, loddets smelteområde og flammen til kobber og stål |
 | `app/34-lodquiz` | De 28 spørgsmål om lodning og svejsning mod et facit skrevet i testen, at quizzen og fanen siger det samme, at tippet ikke røber svaret, mini-lektionerne, og at gamle mærker og opgavekoder fra Kontrol Board er uændrede |
 | `app/35-udtryk` | Det fælles udtryk: at appens egen skrift ligger i filen og bruges overalt, også i tegningerne og h log p, at stort I og lille l kan kendes fra hinanden (Cl, Al), at der ikke er emojier eller små versaler, at menuen står i siden fra 1350 px og øverst på smallere computere, at titlen følger fanen, at elevfeltet viser navn og procent, og at forsiden viser alle faner og en model. |
+| `app/36-olie-og-vand` | Olie: at strukturformlerne for olier og kølemidler har rigtige bindinger, ingen atomer oven i hinanden og samme målestok. I »Vand i olien«: at ingen atomer forsvinder i reaktionen, at det er bindingen mellem O og C=O, der brydes, at ammoniak giver NH₄⁺ og syrens ion, at svaret ikke vises før gættet, og at skyderen styrer antallet af vandmolekyler. |
 | `atomspil/01`–`07` | Atomspillet |
 
 ## Kør dem selv

@@ -2058,7 +2058,17 @@ kkSkrift(window);
   .ol-hd b{font-family:var(--serif);font-size:18px;color:var(--ink)}
   .ol-hd span{font-size:calc(12px + var(--tekst));color:var(--muted)}
   .ol-hd sub{font-size:.62em;vertical-align:-.18em}
-  .ol-mol{width:100%;height:auto;max-height:300px;display:block}
+  /* strukturformlerne: --u er ét mål i formlen, så kølemidlet og olien står i samme målestok. --b er formlens bredde */
+  .ol-mol{display:block;width:calc(var(--b)*var(--u,24px));max-width:100%;max-height:300px;margin:auto} .ol-mol text{text-anchor:middle;font-family:"Koelekemi Sans","Segoe UI",sans-serif;font-weight:700} .ol-mol path{stroke-linecap:butt}
+  .ol-boks{display:flex;flex-direction:column} .ol-fod .ol-guld{display:inline-block;width:20px;height:11px;border:2px solid var(--gold);border-radius:7px;background:rgba(241,199,94,.2);vertical-align:-1px;margin:0 5px 0 2px}
+  /* vand i olien: scenen, skyderen med de fire zoner og billederne af følgerne */
+  .ol-reak{position:relative} .ol-igen{position:absolute;right:10px;top:10px;padding:5px 12px;font-size:13px;min-height:0} .ol-igen[hidden]{display:none} .ol-hyd .ol-styr{margin:12px 0 10px}
+  .ol-spor{display:block;flex:1;min-width:0;padding-bottom:19px} .ol-spor input{display:block;margin:0} .ol-zone{position:relative;display:flex;gap:2px;height:5px;margin:5px 8px 0} .ol-zone i{border-radius:3px;background:var(--ok)} .ol-zone i:nth-child(2){background:#a9cf6c} .ol-zone i:nth-child(3){background:var(--gold)} .ol-zone i:nth-child(4){background:#e8533f}
+  .ol-zone span{position:absolute;top:8px;transform:translateX(-50%);font-size:12px;line-height:1.2;color:var(--muted);white-space:nowrap} .ol-zone span:last-child{transform:translateX(-100%)}
+  .ol-hydt{margin-top:14px} .ol-hydt .btn{margin-top:12px} .ol-hydt .ol-bl{margin-bottom:10px} .ol-hydt .ol-note{font-size:13px} #gaet-oliehyd .gaet{margin:0 0 12px;padding:10px 13px 11px} #gaet-oliehyd .gaet-svar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ol-foelge{margin-top:16px} .ol-foelge h3{font-family:var(--serif);font-size:16px;font-weight:600;margin:0 0 10px;color:var(--ink)} .ol-foelge ol{list-style:none;counter-reset:olf;margin:0 0 14px;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .ol-foelge li{counter-increment:olf;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;overflow:hidden} .ol-foelge li svg{display:block;width:100%;height:126px;padding:9px 0;background:#0c1828;border-bottom:1px solid var(--line)} .ol-foelge svg text{fill:#a9bdd9;font-family:"Koelekemi Sans","Segoe UI",sans-serif;font-weight:500} .ol-foelge svg text.paa{fill:#131c27;font-weight:600}
+  .ol-foelge li p{position:relative;margin:0;padding:11px 13px 12px 46px;font-size:calc(13px + var(--tekst));line-height:1.55;color:var(--muted)} .ol-foelge li p b{color:var(--ink)} .ol-foelge li p::before{content:counter(olf);position:absolute;left:13px;top:11px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-size:13px;font-weight:600;line-height:20px;text-align:center}
   .ol-fod{font-size:calc(12px + var(--tekst));color:var(--muted);text-align:center;margin-top:6px}
   .ol-glas{position:relative;height:350px;overflow:hidden;margin-bottom:10px}
   .ol-glas canvas{display:block;width:100%;height:100%}
@@ -2124,15 +2134,6 @@ kkSkrift(window);
   .ol-vres.lav .v{color:#ff9d83}
   .ol-gab{font-size:calc(12.5px + var(--tekst));line-height:1.55;color:var(--muted);margin:0 0 14px}
   .ol-gab b{color:var(--ink)}
-  .ol-reak{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;
-    padding:8px 0 4px}
-  .ol-rb{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px 4px;
-    max-width:170px}
-  .ol-rt{font-size:calc(11.5px + var(--lille));color:var(--muted);
-    text-align:center;margin-bottom:2px}
-  .ol-rb .ol-mol{max-height:110px}
-  .ol-rop{font-family:var(--serif);font-size:22px;color:var(--muted)}
-  .ol-rop.pil{color:var(--gold);font-size:26px}
   .ol-liste{margin:10px 0 14px;padding-left:20px;font-size:calc(13.5px + var(--tekst));line-height:1.65;color:var(--muted)}
   .ol-liste li{margin-bottom:5px}
   .ol-liste b{color:var(--ink)}
@@ -3610,14 +3611,14 @@ kkSkrift(window);
     .ol-valg>.vt-lbl{grid-area:2/1;margin:0!important;font-size:0} .ol-valg>.vt-lbl::before{content:'Vælg olie';font:600 16px var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
     #olieListe::after{content:'Den blå er den, anlægget normalt bruger';align-self:center;margin-left:8px;font-size:13px;color:var(--muted)} @media(max-width:1539px){ #olieListe::after{content:'Blå: den normale'} }
     #view-olie .card{padding-top:14px} #view-olie .card:not(.ol-valg)>h2{margin-bottom:9px} #view-olie .sub{max-width:none} #view-olie .card>.sub{margin-bottom:12px!important;font-size:14px}
-    #olieMol{margin-top:-37px} #olieMol .ol-vis{justify-content:flex-end;margin-bottom:9px} .ol-boks{padding:9px 12px 10px} .ol-boks .ol-mol{max-height:clamp(205px,calc(100vh - 468px),300px)}
+    #olieMol{margin-top:-37px} #olieMol .ol-vis{justify-content:flex-end;margin-bottom:9px} .ol-boks{padding:9px 12px 10px} #olieMol{--h:clamp(205px,calc(100vh - 468px),400px)} #olieMol .ol-par{container-type:inline-size;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)} #olieMol .ol-boks{min-height:calc(var(--h) + 76px)} .ol-boks .ol-mol{--u:min(calc((100cqw*.636 - 37px)/15.1),calc(var(--h)/8));max-height:var(--h)}
     #view-olie .card:has(>.ol-glas){display:flex;flex-direction:column} #olieStatus{order:1} #olieStatus .ol-status-txt{margin:0}
     .ol-glas{height:clamp(215px,calc(100vh - 458px),380px)} #olieGlasT .ol-styr{margin:0 0 6px} #olieGlasT .ol-gab,.ol-leg{margin-bottom:8px}
     #olieGlasT label,.ol-hyd label{display:grid;grid-template-columns:auto 62px minmax(0,1fr);align-items:center;gap:0 10px;font-size:13px} #olieDom{border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:14px} .ol-fakta div{padding:6px 12px}
     #olieVisk{display:grid;grid-template-columns:clamp(290px,27%,380px) minmax(0,1fr);gap:0 22px;align-items:start} #olieVisk>*{grid-column:1/-1} #olieVisk>.ol-vside{grid-area:1/1/span 2} #olieVisk>.ol-vgraf{grid-area:1/2;margin-bottom:6px} #olieVisk>.ol-vgraf+.ol-bl{grid-area:2/2}
     .ol-vside{display:flex;flex-direction:column} .ol-vside>.ol-bl{order:1;margin:0;padding:8px 12px;line-height:1.45} .ol-vside .ol-styr{display:grid;gap:8px;align-items:stretch} .ol-vside .ol-styr label{flex-flow:row wrap;align-items:center;justify-content:space-between;font-size:13px} .ol-vside .ol-styr label b{font-size:15px} .ol-vside .ol-vtal{grid-template-columns:1fr;gap:6px} .ol-vside .ol-vtal>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 12px} .ol-vside .ol-vtal .v{margin:0;white-space:nowrap}
     #olieVisk>.ol-liste{columns:2;column-gap:34px} #olieVisk>.ol-liste li{break-inside:avoid}
-    #olieHydro:has(>.ol-hyd){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:0 26px;align-items:start} .ol-reak{flex-wrap:nowrap} .ol-rb{flex:1 1 0;min-width:0;max-width:190px} .ol-hyd .ol-bl{margin-bottom:0} .ol-hyd .ol-reak{align-items:stretch} .ol-rop{align-self:center} .ol-rb{display:flex;flex-direction:column;justify-content:space-between}
+    #olieHydro:has(>.ol-hyd){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:0 24px;align-items:start} #olieHydro>.ol-foelge{grid-column:1/-1} .ol-hyd .ol-bl{margin-bottom:0;padding:8px 12px} .ol-hydt{margin-top:0} .ol-hyd label{align-items:start!important} #gaet-oliehyd .gaet-und{display:none} #gaet-oliehyd .gaet-spm{line-height:1.5} #gaet-oliehyd .gaet-svar button{padding:7px 11px;line-height:1.4}
     /* R-nummeret: feltet på overskriftens linje, og cifre, facit og model side om side — så er svaret på skærmen.
        Opgaverne står ved siden af regnestykket og ikke nederst på siden */
     #ufp-fridge-rnr>.card{display:grid;grid-template-columns:minmax(0,1fr) clamp(350px,31%,430px);grid-template-rows:repeat(4,auto) auto auto;gap:0 26px;align-items:start;padding-top:14px}
@@ -18059,7 +18060,7 @@ function rxMal(ctx, m, S, s, dpr, g){
     [[RX_SKY*s, 0, 0.24], [RX_SKY*s, Math.max(1.2, 0.03*s), 0.95]].forEach(([ud, kant, a]) => {
       g.save(); g.setTransform(dpr, 0, 0, dpr, -X, -Y); g.beginPath(); g.rect(X/dpr, Y/dpr, B/dpr, H/dpr); g.clip(); g.clearRect(X/dpr, Y/dpr, B/dpr, H/dpr); form(ud);
       if(kant){ g.globalCompositeOperation = 'destination-out'; form(ud - kant); }
-      g.globalCompositeOperation = 'source-in'; g.fillStyle = n.q.includes('+') ? ION_POS : ION_NEG; g.fillRect(X/dpr, Y/dpr, B/dpr, H/dpr); g.restore();
+      g.globalCompositeOperation = 'source-in'; g.fillStyle = n.farve || (n.q.includes('+') ? ION_POS : ION_NEG); g.fillRect(X/dpr, Y/dpr, B/dpr, H/dpr); g.restore();
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a*(n.a == null ? 1 : n.a); ctx.drawImage(g.canvas, 0, 0, B, H, X, Y, B, H); ctx.restore();
     });
   });
@@ -19843,13 +19844,13 @@ const OLIER = {
     el:['C','C','C','C','C','C', 'C','C','C','C','C','C'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0], [0,6],[6,7],[7,8],[8,9],[9,10],[10,11]],
     ring:[0,1,2,3,4,5],
-    grupper:[], txt:"Rene kulbrinte-kæder og -ringe, destilleret ud af råolie. Der er ingen oxygen og ingen polære grupper — molekylet er <b>helt upolært</b>, ligesom benzin bare meget længere. Billig, robust og optager kun lidt vand."},
+    txt:"Rene kulbrinte-kæder og -ringe, destilleret ud af råolie. Der er ingen oxygen og ingen polære grupper — molekylet er <b>helt upolært</b>, ligesom benzin bare meget længere. Billig, robust og optager kun lidt vand."},
   AB:{navn:"Alkylbenzen", kort:"AB", kemi:"Aromatisk ring med sidekæde",
     pol:"svagt polær", vg:"ISO VG 32–68", bitzer:"—", vand:"lav",
     el:['C','C','C','C','C','C', 'C','C','C','C','C','C'],
     b:[[0,1,2],[1,2],[2,3,2],[3,4],[4,5,2],[5,0], [0,6],[6,7],[7,8],[8,9],[9,10],[10,11]],
     ring:[0,1,2,3,4,5],
-    grupper:[],
+   
     txt:"Syntetisk kulbrinte med en <b>aromatisk ring</b>. Ringen gør molekylet en anelse polært, så det klarer sig lidt bedre end mineralsk olie — men stadig ikke nok til de klorfrie kølemidler. Blev brugt til R22 ved lave temperaturer.<br><br><b>Om ringen:</b> her er den tegnet med <b>tre dobbeltbindinger</b>, så du kan tælle efter, at hvert carbon har sine fire bindinger. I virkeligheden er alle seks ringbindinger <b>ens</b> — elektronerne er smurt ud over hele ringen i stedet for at sidde to og to. Derfor tegner man den ofte i stedet med en <b>cirkel</b> inde i sekskanten. De to tegninger betyder det samme."},
   POE:{navn:"Polyolester", kort:"POE", kemi:"Ester af en flerværdig alkohol",
     pol:"polær", vg:"ISO VG 32–170", bitzer:"BSE 32 · BSE 55 · BSE 85K · BSE 170", vand:"MEGET høj — og spaltes af vandet",
@@ -19858,20 +19859,20 @@ const OLIER = {
        [0,6],[6,7],[7,8],[8,9,2],[8,10],
        [0,11],[11,12],[12,13],[13,14,2],[13,15],
        [0,16],[16,17],[17,18],[18,19,2],[18,20]],
-    grupper:[[4,'polar'],[9,'polar'],[14,'polar'],[19,'polar']],
+   
     txt:"En <b>ester</b>: fire fedtsyre-arme sat på et centralt alkohol-molekyle. Hver arm har en <b>C=O-gruppe</b>, hvor oxygen trækker hårdt i elektronerne — dét gør olien <b>polær</b>, og derfor kan den blande sig med de polære HFC- og HFO-kølemidler. Prisen er, at ester-bindingen kan spaltes af vand."},
   PAG:{navn:"Polyalkylenglykol", kort:"PAG", kemi:"Polyether — gentagne ilt-led",
     pol:"polær", vg:"ISO VG 46–220", bitzer:"BSG 68K · B-PAG 100 · B-PAG 220", vand:"MEGET høj — mest af alle",
     el:['C','C','O', 'C','C','O', 'C','C','O', 'C','C', 'C','C','C'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],
        [1,11],[4,12],[7,13]],
-    grupper:[[2,'polar'],[5,'polar'],[8,'polar']],
+   
     txt:"En lang kæde med <b>ilt-atomer indbygget</b> mellem carbon-leddene. Ilt-atomerne gør molekylet polært, men uden ester-gruppens svaghed over for vand. PAG optager til gengæld selv fugt og <b>må aldrig blandes med mineralsk olie eller POE</b>."},
   PAO:{navn:"Poly-alfa-olefin", kort:"PAO", kemi:"Syntetisk, forgrenet kulbrinte",
     pol:"upolær", vg:"ISO VG 32–220", bitzer:"SHC 226E · SHC 230", vand:"meget lav",
     el:['C','C','C','C','C','C','C','C', 'C','C', 'C','C'],
     b:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7], [2,8],[8,9], [5,10],[10,11]],
-    grupper:[], txt:"Kemisk set det samme som mineralsk olie — rene kulbrinter — men <b>bygget molekyle for molekyle</b> i stedet for destilleret. Kæderne er langt mere ens i længde og forgrening end i mineralsk olie, og det giver langt bedre egenskaber ved lave temperaturer og et meget højt viskositetsindeks."}
+    txt:"Kemisk set det samme som mineralsk olie — rene kulbrinter — men <b>bygget molekyle for molekyle</b> i stedet for destilleret. Kæderne er langt mere ens i længde og forgrening end i mineralsk olie, og det giver langt bedre egenskaber ved lave temperaturer og et meget højt viskositetsindeks."}
 };
 
 /* ---------- de fire anlæg ---------- */
@@ -19944,189 +19945,73 @@ const DOM_TXT = {
   saerlig  :["Kun i særlige anlæg","dom-mid"], uegnet:["Uegnet","dom-lav"], farlig:["Må ikke bruges","dom-farlig"]
 };
 
-/* ---------- 2D-tegning af olie- og kølemiddelmolekyler ---------- */
-/* Ringe skal tegnes som ringe. Fjederafspændingen i 2D kan ikke holde en
-   sekskant åben, så ringatomerne lægges ud på en cirkel, og resten hænges på. */
-/* Find den længste kæde gennem molekylet — den bliver hovedkæden */
-function laengsteKaede(el, bonds){
-  const nb = el.map((_,i)=>bonds.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]));
-  let bedst=[];
-  const gaa=(i,set,sti)=>{
-    if(sti.length>bedst.length) bedst=sti.slice();
-    nb[i].forEach(n=>{ if(!set.has(n)){ set.add(n); sti.push(n); gaa(n,set,sti); sti.pop(); set.delete(n); } });
-  };
-  el.forEach((_,i)=>gaa(i,new Set([i]),[i]));
-  return bedst;
-}
-function olieGeom(el, bonds, ring){
-  if(!ring){
-    // zigzag langs hovedkæden, sidegrene stikker ud til siden
-    const kaede=laengsteKaede(el,bonds);
-    if(kaede.length<3) return mbRelax(el.map(e=>({el:e})), bonds, 2);
-    const p=el.map(()=>null);
-    kaede.forEach((idx,k)=>{ p[idx]=[k*1.3, (k%2?0.62:-0.62)]; });
-    const nabo=i=>bonds.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]);
-    let aendret=true;
-    while(aendret){
-      aendret=false;
-      el.forEach((_,i)=>{
-        if(p[i]) return;
-        const fra=nabo(i).find(n=>p[n]);
-        if(fra===undefined) return;
-        const bagud=nabo(fra).filter(n=>p[n]);
-        let vx=0, vy=0;
-        bagud.forEach(n=>{ vx+=p[fra][0]-p[n][0]; vy+=p[fra][1]-p[n][1]; });
-        if(Math.hypot(vx,vy)<0.05){ vx=1; vy=0; }
-        const L=Math.hypot(vx,vy)||1;
-        // hænger der flere grene på samme atom, skal de pege hver sin vej
-        const soesken=nabo(fra).filter(n=>!p[n]);
-        const n2=soesken.length, k=soesken.indexOf(i);
-        const spred = n2>1 ? (k-(n2-1)/2)*1.15 : 0;
-        const a=Math.atan2(vy/L, vx/L)+spred;
-        p[i]=[p[fra][0]+Math.cos(a)*1.35, p[fra][1]+Math.sin(a)*1.35];
-        aendret=true;
-      });
+/* ---------- strukturformler af olier og kølemidler ---------- */
+/* Formlerne er lagt ud i hånden, så intet atom skjuler et andet. v er retningen i grader fra det atom, et atom
+   hænger på, og hen til atomet selv. r drejer ringen. Hydrogen fordeles i den bue, der er fri, og h retter de
+   få steder, hvor to H ellers ville ramme hinanden. grp er de polære grupper, der får en guldkant. */
+const OLIE_FLAD = {
+  MO:{r:0, v:[0,0,0,0,0,0, 30,-30,30,-30,30,-30], h:{1:[58,118]}},
+  AB:{r:30, v:[0,0,0,0,0,0, 30,-30,30,-30,30,-30]},
+  POE:{v:[0, 45,12,30,112,12, 135,168,150,68,168, 225,192,210,292,192, 315,348,330,248,348],
+    h:{1:[115,70], 6:[65,110], 11:[245,290], 16:[295,250]}, grp:[[2,3,4],[7,8,9],[12,13,14],[17,18,19]], grpNavn:'ester-gruppen'},
+  PAG:{v:[0, 30,-30,30,-30,30,-30,30,-30,30,-30, 105,255,105], grp:[[2],[5],[8]], grpNavn:'oxygen-leddet'},
+  PAO:{v:[0, 30,-30,30,-30,30,-30,30, 285,315, 105,135], h:{8:[190,250], 10:[10,70]}},
+  R134a:{v:[0, 0, 180,90,-90, 90], h:{1:[0,-90]}}, R290:{v:[0, 0, 0]}, R744:{v:[0, 180, 0]}, R717:{v:[0], h:{0:[205,335,270]}}
+};
+const OLIE_L = 1.4, OLIE_LH = 1.12, OLIE_PLAN = {};           /* bindingernes længde, i samme mål som kuglerne i RX_R */
+const olieR = el => RX_R[el] || 0.42;
+function olieFlad(navn){
+  if(OLIE_PLAN[navn]) return OLIE_PLAN[navn];
+  const t = OLIE_FLAD[navn], o = OLIER[navn] || OLIE_KM[navn], f = OLIER[navn] ? fyldBrint(o.el, o.b, o.ring, o.aro) : o;
+  const p = f.el.map(() => null), H = i => f.el[i] === 'H', grad = (a, c) => (Math.atan2(c[1] - a[1], c[0] - a[0])*180/Math.PI + 360) % 360;
+  const saet = (i, j, g) => { const L = H(j) ? OLIE_LH : OLIE_L, v = g*Math.PI/180; p[j] = [p[i][0] + L*Math.cos(v), p[i][1] + L*Math.sin(v)]; };
+  p[0] = [0, 0];
+  if(o.ring) o.ring.forEach((i, k) => { const v = (t.r + 360*k/o.ring.length)*Math.PI/180, R = OLIE_L/2/Math.sin(Math.PI/o.ring.length); p[i] = [R*Math.cos(v), R*Math.sin(v)]; });
+  f.b.forEach(([i, j]) => { if(!p[j] && !H(j)) saet(i, j, t.v[j]); });
+  f.el.forEach((e, i) => {
+    const mine = f.b.filter(b => b[0] === i && H(b[1])).map(b => b[1]); if(!mine.length) return;
+    let v = t.h && t.h[i];
+    if(!v){
+      const nb = f.b.filter(b => (b[0] === i || b[1] === i) && !mine.includes(b[1])).map(b => grad(p[i], p[b[0] === i ? b[1] : b[0]])).sort((a, c) => a - c);
+      const bue = nb.map((a, k) => ({a, b:((nb[(k + 1) % nb.length] - a + 359.999) % 360) + .001, n:0}));
+      mine.forEach(() => bue.reduce((x, y) => y.b/(y.n + 2) > x.b/(x.n + 2) + .01 ? y : x).n++);
+      v = bue.flatMap(x => [...Array(x.n).keys()].map(k => x.a + x.b*(k + 1)/(x.n + 1)));
     }
-    el.forEach((_,i)=>{ if(!p[i]) p[i]=[0,0]; });
-    // centrér
-    let cx=0, cy=0; p.forEach(q=>{cx+=q[0];cy+=q[1];});
-    cx/=p.length; cy/=p.length;
-    return p.map(q=>[q[0]-cx, q[1]-cy]);
-  }
-  const p = el.map(()=>null);
-  const R = 0.75/Math.sin(Math.PI/ring.length);
-  ring.forEach((idx,k)=>{
-    const v = -Math.PI/2 + k*2*Math.PI/ring.length;
-    p[idx] = [Math.cos(v)*R, Math.sin(v)*R];
+    mine.forEach((j, k) => saet(i, j, v[k]));
   });
-  // resten: gå ud fra ringen, ét led ad gangen
-  const nabo = i => bonds.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]);
-  let aendret=true;
-  while(aendret){
-    aendret=false;
-    el.forEach((_,i)=>{
-      if(p[i]) return;
-      const fra = nabo(i).find(n=>p[n]);
-      if(fra===undefined) return;
-      // pegende væk fra midten og fra det, den allerede hænger på
-      const bagud = nabo(fra).filter(n=>p[n]);
-      let vx=p[fra][0], vy=p[fra][1];
-      if(bagud.length){
-        vx=0; vy=0;
-        bagud.forEach(n=>{ vx += p[fra][0]-p[n][0]; vy += p[fra][1]-p[n][1]; });
-      }
-      const L=Math.hypot(vx,vy)||1;
-      const soesken=nabo(fra).filter(n=>!p[n]);
-      const n2=soesken.length, k=soesken.indexOf(i);
-      const kile = n2>1 ? (k-(n2-1)/2)*1.15 : (i%2?1:-1)*0.55;
-      const ax=vx/L, ay=vy/L;
-      p[i]=[p[fra][0] + (ax*Math.cos(kile)-ay*Math.sin(kile))*1.5,
-            p[fra][1] + (ax*Math.sin(kile)+ay*Math.cos(kile))*1.5];
-      aendret=true;
-    });
-  }
-  el.forEach((_,i)=>{ if(!p[i]) p[i]=[0,0]; });
-  return p;
+  /* midt i formlen er (0, 0), og y vender opad */
+  const k = [0, 1].map(d => { const a = p.map((q, i) => q[d] - olieR(f.el[i])), b = p.map((q, i) => q[d] + olieR(f.el[i])); return [Math.min(...a), Math.max(...b)]; });
+  return OLIE_PLAN[navn] = {el:f.el, b:f.b.map(b => [b[0], b[1], b[2] || 1]), grp:t.grp || [], b0:k[0][1] - k[0][0], h0:k[1][1] - k[1][0],
+    p:p.map(q => [q[0] - (k[0][0] + k[0][1])/2, q[1] - (k[1][0] + k[1][1])/2])};
 }
-/* Læg skelettet ud først, og hæng så brinten på i de retninger, der er ledige.
-   Ellers presses brintatomerne ind mellem carbonatomerne. */
-function olieGeomMedH(el, bonds, ring, vsepr){
-  // små molekyler skal have deres rigtige bindingsvinkler — CO₂ er lineært,
-  // vand er bøjet. Zigzag-layoutet er kun til de lange oliekæder.
-  if(vsepr) return mbRelax(el.map(e=>({el:e})), bonds, 2);
-  const tung = el.map((e,i)=>e==='H'?-1:i).filter(i=>i>=0);
-  if(tung.length===el.length) return olieGeom(el, bonds, ring);
-  const nyIdx={}; tung.forEach((gl,ny)=>nyIdx[gl]=ny);
-  const tungEl = tung.map(i=>el[i]);
-  const tungB  = bonds.filter(([i,j])=>el[i]!=='H'&&el[j]!=='H')
-                      .map(([i,j,o])=>[nyIdx[i],nyIdx[j],o]);
-  const tungRing = ring ? ring.map(i=>nyIdx[i]) : null;
-  const pT = olieGeom(tungEl, tungB, tungRing);
-  const p = el.map(()=>null);
-  tung.forEach((gl,ny)=>p[gl]=pT[ny]);
-  // brint: fordel dem i de retninger, hvor der er plads
-  el.forEach((e,i)=>{
-    if(e!=='H' || p[i]) return;
-    const vaert = bonds.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0])[0];
-    if(vaert===undefined){ p[i]=[0,0]; return; }
-    const naboer = bonds.filter(b=>b[0]===vaert||b[1]===vaert)
-                        .map(b=>b[0]===vaert?b[1]:b[0]).filter(n=>p[n]);
-    let vx=0, vy=0;
-    naboer.forEach(n=>{ const dx=p[vaert][0]-p[n][0], dy=p[vaert][1]-p[n][1];
-                        const L=Math.hypot(dx,dy)||1; vx+=dx/L; vy+=dy/L; });
-    if(Math.hypot(vx,vy)<0.05){ vx=0; vy=1; }
-    const L=Math.hypot(vx,vy)||1;
-    // flere brint på samme atom spredes ud til hver sin side
-    const soesken = bonds.filter(b=>(b[0]===vaert&&el[b[1]]==='H')||(b[1]===vaert&&el[b[0]]==='H'))
-                         .map(b=>b[0]===vaert?b[1]:b[0]);
-    const n2=soesken.length, k=soesken.indexOf(i);
-    const spred = n2>1 ? (k-(n2-1)/2)*0.95 : 0;
-    const a=Math.atan2(vy/L, vx/L)+spred;
-    p[i]=[p[vaert][0]+Math.cos(a)*1.0, p[vaert][1]+Math.sin(a)*1.0];
-  });
-  return p;
-}
-/* Drej molekylet, så dets længste udstrækning bliver vandret — ellers står
-   lange kæder lodret og bliver små, når de skaleres ned i en bred boks. */
-function drejVandret(p){
-  if(p.length<3) return p;
-  let cx=0, cy=0;
-  p.forEach(q=>{cx+=q[0];cy+=q[1];});
-  cx/=p.length; cy/=p.length;
-  let sxx=0, syy=0, sxy=0;
-  p.forEach(q=>{const dx=q[0]-cx, dy=q[1]-cy; sxx+=dx*dx; syy+=dy*dy; sxy+=dx*dy;});
-  const v=0.5*Math.atan2(2*sxy, sxx-syy);      // retningen med størst spredning
-  const c=Math.cos(-v), s2=Math.sin(-v);
-  return p.map(q=>{
-    const dx=q[0]-cx, dy=q[1]-cy;
-    return [dx*c-dy*s2, dx*s2+dy*c];
-  });
-}
-function olieMolSVG(el, bonds, grupper, farve, ring, vsepr){
-  const p = drejVandret(olieGeomMedH(el, bonds, ring, vsepr));
-  // stjerneformede molekyler som POE fylder i begge retninger — giv dem lidt mere luft
-  let bred=0, hoej=0;
-  p.forEach(q=>{bred=Math.max(bred,Math.abs(q[0])); hoej=Math.max(hoej,Math.abs(q[1]));});
-  const K = 26 * (Math.max(bred,hoej)>4.2 ? 0.85 : 1);
-  const pts=p.map((q,i)=>({x:q[0]*K, y:-q[1]*K, el:el[i],
-                           r: el[i]==='H'?7:(el[i]==='O'?10:11)}));
-  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  pts.forEach(q=>{x0=Math.min(x0,q.x-q.r-10);x1=Math.max(x1,q.x+q.r+10);
-                  y0=Math.min(y0,q.y-q.r-10);y1=Math.max(y1,q.y+q.r+10);});
-  let s='';
-  bonds.forEach(([i,j,o])=>{
-    const A=pts[i],B=pts[j];
-    const dx=B.y-A.y, dy=A.x-B.x, L=Math.hypot(dx,dy)||1;
-    ((o===3)?[-4.6,0,4.6]:(o===2)?[-4.2,4.2]:[0]).forEach(k=>{
-      s+=`<line x1="${(A.x+k*dx/L).toFixed(1)}" y1="${(A.y+k*dy/L).toFixed(1)}"
-                x2="${(B.x+k*dx/L).toFixed(1)}" y2="${(B.y+k*dy/L).toFixed(1)}"
-                stroke="#8fa6c6" stroke-width="${o>1?2:2.6}" stroke-linecap="round"/>`;
+/* formlen som SVG med samme lys og skygge som modellerne i resten af kemien. Bredden regnes i --u, så olien og
+   kølemidlet står i samme målestok */
+const OLIE_GULD = '#f1c75e';
+function olieFormelSVG(navn, titel){
+  const F = olieFlad(navn), U = 40, m = .14, B = F.b0 + 2*m, H = F.h0 + 2*m, n = v => (v*U).toFixed(1), X = q => n(q[0] + B/2), Y = q => n(H/2 - q[1]);
+  let s = '';
+  /* den polære gruppe: en blød form med guldkant bag atomerne */
+  F.grp.forEach(g => [[.11, OLIE_GULD], [.065, '#40443d']].forEach(([ud, farve]) => {
+    g.forEach(i => { s += `<circle cx="${X(F.p[i])}" cy="${Y(F.p[i])}" r="${n(olieR(F.el[i]) + ud)}" fill="${farve}"/>`; });
+    F.b.forEach(([i, j]) => { if(g.includes(i) && g.includes(j)) s += `<path d="M${X(F.p[i])} ${Y(F.p[i])}L${X(F.p[j])} ${Y(F.p[j])}" stroke="${farve}" stroke-width="${n(.48 + 2*ud)}"/>`; });
+  }));
+  /* bindingerne: hver halvdel har sit atoms farve. Tre lag giver det runde rør */
+  const roer = {};
+  F.b.forEach(([i, j, o]) => {
+    const a = F.p[i], c = F.p[j], L = Math.hypot(c[0] - a[0], c[1] - a[1]), u = [(c[0] - a[0])/L, (c[1] - a[1])/L], ra = olieR(F.el[i]) - .08, rc = olieR(F.el[j]) - .08, midt = (ra + L - rc)/2;
+    (o === 2 ? [-.135, .135] : [0]).forEach(k => {
+      const q = t => { const z = [a[0] + u[0]*t - u[1]*k, a[1] + u[1]*t + u[0]*k]; return X(z) + ' ' + Y(z); };
+      [[F.el[i], ra, midt], [F.el[j], midt, L - rc]].forEach(([e, t0, t1]) => { const nr = e + (o === 2 ? 2 : 1); roer[nr] = (roer[nr] || '') + `M${q(t0)}L${q(t1)}`; });
     });
   });
-  // aromatisk ring: én cirkel i midten af ringen, ikke en ring om hvert atom
-  const ringIdx=(grupper||[]).filter(g=>g[1]==='ring').map(g=>g[0]);
-  if(ringIdx.length>2){
-    let cx=0, cy=0;
-    ringIdx.forEach(i=>{cx+=pts[i].x; cy+=pts[i].y;});
-    cx/=ringIdx.length; cy/=ringIdx.length;
-    let r=0; ringIdx.forEach(i=>r+=Math.hypot(pts[i].x-cx,pts[i].y-cy));
-    r/=ringIdx.length;
-    s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r*0.55).toFixed(1)}"
-          fill="none" stroke="#f1c75e" stroke-width="2.2"/>`;
-  }
-  (grupper||[]).filter(g=>g[1]!=='ring').forEach(([idx,art])=>{
-    const q=pts[idx]; if(!q) return;
-    s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(q.r+9).toFixed(1)}"
-          fill="none" stroke="#e8533f" stroke-width="2.4"/>`;
-  });
-  pts.forEach(q=>{
-    s+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.r}"
-          fill="${ATOM_COL[q.el]||'#b0b0b0'}" stroke="rgba(6,14,24,.7)" stroke-width="1.2"/>`;
-    s+=`<text x="${q.x.toFixed(1)}" y="${q.y.toFixed(1)}" text-anchor="middle" dominant-baseline="central"
-          font-family="Koelekemi Sans,Segoe UI,sans-serif" font-weight="700" font-size="${(q.r*0.95).toFixed(1)}"
-          fill="${atomInk(q.el)}">${q.el}</text>`;
-  });
-  return `<svg class="ol-mol" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}">${s}</svg>`;
+  Object.keys(roer).forEach(nr => { const f = ATOM_COL[nr.slice(0, -1)], w = nr.slice(-1) === '2' ? .13 : .19;
+    [[korrBland(f, 0, .52), 1], [korrBland(f, 0, .12), .7], [korrBland(f, 255, .5), .26]].forEach(([c, d]) => { s += `<path d="${roer[nr]}" stroke="${c}" stroke-width="${n(w*d)}"/>`; }); });
+  const slags = [...new Set(F.el)], id = e => `ol-${navn}-${e}`;
+  F.el.forEach((e, i) => { const r = olieR(e);
+    s += `<circle cx="${X(F.p[i])}" cy="${Y(F.p[i])}" r="${n(r)}" fill="url(#${id(e)})"/><text x="${X(F.p[i])}" y="${Y(F.p[i])}" dy=".355em" font-size="${n(r*1.12)}" fill="${atomInk(e)}">${e}</text>`; });
+  const defs = slags.map(e => { const f = ATOM_COL[e]; return `<radialGradient id="${id(e)}" cx=".45" cy=".44" r=".56" fx=".33" fy=".29">` +
+    [[0, 255, .8], [.16, 255, .44], [.44, 255, .07], [.74, 0, .16], [1, 0, .54]].map(([o, mod, u]) => `<stop offset="${o}" stop-color="${korrBland(f, mod, u)}"/>`).join('') + '</radialGradient>'; }).join('');
+  return `<svg class="ol-mol" role="img" aria-label="${titel}" viewBox="0 0 ${n(B)} ${n(H)}" style="--b:${B.toFixed(2)}"><defs>${defs}</defs><g fill="none">${s}</g></svg>`;
 }
 
 
@@ -20981,55 +20866,199 @@ window.addEventListener('resize', ()=>{
   if(sek && sek.style.display!=='none') olieViskGraf();
 });
 
+/* ============================================================
+   VAND I OLIEN. Scenen kører i løkken fra Lodning og svejsning (LOD.sc) og bruger det samme molekyle
+   som strukturformlen. Trin: 1 vandet finder ester-gruppen · 2 C–O-bindingen skifter plads med vandets
+   O–H · 3 syren går fri · 4 (kun ved R717) ammoniak tager syrens H⁺
+============================================================ */
+const OLH = {noegle:'', hj:null, lag:null, nr:'', x0:0, x1:0, k:1, mx:0, my:0};
+const OLH_MRK = [[1.8, .5], [3.3, 1.08], [3.98, 2.86], [4.4, 1.5]];           /* 1-4 ved de fire bindinger i armen. Tal, for et C ville ligne carbon */
+const olhV = (g, l) => [Math.cos(g*Math.PI/180)*l, Math.sin(g*Math.PI/180)*l];
+const olhAmm = () => olieValg === 'POE' && olieKM === 'R717';
+function olieHydBillede(t){
+  const F = olieFlad(olieValg), k = (a, l) => mtBlid((t - a)/l), lerp = (a, c, u) => a.map((x, i) => x + (c[i] - x)*u), plus = (a, c, u) => a.map((x, i) => x + (c[i] || 0)*(u == null ? 1 : u));
+  const at = F.el.map((el, i) => ({el, p:[F.p[i][0], F.p[i][1], 0], q:''})), b = F.b.map(x => x.slice()), ioner = F.grp.map(i => ({i:i.slice(), farve:OLIE_GULD, a:1})), N = at.length, tx = [];
+  const ud = {at, b, ioner, tx, zmax:1.4};
+  if(olieValg !== 'POE'){
+    /* PAG: vandet sætter sig fast ved et oxygen-led med en hydrogenbinding. Kulbrinter: det finder intet og går igen */
+    const pag = olieValg === 'PAG', O = pag ? F.p[F.grp[1][0]] : [F.b0*.14, F.h0/2 - .1], k1 = k(.4, 2.2), k2 = pag ? 0 : k(3, 2.2);
+    const W = [O[0] + (pag ? -.16 : .25) + 3.4*(1 - k1) + 3.4*k2, O[1] + (pag ? 2.55 : 1.15) + .5*(1 - k1) + .6*k2, 0], v = pag ? 278 : 232 + 40*k1 + 70*k2;
+    at.push({el:'O', p:W, q:''}, {el:'H', p:plus(W, olhV(v, OLIE_LH)), q:''}, {el:'H', p:plus(W, olhV(v + (pag ? -104.5 : 104.5), OLIE_LH)), q:''}); b.push([N, N + 1, 1], [N, N + 2, 1]);
+    if(pag) ud.hb = [N + 1, F.grp[1][0], k(2.4, .6)];
+    tx.push({s:'vand', x:W[0] + .2, y:W[1] + .85, a:pag ? 1 - k(2.6, .5) : 1});
+    if(pag) tx.push({s:'vandet bliver hængende', x:W[0] + .2, y:W[1] + .85, a:k(2.8, .7), farve:'#ffe2a0'}); else tx.push({s:'intet at gribe fat i', x:O[0] + .2, y:F.h0/2 + 2.6, a:k(2.4, .6)*(1 - k(4.6, .6)), farve:'#ffe2a0'});
+    return ud;
+  }
+  const C = F.p[3], k1 = k(.5, 2), k2 = k(3, 1.3), k3 = k(4.7, 1.8), amm = olhAmm(), k4 = amm ? k(7, 1.9) : 0, k5 = amm ? k(9, 1.2) : 0, k6 = amm ? k(10.3, .8) : 0, dy = amm ? -.9 : -1.1, dx = [.42*k2 + 2.5*k3, dy*k3, 0];
+  const Wa = lerp([8.3, 0, .8], [4.12, .28, 0], k1), Wb = plus(C.concat(0), [-.19, -1.39, 0]), W = plus(lerp(Wa, Wb, k2), dx), Wr = plus(Wb, [2.92, dy, 0]);
+  const Of = F.p[2], h1 = plus(Of.concat(0), olhV(300, OLIE_LH)), h2v = 270 + 64*k2, h2 = plus(W, olhV(h2v, OLIE_LH));
+  const syre = [3, 4, 5].concat(F.b.filter(x => x[0] === 5 && F.el[x[1]] === 'H').map(x => x[1]));
+  syre.forEach(i => { at[i].p = plus(at[i].p, dx); });
+  at.push({el:'O', p:W, q:'−', qa:k5}, {el:'H', p:lerp(plus(Wa, olhV(166 + 20*Math.sin(3*k1)*(1 - k1), OLIE_LH)), h1, k2), q:''}, {el:'H', p:h2, q:''});
+  const ud1 = 1 - mtBlid(k2*2.2), ind = mtBlid(k2*2.2 - 1.2);
+  b.find(x => x[0] === 2 && x[1] === 3)[3] = ud1; b.push([N, N + 1, 1, ud1], [2, N + 1, 1, ind], [3, N, 1, ind], [N, N + 2, 1, 1 - mtBlid(k5*2.2)]);
+  ioner[0].a = 1 - mtBlid(k2*2);
+  const sky = k(4.2, .7); ioner.push({i:[3, 4, N, N + 2], farve:'#ff8f6b', a:sky*(1 - k4)}, {i:[2, N + 1], farve:'#8fc7ff', a:sky});
+  if(amm){
+    /* N kommer ind til syrens H og overtager det: NH₄⁺ og syrens ion danner et salt */
+    const d = olhV(334, 1), n0 = [11.4, -2.9, .6], n1 = plus(Wr, [d[0]*3.02, d[1]*3.02, 0]), M = lerp(n0, n1, k4), n = N + 3;
+    at.push({el:'N', p:M, q:'+', qa:k5}, ...[244, 334, 64].map(v => ({el:'H', p:plus(M, olhV(v, OLIE_LH)), q:''})));
+    at[N + 2].p = lerp(h2, plus(M, olhV(154, OLIE_LH)), k5); b.push([n, n + 1, 1], [n, n + 2, 1], [n, n + 3, 1], [n, N + 2, 1, mtBlid(k5*2.2 - 1.2)]);
+    ioner.push({i:syre.concat(N), q:'−', a:k6}, {i:[n, n + 1, n + 2, n + 3, N + 2], q:'+', a:k6});
+    tx.push({s:'ammoniak', x:M[0] - .1, y:M[1] - 1.95, a:k(6.4, .5)*(1 - k5)}, {s:'ammoniumsalt', x:n1[0] - 1.3, y:n1[1] - 1.95, a:k6, farve:'#ffe2a0'});
+  }
+  tx.push({s:'vand', x:W[0] + .15, y:W[1] - 1.78, a:1 - k(.6, .8)}, {s:'carboxylsyre', x:at[3].p[0] + 1.6, y:at[3].p[1] - 2.8, a:k(5.4, .7)*(1 - k4), farve:'#ffc0a8'}, {s:'alkohol', x:Of[0] + 2.1, y:Of[1] - 1.62, a:k(5.4, .7), farve:'#bfe0ff'});
+  return ud;
+}
+/* vandet i baggrunden: ét lille molekyle for hver 50 ppm */
+function olieHydVand(g, B, H, ur){
+  const n = Math.ceil(olieVand/50), lille = B < 560 ? .8 : 1;
+  for(let i = 0; i < n; i++){
+    const x = (mtTal(i*3 + 1)*1.1 + .5*Math.sin(ur*.07 + i*2.4)*.16 + 1) % 1*(B - 40) + 20, y = 20 + (H - 40)*(.5 + .47*Math.sin(mtTal(i*5 + 2)*6.28 + ur*.11*(.6 + mtTal(i)))), v = ur*.3 + i*1.7;
+    olieHydLille(g, x, y, v, lille, .5);
+  }
+}
+function olieHydLille(g, x, y, v, k, a){
+  g.globalAlpha = a; [v, v + 1.82].forEach(w => korrKugle(g, x + Math.cos(w)*7.4*k, y + Math.sin(w)*7.4*k, 4.4*k, ATOM_COL.H)); korrKugle(g, x, y, 6.6*k, ATOM_COL.O); g.globalAlpha = 1;
+}
+/* molekylerne tegnes kun om, mens de bevæger sig. Står de stille, ligger de klar som ét billede, og kun vandet i
+   baggrunden tegnes */
+function olieHydTegn(g, s, B, H){
+  lodBag(g, B, H, '#10233c', '#0c1828'); if(olieValg === 'POE') olieHydVand(g, B, H, s.ur);
+  if(s.koer && s.t < s.slut){ olieHydMal(g, s, B, H); OLH.nr = ''; return; }
+  const nr = [s.t, B, H, g.korrK, olieValg, olhAmm(), lodGaettet('oliehyd')].join();
+  if(!OLH.lag) OLH.lag = document.createElement('canvas');
+  if(OLH.nr !== nr){ OLH.nr = nr; const l = ellLaerred(OLH.lag, B, H); l.korrK = g.korrK; olieHydMal(l, s, B, H); }
+  g.drawImage(OLH.lag, 0, 0, B, H);
+}
+function olieHydMal(g, s, B, H){
+  const F = olieFlad(olieValg), poe = olieValg === 'POE', smal = B < 560, M = olieHydBillede(s.t);
+  /* rammen: hele molekylet og plads til det, der sker ved siden af. På telefon vises kun armen */
+  const r = poe ? [smal ? -1.6 : -F.b0/2 - .35, olhAmm() ? 11 : 9.9, -F.h0/2 - .35, F.h0/2 + .35] : [-F.b0/2 - .3, F.b0/2 + .3, -F.h0/2 - .3, F.h0/2 + 3.3];
+  const Hm = poe && smal ? H - 22 : H, k = Math.min(64, B/(r[1] - r[0]), Hm/(r[3] - r[2])), mx = B/2 - k*(r[0] + r[1])/2, my = Hm/2 + k*(r[2] + r[3])/2;
+  OLH.k = k; OLH.mx = mx; OLH.my = my; if(!OLH.hj) OLH.hj = document.createElement('canvas').getContext('2d');
+  rxMaal(M); M.zmax = 1.4; rxMal(g, M, q => ({x:mx + q[0]*k, y:my - q[1]*k, k}), k, g.korrK, OLH.hj);
+  if(M.hb && M.hb[2] > .02){
+    const a = M.at[M.hb[0]].p, c = M.at[M.hb[1]].p, L = Math.hypot(c[0] - a[0], c[1] - a[1]), u = [(c[0] - a[0])/L, (c[1] - a[1])/L];
+    g.globalAlpha = M.hb[2]; g.strokeStyle = OLIE_GULD; g.lineWidth = Math.max(1.8, .07*k); g.setLineDash([.12*k, .12*k]); g.beginPath(); g.moveTo(mx + (a[0] + u[0]*.38)*k, my - (a[1] + u[1]*.38)*k); g.lineTo(mx + (c[0] - u[0]*.54)*k, my - (c[1] - u[1]*.54)*k); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+  }
+  const px = mtKlem(k*.33, 11.5, 16);
+  M.tx.forEach(o => { if(o.a < .02) return; g.globalAlpha = o.a; lodMrk(g, o.s, mtKlem(mx + o.x*k, 46, B - 46), mtKlem(my - o.y*k, 14, H - 14), {px, farve:o.farve}); g.globalAlpha = 1; });
+  if(poe && !lodGaettet('oliehyd')) OLH_MRK.forEach(([x, y], i) => {
+    const X = mx + x*k, Y = my - y*k, R = Math.max(8.5, .3*k); g.beginPath(); g.arc(X, Y, R, 0, 6.2832); g.fillStyle = OLIE_GULD; g.fill(); g.lineWidth = 2; g.strokeStyle = 'rgba(6,14,24,.75)'; g.stroke(); mtSkrift(g, String(i + 1), X, Y + .5, R*1.25, '#1b1503', 'center', 700);
+  });
+  if(poe){ const x = smal ? 18 : mx - 50; olieHydLille(g, x, H - 17, .6, .85, 1); mtSkrift(g, '= 50 ppm vand', x + 13, H - 15, 12, '#a9bdd9', 'left', 500); }
+}
+/* et klik på et af de fire tal er det samme som knappen ved siden af */
+function olieHydKlik(e){
+  if(olieValg !== 'POE' || lodGaettet('oliehyd')) return -1;
+  const c = e.currentTarget.getBoundingClientRect(), x = e.clientX - c.left, y = e.clientY - c.top;
+  return OLH_MRK.findIndex(q => Math.hypot(OLH.mx + q[0]*OLH.k - x, OLH.my - q[1]*OLH.k - y) < Math.max(15, .42*OLH.k));
+}
+/* er der gættet, kører forløbet. Ellers venter vandet ved siden af molekylet */
+function olieHydGaet(){
+  const s = LOD.sc.olieHydCv, nu = olieValg !== 'POE' || lodGaettet('oliehyd'); if(!s || !lodE('olieHydCv')) return;
+  s.slut = olieValg !== 'POE' ? olieValg === 'PAG' ? 3.6 : 5.4 : olhAmm() ? 11.2 : 6.6;
+  const noegle = [olieValg, olhAmm(), nu].join();
+  if(OLH.noegle !== noegle){ OLH.noegle = noegle; s.koer = nu; s.t = nu && ggRoligt() ? s.slut : 0; }
+  lodE('olieHydIgen').hidden = !nu;
+  lodE('olieHydCv').setAttribute('aria-label', olieValg !== 'POE' ? `${OLIER[olieValg].navn} og et vandmolekyle. ${olieValg === 'PAG' ? 'Vandet bliver hængende ved et oxygen-led, men molekylet går ikke i stykker.' : 'Vandet finder ikke noget at gribe fat i.'}`
+    : !nu ? 'Et POE-molekyle med fire arme og et vandmolekyle. Binding 1 er mellem CH₂ og O, 2 mellem O og C, 3 er dobbeltbindingen C=O, og 4 er mellem de to C.'
+    : `Vandet bryder bindingen mellem O og C i ester-gruppen. Armen bliver til en carboxylsyre, og resten af molekylet får en alkohol-gruppe.${olhAmm() ? ' Ammoniak tager syrens H⁺, og der dannes et ammoniumsalt.' : ''}`);
+  lodStart();
+}
+
+/* tre små billeder af følgerne. Kobber, stål, lak og syre har samme farver alle steder */
+function olieFoelgeBillede(nr, amm){
+  const cu = LOD_M.Cu || '#c87941', staal = '#8d9aa8', lak = '#e3a93c', syre = '#ff8f6b', id = 'olf' + nr, kugle = (f, n) => `<radialGradient id="${id}${n}" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="${korrBland(f, 255, .55)}"/><stop offset=".5" stop-color="${f}"/><stop offset="1" stop-color="${korrBland(f, 0, .45)}"/></radialGradient>`;
+  const flade = (f, n) => `<linearGradient id="${id}${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${korrBland(f, 255, .32)}"/><stop offset=".45" stop-color="${f}"/><stop offset="1" stop-color="${korrBland(f, 0, .42)}"/></linearGradient>`;
+  const draabe = (x, y, k) => `<path d="M${x} ${y - 9*k}c${5*k} ${6*k} ${6.5*k} ${8*k} ${6.5*k} ${11*k}a${6.5*k} ${6.5*k} 0 0 1 ${-13*k} 0c0 ${-3*k} ${1.5*k} ${-5*k} ${6.5*k} ${-11*k}z" fill="${syre}"/>`;
+  const tekst = (s, x, y, til, paa) => `<text x="${x}" y="${y}" text-anchor="${til || 'middle'}" font-size="12"${paa ? ' class="paa"' : ''}>${s}</text>`;
+  let d = '', s = '';
+  if(!amm && nr === 0){
+    /* viklingen i snit: kobbertråd med lak om. To steder er lakken ædt væk, og dér springer strømmen over */
+    d = kugle(cu, 'a'); [[38, 34], [88, 34], [138, 34], [188, 34], [63, 74], [113, 74], [163, 74]].forEach(([x, y], i) => {
+      const aaben = i === 1 || i === 2; s += `<circle cx="${x}" cy="${y}" r="17" fill="url(#${id}a)"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${lak}" stroke-width="5" ${aaben ? `pathLength="100" stroke-dasharray="72 28" stroke-dashoffset="${i === 1 ? -14 : 36}"` : ''}/>`; });
+    s += `<path d="M105 34l6-7 2 9 6-8 2 6" fill="none" stroke="#fff6c8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>` + draabe(113, 12, .8) + draabe(101, 50, .6) + draabe(126, 50, .6) + tekst('lak', 214, 60, 'start') + `<path d="M210 55L203 45" stroke="#9aadc4" stroke-width="1.3"/>`;
+  } else if(!amm && nr === 1){
+    /* lejet: stål mod stål med en oliefilm imellem. Kobberet lægger sig på akslen, og filmen bliver for tynd */
+    d = flade(staal, 'a') + flade(cu, 'b') + kugle(cu, 'c');
+    s = `<rect x="16" y="6" width="188" height="28" rx="3" fill="url(#${id}a)"/><rect x="16" y="34" width="188" height="20" fill="#b9953a" opacity=".55"/><path d="M62 54c6-13 14-15 24-15h74c9 0 15 3 20 15z" fill="url(#${id}b)"/><rect x="16" y="54" width="188" height="42" rx="3" fill="url(#${id}a)"/>`
+      + [[28, 44], [41, 48], [52, 41], [192, 47]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="url(#${id}c)"/>`).join('') + tekst('leje', 110, 24, '', 1) + tekst('aksel', 110, 80, '', 1) + `<path d="M172 47L214 47" stroke="#9aadc4" stroke-width="1.3"/>` + tekst('kobber', 217, 51, 'start');
+  } else if(!amm){
+    /* ventilpladen: en klump kobber holder tungen åben, og den varme trykgas løber tilbage */
+    d = flade(staal, 'a') + kugle(cu, 'c');
+    s = `<path d="M16 62h72v22H16zM122 62h82v22h-82z" fill="url(#${id}a)"/><path d="M24 57C70 57 100 52 158 36" fill="none" stroke="#c9d3de" stroke-width="6" stroke-linecap="round"/><ellipse cx="136" cy="56" rx="15" ry="7" fill="url(#${id}c)"/><circle cx="30" cy="57" r="4" fill="#5f6d7c"/>`
+      + `<path d="M186 30C172 50 150 47 122 52S104 66 105 92" fill="none" stroke="#ff7a55" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 6"/><path d="M99 84l6 9 6-9" fill="none" stroke="#ff7a55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>` + tekst('varm trykgas', 176, 20) + tekst('ventil', 52, 44);
+  } else if(nr === 0){
+    /* NH₃ møder syren: saltet falder ud som korn */
+    d = kugle(ATOM_COL.N, 'a') + kugle(ATOM_COL.H, 'h') + kugle('#d9cfae', 's');
+    s = `<circle cx="36" cy="34" r="6" fill="url(#${id}h)"/><circle cx="68" cy="34" r="6" fill="url(#${id}h)"/><circle cx="52" cy="54" r="6" fill="url(#${id}h)"/><circle cx="52" cy="36" r="12" fill="url(#${id}a)"/><text x="84" y="44" font-size="18">+</text>` + draabe(110, 38, 1.5) + `<path d="M134 40h22m-7-6l7 6-7 6" fill="none" stroke="#f1c75e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`
+      + [[178, 50, 9], [194, 54, 8], [186, 38, 8], [204, 44, 7], [170, 60, 6], [210, 60, 7], [188, 64, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}s)"/>`).join('') + tekst('ammoniak', 52, 84) + tekst('syre', 110, 84) + tekst('salt', 191, 90);
+  } else if(nr === 1){
+    d = flade('#56616d', 'a');
+    s = `<rect x="16" y="22" width="188" height="48" fill="url(#${id}a)"/><rect x="16" y="33" width="188" height="26" fill="#16324c"/><path d="M66 46h118m-10-6l10 6-10 6" fill="none" stroke="#8fc7ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` + tekst('sortstål', 110, 90) + tekst('NH₃', 43, 50);
+  } else {
+    /* filteret: slammet lægger sig foran sien, og olien kommer ikke igennem */
+    d = kugle('#8a7a55', 's');
+    s = `<path d="M16 22h188v46H16z" fill="#14263a" stroke="#5f6d7c" stroke-width="3"/><path d="M16 25h94v40H16z" fill="#b9953a" opacity=".5"/><path d="M118 24v42" stroke="#c9d3de" stroke-width="5" stroke-dasharray="4 3.4"/>`
+      + [[108, 32, 7], [107, 45, 8], [109, 58, 7], [96, 38, 6], [95, 52, 7], [84, 46, 5], [82, 58, 5], [99, 27, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}s)"/>`).join('') + `<path d="M132 45h12" stroke="#d8b45a" stroke-width="4" stroke-linecap="round"/><path d="M28 45h34m-9-7l9 7-9 7" fill="none" stroke="#ffe2a0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` + tekst('slam', 112, 86, 'end') + tekst('næsten ingen olie', 126, 86, 'start');
+  }
+  return `<svg viewBox="0 0 264 100" aria-hidden="true"><defs>${d}</defs>${s}</svg>`;
+}
+
 function tegnHydro(){
   const host=document.getElementById('olieHydro');
   if(!host) return;
+  if(!LOD.sc.olieHydCv){
+    lodScene('olieHydCv', {hoejde:B => B < 560 ? Math.round(B*.7) + (olieValg === 'POE' ? 30 : 0) : mtKlem(innerHeight - (olieValg === 'POE' ? 482 : 400), 232, 560), tegn:olieHydTegn, slut:6.6, koer:false});
+    document.getElementById('view-olie').addEventListener('click', e => { if(e.composedPath().some(q => q.matches && q.matches('.gaet,.gaet-vent'))) requestAnimationFrame(olieHydGaet); });
+    window.addEventListener('resize', () => { clearTimeout(OLH.str); OLH.str = setTimeout(lodStart, 120); });
+  }
+  const scene = `<div class="ol-reak lod-scene"><canvas id="olieHydCv" role="img"></canvas><button type="button" class="btn ol-igen" id="olieHydIgen" hidden onclick="lodForfra('olieHydCv');lodStart()">▶ Se igen</button></div>`;
   if(olieValg!=='POE'){
-    host.innerHTML=`<div class="ol-bl ok"><b>${OLIER[olieValg].navn} har ingen ester-binding</b> —
+    host.innerHTML=`<div class="ol-hyd">${scene}</div>
+      <div class="ol-hydt"><div class="ol-bl ok"><b>${OLIER[olieValg].navn} har ingen ester-binding</b> —
       og kan derfor ikke hydrolysere. ${olieValg==='PAG'
         ? 'PAG optager til gengæld selv fugt fra luften og skal håndteres lige så omhyggeligt.'
-        : 'Kulbrinte-olier optager kun lidt vand og er kemisk robuste.'}
-      <br><br>Vælg <b>POE</b> for at se, hvad vand gør ved en ester-olie.</div>`;
-    return;
+        : 'Kulbrinte-olier optager kun lidt vand og er kemisk robuste.'}</div>
+      <p class="ol-txt">Vælg <b>POE</b> for at se, hvad vand gør ved en ester-olie.</p>
+      <button type="button" class="btn" onclick="olieSaetOlie('POE')">Vis POE</button></div>`;
+    olieHydGaet(); return;
   }
-  const frag=(el,b,g)=>{ const f=fyldBrint(el,b); return olieMolSVG(f.el,f.b,g||[], '#c8b273'); };
+  const amm=olieKM==='R717', foelger = amm
+    ? [`<b>Ammoniak tager syren.</b> Den er en base og gør med det samme syren til et <b>ammoniumsalt</b>, der falder ud som slam. Syren når aldrig at tære.`,
+       `<b>Ingen copper plating.</b> Ammoniak angriber kobber, så anlægget er bygget i <b>sortstål</b> med åbne eller semihermetiske kompressorer.`,
+       `<b>Slammet stopper filtre og ventiler.</b> Så får kompressoren for lidt olie, og lejerne slides.`]
+    : [`<b>Syren angriber lakken</b> på motorviklingerne i den hermetiske kompressor.`,
+       `<b>Kobber opløses</b> fra rørene og aflejrer sig på stållejer og ventilplader — det, man kalder <b>copper plating</b>.`,
+       `<b>Tolerancerne forsvinder</b>, ventilerne holder ikke tæt, og kompressoren brænder af.`];
   host.innerHTML=`
-    <div class="ol-hyd"><div class="ol-reak">
-      <div class="ol-rb"><div class="ol-rt">Ester-gruppen i olien</div>
-        ${frag(['C','C','O','C','O','C'],[[0,1],[1,2],[2,3],[3,4,2],[3,5]],[[4,'polar']])}</div>
-      <span class="ol-rop">+</span>
-      <div class="ol-rb"><div class="ol-rt">Vand</div>${olieMolSVG(['O','H','H'],[[0,1],[0,2]],[],'#c8b273',null,true)}</div>
-      <span class="ol-rop pil">→</span>
-      <div class="ol-rb"><div class="ol-rt">Carboxylsyre</div>
-        ${frag(['C','C','O','O','H'],[[0,1],[1,2,2],[1,3],[3,4]],[[2,'polar']])}</div>
-      <span class="ol-rop">+</span>
-      <div class="ol-rb"><div class="ol-rt">Alkohol</div>${frag(['C','C','O','H'],[[0,1],[1,2],[2,3]])}</div>
-    </div>
-    <div class="ol-styr" style="margin-top:14px">
+    <div class="ol-hyd">${scene}
+    <div class="ol-styr">
       <label style="flex:1">Vand i olien <b></b>
-        <input type="range" min="0" max="600" step="10" value="${olieVand}" oninput="olieSaetVand(this.value)"></label>
+        <span class="ol-spor"><input type="range" min="0" max="600" step="10" value="${olieVand}" aria-label="Vand i olien i ppm" oninput="olieSaetVand(this.value)">
+      <span class="ol-zone" aria-hidden="true"><i style="flex:50"></i><i style="flex:50"></i><i style="flex:200"></i><i style="flex:300"></i><span style="left:8.333%">50</span><span style="left:16.667%">100</span><span style="left:50%">300</span><span style="left:100%">600 ppm</span></span></span></label>
     </div>
     <div class="ol-bl ol-niv">${olieNiv().map(n=>`<span><b>${n[0]}</b> — ${n[2]}</span>`).join('')}</div></div>
-    <div class="ol-hydt"><p class="ol-txt">Vand spalter ester-bindingen og efterlader en <b>carboxylsyre</b> og en <b>alkohol</b>.
-      Reaktionen er den omvendte af den, olien blev fremstillet ved. Syren måles som <b>syretal (TAN)</b>,
-      og konsekvenserne kommer i denne rækkefølge:</p>
-    <ul class="ol-liste">
-      ${olieKM==='R717'
-        ? `<li>Syren når aldrig at tære: <b>ammoniak er en base</b> og neutraliserer den straks til et <b>ammoniumsalt</b>, der udfælder som slam i olien og stopper filtre og ventiler.</li>
-           <li>Der sker <b>ingen copper plating</b> her — et ammoniak-anlæg er bygget i <b>sortstål</b>
-             med åbne eller semihermetiske kompressorer, netop fordi ammoniak angriber kobber.</li>`
-        : `<li><b>Syren angriber lakken</b> på motorviklingerne i den hermetiske kompressor.</li>
-           <li><b>Kobber opløses</b> fra rørene og aflejrer sig på stållejer og ventilplader — det,
-             man kalder <b>copper plating</b>.</li>`}
-      <li>Tolerancerne forsvinder, ventilerne holder ikke tæt, og kompressoren brænder af.</li>
-    </ul>
-    ${olieKM==='R717'?`<div class="ol-bl lav" style="margin-top:12px"><b>Men husk:</b> ved ammoniak er
+    <div class="ol-hydt"><div id="gaet-oliehyd"></div>
+      <div class="gaet-forkl" data-gaet="oliehyd">
+        <div class="lod-form">–CH₂–O–CO–CH₃ + H₂O ⇌ –CH₂–OH + CH₃COOH</div>
+        <p>Vand spalter ester-bindingen og efterlader en <b>carboxylsyre</b> og en <b>alkohol</b>.
+          Reaktionen er den omvendte af den, olien blev fremstillet ved. Syren måles som <b>syretal (TAN)</b>.</p>
+        <p class="ol-note">Armene er tegnet korte. I rigtig POE har hver arm typisk 5–9 carbon.</p></div></div>
+    <div class="ol-foelge"><h3>${amm?'Hvad syren bliver til i et ammoniak-anlæg':'Hvad syren gør ved anlægget, i rækkefølge'}</h3>
+      <ol>${foelger.map((t,i)=>`<li>${olieFoelgeBillede(i,amm)}<p>${t}</p></li>`).join('')}</ol>
+      ${amm?`<div class="ol-bl lav"><b>Men husk:</b> ved ammoniak er
       vand ikke det store problem. <b>Ammoniakken selv</b> angriber ester-bindingen på samme måde — se
       afsnittet <b>I beholderen</b>. Derfor bruges POE aldrig i et ammoniak-anlæg, uanset hvor tørt det er.</div>`:''}
-    <div class="ol-kerne"><b>DERFOR:</b> POE optager vand mange gange hurtigere end mineralsk olie.
+      <div class="ol-kerne"><b>DERFOR:</b> POE optager vand mange gange hurtigere end mineralsk olie.
       Dunken må kun stå åben få minutter, anlægget skal vakuumeres, og der skal <b>tørrefilter</b> i.
       Grænseværdierne står i <b>DIN 51503-2</b>.</div></div>`;
-  olieVandVis();
+  const cv=document.getElementById('olieHydCv');
+  cv.onclick=e=>{ const i=olieHydKlik(e); if(i>=0){ gaetVaelg('oliehyd',i); requestAnimationFrame(olieHydGaet); } };
+  cv.onmousemove=e=>{ cv.style.cursor=olieHydKlik(e)>=0?'pointer':''; };
+  gaetInit('oliehyd'); olieVandVis(); olieHydGaet();
 }
 
 /* de fire vand-niveauer: [navn, klasse, tekst] — Kritisk afhænger af kølemidlet */
@@ -21058,7 +21087,7 @@ function olieVandVis(){
   Array.prototype.forEach.call(boks.children,(s,i)=>s.classList.toggle('on',i===niv));
 }
 
-const olieMolH=()=>MB_BRED.matches ? Math.min(300, Math.max(205, innerHeight-468)) : 300;   /* det samme mål som .ol-mol på computeren */
+const olieMolH=()=>MB_BRED.matches ? Math.min(400, Math.max(205, innerHeight-468)) : 300;   /* det samme mål som .ol-mol på computeren */
 function renderOlie(){
   const km=OLIE_KM[olieKM], ol=OLIER[olieValg], v=OLIE_MATRIX[olieKM][olieValg];
   const [blNavn,blTxt,blKl]=BL_TXT[v.bl];
@@ -21079,23 +21108,21 @@ function renderOlie(){
     <div class="ol-par">
       <div class="ol-boks">
         <div class="ol-hd"><b>${km.navn}</b><span>${mbFmt(km.formel)} · ${km.type}</span></div>
-        ${olie3D?'<div id="ol3dKM"></div>':olieMolSVG(km.el, km.b, [], km.farve, null, true)}
+        ${olie3D?'<div id="ol3dKM"></div>':olieFormelSVG(olieKM, `Strukturformel for ${km.navn}`)}
         <div class="ol-fod">${km.pol}</div>
       </div>
       <div class="ol-boks">
         <div class="ol-hd"><b>${ol.navn}</b><span>${ol.kemi}</span></div>
-        ${olie3D?'<div id="ol3dOL"></div>'
-          :(()=>{const f=fyldBrint(ol.el, ol.b, ol.ring, ol.aro);
-                 return olieMolSVG(f.el, f.b, ol.grupper, '#c8b273', f.ring);})()}
+        ${olie3D?'<div id="ol3dOL"></div>':olieFormelSVG(olieValg, `Strukturformel for ${ol.navn}`)}
         <div class="ol-fod">${olie3D?'Træk for at dreje, klik for at stoppe og starte'
-          :ol.pol+(ol.grupper.length?' — den markerede gruppe er den polære del':'')}</div>
+          :ol.pol+(OLIE_FLAD[olieValg].grp?` — <i class="ol-guld"></i>${OLIE_FLAD[olieValg].grpNavn} er den polære del`:'')}</div>
       </div>
     </div>`;
   if(olie3D){
     for(let i=viewers.length-1;i>=0;i--)
       if(!viewers[i].cv || !document.body.contains(viewers[i].cv)) viewers.splice(i,1);
-    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 520, olieMolH());
-    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 520, olieMolH());
+    olie3DHost(document.getElementById('ol3dKM'), km.el, km.b, null, false, 900, olieMolH());
+    olie3DHost(document.getElementById('ol3dOL'), ol.el, ol.b, ol.ring, ol.aro, 900, olieMolH());
   }
 
   document.getElementById('olieDom').innerHTML = `
@@ -26731,6 +26758,15 @@ const PFAS_MYTE = [
 ];
 /* ---------- GÆT FØRST: to nye spørgsmål til det fælles modul ---------- */
 Object.assign(GAET, {
+  oliehyd:{
+    spm:'Vandet har fundet en <b>ester-gruppe</b> i POE-molekylet. Hvilken binding bliver brudt? Brug tallene i tegningen.',
+    svar:[
+     {t:'1: CH₂–O', ok:false, f:'Tæt på: det er en C–O-binding, der brydes. Men vandets O sætter sig på det C, der har C=O, og så er det bindingen <b>dér</b>, der slipper.'},
+     {t:'2: O–C', ok:true, f:'Rigtigt. Vandets OH sætter sig på C\'et, og vandets andet H går til det O, der slipper. Armen bliver til en syre, og resten får en alkohol-gruppe.'},
+     {t:'3: C=O', ok:false, f:'Dobbeltbindingen bliver siddende. Den følger med over i syren.'},
+     {t:'4: C–CH₃', ok:false, f:'De to C trækker næsten lige hårdt i elektronerne, så bindingen er upolær. Her har vandet ikke noget at gribe fat i.'}],
+    efter:'Ét vandmolekyle koster altså én arm.'
+  },
   pfasyf:{
     spm:'R1234yf og R1234ze(E) har præcis de samme atomer: C₃H₂F₄. Begge er væk fra luften på få uger. Hvor meget <b>TFA</b> (trifluoreddikesyre – et PFAS, som naturen ikke kan nedbryde) tror du, de bliver til?',
     svar:[
